@@ -12,17 +12,25 @@ import { SchemaForm as LocationForm } from '../engines/SchemaForm'
 import { createRecord as createLocation } from '../store/api'
 import { loadDb } from '../store/db'
 import { useState } from 'react'
+import { CorrectionReviewPage } from './WorkforcePages'
+
+function createPermissionFor(moduleKey: string, actorPermission: string | undefined, actor: { permissions: string[] }): string | undefined {
+  if (moduleKey === 'leaveRequests') return actor.permissions.includes('leave.manage') ? 'leave.manage' : 'leave.request'
+  return actorPermission
+}
 
 export function ModuleListPage() {
   const { moduleKey = '' } = useParams()
+  const { actor } = useActor()
   const config = MODULES[moduleKey]
   if (!config) return <Alert type="error" message="This workspace page is not available." />
+  const createPermission = createPermissionFor(moduleKey, config.createPermission, actor)
   return (
     <SchemaList
       schema={config.list}
       collection={config.collection}
-      createPath={config.form ? `/m/${moduleKey}/new` : undefined}
-      createPermission={config.createPermission}
+      createPath={config.form && createPermission ? `/m/${moduleKey}/new` : undefined}
+      createPermission={createPermission}
     />
   )
 }
@@ -32,20 +40,29 @@ export function ModuleCreatePage() {
   const config = MODULES[moduleKey]
   const { actor } = useActor()
   const navigate = useNavigate()
-  if (!config?.form || !config.createPermission) return <Alert type="error" message="Create is not available for this module." />
-  if (!actorHas(actor, config.createPermission)) {
+  const createPermission = createPermissionFor(moduleKey, config?.createPermission, actor)
+  if (!config?.form || !createPermission) return <Alert type="error" message="Create is not available for this module." />
+  if (!actorHas(actor, createPermission)) {
     return <Alert type="warning" showIcon message="Access denied" description="You do not have permission to create this record." />
   }
+  const initialValues = moduleKey === 'tasks'
+    ? { siteId: actor.siteIds[0], departmentId: actor.departmentId, priority: 'MEDIUM', assigneeEmployeeIds: actor.id === 'employee' && actor.employeeId ? [actor.employeeId] : [], requiresVerification: actor.id === 'team_leader' }
+    : moduleKey === 'serviceRequests'
+      ? { siteId: actor.siteIds[0], priority: 'MEDIUM' }
+      : moduleKey === 'leaveRequests'
+        ? { employeeId: actor.employeeId }
+        : undefined
   return (
     <Card>
       <Typography.Title level={3}>{config.form.title}</Typography.Title>
       <SchemaForm
         schema={config.form}
+        initialValues={initialValues}
         submitLabel="Create"
-        readOnlyNames={moduleKey === 'sites' ? [] : []}
-        onCancel={() => navigate(`/m/${moduleKey}`)}
+        readOnlyNames={moduleKey === 'leaveRequests' && actor.id === 'employee' ? ['employeeId'] : []}
+        onCancel={() => navigate(moduleKey === 'leaveRequests' && actor.id === 'employee' ? '/schedule' : `/m/${moduleKey}`)}
         onSubmit={(values) => {
-          const result = createRecord(actor, config.collection, config.createPermission!, values)
+          const result = createRecord(actor, config.collection, createPermission, values)
           if (!result.ok) return result.error.fields ?? { form: result.error.message }
           message.success(`${result.data.ref} saved`)
           navigate(`/m/${moduleKey}/${result.data.id}`)
@@ -59,6 +76,7 @@ export function ModuleDetailRoute() {
   const { moduleKey = '', id = '' } = useParams()
   const config = MODULES[moduleKey]
   if (!config) return <Alert type="error" message="Record type not found." />
+  if (moduleKey === 'attendanceCorrections') return <CorrectionReviewPage />
   return (
     <Space direction="vertical" style={{ width: '100%' }} size="large">
       <StandardDetailPage

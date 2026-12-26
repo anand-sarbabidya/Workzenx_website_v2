@@ -20,6 +20,13 @@ const LOOKUPS: Array<{ field: string; collection: keyof DemoDb['collections'] }>
   { field: 'integrationId', collection: 'integrations' },
   { field: 'requestId', collection: 'serviceRequests' },
   { field: 'approverRoleId', collection: 'roles' },
+  { field: 'shiftId', collection: 'shifts' },
+  { field: 'rosterId', collection: 'rosters' },
+  { field: 'attendanceRecordId', collection: 'attendanceRecords' },
+  { field: 'eventId', collection: 'attendanceEvents' },
+  { field: 'policyId', collection: 'attendancePolicies' },
+  { field: 'leaderEmployeeId', collection: 'employees' },
+  { field: 'headEmployeeId', collection: 'employees' },
 ]
 
 export function labelFor(db: DemoDb, collection: keyof DemoDb['collections'], id: unknown): string {

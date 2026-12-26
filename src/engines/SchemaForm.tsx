@@ -223,23 +223,56 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
   }
   if (field.type === 'checklist') {
     const items = field.checklistItems ?? []
-    const current = (value as Record<string, boolean>) ?? {}
-    return (
-      <Space direction="vertical">
-        {items.map((item) => (
-          <Checkbox
-            key={item.id}
-            disabled={disabled}
-            checked={Boolean(current[item.id])}
-            onChange={(event) => onChange?.({ ...current, [item.id]: event.target.checked })}
-          >
-            {item.label}{item.required ? ' *' : ''}
-          </Checkbox>
-        ))}
-      </Space>
-    )
+    if (items.length) {
+      const current = (value as Record<string, boolean>) ?? {}
+      return (
+        <Space direction="vertical">
+          {items.map((item) => (
+            <Checkbox
+              key={item.id}
+              disabled={disabled}
+              checked={Boolean(current[item.id])}
+              onChange={(event) => onChange?.({ ...current, [item.id]: event.target.checked })}
+            >
+              {item.label}{item.required ? ' *' : ''}
+            </Checkbox>
+          ))}
+        </Space>
+      )
+    }
+    return <ChecklistBuilder disabled={disabled} value={value} onChange={onChange} />
   }
   return <Input disabled={disabled || field.type === 'readonly'} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder} type={field.type === 'email' ? 'email' : 'text'} />
+}
+
+function ChecklistBuilder({ disabled, value, onChange }: { disabled: boolean; value?: unknown; onChange?: (value: unknown) => void }) {
+  const items = Array.isArray(value) ? (value as Array<{ id: string; label: string; required: boolean }>) : []
+  const [label, setLabel] = useState('')
+  const [required, setRequired] = useState(true)
+  return (
+    <Space direction="vertical" style={{ width: '100%' }}>
+      {items.map((item) => (
+        <Space key={item.id} wrap>
+          <Typography.Text>{item.label}{item.required ? ' *' : ''}</Typography.Text>
+          <Button disabled={disabled} onClick={() => onChange?.(items.filter((row) => row.id !== item.id))}>Remove</Button>
+        </Space>
+      ))}
+      <Space wrap>
+        <Input disabled={disabled} placeholder="Checklist item" value={label} onChange={(event) => setLabel(event.target.value)} />
+        <Checkbox disabled={disabled} checked={required} onChange={(event) => setRequired(event.target.checked)}>Required</Checkbox>
+        <Button
+          disabled={disabled || !label.trim()}
+          onClick={() => {
+            onChange?.([...items, { id: `c${Date.now()}`, label: label.trim(), required }])
+            setLabel('')
+            setRequired(true)
+          }}
+        >
+          Add item
+        </Button>
+      </Space>
+    </Space>
+  )
 }
 
 type TreeNode = { title: string; value: string; parentId?: string | null; children: TreeNode[] }

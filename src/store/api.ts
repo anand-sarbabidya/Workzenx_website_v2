@@ -1,6 +1,15 @@
 import { actorHas } from '../auth/actors'
 import { WORKFLOWS } from '../metadata/workflows'
 import type { Actor, ApiResult, CollectionName, DemoDb, DemoRecord, ListQuery } from '../types/domain'
+import {
+  allowedClockActions,
+  clockState,
+  eventsFor,
+  recalculateAttendance,
+  todayWorkDate,
+  workDateOf,
+  type ClockAction,
+} from './attendance'
 import { loadDb, newId, nowIso, saveDb } from './db'
 import { inScope } from './scope'
 
@@ -13,10 +22,10 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   healthServices: ['platform.health.view'],
   featureFlags: ['platform.flag.manage'],
   companies: ['core.tenant.configure'],
-  sites: ['core.tenant.configure', 'site.dashboard.view', 'workforce.employee.view'],
-  locations: ['core.tenant.configure', 'site.dashboard.view'],
-  departments: ['core.tenant.configure', 'workforce.employee.view', 'workforce.department.manage'],
-  teams: ['core.tenant.configure', 'workforce.employee.view', 'workforce.team.manage'],
+  sites: ['core.tenant.configure', 'site.dashboard.view', 'workforce.employee.view', 'facility.request.create', 'tasks.task.create', 'attendance.clock.execute'],
+  locations: ['core.tenant.configure', 'site.dashboard.view', 'facility.request.create'],
+  departments: ['core.tenant.configure', 'workforce.employee.view', 'workforce.department.manage', 'tasks.task.create'],
+  teams: ['core.tenant.configure', 'workforce.employee.view', 'workforce.team.manage', 'tasks.task.create'],
   employees: ['workforce.employee.view', 'workforce.employee.create'],
   users: ['core.user.create', 'core.user.manage'],
   roles: ['core.role.manage'],
@@ -30,7 +39,7 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   workOrders: ['facility.work_order.view', 'facility.work_order.execute', 'facility.work_order.assign'],
   rooms: ['housekeeping.assignment.view', 'site.dashboard.view'],
   housekeepingAssignments: ['housekeeping.assignment.view', 'housekeeping.cleaning.execute', 'housekeeping.inspection.verify'],
-  assets: ['assets.asset.view'],
+  assets: ['assets.asset.view', 'facility.request.create'],
   meetings: ['meetings.meeting.view', 'meetings.meeting.create'],
   approvals: ['approval.view', '*.approve', 'core.tenant.configure'],
   auditEvents: ['audit.view'],
@@ -39,7 +48,14 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   securityEvents: ['security.view', 'audit.view'],
   deniedActions: ['security.view', 'audit.view'],
   syncConflicts: ['security.view'],
-  attendanceEvents: ['attendance.clock.execute', 'attendance.correction.approve', 'site.dashboard.view'],
+  attendanceEvents: ['attendance.clock.execute', 'attendance.correction.approve', 'attendance.record.view', 'site.dashboard.view'],
+  shifts: ['workforce.shift.manage', 'attendance.record.view', 'workforce.employee.view'],
+  rosters: ['workforce.roster.manage', 'workforce.shift.manage', 'attendance.record.view'],
+  attendancePolicies: ['attendance.policy.manage', 'attendance.record.view'],
+  attendanceRecords: ['attendance.record.view', 'attendance.correction.approve'],
+  attendanceCorrections: ['attendance.correction.approve', 'attendance.correction.create', 'attendance.record.view'],
+  leaveRequests: ['leave.manage', 'leave.approve', 'leave.request', 'attendance.record.view'],
+  notifications: ['inbox.view'],
 }
 
 function fail<T>(status: 403 | 404 | 409 | 422, message: string, fields?: Record<string, string>): ApiResult<T> {
@@ -154,6 +170,7 @@ export function optionsFor(actor: Actor, source: string, dependsOnValue?: string
     rooms: 'rooms',
     plans: 'plans',
     tenants: 'tenants',
+    shifts: 'shifts',
   }
   const collection = map[source]
   if (!collection) return fail(404, 'Unknown option source.')
@@ -161,15 +178,35 @@ export function optionsFor(actor: Actor, source: string, dependsOnValue?: string
   if (actor.companyId && collection !== 'plans' && collection !== 'tenants') {
     rows = rows.filter((row) => !row.companyId || row.companyId === actor.companyId)
   }
-  if (actor.siteIds.length && ['sites', 'departments', 'teams', 'locations', 'assets', 'rooms', 'employees'].includes(collection)) {
+  if (actor.siteIds.length && ['sites', 'departments', 'teams', 'locations', 'assets', 'rooms', 'employees', 'shifts'].includes(collection)) {
     if (actor.scope !== 'COMPANY' && actor.scope !== 'COMPANY/SITE' && actor.scope !== 'SYSTEM') {
       rows = rows.filter((row) => !row.siteId || actor.siteIds.includes(String(row.siteId)) || row.id === actor.siteIds[0])
     }
   }
+  if (source === 'employees') {
+    rows = rows.filter((row) => row.status === 'ACTIVE' || row.status === 'ON_LEAVE')
+    if (actor.scope === 'TEAM/DEPARTMENT') {
+      rows = rows.filter((row) => row.teamId === actor.teamId || row.departmentId === actor.departmentId)
+    }
+    if (actor.scope === 'OWN' && actor.employeeId) {
+      rows = rows.filter((row) => row.id === actor.employeeId || row.teamId === actor.teamId)
+    }
+  }
   if (dependsOnValue) {
-    rows = rows.filter((row) => row.siteId === dependsOnValue || row.departmentId === dependsOnValue || row.parentId === dependsOnValue || row.primarySiteId === dependsOnValue)
+    if (source === 'assets') {
+      const location = db.collections.locations.find((row) => row.id === dependsOnValue)
+      if (location) {
+        const exact = rows.filter((row) => row.locationId === dependsOnValue)
+        rows = exact.length ? exact : rows.filter((row) => row.siteId === location.siteId)
+      } else {
+        rows = rows.filter((row) => row.siteId === dependsOnValue || row.locationId === dependsOnValue)
+      }
+    } else {
+      rows = rows.filter((row) => row.siteId === dependsOnValue || row.departmentId === dependsOnValue || row.parentId === dependsOnValue || row.primarySiteId === dependsOnValue || row.locationId === dependsOnValue)
+    }
   }
   if (source === 'roles') rows = rows.filter((row) => row.grantable !== false && row.status === 'ACTIVE')
+  if (source === 'shifts') rows = rows.filter((row) => row.status === 'ACTIVE')
   return {
     ok: true,
     data: rows.map((row) => ({
@@ -180,7 +217,7 @@ export function optionsFor(actor: Actor, source: string, dependsOnValue?: string
   }
 }
 
-function appendAudit(db: DemoDb, actor: Actor, action: string, collection: CollectionName, record: DemoRecord, comment?: string): void {
+function appendAudit(db: DemoDb, actor: Actor, action: string, collection: CollectionName, record: DemoRecord, comment?: string, delta?: string): void {
   const event: DemoRecord = {
     id: newId('aud'),
     companyId: record.companyId,
@@ -200,6 +237,7 @@ function appendAudit(db: DemoDb, actor: Actor, action: string, collection: Colle
     occurredAt: nowIso(),
     requestId: newId('req'),
     comment: comment ?? '',
+    delta: delta ?? '',
   }
   db.collections.auditEvents.unshift(event)
   const activity = Array.isArray(record.activity) ? [...(record.activity as unknown[])] : []
@@ -210,8 +248,35 @@ function appendAudit(db: DemoDb, actor: Actor, action: string, collection: Colle
     actorName: actor.name,
     action,
     comment,
+    delta,
   })
   record.activity = activity
+}
+
+function notify(db: DemoDb, recipientEmployeeId: string | null | undefined, title: string, body: string, path: string): void {
+  if (!recipientEmployeeId) return
+  const employee = db.collections.employees.find((row) => row.id === recipientEmployeeId)
+  const user = db.collections.users.find((row) => row.employeeId === recipientEmployeeId)
+  db.collections.notifications.unshift({
+    id: newId('ntf'),
+    companyId: employee?.companyId ?? 'co-harborline',
+    siteId: employee?.siteId ?? null,
+    departmentId: employee?.departmentId ?? null,
+    teamId: employee?.teamId ?? null,
+    createdAt: nowIso(),
+    updatedAt: nowIso(),
+    createdBy: 'system',
+    version: 1,
+    status: 'UNREAD',
+    ref: `NTF-${db.collections.notifications.length + 1}`,
+    title,
+    body,
+    path,
+    recipientEmployeeId,
+    recipientUserId: user?.id ?? null,
+    employeeId: recipientEmployeeId,
+    occurredAt: nowIso(),
+  })
 }
 
 function pushWorkflow(record: DemoRecord, actor: Actor, action: string, from: string, to: string, comment?: string): void {
@@ -246,6 +311,21 @@ export function createRecord(
   const record = buildRecord(actor, db, collection, payload)
   db.collections[collection].unshift(record)
   appendAudit(db, actor, `${collection}.create`, collection, record)
+  if (collection === 'tasks') {
+    const assignees = Array.isArray(record.assigneeEmployeeIds) ? record.assigneeEmployeeIds.map(String) : []
+    assignees.forEach((employeeId) => notify(db, employeeId, `Task assigned: ${record.ref}`, String(record.title), `/m/tasks/${record.id}`))
+  }
+  if (collection === 'attendanceCorrections') {
+    db.collections.employees
+      .filter((row) => row.departmentId === 'dept-hr')
+      .forEach((row) => notify(db, row.id, `Correction submitted: ${record.ref}`, String(record.title), `/corrections/${record.id}`))
+  }
+  if (collection === 'leaveRequests') {
+    notify(db, 'emp-03', `Leave request: ${record.ref}`, String(record.title), `/m/leaveRequests/${record.id}`)
+  }
+  if (collection === 'serviceRequests') {
+    notify(db, 'emp-09', `New service request: ${record.ref}`, String(record.title), `/m/serviceRequests/${record.id}`)
+  }
   saveDb(db)
   return { ok: true, data: record }
 }
@@ -306,7 +386,7 @@ export function transitionRecord(
   collection: CollectionName,
   id: string,
   actionKey: string,
-  input: { comment?: string; checklist?: Record<string, boolean>; expectedVersion: number },
+  input: { comment?: string; checklist?: Record<string, boolean>; expectedVersion: number; approvedValue?: string },
 ): ApiResult<DemoRecord> {
   const actions = WORKFLOWS[collection] ?? []
   const action = actions.find((item) => item.key === actionKey)
@@ -324,6 +404,15 @@ export function transitionRecord(
     const items = Array.isArray(current.checklist) ? (current.checklist as Array<{ id: string; required: boolean }>) : []
     const missing = items.filter((item) => item.required && !input.checklist?.[item.id])
     if (missing.length) return fail(422, 'Complete every required checklist item before this action.', { checklist: 'Required checklist items are incomplete.' })
+  }
+  if (collection === 'tasks' && (action.key === 'start' || action.key === 'complete') && actor.employeeId) {
+    const assignees = Array.isArray(current.assigneeEmployeeIds) ? current.assigneeEmployeeIds.map(String) : []
+    if (actor.scope === 'OWN' && !assignees.includes(actor.employeeId)) {
+      return fail(403, 'Only an assignee can execute this task.')
+    }
+  }
+  if (collection === 'attendanceCorrections' && action.key === 'approve' && !input.approvedValue) {
+    return fail(422, 'Enter the approved timestamp before approving.', { approvedValue: 'Approved value is required.' })
   }
 
   if (collection === 'users' && action.key === 'activate' && current.status !== 'INVITED') {
@@ -363,6 +452,20 @@ export function transitionRecord(
   current.updatedAt = nowIso()
   current.version = current.version + 1
   if (input.comment) current.lastComment = input.comment
+  if (input.checklist) current.checklistResponses = input.checklist
+  if (collection === 'attendanceCorrections' && action.key === 'approve') {
+    applyCorrection(db, current, String(input.approvedValue))
+  }
+  if (collection === 'leaveRequests' && action.key === 'approve') {
+    const employee = db.collections.employees.find((row) => row.id === current.employeeId)
+    if (employee && String(current.startDate) <= todayWorkDate() && String(current.endDate) >= todayWorkDate() && employee.status === 'ACTIVE') {
+      employee.status = 'ON_LEAVE'
+      employee.employmentStatus = 'ON_LEAVE'
+      employee.updatedAt = nowIso()
+      employee.version += 1
+    }
+    recalculateAttendance(db, String(current.employeeId), todayWorkDate())
+  }
   if (collection === 'approvals') {
     current.decidedAt = nowIso()
     current.decisionComment = input.comment ?? ''
@@ -392,9 +495,173 @@ export function transitionRecord(
   }
   pushWorkflow(current, actor, action.label, from, to, input.comment)
   db.collections[collection][index] = current
-  appendAudit(db, actor, `${collection}.${action.key}`, collection, current, input.comment)
+  appendAudit(db, actor, `${collection}.${action.key}`, collection, current, input.comment, `${from} → ${to}`)
+  if (collection === 'tasks' && action.key === 'complete' && to === 'PENDING_VERIFICATION') {
+    notify(db, String(current.ownerEmployeeId ?? ''), `Verification needed: ${current.ref}`, String(current.title), `/m/tasks/${current.id}`)
+  }
+  if (collection === 'tasks' && action.key === 'rework') {
+    const assignees = Array.isArray(current.assigneeEmployeeIds) ? current.assigneeEmployeeIds.map(String) : []
+    assignees.forEach((employeeId) => notify(db, employeeId, `Rework requested: ${current.ref}`, input.comment ?? String(current.title), `/m/tasks/${current.id}`))
+  }
+  if (collection === 'attendanceCorrections') {
+    notify(db, String(current.employeeId), `Correction ${to.toLowerCase()}: ${current.ref}`, input.comment || `Your attendance correction was ${to.toLowerCase()}.`, '/attendance')
+  }
   saveDb(db)
   return { ok: true, data: current }
+}
+
+function applyCorrection(db: DemoDb, correction: DemoRecord, approvedValue: string): void {
+  const employeeId = String(correction.employeeId)
+  const eventType = String(correction.requestedEventType || correction.originalEventType || 'CLOCK_IN')
+  const requestedDate = String(correction.workDate || '')
+  let event = correction.eventId ? db.collections.attendanceEvents.find((row) => row.id === correction.eventId) : undefined
+  if (!event && requestedDate) {
+    event = eventsFor(db, employeeId, requestedDate).find((row) => row.eventType === eventType)
+  }
+  if (!event && correction.originalOccurredAt) {
+    event = db.collections.attendanceEvents.find((row) => row.employeeId === employeeId && row.eventType === eventType && row.occurredAt === correction.originalOccurredAt)
+  }
+  const previousDate = event ? workDateOf(String(event.occurredAt)) : requestedDate || workDateOf(approvedValue)
+  const before = event ? String(event.occurredAt) : 'missing'
+  if (event) {
+    event.occurredAt = approvedValue
+    event.updatedAt = nowIso()
+    event.version += 1
+    event.eventType = eventType
+    event.title = `${eventType.replaceAll('_', ' ')} corrected`
+  } else {
+    const employee = db.collections.employees.find((row) => row.id === employeeId)
+    db.collections.attendanceEvents.unshift({
+      id: newId('att'),
+      companyId: employee?.companyId ?? 'co-harborline',
+      siteId: employee?.siteId ?? null,
+      departmentId: employee?.departmentId ?? null,
+      teamId: employee?.teamId ?? null,
+      createdAt: nowIso(),
+      updatedAt: nowIso(),
+      createdBy: 'system',
+      version: 1,
+      status: 'RECORDED',
+      ref: `ATT-${db.collections.attendanceEvents.length + 1}`,
+      title: `${eventType.replaceAll('_', ' ')} added by correction`,
+      employeeId,
+      eventType,
+      occurredAt: approvedValue,
+      source: 'MANUAL',
+    })
+  }
+  const nextDate = workDateOf(approvedValue)
+  correction.workDate = nextDate
+  correction.approvedValue = approvedValue
+  correction.beforeValue = before
+  correction.afterValue = approvedValue
+  recalculateAttendance(db, employeeId, previousDate)
+  if (nextDate !== previousDate) recalculateAttendance(db, employeeId, nextDate)
+}
+
+export function executeClock(
+  actor: Actor,
+  action: ClockAction,
+  input: { siteId?: string; latitude?: number; longitude?: number },
+): ApiResult<DemoRecord> {
+  if (!actorHas(actor, 'attendance.clock.execute')) return fail(403, 'You do not have permission to clock attendance.')
+  if (!actor.employeeId) return fail(403, 'This actor is not linked to an employee record.')
+  const db = loadDb()
+  const employee = db.collections.employees.find((row) => row.id === actor.employeeId)
+  if (!employee) return fail(404, 'Employee record not found.')
+  if (employee.attendanceRequired === false) return fail(422, 'Attendance is not required for this employee.')
+  const siteId = input.siteId || String(employee.siteId || actor.siteIds[0] || '')
+  if (!siteId || !actor.siteIds.includes(siteId)) return fail(422, 'Select a permitted work site.', { siteId: 'Site is not permitted.' })
+  const workDate = todayWorkDate()
+  const state = clockState(eventsFor(db, actor.employeeId, workDate))
+  if (!allowedClockActions(state).includes(action)) {
+    return fail(409, `Action ${action.replaceAll('_', ' ')} is not valid while attendance is ${state}.`)
+  }
+  const occurredAt = nowIso()
+  const event: DemoRecord = {
+    id: newId('att'),
+    companyId: actor.companyId,
+    siteId,
+    departmentId: actor.departmentId,
+    teamId: actor.teamId,
+    createdAt: occurredAt,
+    updatedAt: occurredAt,
+    createdBy: actor.userId,
+    version: 1,
+    status: 'RECORDED',
+    ref: `ATT-${db.collections.attendanceEvents.length + 1}`,
+    title: `${employee.title} ${action.replaceAll('_', ' ').toLowerCase()}`,
+    employeeId: actor.employeeId,
+    eventType: action,
+    occurredAt,
+    source: 'WEB',
+    latitude: input.latitude ?? null,
+    longitude: input.longitude ?? null,
+  }
+  db.collections.attendanceEvents.unshift(event)
+  const record = recalculateAttendance(db, actor.employeeId, workDate)
+  appendAudit(db, actor, `attendance.${action.toLowerCase()}`, 'attendanceEvents', event, undefined, `${state} → ${clockState(eventsFor(db, actor.employeeId, workDate))}`)
+  saveDb(db)
+  return { ok: true, data: record }
+}
+
+export function submitCorrection(
+  actor: Actor,
+  payload: Record<string, unknown>,
+): ApiResult<DemoRecord> {
+  if (!actorHas(actor, 'attendance.correction.create')) return fail(403, 'You cannot submit an attendance correction.')
+  const db = loadDb()
+  const record = payload.attendanceRecordId
+    ? db.collections.attendanceRecords.find((row) => row.id === payload.attendanceRecordId)
+    : undefined
+  const workDate = String(payload.workDate || record?.workDate || todayWorkDate())
+  const eventType = String(payload.requestedEventType || 'CLOCK_IN')
+  const event = payload.eventId
+    ? db.collections.attendanceEvents.find((row) => row.id === payload.eventId)
+    : actor.employeeId
+      ? eventsFor(db, actor.employeeId, workDate).find((row) => row.eventType === eventType)
+      : undefined
+  return createRecord(actor, 'attendanceCorrections', 'attendance.correction.create', {
+    ...payload,
+    employeeId: actor.employeeId,
+    workDate,
+    originalEventType: payload.originalEventType || event?.eventType || eventType,
+    originalOccurredAt: payload.originalOccurredAt || event?.occurredAt || record?.clockInAt || null,
+    eventId: payload.eventId || event?.id || null,
+    attendanceRecordId: payload.attendanceRecordId || record?.id || null,
+  })
+}
+
+export function markNotificationRead(actor: Actor, id: string): ApiResult<DemoRecord> {
+  if (!actorHas(actor, 'inbox.view')) return fail(403, 'You cannot open the inbox.')
+  const db = loadDb()
+  const record = db.collections.notifications.find((row) => row.id === id)
+  if (!record) return fail(404, 'Notification not found.')
+  if (!inScope(actor, 'notifications', record)) return fail(403, 'This notification is outside your inbox.')
+  record.status = 'READ'
+  record.updatedAt = nowIso()
+  record.version += 1
+  saveDb(db)
+  return { ok: true, data: record }
+}
+
+export function clockSnapshot(actor: Actor): {
+  state: ReturnType<typeof clockState>
+  actions: ClockAction[]
+  events: DemoRecord[]
+  record: DemoRecord | undefined
+  roster: DemoRecord | undefined
+  shift: DemoRecord | undefined
+} {
+  const db = loadDb()
+  const employeeId = actor.employeeId ?? ''
+  const workDate = todayWorkDate()
+  const events = employeeId ? eventsFor(db, employeeId, workDate) : []
+  const roster = employeeId ? db.collections.rosters.find((row) => row.employeeId === employeeId && row.workDate === workDate) : undefined
+  const shift = roster?.shiftId ? db.collections.shifts.find((row) => row.id === roster.shiftId) : undefined
+  const record = employeeId ? db.collections.attendanceRecords.find((row) => row.employeeId === employeeId && row.workDate === workDate) : undefined
+  const state = clockState(events)
+  return { state, actions: allowedClockActions(state), events, record, roster, shift }
 }
 
 function validatePayload(
@@ -454,13 +721,83 @@ function validatePayload(
     if (!String(payload.firstName ?? '').trim()) fields.firstName = 'First name is required.'
     if (String(payload.firstName ?? '').length > 100) fields.firstName = 'First name must be 100 characters or fewer.'
     if (payload.managerEmployeeId && payload.managerEmployeeId === current?.id) fields.managerEmployeeId = 'An employee cannot manage themselves.'
+    if (payload.managerEmployeeId && current?.id && managerCycle(db, current.id, String(payload.managerEmployeeId))) {
+      fields.managerEmployeeId = 'This manager assignment would create a reporting cycle.'
+    }
+    if (payload.workEmail) {
+      const email = normalizeEmail(String(payload.workEmail))
+      if (!email.includes('@')) fields.workEmail = 'Enter a valid work email.'
+      const duplicateEmail = db.collections.employees.find((row) => row.workEmail && normalizeEmail(String(row.workEmail)) === email && row.id !== current?.id)
+      if (duplicateEmail) fields.workEmail = 'This work email is already used.'
+    }
     if (payload.terminationDate && payload.hireDate && String(payload.terminationDate) < String(payload.hireDate)) {
       fields.terminationDate = 'Termination date cannot precede hire date.'
+    }
+    if (payload.departmentId && payload.primarySiteId) {
+      const department = db.collections.departments.find((row) => row.id === payload.departmentId)
+      if (department && department.siteId !== payload.primarySiteId) fields.departmentId = 'Department must belong to the selected site.'
     }
     if (payload.teamId && payload.departmentId) {
       const team = db.collections.teams.find((row) => row.id === payload.teamId)
       if (team && team.departmentId !== payload.departmentId) fields.teamId = 'Team must belong to the selected department.'
     }
+  }
+  if (collection === 'departments') {
+    if (!String(payload.title ?? '').trim()) fields.title = 'Department name is required.'
+    if (!payload.siteId) fields.siteId = 'Select a site.'
+  }
+  if (collection === 'teams') {
+    if (!String(payload.title ?? '').trim()) fields.title = 'Team name is required.'
+    if (!payload.departmentId) fields.departmentId = 'Select a department.'
+  }
+  if (collection === 'shifts') {
+    if (!String(payload.title ?? '').trim()) fields.title = 'Shift name is required.'
+    if (!payload.startTime || !payload.endTime) fields.startTime = 'Start and end times are required.'
+  }
+  if (collection === 'rosters') {
+    if (!payload.employeeId) fields.employeeId = 'Select an employee.'
+    if (!payload.shiftId) fields.shiftId = 'Select a shift.'
+    if (!payload.workDate) fields.workDate = 'Select a work date.'
+  }
+  if (collection === 'attendancePolicies') {
+    if (!String(payload.title ?? '').trim()) fields.title = 'Policy name is required.'
+  }
+  if (collection === 'leaveRequests') {
+    if (!payload.employeeId && actor.employeeId) payload.employeeId = actor.employeeId
+    if (!payload.employeeId) fields.employeeId = 'Select an employee.'
+    if (!payload.startDate || !payload.endDate) fields.startDate = 'Start and end dates are required.'
+    if (payload.startDate && payload.endDate && String(payload.endDate) < String(payload.startDate)) fields.endDate = 'End date cannot precede start date.'
+    if (!String(payload.reason ?? '').trim()) fields.reason = 'Enter a reason.'
+  }
+  if (collection === 'tasks') {
+    if (!String(payload.title ?? '').trim()) fields.title = 'Task title is required.'
+    if (String(payload.title ?? '').length > 220) fields.title = 'Task title must be 220 characters or fewer.'
+    if (payload.startsAt && payload.dueAt && String(payload.dueAt) < String(payload.startsAt)) fields.dueAt = 'Due time must be on or after the start time.'
+    const assignees = Array.isArray(payload.assigneeEmployeeIds) ? payload.assigneeEmployeeIds.map(String) : []
+    if (actor.scope === 'TEAM/DEPARTMENT' && assignees.some((id) => {
+      const employee = db.collections.employees.find((row) => row.id === id)
+      return !employee || (employee.teamId !== actor.teamId && employee.departmentId !== actor.departmentId)
+    })) fields.assigneeEmployeeIds = 'Assign only active members of your team or department.'
+  }
+  if (collection === 'serviceRequests') {
+    if (!payload.category && !payload.categoryId) fields.categoryId = 'Select a category.'
+    if (!String(payload.title ?? '').trim()) fields.title = 'Issue title is required.'
+    if (String(payload.title ?? '').length > 220) fields.title = 'Issue title must be 220 characters or fewer.'
+    if (!String(payload.description ?? '').trim()) fields.description = 'Describe the issue.'
+    if (!payload.siteId) fields.siteId = 'Select a site.'
+    if (!payload.locationId) fields.locationId = 'Select a location.'
+    if (payload.locationId && payload.siteId) {
+      const location = db.collections.locations.find((row) => row.id === payload.locationId)
+      if (!location || location.siteId !== payload.siteId) fields.locationId = 'Location must belong to the selected site.'
+    }
+    if (payload.assetId) {
+      const asset = db.collections.assets.find((row) => row.id === payload.assetId)
+      if (!asset || asset.siteId !== payload.siteId) fields.assetId = 'Asset must belong to the selected site.'
+    }
+  }
+  if (collection === 'attendanceCorrections') {
+    if (!payload.requestedOccurredAt) fields.requestedOccurredAt = 'Enter the requested time.'
+    if (!String(payload.reason ?? '').trim()) fields.reason = 'Explain the correction.'
   }
   if (collection === 'tenants') {
     if (!String(payload.title ?? '').trim()) fields.title = 'Tenant name is required.'
@@ -474,6 +811,19 @@ function validatePayload(
     if (!String(payload.trigger ?? '').trim()) fields.trigger = 'Describe the trigger.'
   }
   return Object.keys(fields).length ? fields : null
+}
+
+function managerCycle(db: DemoDb, employeeId: string, managerId: string): boolean {
+  let current: string | null = managerId
+  const seen = new Set<string>()
+  while (current) {
+    if (current === employeeId) return true
+    if (seen.has(current)) return true
+    seen.add(current)
+    const manager = db.collections.employees.find((row) => row.id === current)
+    current = manager?.managerEmployeeId ? String(manager.managerEmployeeId) : null
+  }
+  return false
 }
 
 function isDescendant(db: DemoDb, ancestorId: string, nodeId: string): boolean {
@@ -538,9 +888,97 @@ function buildRecord(actor: Actor, db: DemoDb, collection: CollectionName, paylo
     base.employeeNo = String(payload.employeeNo).trim().toUpperCase()
     base.ref = String(base.employeeNo)
     base.title = `${String(payload.firstName)} ${String(payload.lastName ?? '')}`.trim()
+    base.firstName = String(payload.firstName).trim()
+    base.lastName = String(payload.lastName ?? '').trim()
+    base.workEmail = payload.workEmail ? normalizeEmail(String(payload.workEmail)) : ''
     base.status = 'PENDING'
     base.employmentStatus = 'PENDING'
     base.siteId = (payload.primarySiteId as string) ?? null
+    base.attendanceRequired = payload.attendanceRequired !== false
+  } else if (collection === 'departments') {
+    base.ref = String(payload.code || `DEP-${db.collections.departments.length + 1}`).toUpperCase()
+    base.title = String(payload.title)
+    base.departmentId = id
+    base.status = 'ACTIVE'
+  } else if (collection === 'teams') {
+    const department = db.collections.departments.find((row) => row.id === payload.departmentId)
+    base.ref = String(payload.code || `TM-${db.collections.teams.length + 1}`).toUpperCase()
+    base.title = String(payload.title)
+    base.teamId = id
+    base.siteId = (payload.siteId as string) ?? department?.siteId ?? null
+    base.departmentId = (payload.departmentId as string) ?? null
+    base.status = 'ACTIVE'
+  } else if (collection === 'shifts') {
+    base.ref = String(payload.code || `SH-${db.collections.shifts.length + 1}`).toUpperCase()
+    base.title = String(payload.title)
+    base.status = 'ACTIVE'
+  } else if (collection === 'rosters') {
+    const employee = db.collections.employees.find((row) => row.id === payload.employeeId)
+    const shift = db.collections.shifts.find((row) => row.id === payload.shiftId)
+    base.ref = `RST-${db.collections.rosters.length + 1}`
+    base.title = `${employee?.title ?? 'Employee'} · ${shift?.title ?? 'Shift'} · ${String(payload.workDate)}`
+    base.employeeId = payload.employeeId
+    base.siteId = (employee?.siteId as string) ?? (shift?.siteId as string) ?? null
+    base.departmentId = (employee?.departmentId as string) ?? null
+    base.teamId = (employee?.teamId as string) ?? null
+    base.status = 'SCHEDULED'
+    base.occurredAt = `${String(payload.workDate)}T03:00:00.000Z`
+  } else if (collection === 'attendancePolicies') {
+    base.ref = `POL-${db.collections.attendancePolicies.length + 1}`
+    base.title = String(payload.title)
+    base.status = 'ACTIVE'
+    base.graceMinutes = Number(payload.graceMinutes ?? 15)
+  } else if (collection === 'leaveRequests') {
+    const employeeId = String(payload.employeeId || actor.employeeId || '')
+    const employee = db.collections.employees.find((row) => row.id === employeeId)
+    base.ref = `LV-${db.collections.leaveRequests.length + 1}`
+    base.title = `${employee?.title ?? 'Employee'} · ${String(payload.leaveType ?? 'Leave')}`
+    base.employeeId = employeeId
+    base.siteId = employee?.siteId ?? null
+    base.departmentId = employee?.departmentId ?? null
+    base.teamId = employee?.teamId ?? null
+    base.status = 'PENDING'
+    base.occurredAt = nowIso()
+  } else if (collection === 'tasks') {
+    base.ref = `TSK-${2400 + db.collections.tasks.length + 1}`
+    base.title = String(payload.title).trim()
+    base.status = 'OPEN'
+    base.priority = String(payload.priority || 'MEDIUM')
+    base.requiresVerification = payload.requiresVerification === true
+    base.ownerEmployeeId = actor.employeeId
+    base.assigneeEmployeeIds = Array.isArray(payload.assigneeEmployeeIds) && payload.assigneeEmployeeIds.length
+      ? payload.assigneeEmployeeIds
+      : actor.employeeId ? [actor.employeeId] : []
+    base.checklist = normalizeChecklist(payload.checklist)
+    base.attachments = normalizeAttachments(payload.attachments, actor)
+    base.siteId = (payload.siteId as string) ?? actor.siteIds[0] ?? null
+    base.departmentId = (payload.departmentId as string) ?? actor.departmentId
+    base.teamId = actor.teamId ?? (db.collections.employees.find((row) => row.id === (base.assigneeEmployeeIds as string[])[0])?.teamId as string) ?? null
+  } else if (collection === 'serviceRequests') {
+    base.ref = `SR-${1180 + db.collections.serviceRequests.length + 1}`
+    base.title = String(payload.title).trim()
+    base.status = 'NEW'
+    base.priority = String(payload.priority || 'MEDIUM')
+    base.category = String(payload.categoryId || payload.category)
+    base.categoryId = base.category
+    base.requesterEmployeeId = actor.employeeId
+    base.attachments = normalizeAttachments(payload.attachments, actor)
+    base.siteId = (payload.siteId as string) ?? actor.siteIds[0] ?? null
+    base.departmentId = base.siteId === 'site-hrc' ? 'dept-fac-hrc' : 'dept-fac'
+    base.slaDueAt = slaFor(String(base.priority))
+    base.occurredAt = nowIso()
+  } else if (collection === 'attendanceCorrections') {
+    const employeeId = actor.employeeId ?? String(payload.employeeId ?? '')
+    const employee = db.collections.employees.find((row) => row.id === employeeId)
+    base.ref = `COR-${db.collections.attendanceCorrections.length + 1}`
+    base.title = `${employee?.title ?? 'Employee'} correction`
+    base.employeeId = employeeId
+    base.siteId = employee?.siteId ?? null
+    base.departmentId = employee?.departmentId ?? null
+    base.teamId = employee?.teamId ?? null
+    base.status = 'PENDING'
+    base.occurredAt = nowIso()
+    base.requestedEventType = payload.requestedEventType || 'CLOCK_IN'
   } else if (collection === 'roles') {
     base.ref = `ROLE-${db.collections.roles.length + 1}`
     base.title = String(payload.title)
@@ -572,6 +1010,38 @@ function buildRecord(actor: Actor, db: DemoDb, collection: CollectionName, paylo
     base.title = String(payload.title || payload.name || payload.displayName || base.ref)
   }
   return base
+}
+
+function normalizeChecklist(value: unknown): Array<{ id: string; label: string; required: boolean }> {
+  if (!Array.isArray(value)) return []
+  return value
+    .map((item, index) => {
+      if (typeof item === 'string') return { id: `c${index + 1}`, label: item, required: true }
+      const row = item as { id?: string; label?: string; required?: boolean }
+      return { id: row.id || `c${index + 1}`, label: String(row.label ?? '').trim(), required: row.required !== false }
+    })
+    .filter((item) => item.label)
+}
+
+function normalizeAttachments(value: unknown, actor: Actor): Array<Record<string, unknown>> {
+  if (!Array.isArray(value)) return []
+  return value.map((item, index) => {
+    const file = item as { uid?: string; name?: string; size?: number; type?: string }
+    return {
+      id: file.uid || `att-${index + 1}`,
+      name: file.name || `Evidence ${index + 1}`,
+      size: file.size ?? 0,
+      mime: file.type || 'application/octet-stream',
+      uploadedBy: actor.userId,
+      uploadedAt: nowIso(),
+      scanStatus: 'CLEAN',
+    }
+  })
+}
+
+function slaFor(priority: string): string {
+  const hours = priority === 'CRITICAL' ? 2 : priority === 'HIGH' ? 8 : priority === 'LOW' ? 48 : 24
+  return new Date(Date.now() + hours * 3600000).toISOString()
 }
 
 export function dashboardSnapshot(actor: Actor): DemoDb['collections'] {

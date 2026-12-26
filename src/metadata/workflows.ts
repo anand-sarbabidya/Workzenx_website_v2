@@ -62,8 +62,37 @@ export const WORKFLOWS: Partial<Record<CollectionName, WorkflowAction[]>> = {
   ],
   tasks: [
     { key: 'start', label: 'Start', permission: 'tasks.task.execute', from: ['OPEN', 'OVERDUE'], to: 'IN_PROGRESS' },
-    { key: 'complete', label: 'Complete', permission: 'tasks.task.execute', from: ['IN_PROGRESS'], to: 'DONE', commentRequired: false },
-    { key: 'verify', label: 'Verify', permission: 'tasks.task.verify', from: ['PENDING_VERIFICATION'], to: 'DONE', commentRequired: false },
+    { key: 'complete', label: 'Complete', permission: 'tasks.task.execute', from: ['IN_PROGRESS'], to: 'DONE', checklistRequired: true },
+    { key: 'verify', label: 'Verify / Pass', permission: 'tasks.task.verify', from: ['PENDING_VERIFICATION'], to: 'DONE' },
+    { key: 'rework', label: 'Rework', permission: 'tasks.task.verify', from: ['PENDING_VERIFICATION'], to: 'IN_PROGRESS', commentRequired: true, danger: true },
+  ],
+  departments: [
+    { key: 'deactivate', label: 'Deactivate', permission: 'workforce.department.manage', from: ['ACTIVE'], to: 'INACTIVE', commentRequired: true, danger: true },
+    { key: 'activate', label: 'Activate', permission: 'workforce.department.manage', from: ['INACTIVE'], to: 'ACTIVE' },
+  ],
+  teams: [
+    { key: 'deactivate', label: 'Deactivate', permission: 'workforce.team.manage', from: ['ACTIVE'], to: 'INACTIVE', commentRequired: true, danger: true },
+    { key: 'activate', label: 'Activate', permission: 'workforce.team.manage', from: ['INACTIVE'], to: 'ACTIVE' },
+  ],
+  shifts: [
+    { key: 'deactivate', label: 'Deactivate', permission: 'workforce.shift.manage', from: ['ACTIVE'], to: 'INACTIVE', commentRequired: true, danger: true },
+    { key: 'activate', label: 'Activate', permission: 'workforce.shift.manage', from: ['INACTIVE'], to: 'ACTIVE' },
+  ],
+  rosters: [
+    { key: 'cancel', label: 'Cancel roster', permission: 'workforce.roster.manage', from: ['SCHEDULED'], to: 'CANCELLED', commentRequired: true, danger: true },
+  ],
+  attendancePolicies: [
+    { key: 'deactivate', label: 'Deactivate', permission: 'attendance.policy.manage', from: ['ACTIVE'], to: 'INACTIVE', commentRequired: true, danger: true },
+    { key: 'activate', label: 'Activate', permission: 'attendance.policy.manage', from: ['INACTIVE'], to: 'ACTIVE' },
+  ],
+  leaveRequests: [
+    { key: 'approve', label: 'Approve leave', permission: 'leave.approve', from: ['PENDING'], to: 'APPROVED' },
+    { key: 'reject', label: 'Reject leave', permission: 'leave.approve', from: ['PENDING'], to: 'REJECTED', commentRequired: true, danger: true },
+    { key: 'cancel', label: 'Cancel request', permission: 'leave.request', from: ['PENDING'], to: 'CANCELLED', commentRequired: true, danger: true },
+  ],
+  attendanceCorrections: [
+    { key: 'approve', label: 'Approve', permission: 'attendance.correction.approve', from: ['PENDING'], to: 'APPROVED' },
+    { key: 'reject', label: 'Reject', permission: 'attendance.correction.approve', from: ['PENDING'], to: 'REJECTED', commentRequired: true, danger: true },
   ],
   serviceRequests: [
     { key: 'triage', label: 'Mark triaged', permission: 'facility.request.manage', from: ['NEW'], to: 'TRIAGED' },

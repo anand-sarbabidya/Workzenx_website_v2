@@ -135,9 +135,16 @@ export type CollectionName =
   | 'deniedActions'
   | 'syncConflicts'
   | 'attendanceEvents'
+  | 'shifts'
+  | 'rosters'
+  | 'attendancePolicies'
+  | 'attendanceRecords'
+  | 'attendanceCorrections'
+  | 'leaveRequests'
+  | 'notifications'
 
 export type DemoDb = {
-  schemaVersion: 1
+  schemaVersion: 2
   collections: Record<CollectionName, DemoRecord[]>
 }
 

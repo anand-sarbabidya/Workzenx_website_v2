@@ -21,7 +21,7 @@ export function loadDb(): DemoDb {
   }
   try {
     const parsed = JSON.parse(raw) as DemoDb
-    if (parsed.schemaVersion !== 1 || !parsed.collections) throw new Error('schema')
+    if (parsed.schemaVersion !== 2 || !parsed.collections) throw new Error('schema')
     return parsed
   } catch {
     const seed = createSeed()

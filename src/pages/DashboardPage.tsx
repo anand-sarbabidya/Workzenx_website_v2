@@ -1,8 +1,9 @@
-import { Card, Col, List, Row, Statistic, Typography } from 'antd'
+import { Card, Col, List, Row, Space, Statistic, Typography } from 'antd'
 import { Link } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useActor } from '../context/AppContext'
-import { listAll } from '../store/api'
+import { clockSnapshot, listAll } from '../store/api'
+import { todayWorkDate } from '../store/attendance'
 import type { Actor } from '../types/domain'
 
 export function DashboardPage() {
@@ -11,8 +12,9 @@ export function DashboardPage() {
   const widgets = widgetsFor(actor)
   return (
     <div>
-      <Typography.Title level={3} style={{ marginBottom: 4 }}>{actor.title} dashboard</Typography.Title>
+      <Typography.Title level={3} style={{ marginBottom: 4 }}>{actor.id === 'employee' ? 'My Day' : `${actor.title} dashboard`}</Typography.Title>
       <Typography.Paragraph type="secondary">{actor.purpose}. Scope: {actor.scope} — {actor.scopeMeaning}.</Typography.Paragraph>
+      {actor.id === 'employee' ? <EmployeeDaySummary /> : null}
       <Row gutter={[16, 16]}>
         {widgets.map((widget) => (
           <Col xs={12} md={8} xl={6} key={widget.label}>
@@ -55,6 +57,23 @@ export function DashboardPage() {
         </Col>
       </Row>
     </div>
+  )
+}
+
+function EmployeeDaySummary() {
+  const { actor, revision } = useActor()
+  void revision
+  const snapshot = clockSnapshot(actor)
+  const meetings = listAll(actor, 'meetings').filter((item) => item.status === 'SCHEDULED').sort((a, b) => String(a.startsAt).localeCompare(String(b.startsAt)))
+  return (
+    <Card style={{ marginBottom: 16 }}>
+      <Space wrap size="large">
+        <span>Clock: <strong>{snapshot.state === 'OUT' ? 'Not clocked in' : snapshot.state === 'IN' ? 'Clocked in' : snapshot.state === 'BREAK' ? 'On break' : 'Clocked out'}</strong></span>
+        <span>Shift: <strong>{snapshot.shift ? `${snapshot.shift.title} ${String(snapshot.shift.startTime)}–${String(snapshot.shift.endTime)}` : 'No shift rostered'}</strong></span>
+        <span>Next meeting: <strong>{meetings[0] ? String(meetings[0].title) : 'None scheduled'}</strong></span>
+        <Link to="/clock">Open clock</Link>
+      </Space>
+    </Card>
   )
 }
 
@@ -137,10 +156,41 @@ function widgetsFor(actor: Actor): Array<{ label: string; value: number; path: s
   }
   if (actor.id === 'hr_admin') {
     const employees = safe(actor, 'employees')
+    const today = todayWorkDate()
+    const records = safe(actor, 'attendanceRecords')
+    const todayRecords = records.filter((item) => item.workDate === today)
+    const presentIds = new Set(todayRecords.filter((item) => item.clockInAt).map((item) => String(item.employeeId)))
+    const activeRequired = employees.filter((item) => item.status === 'ACTIVE' && item.attendanceRequired !== false)
     return [
       { label: 'Active headcount', value: employees.filter((item) => item.status === 'ACTIVE').length, path: '/m/employees' },
-      { label: 'On leave', value: employees.filter((item) => item.status === 'ON_LEAVE').length, path: '/m/employees' },
-      { label: 'Pending', value: employees.filter((item) => item.status === 'PENDING').length, path: '/m/employees' },
+      { label: 'Present', value: todayRecords.filter((item) => item.status === 'PRESENT' || item.status === 'LATE' || Boolean(item.clockInAt)).length, path: '/m/attendanceRecords' },
+      { label: 'Absent', value: activeRequired.filter((item) => !presentIds.has(item.id)).length, path: '/m/attendanceRecords' },
+      { label: 'Late', value: todayRecords.filter((item) => item.status === 'LATE').length, path: '/m/attendanceRecords' },
+      { label: 'On leave', value: employees.filter((item) => item.status === 'ON_LEAVE').length, path: '/m/leaveRequests' },
+      { label: 'Missing checkout', value: records.filter((item) => item.status === 'MISSING_CHECKOUT').length, path: '/m/attendanceRecords' },
+      { label: 'Pending corrections', value: safe(actor, 'attendanceCorrections').filter((item) => item.status === 'PENDING').length, path: '/corrections' },
+      { label: 'Upcoming shifts', value: safe(actor, 'rosters').filter((item) => String(item.workDate) >= today && item.status === 'SCHEDULED').length, path: '/shifts' },
+    ]
+  }
+  if (actor.id === 'employee') {
+    const snapshot = clockSnapshot(actor)
+    const meetings = safe(actor, 'meetings').filter((item) => item.status === 'SCHEDULED').sort((a, b) => String(a.startsAt).localeCompare(String(b.startsAt)))
+    return [
+      { label: 'Clock status', value: snapshot.state === 'OUT' ? 0 : snapshot.state === 'DONE' ? 2 : 1, path: '/clock' },
+      { label: 'Open tasks', value: tasks.filter((item) => item.status !== 'DONE').length, path: '/m/tasks' },
+      { label: 'Next meeting', value: meetings.length, path: meetings[0] ? `/m/meetings/${meetings[0].id}` : '/m/meetings' },
+      { label: 'Requests', value: safe(actor, 'serviceRequests').filter((item) => !['REJECTED', 'CONVERTED'].includes(item.status)).length, path: '/m/serviceRequests' },
+      { label: 'Unread notifications', value: safe(actor, 'notifications').filter((item) => item.status === 'UNREAD').length, path: '/inbox' },
+    ]
+  }
+  if (actor.id === 'team_leader') {
+    const today = todayWorkDate()
+    return [
+      { label: 'Pending work', value: tasks.filter((item) => !['DONE', 'CANCELLED'].includes(item.status)).length, path: '/m/tasks' },
+      { label: 'Overdue / exceptions', value: tasks.filter((item) => item.status === 'OVERDUE').length, path: '/m/tasks' },
+      { label: 'Items requiring decision', value: tasks.filter((item) => item.status === 'PENDING_VERIFICATION').length + approvals.filter((item) => item.status === 'PENDING').length, path: '/verification' },
+      { label: 'Completed today', value: tasks.filter((item) => item.status === 'DONE' && String(item.updatedAt).slice(0, 10) === today).length, path: '/m/tasks' },
+      { label: 'Team workload', value: safe(actor, 'employees').length, path: '/workload' },
     ]
   }
   return [
@@ -154,6 +204,9 @@ function widgetsFor(actor: Actor): Array<{ label: string; value: number; path: s
 function chartTitle(actor: Actor): string {
   if (actor.id === 'system_super_admin') return 'Tenants by status'
   if (actor.id === 'company_admin') return 'Users by status'
+  if (actor.id === 'hr_admin') return 'Attendance today'
+  if (actor.id === 'employee') return 'My work by status'
+  if (actor.id === 'team_leader') return 'Team tasks by status'
   return 'Work by status'
 }
 
@@ -162,7 +215,11 @@ function chartData(actor: Actor): Array<{ name: string; value: number }> {
     ? listAll(actor, 'tenants')
     : actor.id === 'company_admin'
       ? listAll(actor, 'users')
-      : [...safe(actor, 'tasks'), ...safe(actor, 'workOrders'), ...safe(actor, 'housekeepingAssignments'), ...safe(actor, 'approvals')]
+      : actor.id === 'hr_admin'
+        ? safe(actor, 'attendanceRecords').filter((item) => item.workDate === todayWorkDate() || item.status === 'MISSING_CHECKOUT')
+        : actor.id === 'employee' || actor.id === 'team_leader'
+          ? safe(actor, 'tasks')
+          : [...safe(actor, 'tasks'), ...safe(actor, 'workOrders'), ...safe(actor, 'housekeepingAssignments'), ...safe(actor, 'approvals')]
   const counts = new Map<string, number>()
   rows.forEach((row) => counts.set(row.status, (counts.get(row.status) ?? 0) + 1))
   return [...counts.entries()].map(([name, value]) => ({ name, value }))
@@ -177,6 +234,25 @@ function attention(actor: Actor): Array<{ label: string; path: string }> {
       ...listAll(actor, 'users').filter((item) => item.status === 'INVITED' || item.status === 'CREATED').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/users/${item.id}` })),
       ...listAll(actor, 'integrations').filter((item) => item.status !== 'HEALTHY').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/integrations/${item.id}` })),
     ]
+  }
+  if (actor.id === 'hr_admin') {
+    return [
+      ...safe(actor, 'attendanceCorrections').filter((item) => item.status === 'PENDING').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/corrections/${item.id}` })),
+      ...safe(actor, 'attendanceRecords').filter((item) => item.status === 'MISSING_CHECKOUT' || item.status === 'LATE').map((item) => ({ label: `${item.title} is ${item.status}`, path: '/m/attendanceRecords' })),
+      ...safe(actor, 'leaveRequests').filter((item) => item.status === 'PENDING').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/leaveRequests/${item.id}` })),
+    ].slice(0, 8)
+  }
+  if (actor.id === 'employee') {
+    return [
+      ...safe(actor, 'tasks').filter((item) => item.status !== 'DONE').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/tasks/${item.id}` })),
+      ...safe(actor, 'notifications').filter((item) => item.status === 'UNREAD').map((item) => ({ label: item.title, path: String(item.path || '/inbox') })),
+    ].slice(0, 8)
+  }
+  if (actor.id === 'team_leader') {
+    return [
+      ...safe(actor, 'tasks').filter((item) => item.status === 'PENDING_VERIFICATION' || item.status === 'OVERDUE' || item.status === 'OPEN').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/tasks/${item.id}` })),
+      ...safe(actor, 'approvals').filter((item) => item.status === 'PENDING').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/approvals/${item.id}` })),
+    ].slice(0, 8)
   }
   return [...safe(actor, 'workOrders'), ...safe(actor, 'tasks'), ...safe(actor, 'approvals')]
     .filter((item) => ['OVERDUE', 'CRITICAL', 'PENDING', 'NEW', 'ON_HOLD'].includes(item.status) || item.priority === 'CRITICAL')

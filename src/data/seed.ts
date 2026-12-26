@@ -56,7 +56,28 @@ const empty = (): Record<CollectionName, DemoRecord[]> => ({
   deniedActions: [],
   syncConflicts: [],
   attendanceEvents: [],
+  shifts: [],
+  rosters: [],
+  attendancePolicies: [],
+  attendanceRecords: [],
+  attendanceCorrections: [],
+  leaveRequests: [],
+  notifications: [],
 })
+
+function dhakaDate(offsetDays = 0): string {
+  const now = new Date(Date.now() + 6 * 3600000)
+  now.setUTCDate(now.getUTCDate() + offsetDays)
+  return now.toISOString().slice(0, 10)
+}
+
+function dhakaIso(offsetDays: number, hour: number, minute = 0): string {
+  const date = dhakaDate(offsetDays)
+  const utcHour = hour - 6
+  const stamp = new Date(`${date}T00:00:00.000Z`)
+  stamp.setUTCHours(utcHour, minute, 0, 0)
+  return stamp.toISOString()
+}
 
 export function createSeed(): DemoDb {
   const collections = empty()
@@ -333,7 +354,7 @@ export function createSeed(): DemoDb {
     ['emp-02', 'HL-002', 'Imran', 'Chowdhury', 'Site Manager', 'dept-fo', 'team-fo-mgd', MGD, 'user-imran', 'ACTIVE'],
     ['emp-03', 'HL-003', 'Nusrat', 'Jahan', 'HR Admin', 'dept-hr', 'team-hr', MGD, 'user-nusrat', 'ACTIVE'],
     ['emp-04', 'HL-004', 'Rafiul', 'Islam', 'Guest Service Agent', 'dept-fo', 'team-fo-mgd', MGD, 'user-rafiul', 'ACTIVE'],
-    ['emp-05', 'HL-005', 'Sadia', 'Karim', 'Housekeeping Team Leader', 'dept-hk', 'team-hk-floor8', MGD, 'user-sadia', 'ACTIVE'],
+    ['emp-05', 'HL-005', 'Sadia', 'Karim', 'Front Office Team Leader', 'dept-fo', 'team-fo-mgd', MGD, 'user-sadia', 'ACTIVE'],
     ['emp-06', 'HL-006', 'Mina', 'Akter', 'Housekeeping Attendant', 'dept-hk', 'team-hk-floor8', MGD, 'user-mina', 'ACTIVE'],
     ['emp-07', 'HL-007', 'Jahid', 'Hasan', 'Housekeeping Supervisor', 'dept-hk', 'team-hk-floor8', MGD, 'user-jahid', 'ACTIVE'],
     ['emp-08', 'HL-008', 'Tanvir', 'Ahmed', 'HVAC Technician', 'dept-fac', 'team-fac-hvac', MGD, 'user-tanvir', 'ACTIVE'],
@@ -365,7 +386,7 @@ export function createSeed(): DemoDb {
       siteId: site,
       departmentId: dept,
       teamId: team || null,
-      managerEmployeeId: dept === 'dept-hk' ? 'emp-07' : dept === 'dept-fac' ? 'emp-09' : 'emp-02',
+      managerEmployeeId: id === 'emp-01' || id === 'emp-02' ? null : id === 'emp-04' ? 'emp-05' : dept === 'dept-hk' ? 'emp-07' : dept === 'dept-fac' ? 'emp-09' : 'emp-02',
       hireDate: '2024-06-01',
       attendanceRequired: true,
     }),
@@ -387,7 +408,7 @@ export function createSeed(): DemoDb {
     ['user-imran', 'USR-02', 'Imran Chowdhury', 'imran.chowdhury@harborline.example', 'emp-02', ['role-site-manager'], 'SITE', [MGD], 'ACTIVE'],
     ['user-nusrat', 'USR-03', 'Nusrat Jahan', 'nusrat.jahan@harborline.example', 'emp-03', ['role-hr'], 'COMPANY', [], 'ACTIVE'],
     ['user-rafiul', 'USR-04', 'Rafiul Islam', 'rafiul.islam@harborline.example', 'emp-04', ['role-employee'], 'OWN', [], 'ACTIVE'],
-    ['user-sadia', 'USR-05', 'Sadia Karim', 'sadia.karim@harborline.example', 'emp-05', ['role-employee'], 'TEAM', ['team-hk-floor8'], 'ACTIVE'],
+    ['user-sadia', 'USR-05', 'Sadia Karim', 'sadia.karim@harborline.example', 'emp-05', ['role-employee'], 'TEAM', ['team-fo-mgd'], 'ACTIVE'],
     ['user-mina', 'USR-06', 'Mina Akter', 'mina.akter@harborline.example', 'emp-06', ['role-hk'], 'OWN', [], 'ACTIVE'],
     ['user-jahid', 'USR-07', 'Jahid Hasan', 'jahid.hasan@harborline.example', 'emp-07', ['role-hk'], 'SITE', [MGD], 'ACTIVE'],
     ['user-tanvir', 'USR-08', 'Tanvir Ahmed', 'tanvir.ahmed@harborline.example', 'emp-08', ['role-fac'], 'OWN', [], 'ACTIVE'],
@@ -660,6 +681,11 @@ export function createSeed(): DemoDb {
       dueAt: '2026-12-27T09:00:00.000Z',
       requiresVerification: true,
       description: 'Place welcome note, fruit, and late checkout card before 15:00.',
+      checklist: [
+        { id: 'vip-1', label: 'Place welcome note and fruit', required: true },
+        { id: 'vip-2', label: 'Confirm late checkout card', required: true },
+        { id: 'vip-3', label: 'Photo of the arranged amenity tray', required: false },
+      ],
     }),
     rec({
       id: 'task-2',
@@ -670,7 +696,7 @@ export function createSeed(): DemoDb {
       title: 'Recount floor 8 linen par',
       status: 'IN_PROGRESS',
       priority: 'MEDIUM',
-      assigneeEmployeeIds: ['emp-05'],
+      assigneeEmployeeIds: ['emp-06'],
       ownerEmployeeId: 'emp-07',
       dueAt: '2026-12-27T12:00:00.000Z',
       requiresVerification: false,
@@ -870,7 +896,9 @@ export function createSeed(): DemoDb {
       endsAt: '2026-12-27T04:00:00.000Z',
       timezone: 'Asia/Dhaka',
       organizerEmployeeId: 'emp-10',
-      participantEmployeeIds: ['emp-02', 'emp-07', 'emp-09', 'emp-10'],
+      departmentId: 'dept-fo',
+      teamId: 'team-fo-mgd',
+      participantEmployeeIds: ['emp-02', 'emp-04', 'emp-05', 'emp-07', 'emp-09', 'emp-10'],
       locationId: 'loc-mgd-lobby',
       description: 'Review overnight exceptions, arrivals, and open critical work.',
     }),
@@ -884,7 +912,9 @@ export function createSeed(): DemoDb {
       endsAt: '2026-12-27T09:45:00.000Z',
       timezone: 'Asia/Dhaka',
       organizerEmployeeId: 'emp-07',
-      participantEmployeeIds: ['emp-05', 'emp-07'],
+      departmentId: 'dept-hk',
+      teamId: 'team-hk-floor8',
+      participantEmployeeIds: ['emp-06', 'emp-07'],
       locationId: 'loc-mgd-f8',
       description: 'Review rework reasons from the last three days.',
     }),
@@ -963,11 +993,127 @@ export function createSeed(): DemoDb {
     }),
   ]
 
-  collections.attendanceEvents = [
-    rec({ id: 'att-1', siteId: MGD, ref: 'ATT-1', title: 'Rafiul clock in', status: 'RECORDED', employeeId: 'emp-04', eventType: 'CLOCK_IN', occurredAt: '2026-12-27T02:02:00.000Z', source: 'KIOSK' }),
-    rec({ id: 'att-2', siteId: MGD, ref: 'ATT-2', title: 'Mina clock in', status: 'RECORDED', employeeId: 'emp-06', eventType: 'CLOCK_IN', occurredAt: '2026-12-27T01:48:00.000Z', source: 'MOBILE' }),
-    rec({ id: 'att-3', siteId: MGD, ref: 'ATT-3', title: 'Tanvir missing checkout', status: 'EXCEPTION', employeeId: 'emp-08', eventType: 'CLOCK_IN', occurredAt: '2026-12-26T02:10:00.000Z', source: 'BIOMETRIC' }),
+  const today = dhakaDate(0)
+  const yesterday = dhakaDate(-1)
+  const tomorrow = dhakaDate(1)
+
+  collections.shifts = [
+    rec({ id: 'shift-fo-day', siteId: MGD, ref: 'SH-FO-DAY', title: 'Front Office Day', status: 'ACTIVE', code: 'SH-FO-DAY', startTime: '09:00', endTime: '18:00', breakMinutes: 60 }),
+    rec({ id: 'shift-fo-eve', siteId: MGD, ref: 'SH-FO-EVE', title: 'Front Office Evening', status: 'ACTIVE', code: 'SH-FO-EVE', startTime: '14:00', endTime: '23:00', breakMinutes: 45 }),
+    rec({ id: 'shift-hk-am', siteId: MGD, ref: 'SH-HK-AM', title: 'Housekeeping Morning', status: 'ACTIVE', code: 'SH-HK-AM', startTime: '07:00', endTime: '15:30', breakMinutes: 30 }),
+    rec({ id: 'shift-fac', siteId: MGD, ref: 'SH-FAC', title: 'Facilities Day', status: 'ACTIVE', code: 'SH-FAC', startTime: '08:00', endTime: '17:00', breakMinutes: 60 }),
+    rec({ id: 'shift-hrc', siteId: HRC, ref: 'SH-HRC', title: 'Resort Day', status: 'ACTIVE', code: 'SH-HRC', startTime: '08:00', endTime: '17:00', breakMinutes: 60 }),
   ]
+
+  collections.attendancePolicies = [
+    rec({ id: 'pol-mgd', siteId: MGD, ref: 'POL-MGD', title: 'Meridian Grand attendance', status: 'ACTIVE', graceMinutes: 15, geofenceRequired: true, missingCheckoutHours: 0 }),
+    rec({ id: 'pol-hrc', siteId: HRC, ref: 'POL-HRC', title: 'Harborline Resort attendance', status: 'ACTIVE', graceMinutes: 10, geofenceRequired: true, missingCheckoutHours: 0 }),
+  ]
+
+  collections.rosters = [
+    rec({ id: 'rst-rafiul', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'RST-01', title: `Rafiul Islam · Front Office Day · ${today}`, status: 'SCHEDULED', employeeId: 'emp-04', shiftId: 'shift-fo-day', workDate: today, occurredAt: dhakaIso(0, 9) }),
+    rec({ id: 'rst-sadia', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'RST-02', title: `Sadia Karim · Front Office Day · ${today}`, status: 'SCHEDULED', employeeId: 'emp-05', shiftId: 'shift-fo-day', workDate: today, occurredAt: dhakaIso(0, 9) }),
+    rec({ id: 'rst-rafiul-tmr', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'RST-03', title: `Rafiul Islam · Front Office Day · ${tomorrow}`, status: 'SCHEDULED', employeeId: 'emp-04', shiftId: 'shift-fo-day', workDate: tomorrow, occurredAt: dhakaIso(1, 9) }),
+    rec({ id: 'rst-mina', siteId: MGD, departmentId: 'dept-hk', teamId: 'team-hk-floor8', ref: 'RST-04', title: `Mina Akter · Housekeeping Morning · ${today}`, status: 'SCHEDULED', employeeId: 'emp-06', shiftId: 'shift-hk-am', workDate: today, occurredAt: dhakaIso(0, 7) }),
+    rec({ id: 'rst-tanvir', siteId: MGD, departmentId: 'dept-fac', teamId: 'team-fac-hvac', ref: 'RST-05', title: `Tanvir Ahmed · Facilities Day · ${yesterday}`, status: 'SCHEDULED', employeeId: 'emp-08', shiftId: 'shift-fac', workDate: yesterday, occurredAt: dhakaIso(-1, 8) }),
+    rec({ id: 'rst-imran', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'RST-06', title: `Imran Chowdhury · Front Office Day · ${today}`, status: 'SCHEDULED', employeeId: 'emp-02', shiftId: 'shift-fo-day', workDate: today, occurredAt: dhakaIso(0, 9) }),
+  ]
+
+  collections.attendanceEvents = [
+    rec({ id: 'att-rafiul-yday-in', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'ATT-1', title: 'Rafiul clock in', status: 'RECORDED', employeeId: 'emp-04', eventType: 'CLOCK_IN', occurredAt: dhakaIso(-1, 9, 42), source: 'KIOSK' }),
+    rec({ id: 'att-rafiul-yday-out', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'ATT-2', title: 'Rafiul clock out', status: 'RECORDED', employeeId: 'emp-04', eventType: 'CLOCK_OUT', occurredAt: dhakaIso(-1, 18, 5), source: 'WEB' }),
+    rec({ id: 'att-sadia-in', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'ATT-3', title: 'Sadia clock in', status: 'RECORDED', employeeId: 'emp-05', eventType: 'CLOCK_IN', occurredAt: dhakaIso(0, 8, 52), source: 'WEB' }),
+    rec({ id: 'att-mina-in', siteId: MGD, departmentId: 'dept-hk', teamId: 'team-hk-floor8', ref: 'ATT-4', title: 'Mina clock in', status: 'RECORDED', employeeId: 'emp-06', eventType: 'CLOCK_IN', occurredAt: dhakaIso(0, 6, 58), source: 'MOBILE' }),
+    rec({ id: 'att-tanvir-in', siteId: MGD, departmentId: 'dept-fac', teamId: 'team-fac-hvac', ref: 'ATT-5', title: 'Tanvir missing checkout', status: 'EXCEPTION', employeeId: 'emp-08', eventType: 'CLOCK_IN', occurredAt: dhakaIso(-1, 8, 10), source: 'BIOMETRIC' }),
+    rec({ id: 'att-imran-in', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'ATT-6', title: 'Imran clock in', status: 'RECORDED', employeeId: 'emp-02', eventType: 'CLOCK_IN', occurredAt: dhakaIso(0, 9, 28), source: 'KIOSK' }),
+    rec({ id: 'att-habib-in', siteId: MGD, departmentId: 'dept-fac', teamId: 'team-fac-elec', ref: 'ATT-7', title: 'Habib clock in', status: 'RECORDED', employeeId: 'emp-16', eventType: 'CLOCK_IN', occurredAt: dhakaIso(0, 8, 4), source: 'BIOMETRIC' }),
+  ]
+
+  collections.attendanceRecords = [
+    rec({ id: 'ar-rafiul-yday', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'ATT-04-' + yesterday.replaceAll('-', ''), title: `Rafiul Islam · ${yesterday}`, status: 'LATE', employeeId: 'emp-04', workDate: yesterday, shiftId: 'shift-fo-day', clockInAt: dhakaIso(-1, 9, 42), clockOutAt: dhakaIso(-1, 18, 5), lateMinutes: 27, occurredAt: dhakaIso(-1, 9, 42) }),
+    rec({ id: 'ar-sadia-today', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'ATT-05-' + today.replaceAll('-', ''), title: `Sadia Karim · ${today}`, status: 'PRESENT', employeeId: 'emp-05', workDate: today, shiftId: 'shift-fo-day', clockInAt: dhakaIso(0, 8, 52), clockOutAt: null, lateMinutes: 0, occurredAt: dhakaIso(0, 8, 52) }),
+    rec({ id: 'ar-mina-today', siteId: MGD, departmentId: 'dept-hk', teamId: 'team-hk-floor8', ref: 'ATT-06-' + today.replaceAll('-', ''), title: `Mina Akter · ${today}`, status: 'PRESENT', employeeId: 'emp-06', workDate: today, shiftId: 'shift-hk-am', clockInAt: dhakaIso(0, 6, 58), clockOutAt: null, lateMinutes: 0, occurredAt: dhakaIso(0, 6, 58) }),
+    rec({ id: 'ar-tanvir-yday', siteId: MGD, departmentId: 'dept-fac', teamId: 'team-fac-hvac', ref: 'ATT-08-' + yesterday.replaceAll('-', ''), title: `Tanvir Ahmed · ${yesterday}`, status: 'MISSING_CHECKOUT', employeeId: 'emp-08', workDate: yesterday, shiftId: 'shift-fac', clockInAt: dhakaIso(-1, 8, 10), clockOutAt: null, lateMinutes: 0, occurredAt: dhakaIso(-1, 8, 10) }),
+    rec({ id: 'ar-imran-today', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'ATT-02-' + today.replaceAll('-', ''), title: `Imran Chowdhury · ${today}`, status: 'LATE', employeeId: 'emp-02', workDate: today, shiftId: 'shift-fo-day', clockInAt: dhakaIso(0, 9, 28), clockOutAt: null, lateMinutes: 13, occurredAt: dhakaIso(0, 9, 28) }),
+    rec({ id: 'ar-sumaiya', siteId: HRC, departmentId: 'dept-hr', teamId: 'team-hr', ref: 'ATT-15-' + today.replaceAll('-', ''), title: `Sumaiya Akhter · ${today}`, status: 'ON_LEAVE', employeeId: 'emp-15', workDate: today, clockInAt: null, clockOutAt: null, lateMinutes: 0, occurredAt: dhakaIso(0, 9) }),
+    rec({ id: 'ar-habib-today', siteId: MGD, departmentId: 'dept-fac', teamId: 'team-fac-elec', ref: 'ATT-16-' + today.replaceAll('-', ''), title: `Habib Rahman · ${today}`, status: 'PRESENT', employeeId: 'emp-16', workDate: today, shiftId: 'shift-fac', clockInAt: dhakaIso(0, 8, 4), clockOutAt: null, lateMinutes: 0, occurredAt: dhakaIso(0, 8, 4) }),
+  ]
+
+  collections.attendanceCorrections = [
+    rec({
+      id: 'cor-habib',
+      siteId: MGD,
+      departmentId: 'dept-fac',
+      teamId: 'team-fac-elec',
+      ref: 'COR-01',
+      title: 'Habib Rahman correction',
+      status: 'PENDING',
+      employeeId: 'emp-16',
+      workDate: today,
+      eventId: 'att-habib-in',
+      attendanceRecordId: 'ar-habib-today',
+      originalEventType: 'CLOCK_IN',
+      originalOccurredAt: dhakaIso(0, 8, 4),
+      requestedEventType: 'CLOCK_IN',
+      requestedOccurredAt: dhakaIso(0, 7, 55),
+      reason: 'Biometric reader logged the punch after I had already started the generator round.',
+      occurredAt: dhakaIso(0, 8, 20),
+    }),
+  ]
+
+  collections.leaveRequests = [
+    rec({ id: 'lv-sumaiya', siteId: HRC, departmentId: 'dept-hr', teamId: 'team-hr', ref: 'LV-01', title: 'Sumaiya Akhter · ANNUAL', status: 'APPROVED', employeeId: 'emp-15', leaveType: 'ANNUAL', startDate: dhakaDate(-1), endDate: dhakaDate(2), reason: 'Family travel already covered by the resort HR coordinator.', occurredAt: dhakaIso(-3, 11) }),
+    rec({ id: 'lv-rafiul', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'LV-02', title: 'Rafiul Islam · CASUAL', status: 'PENDING', employeeId: 'emp-04', leaveType: 'CASUAL', startDate: dhakaDate(4), endDate: dhakaDate(4), reason: 'University registration appointment in the afternoon.', occurredAt: dhakaIso(0, 8) }),
+  ]
+
+  collections.notifications = [
+    rec({ id: 'ntf-1', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'NTF-01', title: 'VIP arrival task assigned', status: 'UNREAD', body: 'TSK-2401 is waiting on your checklist before the afternoon arrival.', path: '/m/tasks/task-1', recipientEmployeeId: 'emp-04', recipientUserId: 'user-rafiul', employeeId: 'emp-04', occurredAt: dhakaIso(0, 7, 30) }),
+    rec({ id: 'ntf-2', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'NTF-02', title: 'Morning operations huddle', status: 'UNREAD', body: 'You are a participant in MTG-301.', path: '/m/meetings/mt-1', recipientEmployeeId: 'emp-04', recipientUserId: 'user-rafiul', employeeId: 'emp-04', occurredAt: dhakaIso(0, 7, 10) }),
+    rec({ id: 'ntf-3', siteId: MGD, departmentId: 'dept-hr', teamId: 'team-hr', ref: 'NTF-03', title: 'Correction waiting for review', status: 'UNREAD', body: 'COR-01 from Habib Rahman needs an attendance decision.', path: '/corrections/cor-habib', recipientEmployeeId: 'emp-03', recipientUserId: 'user-nusrat', employeeId: 'emp-03', occurredAt: dhakaIso(0, 8, 20) }),
+    rec({ id: 'ntf-4', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'NTF-04', title: 'Leave request in your team', status: 'UNREAD', body: 'LV-02 from Rafiul Islam is pending HR review.', path: '/m/leaveRequests/lv-rafiul', recipientEmployeeId: 'emp-05', recipientUserId: 'user-sadia', employeeId: 'emp-05', occurredAt: dhakaIso(0, 8, 5) }),
+  ]
+
+  collections.tasks.push(
+    rec({
+      id: 'task-6',
+      siteId: MGD,
+      departmentId: 'dept-fo',
+      teamId: 'team-fo-mgd',
+      ref: 'TSK-2406',
+      title: 'Confirm airport pickup board for evening arrivals',
+      status: 'PENDING_VERIFICATION',
+      priority: 'HIGH',
+      assigneeEmployeeIds: ['emp-04'],
+      ownerEmployeeId: 'emp-05',
+      dueAt: dhakaIso(0, 16),
+      requiresVerification: true,
+      description: 'Update the lobby pickup board and hand the printed list to the duty manager.',
+      checklist: [
+        { id: 'pk-1', label: 'Board matches the arrivals sheet', required: true },
+        { id: 'pk-2', label: 'Duty manager has the printed list', required: true },
+      ],
+      checklistResponses: { 'pk-1': true, 'pk-2': true },
+    }),
+  )
+
+  collections.approvals.push(
+    rec({
+      id: 'ap-5',
+      siteId: MGD,
+      departmentId: 'dept-fo',
+      teamId: 'team-fo-mgd',
+      ref: 'APR-773',
+      title: 'Casual leave: Rafiul Islam',
+      status: 'PENDING',
+      module: 'Leave',
+      requesterEmployeeId: 'emp-04',
+      approverUserId: 'user-shabnam',
+      sourceCollection: 'leaveRequests',
+      sourceId: 'lv-rafiul',
+      submittedAt: dhakaIso(0, 8),
+      description: 'One casual day for university registration.',
+    }),
+  )
 
   collections.sessions = [
     rec({ id: 'ses-1', ref: 'SES-11', title: 'Farah Rahman web session', status: 'ACTIVE', userId: 'user-farah', device: 'Chrome on Windows', ipHint: 'Office network', lastSeenAt: '2026-12-27T02:40:00.000Z', siteId: MGD }),
@@ -1011,7 +1157,7 @@ export function createSeed(): DemoDb {
     audit('aud-12', 'AUD-5012', 'System', 'security.deny', 'deniedActions', 'den-1', 'Denied users page for employee actor', MGD, '2026-12-26T11:02:00.000Z'),
   ]
 
-  return { schemaVersion: 1, collections }
+  return { schemaVersion: 2, collections }
 }
 
 function companyPerms(): string[] {

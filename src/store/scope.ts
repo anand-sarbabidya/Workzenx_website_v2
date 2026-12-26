@@ -26,6 +26,10 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
     return false
   }
 
+  if (collection === 'notifications') {
+    return record.recipientUserId === actor.userId || record.recipientEmployeeId === actor.employeeId
+  }
+
   if (record.companyId && actor.companyId && record.companyId !== actor.companyId) return false
   if (!record.companyId && actor.companyId && !PLATFORM_COLLECTIONS.includes(collection)) {
     return collection === 'companies' ? record.id === actor.companyId : false

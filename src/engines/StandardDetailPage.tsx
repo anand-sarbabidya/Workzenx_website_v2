@@ -69,8 +69,8 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
         <Space wrap>
           {canEdit ? <Button onClick={() => navigate(editPath!)}>Edit</Button> : null}
           {actions.map((action) => (
-            <Button key={action.key} danger={action.danger} type={action.danger ? 'default' : 'primary'} onClick={() => { setActionKey(action.key); setComment(''); setActionError(null) }}>
-              {action.label}
+            <Button key={action.key} danger={action.danger} type={action.danger ? 'default' : 'primary'} onClick={() => { setActionKey(action.key); setComment(''); setChecklist((record.checklistResponses as Record<string, boolean>) ?? {}); setActionError(null) }}>
+              {action.key === 'complete' && record.requiresVerification ? 'Submit for verification' : action.label}
             </Button>
           ))}
         </Space>
@@ -187,21 +187,24 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
           <Form.Item label="Comment" required={actions.find((item) => item.key === actionKey)?.commentRequired}>
             <Input.TextArea rows={3} value={comment} onChange={(event) => setComment(event.target.value)} />
           </Form.Item>
-          {actions.find((item) => item.key === actionKey)?.checklistRequired ? (
-            <Form.Item label="Checklist">
+          {actions.find((item) => item.key === actionKey)?.checklistRequired && Array.isArray(record.checklist) && record.checklist.length ? (
+            <Form.Item label="Checklist" required>
               <Space direction="vertical">
-                {(Array.isArray(record.checklist) ? record.checklist as Array<{ id: string; label: string; required: boolean }> : []).map((item) => (
+                {(record.checklist as Array<{ id: string; label: string; required: boolean }>).map((item) => (
                   <label key={item.id}>
                     <input
                       type="checkbox"
                       checked={Boolean(checklist[item.id])}
                       onChange={(event) => setChecklist((current) => ({ ...current, [item.id]: event.target.checked }))}
                     />{' '}
-                    {item.label}
+                    {item.label}{item.required ? ' *' : ''}
                   </label>
                 ))}
               </Space>
             </Form.Item>
+          ) : null}
+          {collection === 'tasks' && actionKey === 'complete' ? (
+            <Typography.Paragraph type="secondary">Add comments if the next person needs context. Evidence already saved on the task stays attached.</Typography.Paragraph>
           ) : null}
         </Form>
       </Modal>
