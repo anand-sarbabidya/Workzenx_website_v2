@@ -1,0 +1,959 @@
+import { Alert, Button, Card, Col, Drawer, Empty, Input, List, Row, Space, Statistic, Table, Typography, message } from 'antd'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { actorHas } from '../auth/actors'
+import { StatusTag } from '../components/StatusTag'
+import { useActor } from '../context/AppContext'
+import { SchemaForm } from '../engines/SchemaForm'
+import { SchemaList } from '../engines/SchemaList'
+import { StandardDetailPage } from '../engines/StandardDetailPage'
+import { FORMS } from '../metadata/forms'
+import { LISTS } from '../metadata/lists'
+import { createRecord, getRecord, listAll, transitionRecord } from '../store/api'
+import { todayWorkDate } from '../store/attendance'
+import { loadDb } from '../store/db'
+import { labelFor } from '../store/labels'
+import {
+  assignRooms,
+  assignWorkOrder,
+  defaultCleanChecklist,
+  inspectRoom,
+  lookupAsset,
+  reportAssetIssue,
+  runWorkAction,
+  saveCleaningDraft,
+  saveWorkDraft,
+  submitCleaning,
+  triageRequest,
+  verifyWorkOrder,
+} from '../store/operations'
+import type { DemoRecord } from '../types/domain'
+import type { FormSchema } from '../types/schema'
+
+const PRIORITY_OPTIONS = [
+  { label: 'Low', value: 'LOW' },
+  { label: 'Medium', value: 'MEDIUM' },
+  { label: 'High', value: 'HIGH' },
+  { label: 'Critical', value: 'CRITICAL' },
+]
+
+const ISSUE_OPTIONS = [
+  { label: 'Electrical', value: 'Electrical' },
+  { label: 'Plumbing', value: 'Plumbing' },
+  { label: 'HVAC', value: 'HVAC' },
+  { label: 'Cleaning', value: 'Cleaning' },
+  { label: 'General', value: 'General' },
+]
+
+function useDb() {
+  const { revision } = useActor()
+  void revision
+  return loadDb()
+}
+
+function roomName(roomId: unknown): string {
+  const db = loadDb()
+  return labelFor(db, 'rooms', roomId)
+}
+
+export function TodayRoomsPage() {
+  const { actor } = useActor()
+  const db = useDb()
+  const rooms = listAll(actor, 'housekeepingAssignments')
+  const groups = [
+    { title: 'To accept', statuses: ['ASSIGNED'] },
+    { title: 'In progress', statuses: ['ACCEPTED', 'IN_PROGRESS'] },
+    { title: 'Rework', statuses: ['REWORK'] },
+    { title: 'Waiting inspection', statuses: ['PENDING_INSPECTION'] },
+    { title: 'Completed today', statuses: ['READY'] },
+  ]
+  if (!actorHas(actor, 'housekeeping.assignment.view')) return <Alert type="warning" message="Access denied" description="You cannot view today’s rooms." />
+  return (
+    <div>
+      <Typography.Title level={3}>Today’s rooms</Typography.Title>
+      <Typography.Paragraph type="secondary">Open a room to accept, start, and submit the clean. Status changes only through those actions.</Typography.Paragraph>
+      {rooms.length === 0 ? <Empty description="No rooms are assigned to you." /> : (
+        <Row gutter={[16, 16]}>
+          {groups.map((group) => (
+            <Col xs={24} lg={12} key={group.title}>
+              <Card title={group.title}>
+                <List
+                  dataSource={rooms.filter((item) => group.statuses.includes(item.status))}
+                  locale={{ emptyText: 'None' }}
+                  renderItem={(item) => (
+                    <List.Item actions={[<Link key="open" to={`/hk/rooms/${item.id}`}>Open</Link>]}>
+                      <List.Item.Meta
+                        title={`${item.ref} · ${roomName(item.roomId)}`}
+                        description={`${String(item.serviceType ?? '').replaceAll('_', ' ')} · ${String(item.priority ?? '')}`}
+                      />
+                      <StatusTag value={item.status} />
+                    </List.Item>
+                  )}
+                />
+              </Card>
+            </Col>
+          ))}
+        </Row>
+      )}
+      <Typography.Paragraph type="secondary" style={{ marginTop: 16 }}>{db.collections.rooms.filter((room) => room.siteId === actor.siteIds[0] && room.status === 'DND').length} rooms are on do-not-disturb at this site.</Typography.Paragraph>
+    </div>
+  )
+}
+
+export function ExecuteCleaningPage() {
+  const { id = '' } = useParams()
+  const { actor } = useActor()
+  const navigate = useNavigate()
+  const db = useDb()
+  const [draft, setDraft] = useState<Record<string, unknown>>({})
+  const result = getRecord(actor, 'housekeepingAssignments', id)
+  if (!actorHas(actor, 'housekeeping.cleaning.execute')) return <Alert type="warning" message="Access denied" description="You cannot execute room cleaning." />
+  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} message={result.error.message} />
+  const assignment = result.data
+  const room = db.collections.rooms.find((item) => item.id === assignment.roomId)
+  const checklist = Array.isArray(assignment.checklist) && assignment.checklist.length
+    ? assignment.checklist as Array<{ id: string; label: string; required: boolean }>
+    : defaultCleanChecklist()
+  const schema = cleaningSchema(checklist)
+  const canEdit = ['ACCEPTED', 'IN_PROGRESS', 'REWORK'].includes(assignment.status)
+
+  const run = (action: 'accept' | 'start') => {
+    const next = transitionRecord(actor, 'housekeepingAssignments', assignment.id, action, { expectedVersion: assignment.version })
+    if (!next.ok) {
+      message.error(next.error.message)
+      return
+    }
+    message.success(`${assignment.ref} is now ${next.data.status.replaceAll('_', ' ')}`)
+  }
+
+  return (
+    <Space direction="vertical" size="large" style={{ width: '100%' }}>
+      <div className="detail-hero">
+        <div>
+          <Typography.Text type="secondary">{assignment.ref}</Typography.Text>
+          <Typography.Title level={3} style={{ margin: '4px 0' }}>{room?.title ?? assignment.title}</Typography.Title>
+          <Space wrap>
+            <StatusTag value={assignment.status} />
+            <Typography.Text>{String(assignment.serviceType ?? '').replaceAll('_', ' ')}</Typography.Text>
+          </Space>
+        </div>
+        <Space wrap>
+          {assignment.status === 'ASSIGNED' ? <Button type="primary" onClick={() => run('accept')}>Accept</Button> : null}
+          {assignment.status === 'ACCEPTED' || assignment.status === 'REWORK' ? <Button type="primary" onClick={() => run('start')}>Start</Button> : null}
+          {assignment.status === 'IN_PROGRESS' ? (
+            <Button
+              type="primary"
+              onClick={() => {
+                const payload = { ...cleaningInitial(assignment), ...draft }
+                const submitted = submitCleaning(actor, assignment.id, payload, assignment.version)
+                if (!submitted.ok) {
+                  message.error(submitted.error.message)
+                  return
+                }
+                message.success(submitted.data.serviceRequestId ? `${assignment.ref} submitted and a service request was opened` : `${assignment.ref} submitted for inspection`)
+                navigate('/hk/rooms')
+              }}
+            >
+              Submit inspection
+            </Button>
+          ) : null}
+        </Space>
+      </div>
+      {assignment.status === 'REWORK' ? <Alert type="warning" showIcon message="Rework requested" description={String(assignment.inspectionNotes || assignment.lastComment || 'The supervisor returned this room.')} /> : null}
+      {assignment.status === 'ASSIGNED' ? <Alert type="info" showIcon message="Accept the room before starting the clean." /> : null}
+      {canEdit ? (
+        <Card title="Cleaning record">
+          <SchemaForm
+            schema={schema}
+            initialValues={cleaningInitial(assignment)}
+            submitLabel="Save progress"
+            onValuesChange={setDraft}
+            onCancel={() => navigate('/hk/rooms')}
+            onSubmit={(values) => {
+              setDraft(values)
+              const saved = saveCleaningDraft(actor, assignment.id, values, assignment.version)
+              if (!saved.ok) return saved.error.fields ?? { form: saved.error.message }
+              message.success('Cleaning progress saved')
+            }}
+          />
+        </Card>
+      ) : (
+        <StandardDetailPage collection="housekeepingAssignments" id={assignment.id} />
+      )}
+    </Space>
+  )
+}
+
+function cleaningInitial(assignment: DemoRecord): Record<string, unknown> {
+  return {
+    checklistResponses: assignment.checklistResponses ?? {},
+    linenUsage: assignment.linenUsage ?? [],
+    amenityUsage: assignment.amenityUsage ?? [],
+    minibarNotes: assignment.minibarNotes ?? '',
+    issueFound: assignment.issueFound === true,
+    issueCategory: assignment.issueCategory ?? undefined,
+    issueDescription: assignment.issueDescription ?? '',
+    evidence: assignment.attachments ?? [],
+    notes: assignment.notes ?? '',
+  }
+}
+
+function cleaningSchema(checklist: Array<{ id: string; label: string; required: boolean }>): FormSchema {
+  return {
+    key: 'cleaning',
+    title: 'Room cleaning',
+    endpoint: '/housekeeping/cleaning',
+    permission: 'housekeeping.cleaning.execute',
+    sections: [{
+      key: 'clean',
+      title: 'Execute room cleaning',
+      fields: [
+        { name: 'checklistResponses', label: 'Checklist', type: 'checklist', description: 'Required items must be checked before submission.', checklistItems: checklist },
+        { name: 'linenUsage', label: 'Linen usage', type: 'repeatable', description: 'Quantity must be 0 or more.', repeatableFields: [
+          { name: 'item', label: 'Linen item', type: 'text' },
+          { name: 'qty', label: 'Quantity', type: 'number' },
+        ] },
+        { name: 'amenityUsage', label: 'Amenity usage', type: 'repeatable', description: 'Quantity must be 0 or more.', repeatableFields: [
+          { name: 'item', label: 'Amenity', type: 'text' },
+          { name: 'qty', label: 'Quantity', type: 'number' },
+        ] },
+        { name: 'minibarNotes', label: 'Minibar notes', type: 'textarea', description: 'Observed or refilled minibar items.' },
+        { name: 'issueFound', label: 'Issue found', type: 'switch', description: 'Creates a facility service request when you submit inspection.' },
+        { name: 'issueCategory', label: 'Issue category', type: 'select', options: ISSUE_OPTIONS, visibleWhen: { field: 'issueFound', equals: true }, requiredWhen: { field: 'issueFound', equals: true } },
+        { name: 'issueDescription', label: 'Issue details', type: 'textarea', visibleWhen: { field: 'issueFound', equals: true }, requiredWhen: { field: 'issueFound', equals: true } },
+        { name: 'evidence', label: 'Evidence', type: 'upload', description: 'Before and after photos. Files stay in this browser demo.' },
+        { name: 'notes', label: 'Cleaning notes', type: 'textarea', description: 'Notes for the supervisor.' },
+      ],
+    }],
+  }
+}
+
+export function HandoverPage() {
+  const { actor } = useActor()
+  const db = useDb()
+  const rows = listAll(actor, 'handovers')
+  if (!actorHas(actor, 'housekeeping.handover.manage')) return <Alert type="warning" message="Access denied" description="You cannot manage shift handovers." />
+  return (
+    <Row gutter={[16, 16]}>
+      <Col xs={24} lg={10}>
+        <Card title="Log handover">
+          <SchemaForm
+            schema={FORMS.handover}
+            initialValues={{ shiftDate: todayWorkDate() }}
+            submitLabel="Save handover"
+            onSubmit={(values) => {
+              const result = createRecord(actor, 'handovers', 'housekeeping.handover.manage', values)
+              if (!result.ok) return result.error.fields ?? { form: result.error.message }
+              message.success(`${result.data.ref} saved`)
+            }}
+          />
+        </Card>
+      </Col>
+      <Col xs={24} lg={14}>
+        <Card title="Recent handovers">
+          {rows.length === 0 ? <Empty description="No handover notes yet." /> : (
+            <List
+              dataSource={rows}
+              renderItem={(item) => (
+                <List.Item>
+                  <List.Item.Meta title={`${item.ref} · ${String(item.shiftDate)}`} description={String(item.notes)} />
+                </List.Item>
+              )}
+            />
+          )}
+          <Typography.Text type="secondary">{db.collections.handovers.length} handover records in the demo store.</Typography.Text>
+        </Card>
+      </Col>
+    </Row>
+  )
+}
+
+export function RoomBoardPage() {
+  const { actor } = useActor()
+  const db = useDb()
+  const [open, setOpen] = useState(false)
+  const rooms = listAll(actor, 'rooms').filter((room) => room.siteId === actor.siteIds[0])
+  const assignments = listAll(actor, 'housekeepingAssignments')
+  const today = todayWorkDate()
+  const eligible = rooms.filter((room) => room.status === 'DIRTY' && !assignments.some((item) => item.roomId === room.id && item.serviceDate === today && !['READY', 'CANCELLED'].includes(item.status)))
+  const columns = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'DND', 'OOO']
+  if (!actorHas(actor, 'housekeeping.assignment.view')) return <Alert type="warning" message="Access denied" />
+  const assignSchema: FormSchema = {
+    key: 'assignRooms',
+    title: 'Assign rooms',
+    endpoint: '/housekeeping/assign',
+    permission: 'housekeeping.assignment.assign',
+    sections: [{
+      key: 'assign',
+      title: 'Assignment',
+      fields: [
+        { name: 'serviceDate', label: 'Service date', type: 'date', rules: [{ required: true }] },
+        { name: 'roomIds', label: 'Rooms', type: 'multiSelect', description: 'Only dirty rooms without an open assignment today.', rules: [{ required: true }], options: eligible.map((room) => ({ label: `${room.ref} · ${room.title}`, value: room.id })) },
+        { name: 'serviceType', label: 'Service type', type: 'select', rules: [{ required: true }], options: [
+          { label: 'Checkout clean', value: 'CHECKOUT_CLEAN' },
+          { label: 'Stayover', value: 'STAYOVER' },
+          { label: 'Deep clean', value: 'DEEP_CLEAN' },
+          { label: 'Turndown', value: 'TURNDOWN' },
+        ] },
+        { name: 'employeeId', label: 'Housekeeper', type: 'remoteSelect', apiOptions: { source: 'employees' }, description: 'Active housekeeper. Employee or team is required.' },
+        { name: 'teamId', label: 'Team', type: 'remoteSelect', apiOptions: { source: 'teams' } },
+        { name: 'priority', label: 'Priority', type: 'select', rules: [{ required: true }], options: PRIORITY_OPTIONS, defaultValue: 'MEDIUM' },
+        { name: 'expectedStartAt', label: 'Expected start', type: 'datetime' },
+        { name: 'notes', label: 'Instructions', type: 'textarea' },
+      ],
+    }],
+  }
+  return (
+    <div>
+      <div className="page-head">
+        <div>
+          <Typography.Title level={3} style={{ margin: 0 }}>Room board</Typography.Title>
+          <Typography.Text type="secondary">Assign eligible rooms. The housekeeper sees the room immediately.</Typography.Text>
+        </div>
+        {actorHas(actor, 'housekeeping.assignment.assign') ? <Button type="primary" onClick={() => setOpen(true)}>Assign rooms</Button> : null}
+      </div>
+      <Row gutter={[12, 12]}>
+        {columns.map((status) => (
+          <Col xs={24} md={12} xl={6} key={status}>
+            <Card title={<Space>{status.replaceAll('_', ' ')} <StatusTag value={status} /></Space>} size="small">
+              <List
+                size="small"
+                dataSource={rooms.filter((room) => room.status === status)}
+                locale={{ emptyText: 'None' }}
+                renderItem={(room) => {
+                  const assignment = assignments.find((item) => item.roomId === room.id && !['READY', 'CANCELLED'].includes(item.status))
+                  return (
+                    <List.Item>
+                      <List.Item.Meta title={room.title} description={assignment ? `${assignment.ref} · ${labelFor(db, 'employees', assignment.assigneeEmployeeId)}` : String(room.occupancy ?? '')} />
+                    </List.Item>
+                  )
+                }}
+              />
+            </Card>
+          </Col>
+        ))}
+      </Row>
+      <Drawer title="Assign rooms" open={open} onClose={() => setOpen(false)} width={420} destroyOnClose>
+        {eligible.length === 0 ? <Empty description="No eligible dirty rooms remain for today." /> : (
+          <SchemaForm
+            schema={assignSchema}
+            initialValues={{ serviceDate: today, serviceType: 'CHECKOUT_CLEAN', priority: 'HIGH', employeeId: 'emp-06' }}
+            submitLabel="Assign"
+            onCancel={() => setOpen(false)}
+            onSubmit={(values) => {
+              const result = assignRooms(actor, {
+                serviceDate: String(values.serviceDate ?? ''),
+                roomIds: Array.isArray(values.roomIds) ? values.roomIds.map(String) : [],
+                serviceType: String(values.serviceType ?? ''),
+                employeeId: values.employeeId ? String(values.employeeId) : undefined,
+                teamId: values.teamId ? String(values.teamId) : undefined,
+                priority: String(values.priority ?? 'MEDIUM'),
+                expectedStartAt: values.expectedStartAt ? String(values.expectedStartAt) : undefined,
+                notes: values.notes ? String(values.notes) : undefined,
+              })
+              if (!result.ok) return result.error.fields ?? { form: result.error.message }
+              message.success(`${result.data.length} room assignment${result.data.length === 1 ? '' : 's'} created`)
+              setOpen(false)
+            }}
+          />
+        )}
+      </Drawer>
+    </div>
+  )
+}
+
+export function InspectionQueuePage() {
+  const { actor } = useActor()
+  const rows = listAll(actor, 'housekeepingAssignments').filter((item) => item.status === 'PENDING_INSPECTION' || item.status === 'REWORK')
+  if (!actorHas(actor, 'housekeeping.inspection.verify')) return <Alert type="warning" message="Access denied" description="You cannot inspect rooms." />
+  return (
+    <Card title="Inspection queue">
+      <List
+        dataSource={rows}
+        locale={{ emptyText: 'No rooms are waiting for inspection.' }}
+        renderItem={(item) => (
+          <List.Item actions={[item.status === 'PENDING_INSPECTION' ? <Link key="inspect" to={`/hk/inspect/${item.id}`}>Inspect</Link> : <Typography.Text key="wait" type="secondary">Returned to staff</Typography.Text>]}>
+            <List.Item.Meta title={`${item.ref} · ${roomName(item.roomId)}`} description={String(item.notes || item.inspectionNotes || 'Submitted clean')} />
+            <StatusTag value={item.status} />
+          </List.Item>
+        )}
+      />
+    </Card>
+  )
+}
+
+export function InspectRoomPage() {
+  const { id = '' } = useParams()
+  const { actor } = useActor()
+  const navigate = useNavigate()
+  const result = getRecord(actor, 'housekeepingAssignments', id)
+  if (!result.ok) return <Alert type="error" message={result.error.message} />
+  const assignment = result.data
+  const checklist = Array.isArray(assignment.checklist) ? assignment.checklist as Array<{ id: string; label: string; required: boolean }> : []
+  const schema: FormSchema = {
+    key: 'inspect',
+    title: 'Inspect room',
+    endpoint: '/housekeeping/inspect',
+    permission: 'housekeeping.inspection.verify',
+    sections: [{
+      key: 'inspect',
+      title: 'Inspection',
+      fields: [
+        { name: 'result', label: 'Result', type: 'select', rules: [{ required: true }], options: [
+          { label: 'Pass', value: 'PASS' },
+          { label: 'Fail', value: 'FAIL' },
+          { label: 'Rework', value: 'REWORK' },
+        ] },
+        { name: 'score', label: 'Score', type: 'number', min: 0, max: 100, description: 'Optional quality score from 0 to 100.' },
+        { name: 'checklistResults', label: 'Inspection checklist', type: 'checklist', checklistItems: checklist },
+        { name: 'notes', label: 'Inspection notes', type: 'textarea', description: 'Required for fail or rework.', requiredWhen: { field: 'result', in: ['FAIL', 'REWORK'] } },
+        { name: 'evidence', label: 'Evidence', type: 'upload' },
+      ],
+    }],
+  }
+  return (
+    <Card title={`Inspect ${assignment.ref} · ${roomName(assignment.roomId)}`}>
+      <Space style={{ marginBottom: 12 }}><StatusTag value={assignment.status} /><Typography.Text>{String(assignment.notes ?? '')}</Typography.Text></Space>
+      {assignment.status !== 'PENDING_INSPECTION' ? <Alert type="info" message="This room is not waiting for inspection." /> : (
+        <SchemaForm
+          schema={schema}
+          initialValues={{ result: 'PASS', checklistResults: {} }}
+          submitLabel="Save inspection"
+          onCancel={() => navigate('/hk/inspect')}
+          onSubmit={(values) => {
+            const saved = inspectRoom(actor, assignment.id, {
+              result: values.result as 'PASS' | 'FAIL' | 'REWORK',
+              score: values.score == null || values.score === '' ? undefined : Number(values.score),
+              checklist: (values.checklistResults as Record<string, boolean>) ?? {},
+              notes: values.notes ? String(values.notes) : undefined,
+              evidence: values.evidence,
+              expectedVersion: assignment.version,
+            })
+            if (!saved.ok) return saved.error.fields ?? { form: saved.error.message }
+            message.success(saved.data.status === 'READY' ? 'Room is ready' : 'Room returned to the housekeeper')
+            navigate('/hk/inspect')
+          }}
+        />
+      )}
+    </Card>
+  )
+}
+
+export function HkWorkloadPage() {
+  const { actor } = useActor()
+  const db = useDb()
+  const staff = listAll(actor, 'employees').filter((item) => item.departmentId === actor.departmentId)
+  const assignments = listAll(actor, 'housekeepingAssignments')
+  return (
+    <Card title="Staff workload">
+      <Table
+        rowKey="id"
+        pagination={false}
+        dataSource={staff}
+        columns={[
+          { title: 'Housekeeper', dataIndex: 'title' },
+          { title: 'Open rooms', render: (_, row) => assignments.filter((item) => item.assigneeEmployeeId === row.id && !['READY', 'CANCELLED'].includes(item.status)).length },
+          { title: 'In progress', render: (_, row) => assignments.filter((item) => item.assigneeEmployeeId === row.id && item.status === 'IN_PROGRESS').length },
+          { title: 'Rework', render: (_, row) => assignments.filter((item) => item.assigneeEmployeeId === row.id && item.status === 'REWORK').length },
+          { title: 'Team', render: (_, row) => labelFor(db, 'teams', row.teamId) },
+        ]}
+      />
+    </Card>
+  )
+}
+
+export function HkReportsPage() {
+  const { actor } = useActor()
+  const rooms = listAll(actor, 'rooms')
+  const assignments = listAll(actor, 'housekeepingAssignments')
+  const ready = assignments.filter((item) => item.status === 'READY' && item.startedAt && item.completedAt)
+  const avg = ready.length
+    ? Math.round(ready.reduce((sum, item) => sum + (Date.parse(String(item.completedAt)) - Date.parse(String(item.startedAt))) / 60000, 0) / ready.length)
+    : 0
+  return (
+    <Space direction="vertical" style={{ width: '100%' }} size="large">
+      <Row gutter={16}>
+        <Col xs={12} md={6}><Card><Statistic title="Ready rooms" value={rooms.filter((item) => item.status === 'READY').length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Open assignments" value={assignments.filter((item) => item.status !== 'READY').length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Rework" value={assignments.filter((item) => item.status === 'REWORK').length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Avg turnaround (min)" value={avg} /></Card></Col>
+      </Row>
+      <SchemaList schema={LISTS.housekeepingAssignments} collection="housekeepingAssignments" />
+    </Space>
+  )
+}
+
+export function MyWorkOrdersPage() {
+  const { actor } = useActor()
+  const rows = listAll(actor, 'workOrders')
+  if (!actorHas(actor, 'facility.work_order.view')) return <Alert type="warning" message="Access denied" />
+  return (
+    <Card title="My work orders">
+      <List
+        dataSource={rows}
+        locale={{ emptyText: 'No work orders are assigned to you.' }}
+        renderItem={(item) => (
+          <List.Item actions={[<Link key="open" to={`/fac/work/${item.id}`}>Open</Link>]}>
+            <List.Item.Meta title={`${item.ref} · ${item.title}`} description={String(item.description ?? '')} />
+            <StatusTag value={item.status} />
+          </List.Item>
+        )}
+      />
+    </Card>
+  )
+}
+
+export function ExecuteWorkOrderPage() {
+  const { id = '' } = useParams()
+  const { actor } = useActor()
+  const navigate = useNavigate()
+  const [draft, setDraft] = useState<Record<string, unknown>>({})
+  const [timerOn, setTimerOn] = useState(false)
+  const result = getRecord(actor, 'workOrders', id)
+  if (!actorHas(actor, 'facility.work_order.execute')) return <Alert type="warning" message="Access denied" />
+  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} message={result.error.message} />
+  const wo = result.data
+  const checklist = Array.isArray(wo.checklist) ? wo.checklist as Array<{ id: string; label: string; required: boolean }> : []
+  const logs = Array.isArray(draft.timeLogs) ? draft.timeLogs as Array<Record<string, unknown>> : Array.isArray(wo.timeLogs) ? wo.timeLogs as Array<Record<string, unknown>> : []
+  const schema: FormSchema = {
+    key: 'executeWo',
+    title: 'Execute work order',
+    endpoint: '/work-orders/execute',
+    permission: 'facility.work_order.execute',
+    sections: [{
+      key: 'work',
+      title: 'Work record',
+      fields: [
+        { name: 'checklistResponses', label: 'Checklist', type: 'checklist', checklistItems: checklist },
+        { name: 'parts', label: 'Parts', type: 'repeatable', description: 'Quantity must be greater than 0.', repeatableFields: [
+          { name: 'item', label: 'Item', type: 'text' },
+          { name: 'qty', label: 'Quantity', type: 'number' },
+          { name: 'unit', label: 'Unit', type: 'text' },
+          { name: 'cost', label: 'Cost', type: 'number' },
+        ] },
+        { name: 'resolution', label: 'Resolution', type: 'textarea', description: 'Required when submitting completion.' },
+        { name: 'holdReason', label: 'Hold reason', type: 'textarea', description: 'Required to place the work on hold.' },
+        { name: 'photos', label: 'Photos', type: 'upload' },
+        { name: 'meterReading', label: 'Meter reading', type: 'number', description: 'Must not be lower than the last asset reading.' },
+      ],
+    }],
+  }
+  const payload = () => ({
+    checklistResponses: wo.checklistResponses ?? {},
+    parts: wo.parts ?? [],
+    resolution: wo.resolution ?? '',
+    holdReason: wo.holdReason ?? '',
+    photos: wo.attachments ?? [],
+    meterReading: wo.meterReading ?? undefined,
+    ...draft,
+    timeLogs: logs,
+  } as Record<string, unknown>)
+  const act = (action: 'accept' | 'arrive' | 'start' | 'hold' | 'resume' | 'submit_complete') => {
+    const next = runWorkAction(actor, wo.id, action, payload(), wo.version)
+    if (!next.ok) {
+      message.error(next.error.message)
+      return
+    }
+    message.success(`${wo.ref} is now ${next.data.status.replaceAll('_', ' ')}`)
+    if (action === 'submit_complete') navigate('/fac/work')
+  }
+  return (
+    <Space direction="vertical" size="large" style={{ width: '100%' }}>
+      <div className="detail-hero">
+        <div>
+          <Typography.Text type="secondary">{wo.ref}</Typography.Text>
+          <Typography.Title level={3} style={{ margin: '4px 0' }}>{wo.title}</Typography.Title>
+          <StatusTag value={wo.status} />
+        </div>
+        <Space wrap>
+          {wo.status === 'ASSIGNED' ? <Button type="primary" onClick={() => act('accept')}>Accept</Button> : null}
+          {wo.status === 'ACCEPTED' ? <Button type="primary" onClick={() => act('arrive')}>Arrive</Button> : null}
+          {wo.status === 'ARRIVED' ? <Button type="primary" onClick={() => act('start')}>Start</Button> : null}
+          {wo.status === 'IN_PROGRESS' ? <Button onClick={() => act('hold')}>Hold</Button> : null}
+          {wo.status === 'ON_HOLD' ? <Button type="primary" onClick={() => act('resume')}>Resume</Button> : null}
+          {wo.status === 'IN_PROGRESS' ? <Button type="primary" onClick={() => act('submit_complete')}>Submit complete</Button> : null}
+        </Space>
+      </div>
+      {wo.status === 'ON_HOLD' ? <Alert type="warning" message="On hold" description={String(wo.holdReason || wo.lastComment || '')} /> : null}
+      {['IN_PROGRESS', 'ON_HOLD', 'ARRIVED', 'ACCEPTED'].includes(wo.status) ? (
+        <Card
+          title="Execution"
+          extra={(
+            <Button onClick={() => {
+              if (!timerOn) {
+                setDraft((current) => ({ ...current, timeLogs: [...logs, { startedAt: new Date().toISOString(), endedAt: null }] }))
+                setTimerOn(true)
+              } else {
+                const next = logs.map((log, index) => index === logs.length - 1 && !log.endedAt
+                  ? { ...log, endedAt: new Date().toISOString(), minutes: Math.max(1, Math.round((Date.now() - Date.parse(String(log.startedAt))) / 60000)) }
+                  : log)
+                setDraft((current) => ({ ...current, timeLogs: next }))
+                setTimerOn(false)
+              }
+            }}
+            >
+              {timerOn ? 'Stop timer' : 'Start timer'}
+            </Button>
+          )}
+        >
+          <Typography.Paragraph type="secondary">Time log: {logs.length ? logs.map((log) => `${String(log.startedAt)}${log.endedAt ? ` → ${String(log.endedAt)}` : ' · running'}`).join('; ') : 'No time logged yet.'}</Typography.Paragraph>
+          <SchemaForm
+            schema={schema}
+            initialValues={payload()}
+            submitLabel="Save progress"
+            onValuesChange={(values) => setDraft((current) => ({ ...current, ...values }))}
+            onSubmit={(values) => {
+              const next = { ...values, timeLogs: logs }
+              setDraft((current) => ({ ...current, ...next }))
+              const saved = saveWorkDraft(actor, wo.id, next, wo.version)
+              if (!saved.ok) return saved.error.fields ?? { form: saved.error.message }
+              message.success('Work progress saved')
+            }}
+          />
+        </Card>
+      ) : <StandardDetailPage collection="workOrders" id={wo.id} />}
+    </Space>
+  )
+}
+
+export function ScanAssetPage() {
+  const { actor } = useActor()
+  const db = useDb()
+  const [code, setCode] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [found, setFound] = useState<ReturnType<typeof lookupAsset> | null>(null)
+  const [issue, setIssue] = useState('')
+  const sample = db.collections.assets.find((item) => actor.siteIds.includes(String(item.siteId)))
+  const search = (value: string) => {
+    const result = lookupAsset(actor, value)
+    setFound(result)
+    setError(result.ok ? null : result.error.message)
+  }
+  return (
+    <Space direction="vertical" style={{ width: '100%' }} size="large">
+      <Typography.Title level={3}>Scan asset</Typography.Title>
+      <Card>
+        <Space wrap>
+          <Button type="primary" onClick={() => { const next = String(sample?.publicCode ?? ''); setCode(next); search(next) }}>Simulate QR scan</Button>
+          <Input placeholder="Manual asset code" value={code} onChange={(event) => setCode(event.target.value)} style={{ width: 220 }} />
+          <Button onClick={() => search(code)}>Look up</Button>
+        </Space>
+        <Typography.Paragraph type="secondary" style={{ marginTop: 12 }}>Site context: {actor.siteIds.join(', ')}. Try QR-CH-01, QR-LF-02, or QR-GN-01.</Typography.Paragraph>
+        {error ? <Alert type="error" showIcon message={error} /> : null}
+      </Card>
+      {found?.ok ? (
+        <Card title={`${found.data.asset.ref} · ${found.data.asset.title}`} extra={<StatusTag value={found.data.asset.status} />}>
+          <Typography.Paragraph>Public code {String(found.data.asset.publicCode)} · {String(found.data.asset.category)} · meter {String(found.data.asset.meterReading ?? '—')}</Typography.Paragraph>
+          <Typography.Title level={5}>Related work orders</Typography.Title>
+          <List dataSource={found.data.workOrders} locale={{ emptyText: 'No related work orders.' }} renderItem={(item) => <List.Item><Link to={`/m/workOrders/${item.id}`}>{item.ref} · {item.title}</Link><StatusTag value={item.status} /></List.Item>} />
+          <Typography.Title level={5}>Maintenance history</Typography.Title>
+          <List dataSource={found.data.history} locale={{ emptyText: 'No audit history for this asset yet.' }} renderItem={(item) => <List.Item>{item.title}</List.Item>} />
+          <Space.Compact style={{ width: '100%', marginTop: 12 }}>
+            <Input placeholder="Describe the issue" value={issue} onChange={(event) => setIssue(event.target.value)} />
+            <Button type="primary" onClick={() => {
+              const result = reportAssetIssue(actor, found.data.asset.id, issue)
+              if (!result.ok) {
+                message.error(result.error.message)
+                return
+              }
+              message.success(`${result.data.ref} sent to facility triage`)
+              setIssue('')
+            }}
+            >
+              Report issue
+            </Button>
+          </Space.Compact>
+        </Card>
+      ) : null}
+    </Space>
+  )
+}
+
+export function TriageQueuePage() {
+  const { actor } = useActor()
+  const rows = listAll(actor, 'serviceRequests').filter((item) => item.status === 'NEW' || item.status === 'TRIAGED')
+  if (!actorHas(actor, 'facility.request.manage')) return <Alert type="warning" message="Access denied" />
+  return (
+    <Card title="Service request triage">
+      <List
+        dataSource={rows}
+        locale={{ emptyText: 'No requests are waiting for triage.' }}
+        renderItem={(item) => (
+          <List.Item actions={[<Link key="open" to={`/fac/triage/${item.id}`}>Triage</Link>]}>
+            <List.Item.Meta title={`${item.ref} · ${item.title}`} description={`${String(item.category ?? '')} · ${labelFor(loadDb(), 'employees', item.requesterEmployeeId)}`} />
+            <StatusTag value={item.status} />
+          </List.Item>
+        )}
+      />
+    </Card>
+  )
+}
+
+export function TriageRequestPage() {
+  const { id = '' } = useParams()
+  const { actor } = useActor()
+  const navigate = useNavigate()
+  const db = useDb()
+  const result = getRecord(actor, 'serviceRequests', id)
+  if (!result.ok) return <Alert type="error" message={result.error.message} />
+  const request = result.data
+  const schema: FormSchema = {
+    key: 'triage',
+    title: 'Triage request',
+    endpoint: '/facility/triage',
+    permission: 'facility.request.manage',
+    sections: [{
+      key: 'triage',
+      title: 'Decision',
+      fields: [
+        { name: 'categoryId', label: 'Confirmed category', type: 'select', rules: [{ required: true }], options: ISSUE_OPTIONS },
+        { name: 'priority', label: 'Priority', type: 'select', rules: [{ required: true }], options: PRIORITY_OPTIONS },
+        { name: 'slaPolicyId', label: 'SLA policy', type: 'remoteSelect', apiOptions: { source: 'slaPolicies' } },
+        { name: 'teamId', label: 'Team', type: 'remoteSelect', apiOptions: { source: 'teams' } },
+        { name: 'decision', label: 'Decision', type: 'select', rules: [{ required: true }], options: [
+          { label: 'Approve', value: 'APPROVE' },
+          { label: 'Reject', value: 'REJECT' },
+          { label: 'Convert to work order', value: 'CONVERT' },
+        ] },
+        { name: 'reason', label: 'Reason', type: 'textarea', description: 'Required when rejecting.', requiredWhen: { field: 'decision', equals: 'REJECT' } },
+      ],
+    }],
+  }
+  return (
+    <Card title={`${request.ref} · ${request.title}`}>
+      <Typography.Paragraph>{String(request.description ?? '')}</Typography.Paragraph>
+      <Space style={{ marginBottom: 12 }}><StatusTag value={request.status} /><Typography.Text>{labelFor(db, 'employees', request.requesterEmployeeId)}</Typography.Text></Space>
+      {request.status === 'NEW' || request.status === 'TRIAGED' ? (
+        <SchemaForm
+          schema={schema}
+          initialValues={{ categoryId: request.categoryId ?? request.category, priority: request.priority ?? 'MEDIUM', decision: 'CONVERT', teamId: 'team-fac-hvac', slaPolicyId: request.priority === 'CRITICAL' ? 'sla-critical' : 'sla-high' }}
+          submitLabel="Apply decision"
+          onCancel={() => navigate('/fac/triage')}
+          onSubmit={(values) => {
+            const saved = triageRequest(actor, request.id, {
+              categoryId: String(values.categoryId ?? ''),
+              priority: String(values.priority ?? ''),
+              slaPolicyId: values.slaPolicyId ? String(values.slaPolicyId) : undefined,
+              teamId: values.teamId ? String(values.teamId) : undefined,
+              decision: values.decision as 'APPROVE' | 'REJECT' | 'CONVERT',
+              reason: values.reason ? String(values.reason) : undefined,
+              expectedVersion: request.version,
+            })
+            if (!saved.ok) return saved.error.fields ?? { form: saved.error.message }
+            message.success(saved.data.workOrderId ? `${saved.data.ref} converted to a work order` : `${saved.data.ref} is ${saved.data.status}`)
+            navigate(saved.data.workOrderId ? '/fac/dispatch' : '/fac/triage')
+          }}
+        />
+      ) : <StandardDetailPage collection="serviceRequests" id={request.id} />}
+    </Card>
+  )
+}
+
+export function DispatchBoardPage() {
+  const { actor } = useActor()
+  const rows = listAll(actor, 'workOrders').filter((item) => item.status !== 'CLOSED')
+  const columns = ['OPEN', 'ASSIGNED', 'ACCEPTED', 'ARRIVED', 'IN_PROGRESS', 'ON_HOLD', 'PENDING_VERIFICATION']
+  return (
+    <div>
+      <Typography.Title level={3}>Dispatch board</Typography.Title>
+      <Row gutter={[12, 12]}>
+        {columns.map((status) => (
+          <Col xs={24} md={12} xl={8} key={status}>
+            <Card size="small" title={status.replaceAll('_', ' ')}>
+              <List
+                size="small"
+                dataSource={rows.filter((item) => item.status === status)}
+                locale={{ emptyText: 'None' }}
+                renderItem={(item) => (
+                  <List.Item actions={[<Link key="open" to={item.status === 'PENDING_VERIFICATION' ? `/fac/verify/${item.id}` : `/fac/dispatch/${item.id}`}>Open</Link>]}>
+                    <List.Item.Meta title={item.ref} description={item.title} />
+                  </List.Item>
+                )}
+              />
+            </Card>
+          </Col>
+        ))}
+      </Row>
+    </div>
+  )
+}
+
+export function DispatchWorkOrderPage() {
+  const { id = '' } = useParams()
+  const { actor } = useActor()
+  const result = getRecord(actor, 'workOrders', id)
+  const schema: FormSchema = useMemo(() => ({
+    key: 'assignWo',
+    title: 'Assign work order',
+    endpoint: '/work-orders/assign',
+    permission: 'facility.work_order.assign',
+    sections: [{
+      key: 'assign',
+      title: 'Assignment',
+      fields: [
+        { name: 'employeeId', label: 'Technician', type: 'remoteSelect', apiOptions: { source: 'employees' } },
+        { name: 'teamId', label: 'Team', type: 'remoteSelect', apiOptions: { source: 'teams' } },
+        { name: 'plannedStartAt', label: 'Planned start', type: 'datetime' },
+        { name: 'plannedEndAt', label: 'Planned end', type: 'datetime', description: 'Must be on or after the planned start.' },
+      ],
+    }],
+  }), [])
+  if (!result.ok) return <Alert type="error" message={result.error.message} />
+  const wo = result.data
+  return (
+    <Space direction="vertical" style={{ width: '100%' }} size="large">
+      <Card title={`${wo.ref} · ${wo.title}`} extra={<StatusTag value={wo.status} />}>
+        <Typography.Paragraph>{String(wo.description ?? '')}</Typography.Paragraph>
+        {wo.status === 'OPEN' || wo.status === 'ASSIGNED' ? (
+          <SchemaForm
+            schema={schema}
+            initialValues={{ employeeId: wo.assigneeEmployeeId ?? 'emp-08', teamId: wo.teamId ?? 'team-fac-hvac' }}
+            submitLabel="Assign"
+            onSubmit={(values) => {
+              const saved = assignWorkOrder(actor, wo.id, {
+                employeeId: values.employeeId ? String(values.employeeId) : undefined,
+                teamId: values.teamId ? String(values.teamId) : undefined,
+                plannedStartAt: values.plannedStartAt ? String(values.plannedStartAt) : undefined,
+                plannedEndAt: values.plannedEndAt ? String(values.plannedEndAt) : undefined,
+                expectedVersion: wo.version,
+              })
+              if (!saved.ok) return saved.error.fields ?? { form: saved.error.message }
+              message.success(`${saved.data.ref} assigned`)
+            }}
+          />
+        ) : <Alert type="info" message={`This work order is ${wo.status.replaceAll('_', ' ')}.`} />}
+      </Card>
+      <StandardDetailPage collection="workOrders" id={wo.id} />
+    </Space>
+  )
+}
+
+export function VerifyQueuePage() {
+  const { actor } = useActor()
+  const rows = listAll(actor, 'workOrders').filter((item) => item.status === 'PENDING_VERIFICATION')
+  return (
+    <Card title="Pending verification">
+      <List
+        dataSource={rows}
+        locale={{ emptyText: 'No work orders are waiting for verification.' }}
+        renderItem={(item) => (
+          <List.Item actions={[<Link key="open" to={`/fac/verify/${item.id}`}>Verify</Link>]}>
+            <List.Item.Meta title={`${item.ref} · ${item.title}`} description={String(item.resolution ?? '')} />
+            <StatusTag value={item.status} />
+          </List.Item>
+        )}
+      />
+    </Card>
+  )
+}
+
+export function VerifyWorkOrderPage() {
+  const { id = '' } = useParams()
+  const { actor } = useActor()
+  const navigate = useNavigate()
+  const result = getRecord(actor, 'workOrders', id)
+  if (!result.ok) return <Alert type="error" message={result.error.message} />
+  const wo = result.data
+  const schema: FormSchema = {
+    key: 'verifyWo',
+    title: 'Verify work order',
+    endpoint: '/work-orders/verify',
+    permission: 'facility.work_order.verify',
+    sections: [{
+      key: 'verify',
+      title: 'Verification',
+      fields: [
+        { name: 'verificationResult', label: 'Verification result', type: 'select', rules: [{ required: true }], options: [
+          { label: 'Pass', value: 'PASS' },
+          { label: 'Rework', value: 'REWORK' },
+        ] },
+        { name: 'verificationNotes', label: 'Verification notes', type: 'textarea', requiredWhen: { field: 'verificationResult', equals: 'REWORK' } },
+      ],
+    }],
+  }
+  return (
+    <Card title={`Verify ${wo.ref}`}>
+      <Typography.Paragraph>{String(wo.resolution ?? 'No resolution recorded.')}</Typography.Paragraph>
+      {wo.status !== 'PENDING_VERIFICATION' ? <Alert type="info" message="Verification is available only after the technician submits completion." /> : (
+        <SchemaForm
+          schema={schema}
+          initialValues={{ verificationResult: 'PASS' }}
+          submitLabel="Save verification"
+          onCancel={() => navigate('/fac/verify')}
+          onSubmit={(values) => {
+            const saved = verifyWorkOrder(actor, wo.id, {
+              result: values.verificationResult as 'PASS' | 'REWORK',
+              notes: values.verificationNotes ? String(values.verificationNotes) : undefined,
+              expectedVersion: wo.version,
+            })
+            if (!saved.ok) return saved.error.fields ?? { form: saved.error.message }
+            message.success(saved.data.status === 'CLOSED' ? `${saved.data.ref} closed` : `${saved.data.ref} returned for rework`)
+            navigate('/fac/verify')
+          }}
+        />
+      )}
+    </Card>
+  )
+}
+
+export function SlaMonitorPage() {
+  const { actor } = useActor()
+  const requests = listAll(actor, 'serviceRequests')
+  const orders = listAll(actor, 'workOrders')
+  const now = new Date().toISOString()
+  const risk = [...requests, ...orders].filter((item) => item.slaDueAt && String(item.slaDueAt) < now && !['CLOSED', 'RESOLVED', 'REJECTED', 'READY'].includes(item.status))
+  return (
+    <Card title="SLA monitor">
+      <List
+        dataSource={risk}
+        locale={{ emptyText: 'No open items are past their SLA.' }}
+        renderItem={(item) => (
+          <List.Item>
+            <List.Item.Meta title={`${item.ref} · ${item.title}`} description={`Due ${String(item.slaDueAt)}`} />
+            <StatusTag value={item.status} />
+          </List.Item>
+        )}
+      />
+    </Card>
+  )
+}
+
+export function FacWorkloadPage() {
+  const { actor } = useActor()
+  const staff = listAll(actor, 'employees').filter((item) => item.departmentId === actor.departmentId)
+  const orders = listAll(actor, 'workOrders')
+  return (
+    <Card title="Technician workload">
+      <Table
+        rowKey="id"
+        pagination={false}
+        dataSource={staff}
+        columns={[
+          { title: 'Technician', dataIndex: 'title' },
+          { title: 'Open work', render: (_, row) => orders.filter((item) => item.assigneeEmployeeId === row.id && item.status !== 'CLOSED').length },
+          { title: 'On hold', render: (_, row) => orders.filter((item) => item.assigneeEmployeeId === row.id && item.status === 'ON_HOLD').length },
+          { title: 'Pending verification', render: (_, row) => orders.filter((item) => item.assigneeEmployeeId === row.id && item.status === 'PENDING_VERIFICATION').length },
+        ]}
+      />
+    </Card>
+  )
+}
+
+export function FacReportsPage() {
+  const { actor } = useActor()
+  const orders = listAll(actor, 'workOrders')
+  const requests = listAll(actor, 'serviceRequests')
+  const assets = listAll(actor, 'assets')
+  const pm = listAll(actor, 'pmPlans')
+  return (
+    <Space direction="vertical" style={{ width: '100%' }} size="large">
+      <Row gutter={16}>
+        <Col xs={12} md={6}><Card><Statistic title="Open requests" value={requests.filter((item) => !['REJECTED', 'RESOLVED', 'CONVERTED'].includes(item.status)).length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Open work orders" value={orders.filter((item) => item.status !== 'CLOSED').length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="PM due" value={pm.filter((item) => item.status === 'DUE' || item.status === 'OVERDUE').length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Assets out of service" value={assets.filter((item) => item.status === 'OUT_OF_SERVICE').length} /></Card></Col>
+      </Row>
+      <SchemaList schema={LISTS.workOrders} collection="workOrders" />
+    </Space>
+  )
+}

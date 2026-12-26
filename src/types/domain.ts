@@ -142,9 +142,14 @@ export type CollectionName =
   | 'attendanceCorrections'
   | 'leaveRequests'
   | 'notifications'
+  | 'lostFound'
+  | 'handovers'
+  | 'consumables'
+  | 'slaPolicies'
+  | 'pmPlans'
 
 export type DemoDb = {
-  schemaVersion: 2
+  schemaVersion: 3
   collections: Record<CollectionName, DemoRecord[]>
 }
 

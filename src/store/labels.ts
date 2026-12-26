@@ -15,6 +15,8 @@ const LOOKUPS: Array<{ field: string; collection: keyof DemoDb['collections'] }>
   { field: 'parentId', collection: 'locations' },
   { field: 'assetId', collection: 'assets' },
   { field: 'roomId', collection: 'rooms' },
+  { field: 'foundByEmployeeId', collection: 'employees' },
+  { field: 'slaPolicyId', collection: 'slaPolicies' },
   { field: 'planId', collection: 'plans' },
   { field: 'tenantId', collection: 'tenants' },
   { field: 'integrationId', collection: 'integrations' },

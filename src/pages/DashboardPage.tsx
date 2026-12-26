@@ -110,23 +110,56 @@ function widgetsFor(actor: Actor): Array<{ label: string; value: number; path: s
   const work = safe(actor, 'workOrders')
   const hk = safe(actor, 'housekeepingAssignments')
   const requests = safe(actor, 'serviceRequests')
-  if (actor.id === 'housekeeping_supervisor' || actor.id === 'housekeeping_staff') {
-    const rooms = safe(actor, 'rooms')
+  if (actor.id === 'housekeeping_staff') {
+    const today = todayWorkDate()
+    const now = new Date().toISOString()
     return [
-      { label: 'Dirty', value: rooms.filter((item) => item.status === 'DIRTY').length, path: '/m/rooms' },
-      { label: 'Assigned', value: hk.filter((item) => item.status === 'ASSIGNED').length, path: '/m/housekeepingAssignments' },
-      { label: 'Cleaning', value: hk.filter((item) => item.status === 'IN_PROGRESS').length, path: '/m/housekeepingAssignments' },
-      { label: 'Pending inspection', value: hk.filter((item) => item.status === 'PENDING_INSPECTION').length, path: '/m/housekeepingAssignments' },
-      { label: 'Ready', value: rooms.filter((item) => item.status === 'READY').length, path: '/m/rooms' },
+      { label: 'Pending rooms', value: hk.filter((item) => ['ASSIGNED', 'ACCEPTED', 'IN_PROGRESS'].includes(item.status)).length, path: '/hk/rooms' },
+      { label: 'Overdue / exceptions', value: hk.filter((item) => item.status !== 'READY' && item.slaDueAt && String(item.slaDueAt) < now).length, path: '/hk/rooms' },
+      { label: 'Items requiring decision', value: hk.filter((item) => item.status === 'REWORK').length, path: '/hk/rooms' },
+      { label: 'Completed today', value: hk.filter((item) => item.status === 'READY' && String(item.completedAt ?? item.updatedAt).slice(0, 10) === today).length, path: '/hk/rooms' },
+      { label: 'Assigned workload', value: hk.filter((item) => item.status !== 'READY').length, path: '/hk/rooms' },
     ]
   }
-  if (actor.id === 'facility_technician' || actor.id === 'facility_supervisor') {
+  if (actor.id === 'housekeeping_supervisor') {
+    const rooms = safe(actor, 'rooms')
+    const done = hk.filter((item) => item.status === 'READY' && item.startedAt && item.completedAt)
+    const avg = done.length ? Math.round(done.reduce((sum, item) => sum + (Date.parse(String(item.completedAt)) - Date.parse(String(item.startedAt))) / 60000, 0) / done.length) : 0
     return [
-      { label: 'New requests', value: requests.filter((item) => item.status === 'NEW').length, path: '/m/serviceRequests' },
-      { label: 'Open work orders', value: work.filter((item) => item.status !== 'CLOSED').length, path: '/m/workOrders' },
-      { label: 'Critical', value: work.filter((item) => item.priority === 'CRITICAL' && item.status !== 'CLOSED').length, path: '/m/workOrders' },
-      { label: 'Pending verification', value: work.filter((item) => item.status === 'PENDING_VERIFICATION').length, path: '/m/workOrders' },
-      { label: 'On hold', value: work.filter((item) => item.status === 'ON_HOLD').length, path: '/m/workOrders' },
+      { label: 'Dirty', value: rooms.filter((item) => item.status === 'DIRTY').length, path: '/hk/board' },
+      { label: 'Assigned', value: rooms.filter((item) => item.status === 'ASSIGNED').length, path: '/hk/board' },
+      { label: 'Cleaning', value: rooms.filter((item) => item.status === 'CLEANING').length, path: '/hk/board' },
+      { label: 'Pending inspection', value: hk.filter((item) => item.status === 'PENDING_INSPECTION').length, path: '/hk/inspect' },
+      { label: 'Rework', value: hk.filter((item) => item.status === 'REWORK').length, path: '/hk/inspect' },
+      { label: 'Ready', value: rooms.filter((item) => item.status === 'READY').length, path: '/hk/board' },
+      { label: 'DND / OOO', value: rooms.filter((item) => item.status === 'DND' || item.status === 'OOO').length, path: '/hk/board' },
+      { label: 'Staff workload', value: hk.filter((item) => !['READY', 'CANCELLED'].includes(item.status)).length, path: '/hk/workload' },
+      { label: 'Average turnaround (min)', value: avg, path: '/hk/reports' },
+    ]
+  }
+  if (actor.id === 'facility_technician') {
+    const today = todayWorkDate()
+    const soon = new Date(Date.now() + 4 * 3600000).toISOString()
+    const now = new Date().toISOString()
+    return [
+      { label: 'Assigned today', value: work.filter((item) => item.status === 'ASSIGNED').length, path: '/fac/work' },
+      { label: 'Current work', value: work.filter((item) => ['ACCEPTED', 'ARRIVED', 'IN_PROGRESS'].includes(item.status)).length, path: '/fac/work' },
+      { label: 'SLA due soon', value: work.filter((item) => item.status !== 'CLOSED' && item.slaDueAt && String(item.slaDueAt) <= soon && String(item.slaDueAt) >= now).length, path: '/fac/work' },
+      { label: 'Pending parts', value: work.filter((item) => item.status === 'ON_HOLD').length, path: '/fac/work' },
+      { label: 'Completed today', value: work.filter((item) => item.status === 'CLOSED' && String(item.updatedAt).slice(0, 10) === today).length, path: '/fac/work' },
+    ]
+  }
+  if (actor.id === 'facility_supervisor') {
+    const now = new Date().toISOString()
+    return [
+      { label: 'New requests', value: requests.filter((item) => item.status === 'NEW').length, path: '/fac/triage' },
+      { label: 'Open work orders', value: work.filter((item) => item.status !== 'CLOSED').length, path: '/fac/dispatch' },
+      { label: 'Critical', value: work.filter((item) => item.priority === 'CRITICAL' && item.status !== 'CLOSED').length, path: '/fac/dispatch' },
+      { label: 'SLA risk', value: [...requests, ...work].filter((item) => item.slaDueAt && String(item.slaDueAt) < now && !['CLOSED', 'RESOLVED', 'REJECTED', 'CONVERTED'].includes(item.status)).length, path: '/fac/sla' },
+      { label: 'Pending verification', value: work.filter((item) => item.status === 'PENDING_VERIFICATION').length, path: '/fac/verify' },
+      { label: 'Technician workload', value: work.filter((item) => item.status !== 'CLOSED').length, path: '/fac/workload' },
+      { label: 'PM due', value: safe(actor, 'pmPlans').filter((item) => item.status === 'DUE' || item.status === 'OVERDUE').length, path: '/m/pmPlans' },
+      { label: 'Assets out of service', value: safe(actor, 'assets').filter((item) => item.status === 'OUT_OF_SERVICE').length, path: '/m/assets' },
     ]
   }
   if (actor.id === 'integration_admin') {
@@ -207,6 +240,8 @@ function chartTitle(actor: Actor): string {
   if (actor.id === 'hr_admin') return 'Attendance today'
   if (actor.id === 'employee') return 'My work by status'
   if (actor.id === 'team_leader') return 'Team tasks by status'
+  if (actor.id === 'housekeeping_staff' || actor.id === 'housekeeping_supervisor') return 'Rooms and assignments by status'
+  if (actor.id === 'facility_technician' || actor.id === 'facility_supervisor') return 'Facility work by status'
   return 'Work by status'
 }
 
@@ -219,7 +254,11 @@ function chartData(actor: Actor): Array<{ name: string; value: number }> {
         ? safe(actor, 'attendanceRecords').filter((item) => item.workDate === todayWorkDate() || item.status === 'MISSING_CHECKOUT')
         : actor.id === 'employee' || actor.id === 'team_leader'
           ? safe(actor, 'tasks')
-          : [...safe(actor, 'tasks'), ...safe(actor, 'workOrders'), ...safe(actor, 'housekeepingAssignments'), ...safe(actor, 'approvals')]
+          : actor.id === 'housekeeping_staff' || actor.id === 'housekeeping_supervisor'
+            ? [...safe(actor, 'rooms'), ...safe(actor, 'housekeepingAssignments')]
+            : actor.id === 'facility_technician' || actor.id === 'facility_supervisor'
+              ? [...safe(actor, 'serviceRequests'), ...safe(actor, 'workOrders')]
+              : [...safe(actor, 'tasks'), ...safe(actor, 'workOrders'), ...safe(actor, 'housekeepingAssignments'), ...safe(actor, 'approvals')]
   const counts = new Map<string, number>()
   rows.forEach((row) => counts.set(row.status, (counts.get(row.status) ?? 0) + 1))
   return [...counts.entries()].map(([name, value]) => ({ name, value }))
@@ -252,6 +291,27 @@ function attention(actor: Actor): Array<{ label: string; path: string }> {
     return [
       ...safe(actor, 'tasks').filter((item) => item.status === 'PENDING_VERIFICATION' || item.status === 'OVERDUE' || item.status === 'OPEN').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/tasks/${item.id}` })),
       ...safe(actor, 'approvals').filter((item) => item.status === 'PENDING').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/approvals/${item.id}` })),
+    ].slice(0, 8)
+  }
+  if (actor.id === 'housekeeping_staff') {
+    return safe(actor, 'housekeepingAssignments')
+      .filter((item) => item.status !== 'READY')
+      .slice(0, 8)
+      .map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/hk/rooms/${item.id}` }))
+  }
+  if (actor.id === 'housekeeping_supervisor') {
+    return [
+      ...safe(actor, 'housekeepingAssignments').filter((item) => item.status === 'PENDING_INSPECTION' || item.status === 'REWORK').map((item) => ({ label: `${item.ref} · ${item.title}`, path: item.status === 'PENDING_INSPECTION' ? `/hk/inspect/${item.id}` : '/hk/inspect' })),
+      ...safe(actor, 'rooms').filter((item) => item.status === 'DIRTY' || item.status === 'OOO').map((item) => ({ label: `${item.title} is ${item.status}`, path: '/hk/board' })),
+    ].slice(0, 8)
+  }
+  if (actor.id === 'facility_technician') {
+    return safe(actor, 'workOrders').filter((item) => item.status !== 'CLOSED').slice(0, 8).map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/fac/work/${item.id}` }))
+  }
+  if (actor.id === 'facility_supervisor') {
+    return [
+      ...safe(actor, 'serviceRequests').filter((item) => item.status === 'NEW' || item.status === 'TRIAGED').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/fac/triage/${item.id}` })),
+      ...safe(actor, 'workOrders').filter((item) => item.status === 'PENDING_VERIFICATION' || item.status === 'OPEN' || item.priority === 'CRITICAL').map((item) => ({ label: `${item.ref} · ${item.title}`, path: item.status === 'PENDING_VERIFICATION' ? `/fac/verify/${item.id}` : `/fac/dispatch/${item.id}` })),
     ].slice(0, 8)
   }
   return [...safe(actor, 'workOrders'), ...safe(actor, 'tasks'), ...safe(actor, 'approvals')]

@@ -30,6 +30,18 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
     return record.recipientUserId === actor.userId || record.recipientEmployeeId === actor.employeeId
   }
 
+  if (collection === 'assets' && (actor.id === 'facility_technician' || actor.id === 'facility_supervisor' || actor.id === 'housekeeping_staff')) {
+    return !record.siteId || actor.siteIds.includes(String(record.siteId))
+  }
+
+  if (collection === 'rooms' && (actor.scope === 'OWN/ASSIGNED' || actor.scope === 'DEPARTMENT/SITE')) {
+    return !record.siteId || actor.siteIds.includes(String(record.siteId))
+  }
+
+  if (collection === 'handovers' && actor.id === 'housekeeping_staff') {
+    return record.departmentId === actor.departmentId || record.employeeId === actor.employeeId
+  }
+
   if (record.companyId && actor.companyId && record.companyId !== actor.companyId) return false
   if (!record.companyId && actor.companyId && !PLATFORM_COLLECTIONS.includes(collection)) {
     return collection === 'companies' ? record.id === actor.companyId : false
@@ -81,7 +93,9 @@ function ownsRecord(actor: Actor, record: DemoRecord): boolean {
   if (Array.isArray(record.assigneeEmployeeIds) && record.assigneeEmployeeIds.includes(employeeId)) return true
   if (Array.isArray(record.participantEmployeeIds) && record.participantEmployeeIds.includes(employeeId)) return true
   if (actor.scope === 'OWN/TEAM' && record.teamId && record.teamId === actor.teamId) return true
+  if (record.foundByEmployeeId === employeeId) return true
   if (record.createdBy === actor.userId) return true
+  if (actor.scope === 'OWN/ASSIGNED' && record.teamId && record.teamId === actor.teamId && !record.assigneeEmployeeId) return true
   return false
 }
 

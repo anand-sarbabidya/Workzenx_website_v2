@@ -37,7 +37,7 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   tasks: ['tasks.task.view', 'tasks.task.execute', 'tasks.task.create'],
   serviceRequests: ['facility.request.view', 'facility.request.create', 'facility.request.manage'],
   workOrders: ['facility.work_order.view', 'facility.work_order.execute', 'facility.work_order.assign'],
-  rooms: ['housekeeping.assignment.view', 'site.dashboard.view'],
+  rooms: ['housekeeping.assignment.view', 'site.dashboard.view', 'housekeeping.assignment.assign'],
   housekeepingAssignments: ['housekeeping.assignment.view', 'housekeeping.cleaning.execute', 'housekeeping.inspection.verify'],
   assets: ['assets.asset.view', 'facility.request.create'],
   meetings: ['meetings.meeting.view', 'meetings.meeting.create'],
@@ -56,6 +56,11 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   attendanceCorrections: ['attendance.correction.approve', 'attendance.correction.create', 'attendance.record.view'],
   leaveRequests: ['leave.manage', 'leave.approve', 'leave.request', 'attendance.record.view'],
   notifications: ['inbox.view'],
+  lostFound: ['housekeeping.lost_found.create', 'housekeeping.lost_found.manage'],
+  handovers: ['housekeeping.handover.manage'],
+  consumables: ['housekeeping.consumable.manage', 'housekeeping.cleaning.execute'],
+  slaPolicies: ['facility.request.manage', 'facility.work_order.view'],
+  pmPlans: ['facility.pm.manage', 'facility.work_order.view'],
 }
 
 function fail<T>(status: 403 | 404 | 409 | 422, message: string, fields?: Record<string, string>): ApiResult<T> {
@@ -168,6 +173,7 @@ export function optionsFor(actor: Actor, source: string, dependsOnValue?: string
     locations: 'locations',
     assets: 'assets',
     rooms: 'rooms',
+    slaPolicies: 'slaPolicies',
     plans: 'plans',
     tenants: 'tenants',
     shifts: 'shifts',
@@ -324,7 +330,7 @@ export function createRecord(
     notify(db, 'emp-03', `Leave request: ${record.ref}`, String(record.title), `/m/leaveRequests/${record.id}`)
   }
   if (collection === 'serviceRequests') {
-    notify(db, 'emp-09', `New service request: ${record.ref}`, String(record.title), `/m/serviceRequests/${record.id}`)
+    notify(db, 'emp-09', `New service request: ${record.ref}`, String(record.title), `/fac/triage/${record.id}`)
   }
   saveDb(db)
   return { ok: true, data: record }
@@ -470,6 +476,20 @@ export function transitionRecord(
     current.decidedAt = nowIso()
     current.decisionComment = input.comment ?? ''
   }
+  if (collection === 'housekeepingAssignments') {
+    syncRoomFromAssignment(db, current, action.key)
+  }
+  if (collection === 'workOrders' && action.key === 'pass' && current.requestId) {
+    const request = db.collections.serviceRequests.find((row) => row.id === current.requestId)
+    if (request) {
+      request.status = 'RESOLVED'
+      request.updatedAt = nowIso()
+      request.version += 1
+    }
+  }
+  if (collection === 'workOrders' && action.key === 'assign' && !current.assigneeEmployeeId && !current.teamId) {
+    return fail(422, 'Assign a technician or a team before this action.', { employeeId: 'Employee or team is required.' })
+  }
   if (collection === 'serviceRequests' && action.key === 'convert') {
     const wo: DemoRecord = {
       id: newId('wo'),
@@ -489,6 +509,14 @@ export function transitionRecord(
       assetId: current.assetId,
       description: current.description,
       slaDueAt: current.slaDueAt,
+      locationId: current.locationId,
+      checklist: [
+        { id: 'wo-1', label: 'Make the area safe', required: true },
+        { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true },
+        { id: 'wo-3', label: 'Record the meter or test reading', required: false },
+      ],
+      timeLogs: [],
+      parts: [],
     }
     db.collections.workOrders.unshift(wo)
     current.workOrderId = wo.id
@@ -799,6 +827,31 @@ function validatePayload(
     if (!payload.requestedOccurredAt) fields.requestedOccurredAt = 'Enter the requested time.'
     if (!String(payload.reason ?? '').trim()) fields.reason = 'Explain the correction.'
   }
+  if (collection === 'lostFound') {
+    if (!payload.roomId) fields.roomId = 'Select the room where the item was found.'
+    if (payload.roomId) {
+      const room = db.collections.rooms.find((row) => row.id === payload.roomId)
+      if (!room || (actor.siteIds.length && room.siteId && !actor.siteIds.includes(String(room.siteId)))) fields.roomId = 'Room must belong to your site.'
+    }
+    if (!payload.foundAt) fields.foundAt = 'Enter when the item was found.'
+    if (!payload.itemCategory) fields.itemCategory = 'Select an item category.'
+    if (!String(payload.description ?? '').trim()) fields.description = 'Describe the item.'
+    if (!String(payload.storageLocation ?? '').trim()) fields.storageLocation = 'Enter the storage location.'
+  }
+  if (collection === 'handovers') {
+    if (!String(payload.notes ?? '').trim()) fields.notes = 'Enter handover notes for the incoming shift.'
+    if (!payload.shiftDate) fields.shiftDate = 'Select the shift date.'
+  }
+  if (collection === 'consumables') {
+    if (!String(payload.title ?? '').trim()) fields.title = 'Item name is required.'
+    if (payload.quantity == null || Number(payload.quantity) < 0) fields.quantity = 'Quantity must be 0 or more.'
+    if (payload.reorderPoint != null && Number(payload.reorderPoint) < 0) fields.reorderPoint = 'Reorder point cannot be negative.'
+  }
+  if (collection === 'pmPlans') {
+    if (!String(payload.title ?? '').trim()) fields.title = 'Plan name is required.'
+    if (!payload.assetId) fields.assetId = 'Select an asset.'
+    if (!payload.nextDueAt) fields.nextDueAt = 'Enter the next due date.'
+  }
   if (collection === 'tenants') {
     if (!String(payload.title ?? '').trim()) fields.title = 'Tenant name is required.'
     if (!String(payload.contactEmail ?? '').includes('@')) fields.contactEmail = 'Enter a contact email.'
@@ -1005,6 +1058,56 @@ function buildRecord(actor: Actor, db: DemoDb, collection: CollectionName, paylo
     base.ref = `FLG-${db.collections.featureFlags.length + 1}`
     base.title = String(payload.title)
     base.status = 'DISABLED'
+  } else if (collection === 'lostFound') {
+    const room = db.collections.rooms.find((row) => row.id === payload.roomId)
+    base.ref = `LF-${db.collections.lostFound.length + 1}`.padStart(4, '0')
+    base.title = String(payload.description).trim().slice(0, 80)
+    base.status = 'FOUND'
+    base.roomId = payload.roomId
+    base.siteId = room?.siteId ?? actor.siteIds[0] ?? null
+    base.departmentId = actor.departmentId
+    base.teamId = actor.teamId
+    base.foundByEmployeeId = actor.employeeId
+    base.foundBy = actor.name
+    base.foundAt = payload.foundAt
+    base.itemCategory = payload.itemCategory
+    base.description = payload.description
+    base.storageLocation = payload.storageLocation
+    base.attachments = normalizeAttachments(payload.photo ?? payload.attachments, actor)
+    base.occurredAt = String(payload.foundAt ?? nowIso())
+  } else if (collection === 'handovers') {
+    base.ref = `HO-${db.collections.handovers.length + 1}`.padStart(4, '0')
+    base.title = `Handover ${String(payload.shiftDate)} · ${actor.name}`
+    base.status = 'LOGGED'
+    base.siteId = actor.siteIds[0] ?? null
+    base.departmentId = actor.departmentId
+    base.teamId = actor.teamId
+    base.employeeId = actor.employeeId
+    base.shiftDate = payload.shiftDate
+    base.notes = payload.notes
+    base.pendingWork = payload.pendingWork ?? ''
+    base.occurredAt = nowIso()
+  } else if (collection === 'consumables') {
+    base.ref = `CON-${db.collections.consumables.length + 1}`.padStart(4, '0')
+    base.title = String(payload.title).trim()
+    base.status = 'ACTIVE'
+    base.siteId = (payload.siteId as string) ?? actor.siteIds[0] ?? null
+    base.departmentId = actor.departmentId ?? 'dept-hk'
+    base.quantity = Number(payload.quantity ?? 0)
+    base.unit = payload.unit || 'pcs'
+    base.reorderPoint = Number(payload.reorderPoint ?? 0)
+    base.category = payload.category || 'LINEN'
+  } else if (collection === 'pmPlans') {
+    const asset = db.collections.assets.find((row) => row.id === payload.assetId)
+    base.ref = `PM-${db.collections.pmPlans.length + 1}`.padStart(4, '0')
+    base.title = String(payload.title).trim()
+    base.status = 'SCHEDULED'
+    base.assetId = payload.assetId
+    base.siteId = asset?.siteId ?? actor.siteIds[0] ?? null
+    base.departmentId = actor.departmentId ?? 'dept-fac'
+    base.frequency = payload.frequency || 'MONTHLY'
+    base.nextDueAt = payload.nextDueAt
+    base.slaDueAt = payload.nextDueAt
   } else {
     base.ref = String(payload.ref || id.toUpperCase())
     base.title = String(payload.title || payload.name || payload.displayName || base.ref)
@@ -1037,6 +1140,20 @@ function normalizeAttachments(value: unknown, actor: Actor): Array<Record<string
       scanStatus: 'CLEAN',
     }
   })
+}
+
+function syncRoomFromAssignment(db: DemoDb, assignment: DemoRecord, actionKey: string): void {
+  const room = db.collections.rooms.find((row) => row.id === assignment.roomId)
+  if (!room) return
+  if (actionKey === 'accept' || actionKey === 'start') room.status = 'CLEANING'
+  if (actionKey === 'submit_inspection') room.status = 'PENDING_INSPECTION'
+  if (actionKey === 'pass') room.status = 'READY'
+  if (actionKey === 'rework' || actionKey === 'fail') room.status = 'REWORK'
+  room.updatedAt = nowIso()
+  room.version += 1
+  if (actionKey === 'start' && !assignment.startedAt) assignment.startedAt = nowIso()
+  if (actionKey === 'submit_inspection') assignment.submittedAt = nowIso()
+  if (actionKey === 'pass') assignment.completedAt = nowIso()
 }
 
 function slaFor(priority: string): string {

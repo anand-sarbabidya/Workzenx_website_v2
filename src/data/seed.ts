@@ -63,6 +63,11 @@ const empty = (): Record<CollectionName, DemoRecord[]> => ({
   attendanceCorrections: [],
   leaveRequests: [],
   notifications: [],
+  lostFound: [],
+  handovers: [],
+  consumables: [],
+  slaPolicies: [],
+  pmPlans: [],
 })
 
 function dhakaDate(offsetDays = 0): string {
@@ -317,6 +322,7 @@ export function createSeed(): DemoDb {
     rec({ id: 'loc-mgd-801', siteId: MGD, ref: 'MGD-801', title: 'Room 801', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f8', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-802', siteId: MGD, ref: 'MGD-802', title: 'Room 802', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f8', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-803', siteId: MGD, ref: 'MGD-803', title: 'Room 803', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f8', siteCode: 'MGD' }),
+    rec({ id: 'loc-mgd-804', siteId: MGD, ref: 'MGD-804', title: 'Room 804', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f8', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-f9', siteId: MGD, ref: 'MGD-F9', title: 'Floor 9', status: 'ACTIVE', locationType: 'FLOOR', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-901', siteId: MGD, ref: 'MGD-901', title: 'Room 901', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f9', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-lobby', siteId: MGD, ref: 'MGD-LBY', title: 'Lobby', status: 'ACTIVE', locationType: 'SPACE', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
@@ -565,7 +571,8 @@ export function createSeed(): DemoDb {
   ]
 
   collections.rooms = [
-    rec({ id: 'room-801', siteId: MGD, ref: '801', title: 'Room 801', status: 'DIRTY', roomType: 'Deluxe king', locationId: 'loc-mgd-801', occupancy: 'CHECKOUT' }),
+    rec({ id: 'room-801', siteId: MGD, ref: '801', title: 'Room 801', status: 'ASSIGNED', roomType: 'Deluxe king', locationId: 'loc-mgd-801', occupancy: 'CHECKOUT' }),
+    rec({ id: 'room-804', siteId: MGD, ref: '804', title: 'Room 804', status: 'DIRTY', roomType: 'Deluxe twin', locationId: 'loc-mgd-804', occupancy: 'CHECKOUT' }),
     rec({ id: 'room-802', siteId: MGD, ref: '802', title: 'Room 802', status: 'ASSIGNED', roomType: 'Deluxe twin', locationId: 'loc-mgd-802', occupancy: 'STAYOVER' }),
     rec({ id: 'room-803', siteId: MGD, ref: '803', title: 'Room 803', status: 'CLEANING', roomType: 'Deluxe king', locationId: 'loc-mgd-803', occupancy: 'CHECKOUT' }),
     rec({ id: 'room-901', siteId: MGD, ref: '901', title: 'Room 901', status: 'PENDING_INSPECTION', roomType: 'Suite', locationId: 'loc-mgd-901', occupancy: 'CHECKOUT' }),
@@ -610,6 +617,11 @@ export function createSeed(): DemoDb {
       priority: 'MEDIUM',
       serviceDate: '2026-12-27',
       slaDueAt: '2026-12-27T10:00:00.000Z',
+      checklist: [
+        { id: 'c1', label: 'Refresh the bed and towels', required: true },
+        { id: 'c2', label: 'Sanitize the bathroom', required: true },
+        { id: 'c3', label: 'Restock amenities', required: true },
+      ],
     }),
     rec({
       id: 'hk-803',
@@ -625,6 +637,12 @@ export function createSeed(): DemoDb {
       priority: 'HIGH',
       serviceDate: '2026-12-27',
       slaDueAt: '2026-12-27T07:30:00.000Z',
+      checklist: [
+        { id: 'c1', label: 'Strip and remake bed', required: true },
+        { id: 'c2', label: 'Sanitize bathroom', required: true },
+        { id: 'c3', label: 'Restock amenities', required: true },
+      ],
+      checklistResponses: { c1: true },
     }),
     rec({
       id: 'hk-901',
@@ -640,6 +658,17 @@ export function createSeed(): DemoDb {
       priority: 'CRITICAL',
       serviceDate: '2026-12-27',
       slaDueAt: '2026-12-27T06:30:00.000Z',
+      checklist: [
+        { id: 'c1', label: 'Strip and remake bed', required: true },
+        { id: 'c2', label: 'Sanitize bathroom', required: true },
+        { id: 'c3', label: 'Restock amenities', required: true },
+      ],
+      checklistResponses: { c1: true, c2: true, c3: true },
+      linenUsage: [{ item: 'Bath sheet', qty: 2 }],
+      amenityUsage: [{ item: 'Shampoo', qty: 1 }],
+      notes: 'Minibar restocked. Ready for inspection.',
+      submittedAt: '2026-12-27T05:40:00.000Z',
+      startedAt: '2026-12-27T04:50:00.000Z',
     }),
     rec({
       id: 'hk-101',
@@ -655,6 +684,33 @@ export function createSeed(): DemoDb {
       priority: 'HIGH',
       serviceDate: '2026-12-27',
       slaDueAt: '2026-12-27T09:00:00.000Z',
+      checklist: [
+        { id: 'c1', label: 'Strip and remake bed', required: true },
+        { id: 'c2', label: 'Sanitize bathroom', required: true },
+        { id: 'c3', label: 'Restock amenities', required: true },
+      ],
+    }),
+    rec({
+      id: 'hk-902',
+      siteId: MGD,
+      departmentId: 'dept-hk',
+      teamId: 'team-hk-floor8',
+      ref: 'HK-902',
+      title: 'Stayover 902',
+      status: 'READY',
+      roomId: 'room-902',
+      assigneeEmployeeId: 'emp-06',
+      serviceType: 'STAYOVER',
+      priority: 'LOW',
+      serviceDate: '2026-12-26',
+      slaDueAt: '2026-12-26T10:00:00.000Z',
+      startedAt: '2026-12-26T08:00:00.000Z',
+      submittedAt: '2026-12-26T08:40:00.000Z',
+      completedAt: '2026-12-26T09:05:00.000Z',
+      checklist: [
+        { id: 'c1', label: 'Refresh the bed and towels', required: true },
+        { id: 'c2', label: 'Sanitize the bathroom', required: true },
+      ],
     }),
   ]
 
@@ -824,6 +880,13 @@ export function createSeed(): DemoDb {
       requestId: 'sr-1',
       slaDueAt: '2026-12-27T06:00:00.000Z',
       description: 'Inspect controller fault, confirm brake circuit, and return the car to service.',
+      checklist: [
+        { id: 'wo-1', label: 'Make the area safe', required: true },
+        { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true },
+        { id: 'wo-3', label: 'Record the meter or test reading', required: false },
+      ],
+      timeLogs: [],
+      parts: [],
     }),
     rec({
       id: 'wo-2',
@@ -839,6 +902,13 @@ export function createSeed(): DemoDb {
       requestId: 'sr-2',
       slaDueAt: '2026-12-27T11:00:00.000Z',
       description: 'Check FCU filter, valve, and leaving-air temperature.',
+      checklist: [
+        { id: 'wo-1', label: 'Make the area safe', required: true },
+        { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true },
+        { id: 'wo-3', label: 'Record the meter or test reading', required: false },
+      ],
+      timeLogs: [{ startedAt: '2026-12-27T04:10:00.000Z', endedAt: null }],
+      parts: [],
     }),
     rec({
       id: 'wo-3',
@@ -854,6 +924,13 @@ export function createSeed(): DemoDb {
       slaDueAt: '2026-12-26T20:00:00.000Z',
       holdReason: 'Waiting for condenser fan motor from stores.',
       description: 'Alarm repeated twice overnight. Fan motor is noisy.',
+      checklist: [
+        { id: 'wo-1', label: 'Make the area safe', required: true },
+        { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true },
+        { id: 'wo-3', label: 'Record the meter or test reading', required: false },
+      ],
+      timeLogs: [],
+      parts: [{ item: 'Condenser fan motor', qty: 1, unit: 'pcs' }],
     }),
     rec({
       id: 'wo-4',
@@ -869,6 +946,15 @@ export function createSeed(): DemoDb {
       slaDueAt: '2026-12-26T18:00:00.000Z',
       resolution: 'Belt replaced and tension checked. Vibration is within range.',
       description: 'Preventive belt change after hours reading.',
+      checklist: [
+        { id: 'wo-1', label: 'Make the area safe', required: true },
+        { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true },
+        { id: 'wo-3', label: 'Record the meter or test reading', required: false },
+      ],
+      checklistResponses: { 'wo-1': true, 'wo-2': true, 'wo-3': true },
+      meterReading: 18440,
+      timeLogs: [{ startedAt: '2026-12-26T16:00:00.000Z', endedAt: '2026-12-26T17:10:00.000Z', minutes: 70 }],
+      parts: [{ item: 'AHU belt', qty: 1, unit: 'pcs', cost: 1800 }],
     }),
     rec({
       id: 'wo-5',
@@ -1157,7 +1243,80 @@ export function createSeed(): DemoDb {
     audit('aud-12', 'AUD-5012', 'System', 'security.deny', 'deniedActions', 'den-1', 'Denied users page for employee actor', MGD, '2026-12-26T11:02:00.000Z'),
   ]
 
-  return { schemaVersion: 2, collections }
+  collections.lostFound = [
+    rec({
+      id: 'lf-1',
+      siteId: MGD,
+      departmentId: 'dept-hk',
+      teamId: 'team-hk-floor8',
+      ref: 'LF-0001',
+      title: 'Black umbrella with wooden handle',
+      status: 'STORED',
+      roomId: 'room-902',
+      foundAt: '2026-12-26T09:20:00.000Z',
+      itemCategory: 'ACCESSORY',
+      description: 'Black umbrella with wooden handle',
+      foundByEmployeeId: 'emp-06',
+      foundBy: 'Mina Akter',
+      storageLocation: 'Floor 8 lost-property locker',
+      occurredAt: '2026-12-26T09:20:00.000Z',
+    }),
+    rec({
+      id: 'lf-2',
+      siteId: MGD,
+      departmentId: 'dept-hk',
+      teamId: 'team-hk-floor8',
+      ref: 'LF-0002',
+      title: 'Child sunglasses, blue frame',
+      status: 'FOUND',
+      roomId: 'room-803',
+      foundAt: '2026-12-27T05:10:00.000Z',
+      itemCategory: 'ACCESSORY',
+      description: 'Child sunglasses, blue frame',
+      foundByEmployeeId: 'emp-06',
+      foundBy: 'Mina Akter',
+      storageLocation: 'Housekeeping office desk',
+      occurredAt: '2026-12-27T05:10:00.000Z',
+    }),
+  ]
+
+  collections.handovers = [
+    rec({
+      id: 'ho-1',
+      siteId: MGD,
+      departmentId: 'dept-hk',
+      teamId: 'team-hk-floor8',
+      ref: 'HO-0001',
+      title: 'Handover 2026-12-26 · Jahid Hasan',
+      status: 'LOGGED',
+      employeeId: 'emp-07',
+      shiftDate: '2026-12-26',
+      notes: 'Room 805 remains out of order. Floor 8 linen par is short two bath sheets.',
+      pendingWork: 'Inspect 901 after Mina submits the checkout clean.',
+      occurredAt: '2026-12-26T14:10:00.000Z',
+    }),
+  ]
+
+  collections.consumables = [
+    rec({ id: 'con-sheet', siteId: MGD, departmentId: 'dept-hk', ref: 'CON-0001', title: 'Bath sheet', status: 'ACTIVE', category: 'LINEN', quantity: 86, unit: 'pcs', reorderPoint: 40 }),
+    rec({ id: 'con-towel', siteId: MGD, departmentId: 'dept-hk', ref: 'CON-0002', title: 'Hand towel', status: 'ACTIVE', category: 'LINEN', quantity: 120, unit: 'pcs', reorderPoint: 50 }),
+    rec({ id: 'con-shampoo', siteId: MGD, departmentId: 'dept-hk', ref: 'CON-0003', title: 'Shampoo', status: 'ACTIVE', category: 'AMENITY', quantity: 64, unit: 'pcs', reorderPoint: 24 }),
+    rec({ id: 'con-soap', siteId: MGD, departmentId: 'dept-hk', ref: 'CON-0004', title: 'Soap', status: 'ACTIVE', category: 'AMENITY', quantity: 18, unit: 'pcs', reorderPoint: 20 }),
+  ]
+
+  collections.slaPolicies = [
+    rec({ id: 'sla-critical', siteId: MGD, departmentId: 'dept-fac', ref: 'SLA-C', title: 'Critical guest impact', status: 'ACTIVE', priority: 'CRITICAL', responseHours: 1, resolutionHours: 2 }),
+    rec({ id: 'sla-high', siteId: MGD, departmentId: 'dept-fac', ref: 'SLA-H', title: 'High operational impact', status: 'ACTIVE', priority: 'HIGH', responseHours: 2, resolutionHours: 8 }),
+    rec({ id: 'sla-standard', siteId: MGD, departmentId: 'dept-fac', ref: 'SLA-S', title: 'Standard request', status: 'ACTIVE', priority: 'MEDIUM', responseHours: 8, resolutionHours: 24 }),
+  ]
+
+  collections.pmPlans = [
+    rec({ id: 'pm-chiller', siteId: MGD, departmentId: 'dept-fac', ref: 'PM-0001', title: 'Chiller 1 quarterly service', status: 'DUE', assetId: 'asset-chiller', frequency: 'QUARTERLY', nextDueAt: '2026-12-27T06:00:00.000Z', slaDueAt: '2026-12-27T06:00:00.000Z' }),
+    rec({ id: 'pm-gen', siteId: MGD, departmentId: 'dept-fac', ref: 'PM-0002', title: 'Generator monthly run test', status: 'SCHEDULED', assetId: 'asset-gen', frequency: 'MONTHLY', nextDueAt: '2026-12-30T04:00:00.000Z', slaDueAt: '2026-12-30T04:00:00.000Z' }),
+    rec({ id: 'pm-lift', siteId: MGD, departmentId: 'dept-fac', ref: 'PM-0003', title: 'Guest lift B inspection', status: 'OVERDUE', assetId: 'asset-lift', frequency: 'MONTHLY', nextDueAt: '2026-12-20T04:00:00.000Z', slaDueAt: '2026-12-20T04:00:00.000Z' }),
+  ]
+
+  return { schemaVersion: 3, collections }
 }
 
 function companyPerms(): string[] {

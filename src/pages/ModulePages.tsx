@@ -1,5 +1,5 @@
 import { Alert, Button, Card, Space, Typography, message } from 'antd'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { useActor } from '../context/AppContext'
 import { SchemaForm } from '../engines/SchemaForm'
@@ -51,7 +51,9 @@ export function ModuleCreatePage() {
       ? { siteId: actor.siteIds[0], priority: 'MEDIUM' }
       : moduleKey === 'leaveRequests'
         ? { employeeId: actor.employeeId }
-        : undefined
+        : moduleKey === 'lostFound'
+          ? { foundBy: actor.name }
+          : undefined
   return (
     <Card>
       <Typography.Title level={3}>{config.form.title}</Typography.Title>
@@ -59,7 +61,7 @@ export function ModuleCreatePage() {
         schema={config.form}
         initialValues={initialValues}
         submitLabel="Create"
-        readOnlyNames={moduleKey === 'leaveRequests' && actor.id === 'employee' ? ['employeeId'] : []}
+        readOnlyNames={moduleKey === 'leaveRequests' && actor.id === 'employee' ? ['employeeId'] : moduleKey === 'lostFound' ? ['foundBy'] : []}
         onCancel={() => navigate(moduleKey === 'leaveRequests' && actor.id === 'employee' ? '/schedule' : `/m/${moduleKey}`)}
         onSubmit={(values) => {
           const result = createRecord(actor, config.collection, createPermission, values)
@@ -74,9 +76,15 @@ export function ModuleCreatePage() {
 
 export function ModuleDetailRoute() {
   const { moduleKey = '', id = '' } = useParams()
+  const { actor } = useActor()
   const config = MODULES[moduleKey]
   if (!config) return <Alert type="error" message="Record type not found." />
   if (moduleKey === 'attendanceCorrections') return <CorrectionReviewPage />
+  if (moduleKey === 'housekeepingAssignments' && actor.id === 'housekeeping_staff') return <Navigate to={`/hk/rooms/${id}`} replace />
+  if (moduleKey === 'housekeepingAssignments' && actor.id === 'housekeeping_supervisor') return <Navigate to={`/hk/inspect/${id}`} replace />
+  if (moduleKey === 'workOrders' && actor.id === 'facility_technician') return <Navigate to={`/fac/work/${id}`} replace />
+  if (moduleKey === 'workOrders' && actor.id === 'facility_supervisor') return <Navigate to={`/fac/dispatch/${id}`} replace />
+  if (moduleKey === 'serviceRequests' && actor.id === 'facility_supervisor') return <Navigate to={`/fac/triage/${id}`} replace />
   return (
     <Space direction="vertical" style={{ width: '100%' }} size="large">
       <StandardDetailPage

@@ -192,7 +192,10 @@ export const ACTORS: Actor[] = [
       'housekeeping.cleaning.execute',
       'housekeeping.assignment.view',
       'housekeeping.lost_found.create',
+      'housekeeping.handover.manage',
       'facility.request.create',
+      'facility.request.view',
+      'inbox.view',
     ],
   },
   {
@@ -213,7 +216,12 @@ export const ACTORS: Actor[] = [
       'housekeeping.assignment.view',
       'housekeeping.inspection.verify',
       'housekeeping.lost_found.create',
+      'housekeeping.lost_found.manage',
+      'housekeeping.handover.manage',
+      'housekeeping.consumable.manage',
+      'workforce.employee.view',
       'report.housekeeping.view',
+      'inbox.view',
     ],
   },
   {
@@ -229,7 +237,7 @@ export const ACTORS: Actor[] = [
     siteIds: ['site-mgd'],
     departmentId: 'dept-fac',
     teamId: 'team-fac-hvac',
-    permissions: ['facility.work_order.execute', 'facility.work_order.view', 'assets.asset.view'],
+    permissions: ['facility.work_order.execute', 'facility.work_order.view', 'assets.asset.view', 'facility.request.create', 'facility.request.view', 'inbox.view'],
   },
   {
     id: 'facility_supervisor',
@@ -251,7 +259,10 @@ export const ACTORS: Actor[] = [
       'facility.work_order.verify',
       'facility.work_order.view',
       'assets.asset.view',
+      'facility.pm.manage',
+      'workforce.employee.view',
       'report.facility.view',
+      'inbox.view',
     ],
   },
   {

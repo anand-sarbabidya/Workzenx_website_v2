@@ -28,26 +28,35 @@ type Props = {
   readOnlyNames?: string[]
   onSubmit: (values: Record<string, unknown>) => Promise<Record<string, string> | void> | Record<string, string> | void
   onCancel?: () => void
+  onValuesChange?: (values: Record<string, unknown>) => void
+  hideSubmit?: boolean
 }
 
-export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOnlyNames = [], onSubmit, onCancel }: Props) {
+export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOnlyNames = [], onSubmit, onCancel, onValuesChange, hideSubmit = false }: Props) {
   const [form] = Form.useForm()
   const [values, setValues] = useState<Record<string, unknown>>(initialValues ?? {})
   const [summary, setSummary] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
+  const initialKey = JSON.stringify(initialValues ?? {})
+  const schemaKey = JSON.stringify(schema)
+
   useEffect(() => {
     const prepared = prepareInitial(schema, initialValues ?? {})
     form.setFieldsValue(prepared)
     setValues(prepared)
-  }, [form, initialValues, schema])
+  }, [form, initialKey, schemaKey])
 
   return (
     <Form
       form={form}
       layout="vertical"
       initialValues={prepareInitial(schema, initialValues ?? {})}
-      onValuesChange={(_, all) => setValues(all as Record<string, unknown>)}
+      onValuesChange={(_, all) => {
+        const next = all as Record<string, unknown>
+        setValues(next)
+        onValuesChange?.(serialize(schema, next))
+      }}
       onFinish={async (raw) => {
         setSaving(true)
         setSummary(null)
@@ -77,12 +86,16 @@ export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOn
           </div>
         </section>
       ))}
-      <Space>
-        <Button type="primary" htmlType="submit" loading={saving}>
-          {submitLabel}
-        </Button>
-        {onCancel ? <Button onClick={onCancel}>Cancel</Button> : null}
-      </Space>
+      {hideSubmit && !onCancel ? null : (
+        <Space>
+          {hideSubmit ? null : (
+            <Button type="primary" htmlType="submit" loading={saving}>
+              {submitLabel}
+            </Button>
+          )}
+          {onCancel ? <Button onClick={onCancel}>Cancel</Button> : null}
+        </Space>
+      )}
     </Form>
   )
 }

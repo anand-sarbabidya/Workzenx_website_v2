@@ -488,6 +488,86 @@ export const FORMS: Record<string, FormSchema> = {
       ],
     }],
   },
+  lostFound: {
+    key: 'lostFound',
+    title: 'Lost and found item',
+    endpoint: '/lost-found',
+    permission: 'housekeeping.lost_found.create',
+    sections: [{
+      key: 'item',
+      title: 'Found item',
+      fields: [
+        { name: 'roomId', label: 'Room', type: 'remoteSelect', description: 'Room at your site where the item was found.', apiOptions: { source: 'rooms' }, rules: [{ required: true }] },
+        { name: 'foundAt', label: 'Found time', type: 'datetime', description: 'Date and time the item was found.', rules: [{ required: true }] },
+        { name: 'itemCategory', label: 'Category', type: 'select', description: 'Item category.', rules: [{ required: true }], options: [
+          { label: 'Accessory', value: 'ACCESSORY' },
+          { label: 'Electronics', value: 'ELECTRONICS' },
+          { label: 'Clothing', value: 'CLOTHING' },
+          { label: 'Document', value: 'DOCUMENT' },
+          { label: 'Other', value: 'OTHER' },
+        ] },
+        { name: 'description', label: 'Description', type: 'textarea', description: 'Identifying description without unnecessary sensitive details.', rules: [{ required: true }] },
+        { name: 'foundBy', label: 'Found by', type: 'readonly', description: 'Current employee. The server stores the signed-in user.', rules: [{ required: true }] },
+        { name: 'storageLocation', label: 'Storage location', type: 'text', description: 'Secure handover or storage point.', rules: [{ required: true }] },
+        { name: 'photo', label: 'Photo', type: 'upload', description: 'Optional item photo. Names and sizes stay in this browser demo.' },
+      ],
+    }],
+  },
+  handover: {
+    key: 'handover',
+    title: 'Shift handover',
+    endpoint: '/handovers',
+    permission: 'housekeeping.handover.manage',
+    sections: [{
+      key: 'handover',
+      title: 'Incoming shift notes',
+      fields: [
+        { name: 'shiftDate', label: 'Shift date', type: 'date', description: 'Operational date of the outgoing shift.', rules: [{ required: true }] },
+        { name: 'notes', label: 'Handover notes', type: 'textarea', description: 'What the incoming shift must know.', rules: [{ required: true }] },
+        { name: 'pendingWork', label: 'Pending work', type: 'textarea', description: 'Rooms, inspections, or exceptions still open.' },
+      ],
+    }],
+  },
+  consumable: {
+    key: 'consumable',
+    title: 'Consumable or linen',
+    endpoint: '/consumables',
+    permission: 'housekeeping.consumable.manage',
+    sections: [{
+      key: 'stock',
+      title: 'Stock',
+      fields: [
+        { name: 'title', label: 'Item', type: 'text', description: 'Linen or amenity name used on cleaning forms.', rules: [{ required: true }] },
+        { name: 'category', label: 'Category', type: 'select', description: 'Linen or amenity.', rules: [{ required: true }], options: [
+          { label: 'Linen', value: 'LINEN' },
+          { label: 'Amenity', value: 'AMENITY' },
+        ] },
+        { name: 'quantity', label: 'Quantity', type: 'number', description: 'On-hand quantity. Must be 0 or more.', min: 0, rules: [{ required: true }] },
+        { name: 'unit', label: 'Unit', type: 'text', description: 'Issue unit, such as pcs.', rules: [{ required: true }] },
+        { name: 'reorderPoint', label: 'Reorder point', type: 'number', description: 'Quantity that should trigger replenishment.', min: 0 },
+      ],
+    }],
+  },
+  pmPlan: {
+    key: 'pmPlan',
+    title: 'Preventive maintenance plan',
+    endpoint: '/pm-plans',
+    permission: 'facility.pm.manage',
+    sections: [{
+      key: 'plan',
+      title: 'Plan',
+      fields: [
+        { name: 'title', label: 'Plan', type: 'text', description: 'Maintenance activity name.', rules: [{ required: true }] },
+        { name: 'assetId', label: 'Asset', type: 'remoteSelect', description: 'Asset this plan services.', apiOptions: { source: 'assets' }, rules: [{ required: true }] },
+        { name: 'frequency', label: 'Frequency', type: 'select', description: 'How often the plan repeats.', rules: [{ required: true }], options: [
+          { label: 'Weekly', value: 'WEEKLY' },
+          { label: 'Monthly', value: 'MONTHLY' },
+          { label: 'Quarterly', value: 'QUARTERLY' },
+        ] },
+        { name: 'nextDueAt', label: 'Next due', type: 'datetime', description: 'Next due date and time.', rules: [{ required: true }] },
+      ],
+    }],
+  },
   featureFlag: {
     key: 'featureFlag',
     title: 'Feature flag',

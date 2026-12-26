@@ -19,6 +19,28 @@ import {
   WorkloadPage,
   WorkforceReportsPage,
 } from './pages/WorkforcePages'
+import {
+  DispatchBoardPage,
+  DispatchWorkOrderPage,
+  ExecuteCleaningPage,
+  ExecuteWorkOrderPage,
+  FacReportsPage,
+  FacWorkloadPage,
+  HandoverPage,
+  HkReportsPage,
+  HkWorkloadPage,
+  InspectRoomPage,
+  InspectionQueuePage,
+  MyWorkOrdersPage,
+  RoomBoardPage,
+  ScanAssetPage,
+  SlaMonitorPage,
+  TodayRoomsPage,
+  TriageQueuePage,
+  TriageRequestPage,
+  VerifyQueuePage,
+  VerifyWorkOrderPage,
+} from './pages/OperationsPages'
 
 export default function App() {
   return (
@@ -43,6 +65,26 @@ export default function App() {
           <Route path="/workload" element={<WorkloadPage />} />
           <Route path="/workforce-reports" element={<WorkforceReportsPage />} />
           <Route path="/team-reports" element={<TeamReportsPage />} />
+          <Route path="/hk/rooms" element={<TodayRoomsPage />} />
+          <Route path="/hk/rooms/:id" element={<ExecuteCleaningPage />} />
+          <Route path="/hk/handover" element={<HandoverPage />} />
+          <Route path="/hk/board" element={<RoomBoardPage />} />
+          <Route path="/hk/inspect" element={<InspectionQueuePage />} />
+          <Route path="/hk/inspect/:id" element={<InspectRoomPage />} />
+          <Route path="/hk/workload" element={<HkWorkloadPage />} />
+          <Route path="/hk/reports" element={<HkReportsPage />} />
+          <Route path="/fac/work" element={<MyWorkOrdersPage />} />
+          <Route path="/fac/work/:id" element={<ExecuteWorkOrderPage />} />
+          <Route path="/fac/scan" element={<ScanAssetPage />} />
+          <Route path="/fac/triage" element={<TriageQueuePage />} />
+          <Route path="/fac/triage/:id" element={<TriageRequestPage />} />
+          <Route path="/fac/dispatch" element={<DispatchBoardPage />} />
+          <Route path="/fac/dispatch/:id" element={<DispatchWorkOrderPage />} />
+          <Route path="/fac/verify" element={<VerifyQueuePage />} />
+          <Route path="/fac/verify/:id" element={<VerifyWorkOrderPage />} />
+          <Route path="/fac/sla" element={<SlaMonitorPage />} />
+          <Route path="/fac/workload" element={<FacWorkloadPage />} />
+          <Route path="/fac/reports" element={<FacReportsPage />} />
           <Route path="/m/:moduleKey" element={<ModuleListPage />} />
           <Route path="/m/:moduleKey/new" element={<ModuleCreatePage />} />
           <Route path="/m/:moduleKey/:id" element={<ModuleDetailRoute />} />
