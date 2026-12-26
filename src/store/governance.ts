@@ -2,6 +2,7 @@ import { actorHas } from '../auth/actors'
 import type { Actor, ApiResult, CollectionName, DemoDb, DemoRecord } from '../types/domain'
 import { transitionRecord } from './api'
 import { loadDb, newId, nowIso, saveDb } from './db'
+import { matchingApprovalRule, publishNotification } from './communications'
 import { inScope } from './scope'
 
 export type QueueItem = {
@@ -49,30 +50,8 @@ function audit(db: DemoDb, actor: Actor, action: string, record: DemoRecord, com
   record.activity = activity
 }
 
-function notify(db: DemoDb, employeeId: string | null | undefined, title: string, body: string, path: string): void {
-  if (!employeeId) return
-  const employee = db.collections.employees.find((row) => row.id === employeeId)
-  const user = db.collections.users.find((row) => row.employeeId === employeeId)
-  db.collections.notifications.unshift({
-    id: newId('ntf'),
-    companyId: employee?.companyId ?? 'co-harborline',
-    siteId: employee?.siteId ?? null,
-    departmentId: employee?.departmentId ?? null,
-    teamId: employee?.teamId ?? null,
-    createdAt: nowIso(),
-    updatedAt: nowIso(),
-    createdBy: 'system',
-    version: 1,
-    status: 'UNREAD',
-    ref: `NTF-${db.collections.notifications.length + 1}`,
-    title,
-    body,
-    path,
-    recipientEmployeeId: employeeId,
-    recipientUserId: user?.id ?? null,
-    employeeId,
-    occurredAt: nowIso(),
-  })
+function notify(db: DemoDb, employeeId: string | null | undefined, title: string, body: string, path: string, templateKey?: string, values?: Record<string, string>): void {
+  publishNotification(db, employeeId, title, body, path, templateKey, values)
 }
 
 export function roomConflict(locationId: string | undefined, startsAt: string | undefined, endsAt: string | undefined, ignoreId?: string): DemoRecord | undefined {
@@ -173,7 +152,7 @@ export function convertActionItem(actor: Actor, meetingId: string, actionItemId:
   meeting.version += 1
   audit(db, actor, 'meetings.convert_task', meeting, String(item.title), task.ref)
   audit(db, actor, 'tasks.create', task, undefined, `from ${meeting.ref}`)
-  notify(db, String(item.assigneeEmployeeId), `Task assigned: ${task.ref}`, String(task.title), `/m/tasks/${task.id}`)
+  notify(db, String(item.assigneeEmployeeId), `Task assigned: ${task.ref}`, String(task.title), `/m/tasks/${task.id}`, 'tpl-task', { task_ref: task.ref, sla_due: String(task.dueAt ?? 'the due time on the task') })
   saveDb(db)
   return { ok: true, data: task }
 }
@@ -198,7 +177,7 @@ export function reassignTask(actor: Actor, taskId: string, assigneeEmployeeId: s
   task.updatedAt = nowIso()
   task.version += 1
   audit(db, actor, 'tasks.reassign', task, undefined, `${previous} → ${assigneeEmployeeId}`)
-  notify(db, assigneeEmployeeId, `Task reassigned: ${task.ref}`, String(task.title), `/m/tasks/${task.id}`)
+  notify(db, assigneeEmployeeId, `Task reassigned: ${task.ref}`, String(task.title), `/m/tasks/${task.id}`, 'tpl-task', { task_ref: task.ref, sla_due: String(task.dueAt ?? 'the due time on the task') })
   saveDb(db)
   return { ok: true, data: task }
 }
@@ -210,6 +189,13 @@ function previewPath(collection: CollectionName, id: string): string {
   if (collection === 'serviceRequests') return `/m/serviceRequests/${id}`
   if (collection === 'approvals') return `/m/approvals/${id}`
   return `/m/${collection}/${id}`
+}
+
+function leaveDays(row: DemoRecord): number {
+  const start = Date.parse(String(row.startDate ?? ''))
+  const end = Date.parse(String(row.endDate ?? row.startDate ?? ''))
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return 1
+  return Math.max(1, Math.round((end - start) / 86400000) + 1)
 }
 
 export function approvalQueue(actor: Actor): QueueItem[] {
@@ -255,9 +241,19 @@ export function approvalQueue(actor: Actor): QueueItem[] {
     })
   }
 
-  db.collections.attendanceCorrections.filter((row) => row.status === 'PENDING' && inScope(actor, 'attendanceCorrections', row)).forEach((row) => pushSource('attendanceCorrections', row, 'Attendance', row.status))
-  db.collections.leaveRequests.filter((row) => row.status === 'PENDING' && inScope(actor, 'leaveRequests', row)).forEach((row) => pushSource('leaveRequests', row, 'Leave', row.status))
-  db.collections.tasks.filter((row) => row.status === 'PENDING_VERIFICATION' && inScope(actor, 'tasks', row)).forEach((row) => pushSource('tasks', row, 'Task verification', row.status))
+  const user = db.collections.users.find((row) => row.id === actor.userId)
+  const roles = Array.isArray(user?.roles) ? user.roles.map(String) : []
+  const ruleAllows = (moduleAction: string, siteId: unknown, days = 0) => {
+    const rule = matchingApprovalRule(moduleAction, siteId, days)
+    if (!rule) return true
+    return roles.includes(String(rule.approverRoleId)) || actorHas(actor, '*.approve')
+  }
+  db.collections.attendanceCorrections.filter((row) => row.status === 'PENDING' && inScope(actor, 'attendanceCorrections', row) && ruleAllows('ATTENDANCE_CORRECTION', row.siteId)).forEach((row) => pushSource('attendanceCorrections', row, 'Attendance', row.status))
+  db.collections.leaveRequests.filter((row) => {
+    const days = leaveDays(row)
+    return row.status === 'PENDING' && inScope(actor, 'leaveRequests', row) && ruleAllows('LEAVE', row.siteId, days)
+  }).forEach((row) => pushSource('leaveRequests', row, 'Leave', row.status))
+  db.collections.tasks.filter((row) => row.status === 'PENDING_VERIFICATION' && inScope(actor, 'tasks', row) && ruleAllows('TASK_VERIFICATION', row.siteId)).forEach((row) => pushSource('tasks', row, 'Task verification', row.status))
   db.collections.serviceRequests.filter((row) => row.status === 'NEW' && inScope(actor, 'serviceRequests', row)).forEach((row) => pushSource('serviceRequests', row, 'Service request', row.status))
 
   return items.sort((a, b) => a.submittedAt.localeCompare(b.submittedAt))

@@ -30,6 +30,16 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
     return record.recipientUserId === actor.userId || record.recipientEmployeeId === actor.employeeId
   }
 
+  if (collection === 'notificationPreferences') {
+    return record.userId === actor.userId || actor.id === 'company_admin'
+  }
+
+  if (collection === 'deliveryLogs' || collection === 'notificationTemplates' || collection === 'checklistTemplates' || collection === 'announcements') {
+    if (actor.id === 'company_admin' || actor.id === 'system_super_admin') return actor.id === 'system_super_admin' ? true : record.companyId === actor.companyId
+    if (collection === 'announcements') return record.status === 'PUBLISHED' && (!record.companyId || record.companyId === actor.companyId)
+    return false
+  }
+
   if (collection === 'assets' && (actor.id === 'facility_technician' || actor.id === 'facility_supervisor' || actor.id === 'housekeeping_staff')) {
     return !record.siteId || actor.siteIds.includes(String(record.siteId))
   }

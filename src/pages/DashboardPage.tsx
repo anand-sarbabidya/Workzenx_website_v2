@@ -1,11 +1,12 @@
-import { Card, Col, List, Row, Space, Statistic, Typography } from 'antd'
+import { Card, Col, Row, Space, Statistic, Typography } from 'antd'
 import { Link } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useActor } from '../context/AppContext'
-import { clockSnapshot, listAll } from '../store/api'
-import { approvalQueue, decisionHistory } from '../store/governance'
-import { todayWorkDate } from '../store/attendance'
+import { clockCached, listCached } from '../services/api'
+import { queueCached, historyCached } from '../services/api'
+import { todayWorkDate } from '../services/api'
 import type { Actor } from '../types/domain'
+import { RecordList } from '../components/RecordList'
 
 export function DashboardPage() {
   const { actor, revision } = useActor()
@@ -46,13 +47,13 @@ export function DashboardPage() {
         </Col>
         <Col xs={24} lg={10}>
           <Card title="Needs attention">
-            <List
+            <RecordList
               dataSource={attention(actor)}
-              locale={{ emptyText: 'No exceptions in your current scope.' }}
+              emptyText={'No exceptions in your current scope.'}
               renderItem={(item) => (
-                <List.Item>
+                <RecordList.Item>
                   <Link to={item.path}>{item.label}</Link>
-                </List.Item>
+                </RecordList.Item>
               )}
             />
           </Card>
@@ -80,8 +81,8 @@ function LastSyncNote() {
 function EmployeeDaySummary() {
   const { actor, revision } = useActor()
   void revision
-  const snapshot = clockSnapshot(actor)
-  const meetings = listAll(actor, 'meetings').filter((item) => item.status === 'SCHEDULED').sort((a, b) => String(a.startsAt).localeCompare(String(b.startsAt)))
+  const snapshot = clockCached(actor)
+  const meetings = listCached(actor, 'meetings').filter((item) => item.status === 'SCHEDULED').sort((a, b) => String(a.startsAt).localeCompare(String(b.startsAt)))
   return (
     <Card style={{ marginBottom: 16 }}>
       <Space wrap size="large">
@@ -96,12 +97,12 @@ function EmployeeDaySummary() {
 
 function widgetsFor(actor: Actor): Array<{ label: string; value: number; path: string }> {
   if (actor.id === 'system_super_admin') {
-    const tenants = listAll(actor, 'tenants')
-    const subs = listAll(actor, 'subscriptions')
-    const catalog = listAll(actor, 'catalogModules')
-    const health = listAll(actor, 'healthServices')
-    const events = listAll(actor, 'integrationEvents')
-    const security = listAll(actor, 'securityEvents')
+    const tenants = listCached(actor, 'tenants')
+    const subs = listCached(actor, 'subscriptions')
+    const catalog = listCached(actor, 'catalogModules')
+    const health = listCached(actor, 'healthServices')
+    const events = listCached(actor, 'integrationEvents')
+    const security = listCached(actor, 'securityEvents')
     return [
       { label: 'Tenants by status', value: tenants.length, path: '/m/tenants' },
       { label: 'Active subscriptions', value: subs.filter((item) => item.status === 'ACTIVE').length, path: '/m/plans' },
@@ -113,13 +114,13 @@ function widgetsFor(actor: Actor): Array<{ label: string; value: number; path: s
   }
   if (actor.id === 'company_admin') {
     return [
-      { label: 'Sites / properties', value: listAll(actor, 'sites').length, path: '/m/sites' },
-      { label: 'Active users', value: listAll(actor, 'users').filter((item) => item.status === 'ACTIVE').length, path: '/m/users' },
-      { label: 'Employees', value: listAll(actor, 'employees').length, path: '/m/employees' },
-      { label: 'Enabled modules', value: listAll(actor, 'moduleConfigs').filter((item) => item.status === 'ACTIVE').length, path: '/modules' },
-      { label: 'Pending approvals', value: listAll(actor, 'approvals').filter((item) => item.status === 'PENDING').length, path: '/m/approvals' },
-      { label: 'Integration exceptions', value: listAll(actor, 'integrations').filter((item) => item.status !== 'HEALTHY').length, path: '/m/integrations' },
-      { label: 'Audit exceptions', value: listAll(actor, 'securityEvents').filter((item) => item.status === 'OPEN').length, path: '/m/auditEvents' },
+      { label: 'Sites / properties', value: listCached(actor, 'sites').length, path: '/m/sites' },
+      { label: 'Active users', value: listCached(actor, 'users').filter((item) => item.status === 'ACTIVE').length, path: '/m/users' },
+      { label: 'Employees', value: listCached(actor, 'employees').length, path: '/m/employees' },
+      { label: 'Enabled modules', value: listCached(actor, 'moduleConfigs').filter((item) => item.status === 'ACTIVE').length, path: '/modules' },
+      { label: 'Pending approvals', value: listCached(actor, 'approvals').filter((item) => item.status === 'PENDING').length, path: '/m/approvals' },
+      { label: 'Integration exceptions', value: listCached(actor, 'integrations').filter((item) => item.status !== 'HEALTHY').length, path: '/m/integrations' },
+      { label: 'Audit exceptions', value: listCached(actor, 'securityEvents').filter((item) => item.status === 'OPEN').length, path: '/m/auditEvents' },
     ]
   }
   const tasks = safe(actor, 'tasks')
@@ -247,9 +248,9 @@ function widgetsFor(actor: Actor): Array<{ label: string; value: number; path: s
     ]
   }
   if (actor.id === 'approver') {
-    const queue = approvalQueue(actor)
+    const queue = queueCached(actor)
     const today = todayWorkDate()
-    const history = decisionHistory(actor)
+    const history = historyCached(actor)
     const now = new Date().toISOString()
     return [
       { label: 'Pending approvals', value: queue.length, path: '/approvals' },
@@ -278,7 +279,7 @@ function widgetsFor(actor: Actor): Array<{ label: string; value: number; path: s
     ]
   }
   if (actor.id === 'employee') {
-    const snapshot = clockSnapshot(actor)
+    const snapshot = clockCached(actor)
     const meetings = safe(actor, 'meetings').filter((item) => item.status === 'SCHEDULED').sort((a, b) => String(a.startsAt).localeCompare(String(b.startsAt)))
     return [
       { label: 'Clock status', value: snapshot.state === 'OUT' ? 0 : snapshot.state === 'DONE' ? 2 : 1, path: '/clock' },
@@ -336,9 +337,9 @@ function chartData(actor: Actor): Array<{ name: string; value: number }> {
     ]
   }
   const rows = actor.id === 'system_super_admin'
-    ? listAll(actor, 'tenants')
+    ? listCached(actor, 'tenants')
     : actor.id === 'company_admin'
-      ? listAll(actor, 'users')
+      ? listCached(actor, 'users')
       : actor.id === 'hr_admin'
         ? safe(actor, 'attendanceRecords').filter((item) => item.workDate === todayWorkDate() || item.status === 'MISSING_CHECKOUT')
         : actor.id === 'employee' || actor.id === 'team_leader'
@@ -361,12 +362,12 @@ function chartData(actor: Actor): Array<{ name: string; value: number }> {
 
 function attention(actor: Actor): Array<{ label: string; path: string }> {
   if (actor.id === 'system_super_admin') {
-    return listAll(actor, 'healthServices').filter((item) => item.status !== 'HEALTHY').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/healthServices/${item.id}` }))
+    return listCached(actor, 'healthServices').filter((item) => item.status !== 'HEALTHY').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/healthServices/${item.id}` }))
   }
   if (actor.id === 'company_admin') {
     return [
-      ...listAll(actor, 'users').filter((item) => item.status === 'INVITED' || item.status === 'CREATED').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/users/${item.id}` })),
-      ...listAll(actor, 'integrations').filter((item) => item.status !== 'HEALTHY').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/integrations/${item.id}` })),
+      ...listCached(actor, 'users').filter((item) => item.status === 'INVITED' || item.status === 'CREATED').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/users/${item.id}` })),
+      ...listCached(actor, 'integrations').filter((item) => item.status !== 'HEALTHY').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/integrations/${item.id}` })),
     ]
   }
   if (actor.id === 'hr_admin') {
@@ -420,7 +421,7 @@ function attention(actor: Actor): Array<{ label: string; path: string }> {
     return safe(actor, 'meetings').filter((item) => item.status === 'SCHEDULED').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/meetings/${item.id}` })).slice(0, 8)
   }
   if (actor.id === 'approver') {
-    return approvalQueue(actor).slice(0, 8).map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/approvals/${encodeURIComponent(item.id)}` }))
+    return queueCached(actor).slice(0, 8).map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/approvals/${encodeURIComponent(item.id)}` }))
   }
   if (actor.id === 'integration_admin') {
     return [
@@ -448,6 +449,6 @@ function collectionOf(item: { ref: string }): string {
   return 'tasks'
 }
 
-function safe(actor: Actor, collection: Parameters<typeof listAll>[1]) {
-  return listAll(actor, collection)
+function safe(actor: Actor, collection: Parameters<typeof listCached>[1]) {
+  return listCached(actor, collection)
 }

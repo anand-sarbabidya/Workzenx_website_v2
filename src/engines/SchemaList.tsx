@@ -6,10 +6,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { useActor } from '../context/AppContext'
-import { listRecords, optionsFor } from '../store/api'
-import { displayValue } from '../store/labels'
-import { loadDb } from '../store/db'
-import type { CollectionName, DemoRecord } from '../types/domain'
+import { displayRecordValue, listRecords, optionsFor, readDb } from '../services/api'
+import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
 import type { ListSchema } from '../types/schema'
 import { StatusTag } from '../components/StatusTag'
 
@@ -19,7 +17,7 @@ type Props = {
   createPath?: string
   createPermission?: string
   exportLabel?: string
-  onExport?: (query: { search: string; filters: Record<string, unknown> }) => void
+  onExport?: (query: { search: string; filters: Record<string, unknown> }) => void | Promise<void>
 }
 
 export function SchemaList({ schema, collection, createPath, createPermission, exportLabel, onExport }: Props) {
@@ -35,12 +33,26 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
   const [advanced, setAdvanced] = useState(false)
-  const db = loadDb()
+  const [db, setDb] = useState<DemoDb | null>(null)
+  const [scopeOptions, setScopeOptions] = useState<Array<{ label: string; value: string }>>([])
+  useEffect(() => {
+    Promise.all([optionsFor(actor, 'departments'), optionsFor(actor, 'teams')]).then(([departments, teams]) => {
+      setScopeOptions([
+        ...(departments.ok ? departments.data : []),
+        ...(teams.ok ? teams.data : []),
+      ])
+    })
+  }, [actor])
 
   useEffect(() => {
+    let cancelled = false
     setLoading(true)
-    const handle = window.setTimeout(() => {
-      const result = listRecords(actor, collection, { search, filters, page, pageSize }, schema.defaultSort, schema.quickSearch)
+    Promise.all([
+      listRecords(actor, collection, { search, filters, page, pageSize }, schema.defaultSort, schema.quickSearch),
+      readDb(),
+    ]).then(([result, snapshot]) => {
+      if (cancelled) return
+      if (snapshot.ok) setDb(snapshot.data)
       if (!result.ok) {
         setForbidden(result.error.status === 403 ? result.error.message : null)
         setError(result.error.status === 403 ? null : result.error.message)
@@ -53,8 +65,8 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
         setTotal(result.data.total)
       }
       setLoading(false)
-    }, 180)
-    return () => window.clearTimeout(handle)
+    })
+    return () => { cancelled = true }
   }, [actor, collection, filters, page, pageSize, revision, schema, search])
 
   const columns: ColumnsType<DemoRecord> = useMemo(
@@ -68,7 +80,7 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
           if (column.type === 'priority') return value ? <Tag color={priorityColor(String(value))}>{String(value)}</Tag> : '—'
           if (column.type === 'dateTime') return value ? dayjs(String(value)).format('DD MMM YYYY HH:mm') : '—'
           if (column.type === 'boolean') return value ? 'Yes' : 'No'
-          if (column.dataIndex === 'siteId' || column.dataIndex.endsWith('Id')) return displayValue(db, record, column.dataIndex, value)
+          if (column.dataIndex === 'siteId' || column.dataIndex.endsWith('Id')) return db ? displayRecordValue(db, record, column.dataIndex, value) : '—'
           return value == null || value === '' ? '—' : String(value)
         },
       })),
@@ -146,10 +158,7 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
             allowClear
             placeholder="Department / team"
             style={{ width: 200 }}
-            options={[
-              ...optionsList('departments'),
-              ...optionsList('teams'),
-            ]}
+            options={scopeOptions}
             onChange={(value) => {
               setPage(1)
               setFilters((current) => ({ ...current, departmentId: value }))
@@ -182,11 +191,6 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
       )}
     </div>
   )
-
-  function optionsList(source: string) {
-    const result = optionsFor(actor, source)
-    return result.ok ? result.data : []
-  }
 }
 
 function FilterControl({
@@ -208,8 +212,12 @@ function FilterControl({
 }) {
   const { actor } = useActor()
   const statusOptions = ['ACTIVE', 'INACTIVE', 'INVITED', 'CREATED', 'SUSPENDED', 'PENDING', 'NEW', 'OPEN', 'IN_PROGRESS', 'PENDING_VERIFICATION', 'DONE', 'OVERDUE', 'LATE', 'PRESENT', 'ABSENT', 'ON_LEAVE', 'MISSING_CHECKOUT', 'SCHEDULED', 'APPROVED', 'REJECTED', 'CANCELLED', 'HEALTHY', 'ERROR', 'WARNING', 'ENABLED', 'DISABLED', 'PUBLISHED', 'DRAFT', 'PROVISIONING', 'DELIVERED', 'RETRYING', 'FAILED', 'DEAD_LETTER', 'REVOKED', 'WIPED', 'RECORDED', 'CLOSED']
-  const remote = source ? optionsFor(actor, source) : null
-  const options = choices ?? (remote && remote.ok ? remote.data : statusOptions.map((item) => ({ label: item, value: item })))
+  const [remote, setRemote] = useState<Array<{ label: string; value: string }>>([])
+  useEffect(() => {
+    if (!source) return
+    optionsFor(actor, source).then((result) => { if (result.ok) setRemote(result.data) })
+  }, [actor, source])
+  const options = choices ?? (source ? remote : statusOptions.map((item) => ({ label: item, value: item })))
   void filterName
   if (type === 'text') {
     return <Input allowClear placeholder={label} style={{ width: 200 }} value={typeof value === 'string' ? value : ''} onChange={(event) => onChange(event.target.value)} />

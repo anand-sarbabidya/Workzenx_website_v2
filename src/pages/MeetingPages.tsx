@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Col, DatePicker, Input, List, Row, Segmented, Select, Space, Table, Typography, message } from 'antd'
+import { Alert, Button, Card, Col, DatePicker, Input, Row, Segmented, Select, Space, Table, Typography, message } from 'antd'
 import dayjs, { type Dayjs } from 'dayjs'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -10,10 +10,11 @@ import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'
 import { FORMS } from '../metadata/forms'
 import { LISTS } from '../metadata/lists'
-import { createRecord, getRecord, listAll, optionsFor } from '../store/api'
-import { loadDb } from '../store/db'
-import { addActionItem, convertActionItem, roomConflict, saveMeetingNotes } from '../store/governance'
-import { labelFor } from '../store/labels'
+import { createRecord, getCachedRecord, listCached, optionsCached } from '../services/api'
+import { readCachedDb } from '../services/api'
+import { addActionItem, convertActionItem, roomConflictSync, saveMeetingNotes } from '../services/api'
+import { labelsFor } from '../services/api'
+import { RecordList } from '../components/RecordList'
 
 type CalendarMode = 'day' | 'week' | 'month'
 
@@ -33,7 +34,7 @@ export function MeetingCalendarPage() {
   const { actor } = useActor()
   const [mode, setMode] = useState<CalendarMode>('week')
   const [cursor, setCursor] = useState(dhakaNow())
-  const meetings = listAll(actor, 'meetings')
+  const meetings = listCached(actor, 'meetings')
   const range = useMemo(() => {
     if (mode === 'day') return { start: startOfDay(cursor), end: startOfDay(cursor).add(1, 'day') }
     if (mode === 'week') return { start: cursor.startOf('week'), end: cursor.startOf('week').add(7, 'day') }
@@ -52,7 +53,7 @@ export function MeetingCalendarPage() {
   }
 
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Card
         title="Calendar"
         extra={
@@ -74,13 +75,12 @@ export function MeetingCalendarPage() {
               <Col xs={24} md={mode === 'month' ? 8 : mode === 'week' ? 12 : 24} xl={mode === 'month' ? 6 : mode === 'week' ? 8 : 24} key={day.toISOString()}>
                 <Card size="small" title={day.format('ddd DD MMM')}>
                   {dayMeetings.length === 0 ? <Typography.Text type="secondary">No meetings</Typography.Text> : (
-                    <List
-                      size="small"
+                    <RecordList
                       dataSource={dayMeetings}
                       renderItem={(item) => (
-                        <List.Item>
+                        <RecordList.Item>
                           <Link to={`/meetings/${item.id}`}>{dhakaStamp(String(item.startsAt)).format('HH:mm')} · {item.title}</Link>
-                        </List.Item>
+                        </RecordList.Item>
                       )}
                     />
                   )}
@@ -112,13 +112,13 @@ export function MeetingCreatePage() {
         submitLabel="Create meeting"
         onCancel={() => navigate('/meetings')}
         onValuesChange={(values) => {
-          const clash = roomConflict(values.locationId ? String(values.locationId) : undefined, values.startsAt ? String(values.startsAt) : undefined, values.endsAt ? String(values.endsAt) : undefined)
+          const clash = roomConflictSync(values.locationId ? String(values.locationId) : undefined, values.startsAt ? String(values.startsAt) : undefined, values.endsAt ? String(values.endsAt) : undefined)
           setConflict(clash ? `${clash.ref} · ${clash.title} already uses this room from ${String(clash.startsAt)} to ${String(clash.endsAt)}.` : null)
         }}
-        onSubmit={(values) => {
-          const clash = roomConflict(values.locationId ? String(values.locationId) : undefined, String(values.startsAt ?? ''), String(values.endsAt ?? ''))
+        onSubmit={async (values) => {
+          const clash = roomConflictSync(values.locationId ? String(values.locationId) : undefined, String(values.startsAt ?? ''), String(values.endsAt ?? ''))
           if (clash) return { locationId: `${clash.ref} already books this room during that time.` }
-          const result = createRecord(actor, 'meetings', 'meetings.meeting.create', values)
+          const result = await createRecord(actor, 'meetings', 'meetings.meeting.create', values)
           if (!result.ok) return result.error.fields ?? { form: result.error.message }
           message.success(`${result.data.ref} scheduled`)
           navigate(`/meetings/${result.data.id}`)
@@ -136,18 +136,18 @@ export function MeetingDetailPage() {
   const [assignee, setAssignee] = useState<string>()
   const [dueAt, setDueAt] = useState<Dayjs | null>(null)
   void revision
-  const result = getRecord(actor, 'meetings', id)
+  const result = getCachedRecord(actor, 'meetings', id)
   if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} message={result.error.message} />
   const meeting = result.data
   const actionItems = Array.isArray(meeting.actionItems) ? meeting.actionItems as Array<Record<string, unknown>> : []
   const agenda = Array.isArray(meeting.agendaItems) ? meeting.agendaItems as Array<Record<string, unknown>> : []
-  const employeeOptions = optionsFor(actor, 'employees')
+  const employeeOptions = optionsCached(actor, 'employees')
   const employees = employeeOptions.ok ? employeeOptions.data : []
   const canManage = actorHas(actor, 'meetings.meeting.create') && meeting.organizerEmployeeId === actor.employeeId
   const minuteValue = minutes ?? String(meeting.minutes ?? '')
 
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <StandardDetailPage collection="meetings" id={id} editPath={canManage ? `/m/meetings/${id}/edit` : undefined} editPermission={canManage ? 'meetings.meeting.create' : undefined} />
       <Card title="Agenda">
         {agenda.length === 0 ? <Typography.Text type="secondary">No agenda items were added.</Typography.Text> : (
@@ -156,10 +156,10 @@ export function MeetingDetailPage() {
       </Card>
       <Card title="Minutes">
         {canManage ? (
-          <Space direction="vertical" style={{ width: '100%' }}>
+          <Space orientation="vertical" style={{ width: '100%' }}>
             <Input.TextArea rows={5} value={minuteValue} onChange={(event) => setMinutes(event.target.value)} placeholder="Record decisions, discussion, and follow-up." />
-            <Button type="primary" onClick={() => {
-              const saved = saveMeetingNotes(actor, meeting.id, minuteValue, meeting.version)
+            <Button type="primary" onClick={async () => {
+              const saved = await saveMeetingNotes(actor, meeting.id, minuteValue, meeting.version)
               if (!saved.ok) {
                 message.error(saved.error.message)
                 return
@@ -182,8 +182,8 @@ export function MeetingDetailPage() {
               options={employees.map((item) => ({ label: item.label, value: item.value }))}
             />
             <DatePicker showTime value={dueAt} onChange={setDueAt} />
-            <Button onClick={() => {
-              const saved = addActionItem(actor, meeting.id, { title, assigneeEmployeeId: assignee ?? '', dueAt: dueAt?.toISOString() ?? '' }, meeting.version)
+            <Button onClick={async () => {
+              const saved = await addActionItem(actor, meeting.id, { title, assigneeEmployeeId: assignee ?? '', dueAt: dueAt?.toISOString() ?? '' }, meeting.version)
               if (!saved.ok) {
                 message.error(saved.error.fields ? Object.values(saved.error.fields)[0] : saved.error.message)
                 return
@@ -202,7 +202,7 @@ export function MeetingDetailPage() {
           locale={{ emptyText: 'No action items yet.' }}
           columns={[
             { title: 'Item', dataIndex: 'title' },
-            { title: 'Assignee', render: (_, row) => labelFor(loadDb(), 'employees', row.assigneeEmployeeId) },
+            { title: 'Assignee', render: (_, row) => labelsFor(readCachedDb(), 'employees', row.assigneeEmployeeId) },
             { title: 'Due', dataIndex: 'dueAt', render: (value: unknown) => value ? String(value).replace('T', ' ').slice(0, 16) : '—' },
             { title: 'Status', dataIndex: 'status', render: (value: unknown) => <StatusTag value={String(value ?? 'OPEN')} /> },
             {
@@ -210,8 +210,8 @@ export function MeetingDetailPage() {
               render: (_, row) => row.taskId
                 ? <Link to={`/m/tasks/${String(row.taskId)}`}>Open task</Link>
                 : canManage && actorHas(actor, 'tasks.task.create')
-                  ? <Button onClick={() => {
-                    const saved = convertActionItem(actor, meeting.id, String(row.id), meeting.version)
+                  ? <Button onClick={async () => {
+                    const saved = await convertActionItem(actor, meeting.id, String(row.id), meeting.version)
                     if (!saved.ok) {
                       message.error(saved.error.message)
                       return
@@ -229,7 +229,7 @@ export function MeetingDetailPage() {
 
 export function MeetingActionsPage() {
   const { actor } = useActor()
-  const meetings = listAll(actor, 'meetings')
+  const meetings = listCached(actor, 'meetings')
   const rows = meetings.flatMap((meeting) => {
     const items = Array.isArray(meeting.actionItems) ? meeting.actionItems as Array<Record<string, unknown>> : []
     return items.map((item) => ({ ...item, meetingId: meeting.id, meetingRef: meeting.ref, meetingTitle: meeting.title, meetingVersion: meeting.version })) as Array<Record<string, unknown>>
@@ -245,7 +245,7 @@ export function MeetingActionsPage() {
         columns={[
           { title: 'Item', dataIndex: 'title' },
           { title: 'Meeting', render: (_, row) => <Link to={`/meetings/${String(row.meetingId)}`}>{String(row.meetingRef)} · {String(row.meetingTitle)}</Link> },
-          { title: 'Assignee', render: (_, row) => labelFor(loadDb(), 'employees', row.assigneeEmployeeId) },
+          { title: 'Assignee', render: (_, row) => labelsFor(readCachedDb(), 'employees', row.assigneeEmployeeId) },
           { title: 'Status', dataIndex: 'status', render: (value: unknown) => <StatusTag value={String(value ?? 'OPEN')} /> },
           { title: 'Task', render: (_, row) => row.taskId ? <Link to={`/m/tasks/${String(row.taskId)}`}>Open task</Link> : 'Not converted' },
         ]}

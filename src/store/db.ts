@@ -1,5 +1,5 @@
 import { createSeed } from '../data/seed'
-import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
+import type { ApiResult, CollectionName, DemoDb, DemoRecord } from '../types/domain'
 
 const DB_KEY = 'workzenx.demo.db.v1'
 const ACTOR_KEY = 'workzenx.demo.actor'
@@ -21,7 +21,12 @@ export function loadDb(): DemoDb {
   }
   try {
     const parsed = JSON.parse(raw) as DemoDb
-    if (parsed.schemaVersion !== 5 || !parsed.collections) throw new Error('schema')
+    if (parsed.schemaVersion !== 7 || !parsed.collections) throw new Error('schema')
+    if (!parsed.idempotency) parsed.idempotency = {}
+    const seed = createSeed()
+    for (const name of Object.keys(seed.collections) as CollectionName[]) {
+      if (!parsed.collections[name]) parsed.collections[name] = seed.collections[name]
+    }
     return parsed
   } catch {
     const seed = createSeed()
@@ -33,6 +38,24 @@ export function loadDb(): DemoDb {
 export function saveDb(db: DemoDb): void {
   localStorage.setItem(DB_KEY, JSON.stringify(db))
   listeners.forEach((listener) => listener())
+}
+
+export function replayIdempotency<T>(key: string | undefined, fingerprint: string): ApiResult<T> | null {
+  if (!key) return null
+  const db = loadDb()
+  const stored = db.idempotency[key]
+  if (!stored) return null
+  if (stored.fingerprint !== fingerprint) {
+    return { ok: false, error: { status: 409, message: 'This idempotency key was already used for a different request. Refresh before retry.' } }
+  }
+  return stored.result as ApiResult<T>
+}
+
+export function rememberIdempotency(key: string | undefined, fingerprint: string, result: unknown): void {
+  if (!key) return
+  const db = loadDb()
+  db.idempotency[key] = { fingerprint, result, createdAt: nowIso() }
+  saveDb(db)
 }
 
 export function resetDb(): DemoDb {

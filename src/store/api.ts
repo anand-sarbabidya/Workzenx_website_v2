@@ -10,7 +10,8 @@ import {
   workDateOf,
   type ClockAction,
 } from './attendance'
-import { loadDb, newId, nowIso, saveDb } from './db'
+import { publishNotification } from './communications'
+import { loadDb, newId, nowIso, rememberIdempotency, replayIdempotency, saveDb } from './db'
 import { inScope } from './scope'
 
 const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
@@ -56,6 +57,11 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   attendanceCorrections: ['attendance.correction.approve', 'attendance.correction.create', 'attendance.record.view'],
   leaveRequests: ['leave.manage', 'leave.approve', 'leave.request', 'attendance.record.view'],
   notifications: ['inbox.view'],
+  announcements: ['inbox.view', 'communications.announcement.manage'],
+  notificationTemplates: ['communications.template.manage'],
+  deliveryLogs: ['communications.delivery.view'],
+  notificationPreferences: ['inbox.view', 'communications.preferences.manage'],
+  checklistTemplates: ['checklist.template.manage', 'tasks.task.create', 'housekeeping.cleaning.execute', 'facility.work_order.execute'],
   lostFound: ['housekeeping.lost_found.create', 'housekeeping.lost_found.manage'],
   handovers: ['housekeeping.handover.manage'],
   consumables: ['housekeeping.consumable.manage', 'housekeeping.cleaning.execute'],
@@ -220,6 +226,7 @@ export function optionsFor(actor: Actor, source: string, dependsOnValue?: string
     plans: 'plans',
     tenants: 'tenants',
     shifts: 'shifts',
+    checklistTemplates: 'checklistTemplates',
   }
   const collection = map[source]
   if (!collection) return fail(404, 'Unknown option source.')
@@ -256,6 +263,7 @@ export function optionsFor(actor: Actor, source: string, dependsOnValue?: string
   }
   if (source === 'roles') rows = rows.filter((row) => row.grantable !== false && row.status === 'ACTIVE')
   if (source === 'shifts') rows = rows.filter((row) => row.status === 'ACTIVE')
+  if (source === 'checklistTemplates') rows = rows.filter((row) => row.status === 'ACTIVE' && row.appliesTo === 'TASK')
   if (source === 'meetingRooms') rows = rows.filter((row) => row.status === 'ACTIVE' && ['SPACE', 'ROOM', 'BUILDING', 'FLOOR'].includes(String(row.locationType)))
   return {
     ok: true,
@@ -305,30 +313,8 @@ function appendAudit(db: DemoDb, actor: Actor, action: string, collection: Colle
   record.activity = activity
 }
 
-function notify(db: DemoDb, recipientEmployeeId: string | null | undefined, title: string, body: string, path: string): void {
-  if (!recipientEmployeeId) return
-  const employee = db.collections.employees.find((row) => row.id === recipientEmployeeId)
-  const user = db.collections.users.find((row) => row.employeeId === recipientEmployeeId)
-  db.collections.notifications.unshift({
-    id: newId('ntf'),
-    companyId: employee?.companyId ?? 'co-harborline',
-    siteId: employee?.siteId ?? null,
-    departmentId: employee?.departmentId ?? null,
-    teamId: employee?.teamId ?? null,
-    createdAt: nowIso(),
-    updatedAt: nowIso(),
-    createdBy: 'system',
-    version: 1,
-    status: 'UNREAD',
-    ref: `NTF-${db.collections.notifications.length + 1}`,
-    title,
-    body,
-    path,
-    recipientEmployeeId,
-    recipientUserId: user?.id ?? null,
-    employeeId: recipientEmployeeId,
-    occurredAt: nowIso(),
-  })
+function notify(db: DemoDb, recipientEmployeeId: string | null | undefined, title: string, body: string, path: string, templateKey?: string, values?: Record<string, string>): void {
+  publishNotification(db, recipientEmployeeId, title, body, path, templateKey, values)
 }
 
 function pushWorkflow(record: DemoRecord, actor: Actor, action: string, from: string, to: string, comment?: string): void {
@@ -368,7 +354,10 @@ export function createRecord(
   appendAudit(db, actor, `${collection}.create`, collection, record)
   if (collection === 'tasks') {
     const assignees = Array.isArray(record.assigneeEmployeeIds) ? record.assigneeEmployeeIds.map(String) : []
-    assignees.forEach((employeeId) => notify(db, employeeId, `Task assigned: ${record.ref}`, String(record.title), `/m/tasks/${record.id}`))
+    assignees.forEach((employeeId) => notify(db, employeeId, `Task assigned: ${record.ref}`, String(record.title), `/m/tasks/${record.id}`, 'tpl-task', {
+      task_ref: record.ref,
+      sla_due: String(record.dueAt ?? 'the due time on the task'),
+    }))
   }
   if (collection === 'attendanceCorrections') {
     db.collections.employees
@@ -602,11 +591,15 @@ export function transitionRecord(
       description: current.description,
       slaDueAt: current.slaDueAt,
       locationId: current.locationId,
-      checklist: [
-        { id: 'wo-1', label: 'Make the area safe', required: true },
-        { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true },
-        { id: 'wo-3', label: 'Record the meter or test reading', required: false },
-      ],
+      checklist: (() => {
+        const template = db.collections.checklistTemplates.find((row) => row.appliesTo === 'WORK_ORDER' && row.status === 'ACTIVE')
+        return Array.isArray(template?.items) ? template.items : [
+          { id: 'wo-1', label: 'Make the area safe', required: true },
+          { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true },
+          { id: 'wo-3', label: 'Record the meter or test reading', required: false },
+        ]
+      })(),
+      checklistTemplateId: db.collections.checklistTemplates.find((row) => row.appliesTo === 'WORK_ORDER' && row.status === 'ACTIVE')?.id ?? null,
       timeLogs: [],
       parts: [],
     }
@@ -682,9 +675,11 @@ function applyCorrection(db: DemoDb, correction: DemoRecord, approvedValue: stri
 export function executeClock(
   actor: Actor,
   action: ClockAction,
-  input: { siteId?: string; latitude?: number; longitude?: number },
+  input: { siteId?: string; latitude?: number; longitude?: number; idempotencyKey?: string },
 ): ApiResult<DemoRecord> {
   if (!actorHas(actor, 'attendance.clock.execute')) return fail(403, 'You do not have permission to clock attendance.')
+  const replay = replayIdempotency<DemoRecord>(input.idempotencyKey, `${actor.userId}:${action}:${input.siteId ?? ''}`)
+  if (replay) return replay
   if (!actor.employeeId) return fail(403, 'This actor is not linked to an employee record.')
   const db = loadDb()
   const employee = db.collections.employees.find((row) => row.id === actor.employeeId)
@@ -722,7 +717,9 @@ export function executeClock(
   const record = recalculateAttendance(db, actor.employeeId, workDate)
   appendAudit(db, actor, `attendance.${action.toLowerCase()}`, 'attendanceEvents', event, undefined, `${state} → ${clockState(eventsFor(db, actor.employeeId, workDate))}`)
   saveDb(db)
-  return { ok: true, data: record }
+  const result = { ok: true as const, data: record }
+  rememberIdempotency(input.idempotencyKey, `${actor.userId}:${action}:${input.siteId ?? ''}`, result)
+  return result
 }
 
 export function submitCorrection(
@@ -1113,7 +1110,11 @@ function buildRecord(actor: Actor, db: DemoDb, collection: CollectionName, paylo
     base.assigneeEmployeeIds = Array.isArray(payload.assigneeEmployeeIds) && payload.assigneeEmployeeIds.length
       ? payload.assigneeEmployeeIds
       : actor.employeeId ? [actor.employeeId] : []
-    base.checklist = normalizeChecklist(payload.checklist)
+    const checklist = normalizeChecklist(payload.checklist)
+    const selectedTemplate = db.collections.checklistTemplates.find((row) => row.id === payload.checklistTemplateId && row.appliesTo === 'TASK')
+      ?? db.collections.checklistTemplates.find((row) => row.appliesTo === 'TASK' && row.status === 'ACTIVE')
+    base.checklist = checklist.length ? checklist : (Array.isArray(selectedTemplate?.items) ? selectedTemplate.items : [])
+    base.checklistTemplateId = selectedTemplate?.id ?? null
     base.attachments = normalizeAttachments(payload.attachments, actor)
     base.siteId = (payload.siteId as string) ?? actor.siteIds[0] ?? null
     base.departmentId = (payload.departmentId as string) ?? actor.departmentId

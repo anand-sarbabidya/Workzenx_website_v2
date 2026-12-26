@@ -1,27 +1,34 @@
 import { MenuFoldOutlined, MenuUnfoldOutlined, ReloadOutlined } from '@ant-design/icons'
-import { Button, Drawer, Grid, Layout, Menu, Modal, Select, Space, Typography, message } from 'antd'
-import { useMemo, useState } from 'react'
+import { Alert, Button, Drawer, Grid, Layout, Menu, Modal, Select, Skeleton, Space, Typography, message } from 'antd'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ACTORS } from '../auth/actors'
 import { useActor } from '../context/AppContext'
 import { MENUS } from '../nav/menus'
-import { loadDb } from '../store/db'
-import { scopeLabel } from '../store/scope'
-import type { ActorId } from '../types/domain'
+import { QaToolbar } from '../components/QaToolbar'
+import { actorScopeLabel, readDb } from '../services/api'
+import type { ActorId, DemoDb } from '../types/domain'
 
 const { Header, Sider, Content } = Layout
 
+function CardLoading() {
+  return <Skeleton active paragraph={{ rows: 8 }} />
+}
+
 export function AppShell() {
-  const { actor, setActorId, resetDemo } = useActor()
+  const { actor, setActorId, resetDemo, revision, cacheReady, forbidden } = useActor()
   const location = useLocation()
   const navigate = useNavigate()
   const screens = Grid.useBreakpoint()
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const db = loadDb()
+  const [db, setDb] = useState<DemoDb | null>(null)
+  useEffect(() => {
+    readDb().then((result) => { if (result.ok) setDb(result.data) })
+  }, [revision, actor.id])
   const items = MENUS[actor.id]
   const selected = items.find((item) => item.path !== '/' && location.pathname.startsWith(item.path))?.key ?? 'dashboard'
-  const mobile = !screens.md
+  const mobile = !screens.lg
 
   const menu = useMemo(
     () => (
@@ -81,7 +88,7 @@ export function AppShell() {
             </div>
           </Space>
           <Space wrap>
-            <div className="scope-chip">{actor.name} · {scopeLabel(actor, db.collections.sites)}</div>
+            <div className="scope-chip">{actor.name} · {db ? actorScopeLabel(actor, db.collections.sites) : actor.scopeMeaning}</div>
             <Button
               icon={<ReloadOutlined />}
               onClick={() => {
@@ -102,8 +109,9 @@ export function AppShell() {
           </Space>
         </Header>
         <Content className="content">
-          <Outlet />
+          {!cacheReady ? <CardLoading /> : forbidden ? <Alert type="warning" showIcon message="Access denied" description={forbidden} /> : <Outlet />}
         </Content>
+        <QaToolbar />
       </Layout>
       <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} placement="left" styles={{ body: { padding: 0, background: '#12302E' } }}>
         <div className="brand"><span className="brand-mark">WZ</span><strong style={{ color: 'white' }}>WorkzenX</strong></div>

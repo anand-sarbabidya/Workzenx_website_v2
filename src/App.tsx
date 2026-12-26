@@ -3,12 +3,13 @@ import { AppShell } from './layout/AppShell'
 import { CompanySetupPage, ModuleConfigPage, ReportsPage } from './pages/CompanyPages'
 import { DashboardPage } from './pages/DashboardPage'
 import { ModuleCreatePage, ModuleDetailRoute, ModuleEditPage, ModuleListPage } from './pages/ModulePages'
+import { ApprovalRulesBuilderPage, ChecklistTemplateBuilderPage } from './pages/AdminBuilderPages'
+import { AnnouncementsPage, DeliveryLogsPage, InboxPage, PreferencesPage, TemplatesPage } from './pages/CommunicationsPages'
 import {
   ClockPage,
   CorrectionQueuePage,
   CorrectionRequestPage,
   CorrectionReviewPage,
-  InboxPage,
   MyAttendancePage,
   ProfilePage,
   SchedulePage,
@@ -77,6 +78,12 @@ export default function App() {
           <Route path="/corrections/:id" element={<CorrectionReviewPage />} />
           <Route path="/schedule" element={<SchedulePage />} />
           <Route path="/inbox" element={<InboxPage />} />
+          <Route path="/communications/announcements" element={<AnnouncementsPage />} />
+          <Route path="/communications/templates" element={<TemplatesPage />} />
+          <Route path="/communications/delivery" element={<DeliveryLogsPage />} />
+          <Route path="/communications/preferences" element={<PreferencesPage />} />
+          <Route path="/admin/approval-rules" element={<ApprovalRulesBuilderPage />} />
+          <Route path="/admin/checklists" element={<ChecklistTemplateBuilderPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/team-attendance" element={<TeamAttendancePage />} />
           <Route path="/verification" element={<VerificationQueuePage />} />

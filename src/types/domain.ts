@@ -150,9 +150,15 @@ export type CollectionName =
   | 'apiClients'
   | 'fieldMappings'
   | 'syncRules'
+  | 'announcements'
+  | 'notificationTemplates'
+  | 'deliveryLogs'
+  | 'notificationPreferences'
+  | 'checklistTemplates'
 
 export type DemoDb = {
-  schemaVersion: 5
+  schemaVersion: 7
+  idempotency: Record<string, { fingerprint: string; result: unknown; createdAt: string }>
   collections: Record<CollectionName, DemoRecord[]>
 }
 

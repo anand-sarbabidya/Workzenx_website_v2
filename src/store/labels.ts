@@ -29,6 +29,15 @@ const LOOKUPS: Array<{ field: string; collection: keyof DemoDb['collections'] }>
   { field: 'policyId', collection: 'attendancePolicies' },
   { field: 'leaderEmployeeId', collection: 'employees' },
   { field: 'headEmployeeId', collection: 'employees' },
+  { field: 'userId', collection: 'users' },
+  { field: 'recipientUserId', collection: 'users' },
+  { field: 'recipientEmployeeId', collection: 'employees' },
+  { field: 'approverUserId', collection: 'users' },
+  { field: 'createdBy', collection: 'users' },
+  { field: 'targetSiteId', collection: 'sites' },
+  { field: 'targetDepartmentId', collection: 'departments' },
+  { field: 'targetRoleId', collection: 'roles' },
+  { field: 'checklistTemplateId', collection: 'checklistTemplates' },
 ]
 
 export function labelFor(db: DemoDb, collection: keyof DemoDb['collections'], id: unknown): string {
@@ -41,6 +50,9 @@ export function labelFor(db: DemoDb, collection: keyof DemoDb['collections'], id
 export function displayValue(db: DemoDb, _record: DemoRecord, field: string, value: unknown): string {
   if (value == null || value === '') return '—'
   if (typeof value === 'boolean') return value ? 'Yes' : 'No'
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)) {
+    return new Date(value).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+  }
   const lookup = LOOKUPS.find((item) => item.field === field)
   if (lookup) return labelFor(db, lookup.collection, value)
   if (field === 'roles' && Array.isArray(value)) {
@@ -62,6 +74,12 @@ export function displayValue(db: DemoDb, _record: DemoRecord, field: string, val
   }
   if (Array.isArray(value)) return value.map((item) => (typeof item === 'object' ? JSON.stringify(item) : String(item))).join(', ')
   if (typeof value === 'object') return JSON.stringify(value)
+  if ((field.endsWith('Id') || field === 'createdBy') && typeof value === 'string') {
+    for (const rows of Object.values(db.collections)) {
+      const row = rows.find((item) => item.id === value)
+      if (row?.title) return `${row.ref} · ${row.title}`
+    }
+  }
   return String(value)
 }
 

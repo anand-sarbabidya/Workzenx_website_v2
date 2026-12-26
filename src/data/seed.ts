@@ -71,6 +71,11 @@ const empty = (): Record<CollectionName, DemoRecord[]> => ({
   apiClients: [],
   fieldMappings: [],
   syncRules: [],
+  announcements: [],
+  notificationTemplates: [],
+  deliveryLogs: [],
+  notificationPreferences: [],
+  checklistTemplates: [],
 })
 
 function dhakaDate(offsetDays = 0): string {
@@ -480,26 +485,32 @@ export function createSeed(): DemoDb {
       status: 'ACTIVE',
       module: 'Leave',
       trigger: 'Leave request longer than 3 days',
+      moduleAction: 'LEAVE',
+      thresholdDays: 3,
       approverRoleId: 'role-approver',
       siteId: null,
     }),
     rec({
       id: 'ar-wo',
       ref: 'AR-02',
-      title: 'Critical work order close',
+      title: 'Task verification',
       status: 'ACTIVE',
-      module: 'Facility',
-      trigger: 'Critical work order submitted for verification',
+      module: 'Tasks',
+      trigger: 'Task submitted for verification',
+      moduleAction: 'TASK_VERIFICATION',
+      thresholdDays: 0,
       approverRoleId: 'role-approver',
       siteId: MGD,
     }),
     rec({
       id: 'ar-user',
       ref: 'AR-03',
-      title: 'Privileged role grant',
-      status: 'INACTIVE',
-      module: 'Identity',
-      trigger: 'Grant of Company Admin role',
+      title: 'Attendance correction review',
+      status: 'ACTIVE',
+      module: 'Attendance',
+      trigger: 'Attendance correction submitted',
+      moduleAction: 'ATTENDANCE_CORRECTION',
+      thresholdDays: 0,
       approverRoleId: 'role-approver',
       siteId: null,
     }),
@@ -1189,6 +1200,10 @@ export function createSeed(): DemoDb {
     rec({ id: 'ntf-2', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'NTF-02', title: 'Morning operations huddle', status: 'UNREAD', body: 'You are a participant in MTG-301.', path: '/m/meetings/mt-1', recipientEmployeeId: 'emp-04', recipientUserId: 'user-rafiul', employeeId: 'emp-04', occurredAt: dhakaIso(0, 7, 10) }),
     rec({ id: 'ntf-3', siteId: MGD, departmentId: 'dept-hr', teamId: 'team-hr', ref: 'NTF-03', title: 'Correction waiting for review', status: 'UNREAD', body: 'COR-01 from Habib Rahman needs an attendance decision.', path: '/corrections/cor-habib', recipientEmployeeId: 'emp-03', recipientUserId: 'user-nusrat', employeeId: 'emp-03', occurredAt: dhakaIso(0, 8, 20) }),
     rec({ id: 'ntf-4', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'NTF-04', title: 'Leave request in your team', status: 'UNREAD', body: 'LV-02 from Rafiul Islam is pending HR review.', path: '/m/leaveRequests/lv-rafiul', recipientEmployeeId: 'emp-05', recipientUserId: 'user-sadia', employeeId: 'emp-05', occurredAt: dhakaIso(0, 8, 5) }),
+    rec({ id: 'ntf-5', siteId: MGD, departmentId: 'dept-hk', teamId: 'team-hk-floor8', ref: 'NTF-05', title: 'Room ready: HK-902', status: 'UNREAD', body: 'Room 902 passed inspection and is ready for the next guest.', path: '/hk/rooms/hk-902', recipientEmployeeId: 'emp-06', recipientUserId: 'user-mina', employeeId: 'emp-06', occurredAt: dhakaIso(0, 9, 5) }),
+    rec({ id: 'ntf-6', siteId: MGD, departmentId: 'dept-hk', teamId: 'team-hk-floor8', ref: 'NTF-06', title: 'Rework requested: HK-803', status: 'UNREAD', body: 'Room 803 needs another pass on the bathroom before inspection.', path: '/hk/rooms/hk-803', recipientEmployeeId: 'emp-06', recipientUserId: 'user-mina', employeeId: 'emp-06', occurredAt: dhakaIso(0, 9, 20) }),
+    rec({ id: 'ntf-7', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'NTF-07', title: 'Correction approved: COR-02', status: 'UNREAD', body: 'Your attendance correction was approved and today’s record was updated.', path: '/attendance', recipientEmployeeId: 'emp-04', recipientUserId: 'user-rafiul', employeeId: 'emp-04', occurredAt: dhakaIso(0, 9, 40) }),
+    rec({ id: 'ntf-8', siteId: MGD, departmentId: 'dept-fac', teamId: 'team-fac-hvac', ref: 'NTF-08', title: 'Work order dispatched: WO-5522', status: 'UNREAD', body: 'Tanvir Ahmed, WO-5522 is dispatched. Open the work order to accept and start.', path: '/fac/work/wo-2', recipientEmployeeId: 'emp-08', recipientUserId: 'user-tanvir', employeeId: 'emp-08', occurredAt: dhakaIso(0, 8, 45) }),
   ]
 
   collections.tasks.push(
@@ -1348,7 +1363,37 @@ export function createSeed(): DemoDb {
     rec({ id: 'pm-lift', siteId: MGD, departmentId: 'dept-fac', ref: 'PM-0003', title: 'Guest lift B inspection', status: 'OVERDUE', assetId: 'asset-lift', frequency: 'MONTHLY', nextDueAt: '2026-12-20T04:00:00.000Z', slaDueAt: '2026-12-20T04:00:00.000Z' }),
   ]
 
-  return { schemaVersion: 5, collections }
+  collections.announcements = [
+    rec({ id: 'ann-1', ref: 'ANN-01', title: 'New Year occupancy briefing', status: 'PUBLISHED', audience: 'ALL', body: 'Front office and housekeeping leads meet at 16:00 in the Meridian boardroom for the holiday occupancy briefing.', siteId: null, publishedAt: dhakaIso(0, 8) }),
+    rec({ id: 'ann-2', ref: 'ANN-02', title: 'Floor 8 linen par', status: 'PUBLISHED', audience: 'DEPARTMENT', targetDepartmentId: 'dept-hk', body: 'Floor 8 is short two bath sheets. Collect replacements from the linen room before the afternoon turns.', siteId: MGD, publishedAt: dhakaIso(0, 7, 15) }),
+    rec({ id: 'ann-3', ref: 'ANN-03', title: 'Resort pool closure draft', status: 'DRAFT', audience: 'SITE', targetSiteId: HRC, body: 'Pool maintenance is planned after the morning inspection. Publish this note once the contractor confirms the window.', siteId: HRC }),
+  ]
+
+  collections.notificationTemplates = [
+    rec({ id: 'tpl-task', ref: 'TPL-01', title: 'Task assigned', status: 'ACTIVE', channel: 'IN_APP', subject: 'Task assigned: {{task_ref}}', body: 'Hello {{employee_name}}, {{task_ref}} is assigned to you and is due {{sla_due}}.' }),
+    rec({ id: 'tpl-room', ref: 'TPL-02', title: 'Room inspection result', status: 'ACTIVE', channel: 'IN_APP', subject: 'Room {{room_no}} {{result}}', body: 'Room {{room_no}} was marked {{result}}. Open the assignment for the inspection notes.' }),
+    rec({ id: 'tpl-wo', ref: 'TPL-03', title: 'Work order dispatched', status: 'ACTIVE', channel: 'PUSH', subject: 'Work order {{work_order_ref}}', body: '{{employee_name}}, {{work_order_ref}} is dispatched. SLA due {{sla_due}}.' }),
+  ]
+
+  collections.deliveryLogs = [
+    rec({ id: 'dlv-1', ref: 'DLV-01', title: 'Task assigned · TSK-2401', status: 'DELIVERED', channel: 'IN_APP', recipientName: 'Rafiul Islam', templateRef: 'TPL-01', occurredAt: dhakaIso(0, 7, 30), siteId: MGD }),
+    rec({ id: 'dlv-2', ref: 'DLV-02', title: 'Correction waiting for review', status: 'DELIVERED', channel: 'EMAIL', recipientName: 'Nusrat Jahan', templateRef: 'TPL-01', occurredAt: dhakaIso(0, 8, 20), siteId: MGD }),
+  ]
+
+  collections.notificationPreferences = [
+    rec({ id: 'pref-rafiul', ref: 'PREF-04', title: 'Rafiul Islam notification preferences', status: 'ACTIVE', userId: 'user-rafiul', employeeId: 'emp-04', inApp: true, email: true, push: false }),
+    rec({ id: 'pref-mina', ref: 'PREF-06', title: 'Mina Akter notification preferences', status: 'ACTIVE', userId: 'user-mina', employeeId: 'emp-06', inApp: true, email: false, push: true }),
+    rec({ id: 'pref-farah', ref: 'PREF-01', title: 'Farah Rahman notification preferences', status: 'ACTIVE', userId: 'user-farah', employeeId: 'emp-01', inApp: true, email: true, push: true }),
+  ]
+
+  collections.checklistTemplates = [
+    rec({ id: 'chk-task', ref: 'CHK-01', title: 'Standard task close-out', status: 'ACTIVE', appliesTo: 'TASK', items: [{ id: 't1', label: 'Complete the assigned work', required: true }, { id: 't2', label: 'Add a closing comment', required: false }] }),
+    rec({ id: 'chk-clean', ref: 'CHK-02', title: 'Guest room cleaning', status: 'ACTIVE', appliesTo: 'HOUSEKEEPING_CLEANING', items: [{ id: 'c1', label: 'Strip and remake the bed', required: true }, { id: 'c2', label: 'Sanitize the bathroom', required: true }, { id: 'c3', label: 'Restock amenities and linen', required: true }, { id: 'c4', label: 'Check minibar and report damage', required: false }] }),
+    rec({ id: 'chk-inspect', ref: 'CHK-03', title: 'Guest room inspection', status: 'ACTIVE', appliesTo: 'HOUSEKEEPING_INSPECTION', items: [{ id: 'i1', label: 'Bed presentation meets standard', required: true }, { id: 'i2', label: 'Bathroom is dry and stocked', required: true }, { id: 'i3', label: 'Amenities match the room type', required: true }] }),
+    rec({ id: 'chk-wo', ref: 'CHK-04', title: 'Facility work order completion', status: 'ACTIVE', appliesTo: 'WORK_ORDER', items: [{ id: 'wo-1', label: 'Make the area safe', required: true }, { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true }, { id: 'wo-3', label: 'Record the meter or test reading', required: false }] }),
+  ]
+
+  return { schemaVersion: 7, collections, idempotency: {} }
 }
 
 function companyPerms(): string[] {

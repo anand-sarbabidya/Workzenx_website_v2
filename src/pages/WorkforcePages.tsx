@@ -10,10 +10,10 @@ import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'
 import { FORMS } from '../metadata/forms'
 import { LISTS } from '../metadata/lists'
-import { clockSnapshot, executeClock, getRecord, listAll, markNotificationRead, submitCorrection, transitionRecord } from '../store/api'
-import { loadDb } from '../store/db'
-import { displayValue, labelFor } from '../store/labels'
-import { todayWorkDate } from '../store/attendance'
+import { clearRetryKey, clockCached, executeClock, getCachedRecord, listCached, markNotificationRead, retryKey, submitCorrection, transitionRecord } from '../services/api'
+import { readCachedDb } from '../services/api'
+import { displayRecordValue, labelsFor } from '../services/api'
+import { todayWorkDate } from '../services/api'
 import type { DemoRecord } from '../types/domain'
 
 const SITE_COORDS: Record<string, { latitude: number; longitude: number }> = {
@@ -27,7 +27,7 @@ export function ShiftsRostersPage() {
     return <Alert type="warning" showIcon message="Access denied" description="Shifts and rosters are managed by HR." />
   }
   return (
-    <Space direction="vertical" size="large" style={{ width: '100%' }}>
+    <Space orientation="vertical" size="large" style={{ width: '100%' }}>
       <SchemaList schema={LISTS.shifts} collection="shifts" createPath="/m/shifts/new" createPermission="workforce.shift.manage" />
       <SchemaList schema={LISTS.rosters} collection="rosters" createPath="/m/rosters/new" createPermission="workforce.roster.manage" />
     </Space>
@@ -41,7 +41,7 @@ export function ClockPage() {
   if (!actorHas(actor, 'attendance.clock.execute')) {
     return <Alert type="warning" showIcon message="Access denied" description="Clock actions are available to employees who record attendance." />
   }
-  const snapshot = clockSnapshot(actor)
+  const snapshot = clockCached(actor)
   const coords = SITE_COORDS[siteId]
   return (
     <div>
@@ -52,7 +52,7 @@ export function ClockPage() {
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={10}>
           <Card title="Current state">
-            <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+            <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
               <div>Status: <StatusTag value={snapshot.state === 'OUT' ? 'NOT_STARTED' : snapshot.state === 'IN' ? 'CLOCKED_IN' : snapshot.state === 'BREAK' ? 'ON_BREAK' : 'CLOCKED_OUT'} /></div>
               <div>Shift: {snapshot.shift ? `${snapshot.shift.title} · ${String(snapshot.shift.startTime)}–${String(snapshot.shift.endTime)}` : 'No rostered shift today'}</div>
               <div>
@@ -61,7 +61,7 @@ export function ClockPage() {
                   style={{ width: '100%', marginTop: 8 }}
                   value={siteId}
                   onChange={setSiteId}
-                  options={actor.siteIds.map((id) => ({ value: id, label: labelFor(loadDb(), 'sites', id) }))}
+                  options={actor.siteIds.map((id) => ({ value: id, label: labelsFor(readCachedDb(), 'sites', id) }))}
                 />
               </div>
               <Typography.Text type="secondary">
@@ -73,10 +73,14 @@ export function ClockPage() {
                   <Button
                     key={action}
                     type="primary"
-                    onClick={() => {
-                      const result = executeClock(actor, action, { siteId, latitude: coords?.latitude, longitude: coords?.longitude })
+                    onClick={async () => {
+                      const actionKey = `clock-${action}`
+                      const result = await executeClock(actor, action, { siteId, latitude: coords?.latitude, longitude: coords?.longitude, idempotencyKey: retryKey(actionKey) })
                       if (!result.ok) message.error(result.error.message)
-                      else message.success(`${action.replaceAll('_', ' ')} recorded`)
+                      else {
+                        clearRetryKey(actionKey)
+                        message.success(`${action.replaceAll('_', ' ')} recorded`)
+                      }
                     }}
                   >
                     {action.replaceAll('_', ' ')}
@@ -97,7 +101,7 @@ export function ClockPage() {
                   { title: 'Event', dataIndex: 'eventType' },
                   { title: 'Time', dataIndex: 'occurredAt', render: (value: string) => dayjs(value).format('DD MMM YYYY HH:mm') },
                   { title: 'Source', dataIndex: 'source' },
-                  { title: 'Site', dataIndex: 'siteId', render: (value: string) => labelFor(loadDb(), 'sites', value) },
+                  { title: 'Site', dataIndex: 'siteId', render: (value: string) => labelsFor(readCachedDb(), 'sites', value) },
                 ]}
               />
             )}
@@ -115,7 +119,7 @@ export function MyAttendancePage() {
   if (!actorHas(actor, 'attendance.record.view')) {
     return <Alert type="warning" showIcon message="Access denied" description="Attendance history is limited to your own records." />
   }
-  const rows = listAll(actor, 'attendanceRecords')
+  const rows = listCached(actor, 'attendanceRecords')
   return (
     <div>
       <div className="page-head">
@@ -147,7 +151,7 @@ export function MyAttendancePage() {
 
 function CorrectionMine() {
   const { actor } = useActor()
-  const rows = listAll(actor, 'attendanceCorrections')
+  const rows = listCached(actor, 'attendanceCorrections')
   if (!rows.length) return <Empty description="You have not submitted a correction." />
   return (
     <Table
@@ -168,8 +172,8 @@ export function CorrectionRequestPage() {
   const { actor } = useActor()
   const navigate = useNavigate()
   const recordId = new URLSearchParams(window.location.search).get('record')
-  const records = listAll(actor, 'attendanceRecords').slice().sort((a, b) => String(b.workDate).localeCompare(String(a.workDate)))
-  const record = recordId ? getRecord(actor, 'attendanceRecords', recordId) : null
+  const records = listCached(actor, 'attendanceRecords').slice().sort((a, b) => String(b.workDate).localeCompare(String(a.workDate)))
+  const record = recordId ? getCachedRecord(actor, 'attendanceRecords', recordId) : null
   const fallback = records.find((row) => row.status === 'LATE' || row.status === 'MISSING_CHECKOUT') ?? records[0]
   if (!actorHas(actor, 'attendance.correction.create')) {
     return <Alert type="warning" showIcon message="Access denied" description="Only the employee can submit a correction for their own attendance." />
@@ -190,8 +194,8 @@ export function CorrectionRequestPage() {
         initialValues={initial}
         submitLabel="Submit correction"
         onCancel={() => navigate('/attendance')}
-        onSubmit={(values) => {
-          const result = submitCorrection(actor, { ...values, attendanceRecordId: source?.id })
+        onSubmit={async (values) => {
+          const result = await submitCorrection(actor, { ...values, attendanceRecordId: source?.id })
           if (!result.ok) return result.error.fields ?? { form: result.error.message }
           message.success(`${result.data.ref} sent to HR`)
           navigate('/attendance')
@@ -207,7 +211,7 @@ export function CorrectionQueuePage() {
   if (!actorHas(actor, 'attendance.correction.approve')) {
     return <Alert type="warning" showIcon message="Access denied" description="Attendance correction review is limited to HR." />
   }
-  const rows = listAll(actor, 'attendanceCorrections')
+  const rows = listCached(actor, 'attendanceCorrections')
   return (
     <div>
       <Typography.Title level={3}>Attendance corrections</Typography.Title>
@@ -240,10 +244,10 @@ export function CorrectionReviewPage() {
     if (actorHas(actor, 'attendance.record.view')) return <StandardDetailPage collection="attendanceCorrections" id={id} />
     return <Alert type="warning" showIcon message="Access denied" description="You cannot review this correction." />
   }
-  const result = getRecord(actor, 'attendanceCorrections', id)
+  const result = getCachedRecord(actor, 'attendanceCorrections', id)
   if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} message={result.error.message} />
   const record = result.data
-  const db = loadDb()
+  const db = readCachedDb()
   const canDecide = actorHas(actor, 'attendance.correction.approve') && record.status === 'PENDING'
   return (
     <div>
@@ -259,7 +263,7 @@ export function CorrectionReviewPage() {
         <Col xs={24} md={12}>
           <Card title="Original">
             <Descriptions column={1} size="small">
-              <Descriptions.Item label="Employee">{labelFor(db, 'employees', record.employeeId)}</Descriptions.Item>
+              <Descriptions.Item label="Employee">{labelsFor(db, 'employees', record.employeeId)}</Descriptions.Item>
               <Descriptions.Item label="Work date">{String(record.workDate)}</Descriptions.Item>
               <Descriptions.Item label="Event">{String(record.originalEventType ?? '—')}</Descriptions.Item>
               <Descriptions.Item label="Recorded time">{record.originalOccurredAt ? dayjs(String(record.originalOccurredAt)).format('DD MMM YYYY HH:mm') : 'No original event'}</Descriptions.Item>
@@ -293,9 +297,9 @@ export function CorrectionReviewPage() {
             <Space>
               <Button
                 type="primary"
-                onClick={() => {
+                onClick={async () => {
                   const value = approvedValue || String(record.requestedOccurredAt ?? '')
-                  const outcome = transitionRecord(actor, 'attendanceCorrections', record.id, 'approve', {
+                  const outcome = await transitionRecord(actor, 'attendanceCorrections', record.id, 'approve', {
                     comment,
                     approvedValue: value,
                     expectedVersion: record.version,
@@ -311,8 +315,8 @@ export function CorrectionReviewPage() {
               </Button>
               <Button
                 danger
-                onClick={() => {
-                  const outcome = transitionRecord(actor, 'attendanceCorrections', record.id, 'reject', {
+                onClick={async () => {
+                  const outcome = await transitionRecord(actor, 'attendanceCorrections', record.id, 'reject', {
                     comment,
                     expectedVersion: record.version,
                   })
@@ -340,8 +344,8 @@ export function CorrectionReviewPage() {
 export function SchedulePage() {
   const { actor, revision } = useActor()
   void revision
-  const rosters = listAll(actor, 'rosters')
-  const leave = listAll(actor, 'leaveRequests')
+  const rosters = listCached(actor, 'rosters')
+  const leave = listCached(actor, 'leaveRequests')
   return (
     <div>
       <Typography.Title level={3}>My schedule</Typography.Title>
@@ -353,7 +357,7 @@ export function SchedulePage() {
             dataSource={rosters}
             columns={[
               { title: 'Date', dataIndex: 'workDate' },
-              { title: 'Shift', dataIndex: 'shiftId', render: (value: string) => labelFor(loadDb(), 'shifts', value) },
+              { title: 'Shift', dataIndex: 'shiftId', render: (value: string) => labelsFor(readCachedDb(), 'shifts', value) },
               { title: 'Status', dataIndex: 'status', render: (value: string) => <StatusTag value={value} /> },
             ]}
           />
@@ -382,20 +386,20 @@ export function InboxPage() {
   const { actor, revision } = useActor()
   void revision
   if (!actorHas(actor, 'inbox.view')) return <Alert type="warning" message="Access denied" description="Inbox is not available for this actor." />
-  const rows = listAll(actor, 'notifications')
+  const rows = listCached(actor, 'notifications')
   return (
     <div>
       <Typography.Title level={3}>Inbox</Typography.Title>
       {rows.length === 0 ? <Empty description="No notifications." /> : (
-        <Space direction="vertical" style={{ width: '100%' }}>
+        <Space orientation="vertical" style={{ width: '100%' }}>
           {rows.map((row) => (
             <Card key={row.id} size="small" title={<Space>{row.title} <StatusTag value={row.status} /></Space>}>
               <Typography.Paragraph>{String(row.body ?? '')}</Typography.Paragraph>
               <Space>
                 <Link to={String(row.path || '/')}>Open</Link>
                 {row.status === 'UNREAD' ? (
-                  <Button size="small" onClick={() => {
-                    const result = markNotificationRead(actor, row.id)
+                  <Button size="small" onClick={async () => {
+                    const result = await markNotificationRead(actor, row.id)
                     if (!result.ok) message.error(result.error.message)
                   }}>Mark read</Button>
                 ) : null}
@@ -411,16 +415,16 @@ export function InboxPage() {
 export function ProfilePage() {
   const { actor } = useActor()
   if (!actor.employeeId) return <Alert type="warning" message="No employee profile" description="This actor is not linked to an employee record." />
-  const result = getRecord(actor, 'employees', actor.employeeId)
+  const result = getCachedRecord(actor, 'employees', actor.employeeId)
   if (!result.ok) return <Alert type="error" message={result.error.message} />
-  const db = loadDb()
+  const db = readCachedDb()
   const record = result.data
   return (
     <Card>
       <Typography.Title level={3}>Profile</Typography.Title>
       <Descriptions bordered column={{ xs: 1, md: 2 }}>
         {['employeeNo', 'firstName', 'lastName', 'workEmail', 'workPhone', 'jobTitle', 'employmentType', 'employmentStatus', 'primarySiteId', 'departmentId', 'teamId', 'managerEmployeeId', 'hireDate', 'attendanceRequired'].map((field) => (
-          <Descriptions.Item key={field} label={field}>{field === 'employmentStatus' ? <StatusTag value={String(record[field] ?? record.status)} /> : displayValue(db, record, field, record[field])}</Descriptions.Item>
+          <Descriptions.Item key={field} label={field}>{field === 'employmentStatus' ? <StatusTag value={String(record[field] ?? record.status)} /> : displayRecordValue(db, record, field, record[field])}</Descriptions.Item>
         ))}
       </Descriptions>
     </Card>
@@ -433,7 +437,7 @@ export function TeamAttendancePage() {
   if (actor.id !== 'team_leader' || !actorHas(actor, 'attendance.record.view')) {
     return <Alert type="warning" showIcon message="Access denied" description="Team attendance is read-only and limited to your team." />
   }
-  const rows = listAll(actor, 'attendanceRecords')
+  const rows = listCached(actor, 'attendanceRecords')
   return (
     <div>
       <Typography.Title level={3}>Team attendance</Typography.Title>
@@ -460,7 +464,7 @@ export function VerificationQueuePage() {
   if (!actorHas(actor, 'tasks.task.verify')) {
     return <Alert type="warning" showIcon message="Access denied" description="Task verification is limited to the team leader." />
   }
-  const rows = listAll(actor, 'tasks').filter((row) => row.status === 'PENDING_VERIFICATION')
+  const rows = listCached(actor, 'tasks').filter((row) => row.status === 'PENDING_VERIFICATION')
   return (
     <div>
       <Typography.Title level={3}>Task verification</Typography.Title>
@@ -485,8 +489,8 @@ export function WorkloadPage() {
   const { actor, revision } = useActor()
   void revision
   if (actor.id !== 'team_leader') return <Alert type="warning" message="Access denied" description="Workload is available to the team leader." />
-  const employees = listAll(actor, 'employees')
-  const tasks = listAll(actor, 'tasks')
+  const employees = listCached(actor, 'employees')
+  const tasks = listCached(actor, 'tasks')
   const rows = employees.map((employee) => {
     const assigned = tasks.filter((task) => Array.isArray(task.assigneeEmployeeIds) && task.assigneeEmployeeIds.includes(employee.id))
     return {
@@ -520,10 +524,10 @@ export function WorkforceReportsPage() {
   if (!actorHas(actor, 'report.workforce.view')) {
     return <Alert type="warning" showIcon message="Access denied" description="Workforce reports are available to HR." />
   }
-  const employees = listAll(actor, 'employees')
-  const records = listAll(actor, 'attendanceRecords').filter((row) => row.workDate === todayWorkDate())
-  const corrections = listAll(actor, 'attendanceCorrections')
-  const leave = listAll(actor, 'leaveRequests')
+  const employees = listCached(actor, 'employees')
+  const records = listCached(actor, 'attendanceRecords').filter((row) => row.workDate === todayWorkDate())
+  const corrections = listCached(actor, 'attendanceCorrections')
+  const leave = listCached(actor, 'leaveRequests')
   return (
     <ReportCards
       title="Workforce reports"
@@ -532,10 +536,10 @@ export function WorkforceReportsPage() {
         ['Present today', records.filter((row) => row.status === 'PRESENT' || row.status === 'LATE').length],
         ['Late today', records.filter((row) => row.status === 'LATE').length],
         ['On leave', employees.filter((row) => row.status === 'ON_LEAVE').length],
-        ['Missing checkout', listAll(actor, 'attendanceRecords').filter((row) => row.status === 'MISSING_CHECKOUT').length],
+        ['Missing checkout', listCached(actor, 'attendanceRecords').filter((row) => row.status === 'MISSING_CHECKOUT').length],
         ['Pending corrections', corrections.filter((row) => row.status === 'PENDING').length],
         ['Pending leave', leave.filter((row) => row.status === 'PENDING').length],
-        ['Rostered today', listAll(actor, 'rosters').filter((row) => row.workDate === todayWorkDate()).length],
+        ['Rostered today', listCached(actor, 'rosters').filter((row) => row.workDate === todayWorkDate()).length],
       ]}
     />
   )
@@ -547,7 +551,7 @@ export function TeamReportsPage() {
   if (!actorHas(actor, 'report.team.view')) {
     return <Alert type="warning" showIcon message="Access denied" description="Team reports are available to the team leader." />
   }
-  const tasks = listAll(actor, 'tasks')
+  const tasks = listCached(actor, 'tasks')
   const today = todayWorkDate()
   return (
     <ReportCards
@@ -555,10 +559,10 @@ export function TeamReportsPage() {
       items={[
         ['Pending work', tasks.filter((row) => !['DONE', 'CANCELLED'].includes(row.status)).length],
         ['Overdue', tasks.filter((row) => row.status === 'OVERDUE').length],
-        ['Needs decision', tasks.filter((row) => row.status === 'PENDING_VERIFICATION').length + listAll(actor, 'approvals').filter((row) => row.status === 'PENDING').length],
+        ['Needs decision', tasks.filter((row) => row.status === 'PENDING_VERIFICATION').length + listCached(actor, 'approvals').filter((row) => row.status === 'PENDING').length],
         ['Completed today', tasks.filter((row) => row.status === 'DONE' && String(row.updatedAt).slice(0, 10) === today).length],
-        ['Team members', listAll(actor, 'employees').length],
-        ['Late or missing', listAll(actor, 'attendanceRecords').filter((row) => row.status === 'LATE' || row.status === 'MISSING_CHECKOUT').length],
+        ['Team members', listCached(actor, 'employees').length],
+        ['Late or missing', listCached(actor, 'attendanceRecords').filter((row) => row.status === 'LATE' || row.status === 'MISSING_CHECKOUT').length],
       ]}
     />
   )

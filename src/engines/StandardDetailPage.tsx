@@ -1,15 +1,13 @@
 import { Alert, Button, Card, Descriptions, Empty, Form, Input, Modal, Skeleton, Space, Tabs, Timeline, Typography, Upload } from 'antd'
 import dayjs from 'dayjs'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
 import { WORKFLOWS } from '../metadata/workflows'
-import { getRecord, transitionRecord } from '../store/api'
-import { loadDb } from '../store/db'
-import { displayValue, siteName } from '../store/labels'
-import type { CollectionName, DemoRecord } from '../types/domain'
+import { displayRecordValue, getRecord, readDb, siteLabel, transitionRecord } from '../services/api'
+import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
 
 type Props = {
   collection: CollectionName
@@ -28,23 +26,33 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
   const [checklist, setChecklist] = useState<Record<string, boolean>>({})
   const [actionError, setActionError] = useState<string | null>(null)
   const [conflict, setConflict] = useState<string | null>(null)
-  const db = loadDb()
-  const result = getRecord(actor, collection, id)
-  void revision
+  const [db, setDb] = useState<DemoDb | null>(null)
+  const [result, setResult] = useState<Awaited<ReturnType<typeof getRecord>> | null>(null)
 
-  const record = result.ok ? result.data : null
+  useEffect(() => {
+    let cancelled = false
+    Promise.all([getRecord(actor, collection, id), readDb()]).then(([next, snapshot]) => {
+      if (cancelled) return
+      setResult(next)
+      if (snapshot.ok) setDb(snapshot.data)
+    })
+    return () => { cancelled = true }
+  }, [actor, collection, id, revision])
+
+  const record = result?.ok ? result.data : null
   const actions = useMemo(() => {
     if (!record) return []
     return (WORKFLOWS[collection] ?? []).filter((action) => action.from.includes(record.status) && actorHas(actor, action.permission))
   }, [actor, collection, record])
 
+  if (!result) return <Skeleton active />
   if (!result.ok && result.error.status === 403) {
     return <Alert type="warning" showIcon message="Access denied" description={result.error.message} action={<Button onClick={() => navigate('/')}>Back to dashboard</Button>} />
   }
   if (!result.ok) {
     return <Alert type="error" showIcon message={result.error.message} />
   }
-  if (!record) return <Skeleton active />
+  if (!record || !db) return <Skeleton active />
 
   const sla = record.slaDueAt ?? record.dueAt ?? record.endsAt
   const canEdit = Boolean(editPath && editPermission && actorHas(actor, editPermission) && collection !== 'auditEvents')
@@ -62,7 +70,7 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
           <Typography.Title level={3} style={{ margin: '4px 0' }}>{record.title}</Typography.Title>
           <Space wrap>
             <StatusTag value={record.status} />
-            <Typography.Text>{siteName(db, record.siteId)}</Typography.Text>
+            <Typography.Text>{siteLabel(db, record.siteId)}</Typography.Text>
             {sla ? <Typography.Text type={dayjs(String(sla)).isBefore(dayjs()) ? 'danger' : undefined}>Due {dayjs(String(sla)).format('DD MMM YYYY HH:mm')}</Typography.Text> : null}
           </Space>
         </div>
@@ -87,7 +95,7 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
                   .filter(([key]) => !HIDDEN.has(key) && key !== 'title')
                   .map(([key, value]) => (
                     <Descriptions.Item key={key} label={labelize(key)}>
-                      {key === 'status' ? <StatusTag value={String(value)} /> : key === 'delta' || key === 'before' || key === 'after' ? <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{formatJson(value)}</pre> : displayValue(db, record, key, value)}
+                      {key === 'status' ? <StatusTag value={String(value)} /> : key === 'delta' || key === 'before' || key === 'after' ? <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{formatJson(value)}</pre> : displayRecordValue(db, record, key, value)}
                     </Descriptions.Item>
                   ))}
               </Descriptions>
@@ -114,7 +122,7 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
             key: 'attachments',
             label: 'Attachments',
             children: attachments.length ? (
-              <Space direction="vertical">
+              <Space orientation="vertical">
                 {attachments.map((file) => (
                   <Card key={file.id} size="small">{file.name} · scan {file.scanStatus}</Card>
                 ))}
@@ -129,7 +137,7 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
             key: 'related',
             label: 'Related records',
             children: related.length ? (
-              <Space direction="vertical">
+              <Space orientation="vertical">
                 {related.map((item) => (
                   <Link key={`${item.collection}-${item.id}`} to={`/m/${item.collection}/${item.id}`}>{item.label}</Link>
                 ))}
@@ -154,8 +162,8 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
               <Descriptions bordered size="small" column={1}>
                 <Descriptions.Item label="Internal id">{record.id}</Descriptions.Item>
                 <Descriptions.Item label="Version">{record.version}</Descriptions.Item>
-                <Descriptions.Item label="Created by">{record.createdBy}</Descriptions.Item>
-                <Descriptions.Item label="Company id">{String(record.companyId ?? 'Platform')}</Descriptions.Item>
+                <Descriptions.Item label="Created by">{displayRecordValue(db, record, 'createdBy', record.createdBy)}</Descriptions.Item>
+                <Descriptions.Item label="Company">{displayRecordValue(db, record, 'companyId', record.companyId)}</Descriptions.Item>
                 <Descriptions.Item label="Request trace">{String(record.requestId ?? '—')}</Descriptions.Item>
                 <Descriptions.Item label="Updated">{dayjs(record.updatedAt).format('DD MMM YYYY HH:mm')}</Descriptions.Item>
               </Descriptions>
@@ -167,9 +175,9 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
         open={Boolean(actionKey)}
         title={actions.find((item) => item.key === actionKey)?.label}
         onCancel={() => setActionKey(null)}
-        onOk={() => {
+        onOk={async () => {
           if (!actionKey || !record) return
-          const outcome = transitionRecord(actor, collection, record.id, actionKey, {
+          const outcome = await transitionRecord(actor, collection, record.id, actionKey, {
             comment,
             checklist,
             expectedVersion: record.version,
@@ -189,7 +197,7 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
           </Form.Item>
           {actions.find((item) => item.key === actionKey)?.checklistRequired && Array.isArray(record.checklist) && record.checklist.length ? (
             <Form.Item label="Checklist" required>
-              <Space direction="vertical">
+              <Space orientation="vertical">
                 {(record.checklist as Array<{ id: string; label: string; required: boolean }>).map((item) => (
                   <label key={item.id}>
                     <input
@@ -225,10 +233,11 @@ function formatJson(value: unknown): string {
 }
 
 function labelize(key: string): string {
-  return key.replace(/([A-Z])/g, ' $1').replace(/^./, (char) => char.toUpperCase())
+  const cleaned = key.replace(/Ids$/, 's').replace(/Id$/, '')
+  return cleaned.replace(/([A-Z])/g, ' $1').replace(/^./, (char) => char.toUpperCase()).trim()
 }
 
-function relatedLinks(db: ReturnType<typeof loadDb>, record: DemoRecord): Array<{ collection: string; id: string; label: string }> {
+function relatedLinks(db: DemoDb, record: DemoRecord): Array<{ collection: string; id: string; label: string }> {
   const links: Array<{ collection: string; id: string; label: string }> = []
   const pairs: Array<[string, CollectionName]> = [
     ['employeeId', 'employees'],

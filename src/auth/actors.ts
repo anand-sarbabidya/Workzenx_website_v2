@@ -23,6 +23,12 @@ const companyAdmin = [
   'workforce.employee.view',
   'core.module.configure',
   'approval.rule.manage',
+  'checklist.template.manage',
+  'communications.announcement.manage',
+  'communications.template.manage',
+  'communications.delivery.view',
+  'communications.preferences.manage',
+  'inbox.view',
   'connect.integration.view',
   'report.company.view',
   'audit.view',
@@ -323,6 +329,7 @@ export const ACTORS: Actor[] = [
     departmentId: 'dept-admin',
     teamId: null,
     permissions: [
+      'inbox.view',
       'connect.integration.configure',
       'connect.integration.view',
       'connect.webhook.manage',
@@ -342,7 +349,7 @@ export const ACTORS: Actor[] = [
     siteIds: ['site-mgd', 'site-hrc'],
     departmentId: 'dept-admin',
     teamId: null,
-    permissions: ['audit.view', 'audit.export', 'security.view'],
+    permissions: ['audit.view', 'audit.export', 'security.view', 'inbox.view'],
   },
 ]
 

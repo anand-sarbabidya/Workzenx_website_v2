@@ -17,7 +17,7 @@ import {
 import dayjs, { type Dayjs } from 'dayjs'
 import { useEffect, useState } from 'react'
 import { useActor } from '../context/AppContext'
-import { optionsFor } from '../store/api'
+import { optionsFor } from '../services/api'
 import type { FormField, FormSchema, OptionItem } from '../types/schema'
 import { matchesCondition } from './conditions'
 
@@ -144,8 +144,9 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
 
   useEffect(() => {
     if (!field.apiOptions) return
-    const result = optionsFor(actor, field.apiOptions.source, dependsValue || undefined)
-    if (result.ok) setRemote(result.data)
+    optionsFor(actor, field.apiOptions.source, dependsValue || undefined).then((result) => {
+      if (result.ok) setRemote(result.data)
+    })
   }, [actor, dependsValue, field.apiOptions])
 
   const options = field.options ?? remote
@@ -212,7 +213,7 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
   if (field.type === 'repeatable') {
     const rows = Array.isArray(value) ? (value as Array<Record<string, unknown>>) : []
     return (
-      <Space direction="vertical" style={{ width: '100%' }}>
+      <Space orientation="vertical" style={{ width: '100%' }}>
         {rows.map((row, index) => (
           <Space key={index} wrap>
             {(field.repeatableFields ?? []).map((child) => (
@@ -239,7 +240,7 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
     if (items.length) {
       const current = (value as Record<string, boolean>) ?? {}
       return (
-        <Space direction="vertical">
+        <Space orientation="vertical">
           {items.map((item) => (
             <Checkbox
               key={item.id}
@@ -266,7 +267,7 @@ function ChecklistBuilder({ disabled, value, onChange }: { disabled: boolean; va
   const [label, setLabel] = useState('')
   const [required, setRequired] = useState(true)
   return (
-    <Space direction="vertical" style={{ width: '100%' }}>
+    <Space orientation="vertical" style={{ width: '100%' }}>
       {items.map((item) => (
         <Space key={item.id} wrap>
           <Typography.Text>{item.label}{item.required ? ' *' : ''}</Typography.Text>

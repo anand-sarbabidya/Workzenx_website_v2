@@ -1,24 +1,29 @@
-import { Alert, Button, Card, Descriptions, Input, List, Segmented, Select, Space, Table, Typography, Upload, message } from 'antd'
+import { Alert, Button, Card, Descriptions, Input, Segmented, Select, Skeleton, Space, Table, Typography, Upload, message } from 'antd'
 import { InboxOutlined } from '@ant-design/icons'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
-import { getRecord } from '../store/api'
-import { approvalQueue, decideQueueItem, decisionHistory } from '../store/governance'
-import type { CollectionName } from '../types/domain'
+import { useApiResult } from '../hooks/useApi'
+import { approvalQueue, decideQueueItem, decisionHistory, getRecord } from '../services/api'
+import type { CollectionName, DemoRecord } from '../types/domain'
+import type { ApiResult } from '../types/domain'
+import { RecordList } from '../components/RecordList'
 
 export function ApprovalQueuePage() {
   const { actor, revision } = useActor()
   const [module, setModule] = useState<string>('ALL')
   const [search, setSearch] = useState('')
-  void revision
+  const queue = useApiResult(() => approvalQueue(actor), [actor.id, revision])
   if (!actorHas(actor, 'approval.view') && !actorHas(actor, '*.approve')) {
     return <Alert type="warning" showIcon message="Access denied" description="You cannot open the approval queue." />
   }
-  const rows = approvalQueue(actor).filter((item) => (module === 'ALL' || item.module === module) && `${item.ref} ${item.title} ${item.module}`.toLowerCase().includes(search.toLowerCase()))
-  const modules = ['ALL', ...new Set(approvalQueue(actor).map((item) => item.module))]
+  if (queue.loading) return <Skeleton active />
+  if (queue.status === 403) return <Alert type="warning" showIcon message="Access denied" description={queue.error} />
+  const all = queue.data ?? []
+  const rows = all.filter((item) => (module === 'ALL' || item.module === module) && `${item.ref} ${item.title} ${item.module}`.toLowerCase().includes(search.toLowerCase()))
+  const modules = ['ALL', ...new Set(all.map((item) => item.module))]
   return (
     <Card title="My approvals" extra={<Link to="/approvals/history">Decision history</Link>}>
       <Space wrap style={{ marginBottom: 16 }}>
@@ -29,6 +34,7 @@ export function ApprovalQueuePage() {
         rowKey="id"
         dataSource={rows}
         pagination={false}
+        scroll={{ x: true }}
         locale={{ emptyText: 'No requests are waiting for your decision.' }}
         columns={[
           { title: 'Ref', dataIndex: 'ref' },
@@ -52,11 +58,21 @@ export function ApprovalDecisionPage() {
   const [comment, setComment] = useState('')
   const [files, setFiles] = useState<Array<{ uid: string; name: string; size?: number }>>([])
   const [error, setError] = useState<string | null>(null)
-  void revision
-  const item = approvalQueue(actor).find((row) => row.id === queueId)
-  const source = item && item.sourceCollection !== 'approvals' ? getRecord(actor, item.sourceCollection, item.sourceId) : item ? getRecord(actor, 'approvals', item.sourceId) : null
+  const queue = useApiResult(() => approvalQueue(actor), [actor.id, revision])
+  const item = queue.data?.find((row) => row.id === queueId)
+  const [source, setSource] = useState<ApiResult<DemoRecord> | null>(null)
+
+  useEffect(() => {
+    if (!item) {
+      setSource(null)
+      return
+    }
+    const collection = item.sourceCollection !== 'approvals' ? item.sourceCollection : 'approvals'
+    getRecord(actor, collection, item.sourceId).then(setSource)
+  }, [actor, item])
 
   if (!actorHas(actor, '*.approve')) return <Alert type="warning" showIcon message="Access denied" description="You cannot decide approvals." />
+  if (queue.loading) return <Skeleton active />
   if (!item) {
     return <Alert type="info" showIcon message="This request is not waiting for a decision." description={<Link to="/approvals/history">Open decision history</Link>} />
   }
@@ -64,7 +80,7 @@ export function ApprovalDecisionPage() {
   const commentRequired = decision === 'REJECT' || item.commentRequired
 
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Card title="Approval decision">
         <Descriptions bordered size="small" column={1}>
           <Descriptions.Item label="Request">{item.ref} · {item.title}</Descriptions.Item>
@@ -80,7 +96,7 @@ export function ApprovalDecisionPage() {
       </Card>
       <Card title="Decision">
         {error ? <Alert style={{ marginBottom: 16 }} type="error" message={error} /> : null}
-        <Space direction="vertical" style={{ width: '100%' }} size="middle">
+        <Space orientation="vertical" style={{ width: '100%' }} size="middle">
           <div>
             <Typography.Text>Decision</Typography.Text>
             <div><Segmented value={decision} onChange={(value) => setDecision(value as 'APPROVE' | 'REJECT')} options={[{ label: 'Approve', value: 'APPROVE' }, { label: 'Reject', value: 'REJECT' }]} /></div>
@@ -99,12 +115,12 @@ export function ApprovalDecisionPage() {
             <p className="ant-upload-text">Drop optional decision evidence</p>
           </Upload.Dragger>
           <Space>
-            <Button type="primary" onClick={() => {
+            <Button type="primary" onClick={async () => {
               if (commentRequired && !comment.trim()) {
                 setError('A comment is required for this decision.')
                 return
               }
-              const result = decideQueueItem(actor, item.id, { decision, comment, attachments: files })
+              const result = await decideQueueItem(actor, item.id, { decision, comment, attachments: files })
               if (!result.ok) {
                 setError(result.error.fields?.comment ?? result.error.message)
                 return
@@ -125,9 +141,10 @@ export function DecisionHistoryPage() {
   const [status, setStatus] = useState('ALL')
   const [module, setModule] = useState('ALL')
   const [search, setSearch] = useState('')
-  void revision
-  const rows = decisionHistory(actor)
+  const history = useApiResult(() => decisionHistory(actor), [actor.id, revision])
   if (!actorHas(actor, 'approval.view')) return <Alert type="warning" message="Access denied" />
+  if (history.loading) return <Skeleton active />
+  const rows = history.data ?? []
   const modules = ['ALL', ...new Set(rows.map((item) => String(item.module ?? 'Approval')))]
   const visible = rows.filter((item) => (status === 'ALL' || item.status === status) && (module === 'ALL' || item.module === module) && `${item.ref} ${item.title} ${item.decisionComment ?? ''}`.toLowerCase().includes(search.toLowerCase()))
   return (
@@ -137,19 +154,19 @@ export function DecisionHistoryPage() {
         <Select value={status} onChange={setStatus} style={{ width: 160 }} options={[{ label: 'All statuses', value: 'ALL' }, { label: 'Approved', value: 'APPROVED' }, { label: 'Rejected', value: 'REJECTED' }]} />
         <Select value={module} onChange={setModule} style={{ width: 180 }} options={modules.map((item) => ({ label: item === 'ALL' ? 'All modules' : item, value: item }))} />
       </Space>
-      <List
+      <RecordList
         dataSource={visible}
-        locale={{ emptyText: 'No decisions match these filters.' }}
+        emptyText={'No decisions match these filters.'}
         renderItem={(item) => {
           const collection = item.sourceCollection ? String(item.sourceCollection) as CollectionName : null
           const path = collection && item.sourceId ? (collection === 'attendanceCorrections' ? `/corrections/${item.sourceId}` : `/m/${collection}/${item.sourceId}`) : `/m/approvals/${item.id}`
           return (
-            <List.Item actions={[<Link key="open" to={path}>Open record</Link>]}>
-              <List.Item.Meta
+            <RecordList.Item actions={[<Link key="open" to={path}>Open record</Link>]}>
+              <RecordList.Item.Meta
                 title={<Space><span>{item.ref} · {item.title}</span><StatusTag value={item.status} /></Space>}
                 description={`${String(item.decisionActor ?? item.actorName ?? 'Approver')} · ${String(item.decidedAt ?? item.updatedAt).replace('T', ' ').slice(0, 16)} · ${String(item.decisionComment || 'No comment')}`}
               />
-            </List.Item>
+            </RecordList.Item>
           )
         }}
       />

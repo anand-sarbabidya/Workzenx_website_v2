@@ -6,16 +6,17 @@ import { SchemaForm } from '../engines/SchemaForm'
 import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'
 import { MODULES } from '../metadata/modules'
-import { createRecord, getRecord, updateRecord } from '../store/api'
+import { createRecord, getRecord, updateRecord } from '../services/api'
 import { FORMS } from '../metadata/forms'
 import { SchemaForm as LocationForm } from '../engines/SchemaForm'
-import { createRecord as createLocation } from '../store/api'
-import { loadDb } from '../store/db'
-import { useState } from 'react'
+import { createRecord as createLocation } from '../services/api'
+import { readDb } from '../services/api'
+import { useEffect, useState } from 'react'
+import type { DemoDb } from '../types/domain'
 import { CorrectionReviewPage } from './WorkforcePages'
 import { MeetingDetailPage } from './MeetingPages'
 import { IntegrationDetailPage, WebhookDetailPage } from './ConnectPages'
-import { downloadCsv, exportAuditCsv } from '../store/security'
+import { downloadCsv, exportAuditCsv } from '../services/api'
 
 function createPermissionFor(moduleKey: string, actorPermission: string | undefined, actor: { permissions: string[] }): string | undefined {
   if (moduleKey === 'leaveRequests') return actor.permissions.includes('leave.manage') ? 'leave.manage' : 'leave.request'
@@ -29,6 +30,7 @@ export function ModuleListPage() {
   if (!config) return <Alert type="error" message="This workspace page is not available." />
   const createPermission = createPermissionFor(moduleKey, config.createPermission, actor)
   if (moduleKey === 'webhooks') return <Navigate to="/connect/webhooks" replace />
+  if (moduleKey === 'approvalRules') return <Navigate to="/admin/approval-rules" replace />
   return (
     <SchemaList
       schema={config.list}
@@ -36,8 +38,8 @@ export function ModuleListPage() {
       createPath={config.form && createPermission ? `/m/${moduleKey}/new` : undefined}
       createPermission={createPermission}
       exportLabel={moduleKey === 'auditEvents' && actorHas(actor, 'audit.export') ? 'Export Audit (CSV)' : undefined}
-      onExport={moduleKey === 'auditEvents' && actorHas(actor, 'audit.export') ? ({ search, filters }) => {
-        const exported = exportAuditCsv(actor, { search, filters })
+      onExport={moduleKey === 'auditEvents' && actorHas(actor, 'audit.export') ? async ({ search, filters }) => {
+        const exported = await exportAuditCsv(actor, { search, filters })
         if (!exported.ok) {
           message.error(exported.error.message)
           return
@@ -80,8 +82,8 @@ export function ModuleCreatePage() {
         submitLabel="Create"
         readOnlyNames={moduleKey === 'leaveRequests' && actor.id === 'employee' ? ['employeeId'] : moduleKey === 'lostFound' ? ['foundBy'] : []}
         onCancel={() => navigate(moduleKey === 'leaveRequests' && actor.id === 'employee' ? '/schedule' : `/m/${moduleKey}`)}
-        onSubmit={(values) => {
-          const result = createRecord(actor, config.collection, createPermission, values)
+        onSubmit={async (values) => {
+          const result = await createRecord(actor, config.collection, createPermission, values)
           if (!result.ok) return result.error.fields ?? { form: result.error.message }
           message.success(`${result.data.ref} saved`)
           navigate(`/m/${moduleKey}/${result.data.id}`)
@@ -106,7 +108,7 @@ export function ModuleDetailRoute() {
   if (moduleKey === 'integrations') return <IntegrationDetailPage />
   if (moduleKey === 'webhooks') return <WebhookDetailPage />
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <StandardDetailPage
         collection={config.collection}
         id={id}
@@ -121,26 +123,32 @@ export function ModuleDetailRoute() {
 export function ModuleEditPage() {
   const { moduleKey = '', id = '' } = useParams()
   const config = MODULES[moduleKey]
-  const { actor } = useActor()
+  const { actor, revision } = useActor()
   const navigate = useNavigate()
+  const [current, setCurrent] = useState<Awaited<ReturnType<typeof getRecord>> | null>(null)
+  useEffect(() => {
+    if (!config) return
+    getRecord(actor, config.collection, id).then(setCurrent)
+  }, [actor, config, id, revision])
   if (moduleKey === 'webhooks') return <Navigate to={`/connect/webhooks/${id}/edit`} replace />
   if (moduleKey === 'integrations') return <Navigate to={`/connect/apps/${id}/edit`} replace />
   if (!config?.form || !config.editPermission) return <Alert type="error" message="Edit is not available." />
   if (!actorHas(actor, config.editPermission)) return <Alert type="warning" message="Access denied" description="You cannot edit this record." />
-  const current = getRecord(actor, config.collection, id)
+  if (!current) return <Card loading />
   if (!current.ok) return <Alert type={current.error.status === 403 ? 'warning' : 'error'} message={current.error.message} />
+  const record = current.data
   const readOnly = moduleKey === 'sites' ? ['isActive', 'siteCode'] : moduleKey === 'users' ? ['email'] : []
   return (
     <Card>
-      <Typography.Title level={3}>Edit {current.data.ref}</Typography.Title>
+      <Typography.Title level={3}>Edit {record.ref}</Typography.Title>
       <SchemaForm
         schema={config.form}
-        initialValues={current.data}
+        initialValues={record}
         submitLabel="Save changes"
         readOnlyNames={readOnly}
         onCancel={() => navigate(`/m/${moduleKey}/${id}`)}
-        onSubmit={(values) => {
-          const result = updateRecord(actor, config.collection, id, config.editPermission!, values, current.data.version)
+        onSubmit={async (values) => {
+          const result = await updateRecord(actor, config.collection, id, config.editPermission!, values, record.version)
           if (!result.ok) {
             if (result.error.status === 409) message.warning(result.error.message)
             return result.error.fields ?? { form: result.error.message }
@@ -156,9 +164,11 @@ export function ModuleEditPage() {
 function SiteLocations({ siteId }: { siteId: string }) {
   const { actor, revision } = useActor()
   const [open, setOpen] = useState(false)
-  const db = loadDb()
-  void revision
-  const locations = db.collections.locations.filter((item) => item.siteId === siteId)
+  const [db, setDb] = useState<DemoDb | null>(null)
+  useEffect(() => {
+    readDb().then((result) => { if (result.ok) setDb(result.data) })
+  }, [revision])
+  const locations = (db?.collections.locations ?? []).filter((item) => item.siteId === siteId)
   if (!actorHas(actor, 'core.tenant.configure') && actor.id !== 'site_manager') return null
   return (
     <Card title="Location hierarchy" extra={actorHas(actor, 'core.tenant.configure') ? <Button onClick={() => setOpen((value) => !value)}>{open ? 'Close form' : 'Add location'}</Button> : null}>
@@ -176,8 +186,8 @@ function SiteLocations({ siteId }: { siteId: string }) {
             initialValues={{ siteId }}
             submitLabel="Add location"
             onCancel={() => setOpen(false)}
-            onSubmit={(values) => {
-              const result = createLocation(actor, 'locations', 'core.tenant.configure', { ...values, siteId })
+            onSubmit={async (values) => {
+              const result = await createLocation(actor, 'locations', 'core.tenant.configure', { ...values, siteId })
               if (!result.ok) return result.error.fields ?? { form: result.error.message }
               message.success('Location added')
               setOpen(false)

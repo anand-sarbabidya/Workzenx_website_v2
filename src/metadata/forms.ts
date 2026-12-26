@@ -429,6 +429,7 @@ export const FORMS: Record<string, FormSchema> = {
         { name: 'startsAt', label: 'Start', type: 'datetime', description: 'Planned start. Stored in UTC.' },
         { name: 'dueAt', label: 'Due', type: 'datetime', description: 'Required completion deadline. Must be on or after the start.' },
         { name: 'requiresVerification', label: 'Requires verification', type: 'switch', description: 'When enabled, completion sends the task to the team leader for Verify or Rework.', defaultValue: false },
+        { name: 'checklistTemplateId', label: 'Checklist template', type: 'remoteSelect', description: 'Apply a reusable task checklist. Leave empty to use the active task template.', apiOptions: { source: 'checklistTemplates' } },
         { name: 'checklist', label: 'Checklist', type: 'checklist', description: 'Add execution items. Required items must be checked before completion.' },
         { name: 'attachments', label: 'Attachments', type: 'upload', description: 'Photos or documents that support the task.' },
       ],

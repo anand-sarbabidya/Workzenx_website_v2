@@ -1,7 +1,12 @@
 import { actorHas } from '../auth/actors'
 import type { Actor, ApiResult, DemoDb, DemoRecord } from '../types/domain'
 import { transitionRecord } from './api'
-import { loadDb, newId, nowIso, saveDb } from './db'
+import { checklistFor, publishNotification } from './communications'
+import { loadDb, newId, nowIso, rememberIdempotency, replayIdempotency, saveDb } from './db'
+
+function replayOperation<T>(key: string | undefined, fingerprint: string) {
+  return replayIdempotency<T>(key, fingerprint)
+}
 import { inScope } from './scope'
 
 function fail<T>(status: 403 | 404 | 409 | 422, message: string, fields?: Record<string, string>): ApiResult<T> {
@@ -34,30 +39,8 @@ function audit(db: DemoDb, actor: Actor, action: string, record: DemoRecord, com
   record.activity = activity
 }
 
-function notify(db: DemoDb, employeeId: string | null | undefined, title: string, body: string, path: string): void {
-  if (!employeeId) return
-  const employee = db.collections.employees.find((row) => row.id === employeeId)
-  const user = db.collections.users.find((row) => row.employeeId === employeeId)
-  db.collections.notifications.unshift({
-    id: newId('ntf'),
-    companyId: employee?.companyId ?? 'co-harborline',
-    siteId: employee?.siteId ?? null,
-    departmentId: employee?.departmentId ?? null,
-    teamId: employee?.teamId ?? null,
-    createdAt: nowIso(),
-    updatedAt: nowIso(),
-    createdBy: 'system',
-    version: 1,
-    status: 'UNREAD',
-    ref: `NTF-${db.collections.notifications.length + 1}`,
-    title,
-    body,
-    path,
-    recipientEmployeeId: employeeId,
-    recipientUserId: user?.id ?? null,
-    employeeId,
-    occurredAt: nowIso(),
-  })
+function notify(db: DemoDb, employeeId: string | null | undefined, title: string, body: string, path: string, templateKey?: string, values?: Record<string, string>): void {
+  publishNotification(db, employeeId, title, body, path, templateKey, values)
 }
 
 function qtyInvalid(rows: unknown, minimum: number): boolean {
@@ -116,7 +99,9 @@ export function assignRooms(
       expectedStartAt: input.expectedStartAt ?? null,
       notes: input.notes ?? '',
       slaDueAt: input.expectedStartAt ?? `${input.serviceDate}T10:00:00.000Z`,
-      checklist: defaultCleanChecklist(),
+      checklist: checklistFor('HOUSEKEEPING_CLEANING').length ? checklistFor('HOUSEKEEPING_CLEANING') : defaultCleanChecklist(),
+      inspectionChecklist: checklistFor('HOUSEKEEPING_INSPECTION'),
+      checklistTemplateId: loadDb().collections.checklistTemplates.find((row) => row.appliesTo === 'HOUSEKEEPING_CLEANING' && row.status === 'ACTIVE')?.id ?? null,
     }
     db.collections.housekeepingAssignments.unshift(assignment)
     room.status = 'ASSIGNED'
@@ -158,7 +143,9 @@ export function saveCleaningDraft(actor: Actor, id: string, payload: Record<stri
   return { ok: true, data: assignment }
 }
 
-export function submitCleaning(actor: Actor, id: string, payload: Record<string, unknown>, expectedVersion: number): ApiResult<DemoRecord> {
+export function submitCleaning(actor: Actor, id: string, payload: Record<string, unknown>, expectedVersion: number, idempotencyKey?: string): ApiResult<DemoRecord> {
+  const replay = replayOperation<DemoRecord>(idempotencyKey, `${actor.userId}:clean:${id}:${expectedVersion}`)
+  if (replay) return replay
   const current = loadDb().collections.housekeepingAssignments.find((row) => row.id === id)
   if (!current) return fail(404, 'Assignment not found.')
   if (current.status !== 'IN_PROGRESS') return fail(409, 'Submit inspection is only valid while cleaning is in progress.')
@@ -215,9 +202,12 @@ export function submitCleaning(actor: Actor, id: string, payload: Record<string,
       audit(db, actor, 'facility.request.create', request, String(current.issueDescription), `from ${current.ref}`)
       notify(db, 'emp-09', `New service request: ${request.ref}`, String(request.title), `/fac/triage/${request.id}`)
       saveDb(db)
-      return { ok: true, data: current }
+      const created = { ok: true as const, data: current }
+      rememberIdempotency(idempotencyKey, `${actor.userId}:clean:${id}:${expectedVersion}`, created)
+      return created
     }
   }
+  if (transitioned.ok) rememberIdempotency(idempotencyKey, `${actor.userId}:clean:${id}:${expectedVersion}`, transitioned)
   return transitioned
 }
 
@@ -266,7 +256,11 @@ export function inspectRoom(
   })
   if (result.ok) {
     const next = loadDb()
-    notify(next, String(result.data.assigneeEmployeeId ?? ''), input.result === 'PASS' ? `Room ready: ${result.data.ref}` : `Rework: ${result.data.ref}`, input.notes || String(result.data.title), `/hk/rooms/${result.data.id}`)
+    const room = next.collections.rooms.find((row) => row.id === result.data.roomId)
+    notify(next, String(result.data.assigneeEmployeeId ?? ''), input.result === 'PASS' ? `Room ready: ${result.data.ref}` : `Rework: ${result.data.ref}`, input.notes || String(result.data.title), `/hk/rooms/${result.data.id}`, 'tpl-room', {
+      room_no: String(room?.ref ?? result.data.title),
+      result: input.result === 'PASS' ? 'ready' : 'returned for rework',
+    })
     saveDb(next)
   }
   return result
@@ -343,7 +337,10 @@ export function assignWorkOrder(
   history.unshift({ id: newId('wf'), at: nowIso(), actorName: actor.name, action: 'Assign', from, to: 'ASSIGNED' })
   wo.workflowHistory = history
   audit(db, actor, 'workOrders.assign', wo, undefined, `${from} → ASSIGNED`)
-  notify(db, input.employeeId, `Work order assigned: ${wo.ref}`, String(wo.title), `/fac/work/${wo.id}`)
+  notify(db, input.employeeId, `Work order dispatched: ${wo.ref}`, String(wo.title), `/fac/work/${wo.id}`, 'tpl-wo', {
+    work_order_ref: wo.ref,
+    sla_due: String(wo.slaDueAt ?? 'the SLA time on the work order'),
+  })
   saveDb(db)
   return { ok: true, data: wo }
 }
@@ -389,7 +386,11 @@ export function runWorkAction(
   action: 'accept' | 'arrive' | 'start' | 'hold' | 'resume' | 'submit_complete',
   payload: Record<string, unknown>,
   expectedVersion: number,
+  idempotencyKey?: string,
 ): ApiResult<DemoRecord> {
+  const fingerprint = `${actor.userId}:wo:${id}:${action}:${expectedVersion}`
+  const replay = replayOperation<DemoRecord>(idempotencyKey, fingerprint)
+  if (replay) return replay
   if (action !== 'accept' && action !== 'arrive') {
     const saved = saveWorkDraft(actor, id, payload, expectedVersion)
     if (!saved.ok) return saved
@@ -404,11 +405,13 @@ export function runWorkAction(
     const responses = (payload.checklistResponses as Record<string, boolean>) ?? {}
     if (items.some((item) => item.required && !responses[item.id])) return fail(422, 'Complete every required checklist item.', { checklist: 'Required items are incomplete.' })
   }
-  return transitionRecord(actor, 'workOrders', id, action, {
+  const result = transitionRecord(actor, 'workOrders', id, action, {
     comment: action === 'hold' ? String(payload.holdReason) : action === 'submit_complete' ? String(payload.resolution) : undefined,
     checklist: (payload.checklistResponses as Record<string, boolean>) ?? {},
     expectedVersion,
   })
+  if (result.ok) rememberIdempotency(idempotencyKey, fingerprint, result)
+  return result
 }
 
 export function verifyWorkOrder(

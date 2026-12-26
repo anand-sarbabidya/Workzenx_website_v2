@@ -1,28 +1,31 @@
-import { Alert, Button, Card, Col, Row, Statistic, Typography, message } from 'antd'
+import { Alert, Button, Card, Col, Row, Skeleton, Statistic, Typography, message } from 'antd'
 import { actorHas } from '../auth/actors'
 import { useActor } from '../context/AppContext'
 import { SchemaForm } from '../engines/SchemaForm'
+import { useApiResult } from '../hooks/useApi'
 import { FORMS } from '../metadata/forms'
-import { getRecord, listAll, transitionRecord, updateRecord } from '../store/api'
+import { getRecord, listAll, readDb, transitionRecord, updateRecord } from '../services/api'
 import { StatusTag } from '../components/StatusTag'
 
 export function CompanySetupPage() {
-  const { actor } = useActor()
+  const { actor, revision } = useActor()
+  const current = useApiResult(() => actor.companyId ? getRecord(actor, 'companies', actor.companyId) : Promise.resolve({ ok: false as const, error: { status: 403 as const, message: 'No company is linked to this actor.' } }), [actor.id, revision])
   if (!actorHas(actor, 'core.tenant.configure') || !actor.companyId) {
     return <Alert type="warning" showIcon message="Access denied" description="Company setup is available to the Company Admin." />
   }
-  const current = getRecord(actor, 'companies', actor.companyId)
-  if (!current.ok) return <Alert type="error" message={current.error.message} />
+  if (current.loading) return <Skeleton active />
+  if (!current.data) return <Alert type={current.status === 403 ? 'warning' : 'error'} message={current.error ?? 'Company record could not be loaded.'} />
+  const company = current.data
   return (
     <Card>
       <Typography.Title level={3}>Company setup</Typography.Title>
       <Typography.Paragraph type="secondary">Harborline Hospitality Group operating defaults. Site timezones are maintained on each property.</Typography.Paragraph>
       <SchemaForm
         schema={FORMS.company}
-        initialValues={current.data}
+        initialValues={company}
         submitLabel="Save company"
-        onSubmit={(values) => {
-          const result = updateRecord(actor, 'companies', current.data.id, 'core.tenant.configure', values, current.data.version)
+        onSubmit={async (values) => {
+          const result = await updateRecord(actor, 'companies', company.id, 'core.tenant.configure', values, company.version)
           if (!result.ok) return result.error.fields ?? { form: result.error.message }
           message.success('Company setup saved')
         }}
@@ -33,32 +36,40 @@ export function CompanySetupPage() {
 
 export function ModuleConfigPage() {
   const { actor, revision } = useActor()
-  void revision
+  const rows = useApiResult(() => listAll(actor, 'moduleConfigs'), [actor.id, revision])
+  const snapshot = useApiResult(() => readDb(), [revision])
   if (!actorHas(actor, 'core.module.configure')) {
     return <Alert type="warning" showIcon message="Access denied" description="Module configuration is limited to the Company Admin." />
   }
-  const rows = listAll(actor, 'moduleConfigs')
+  if (rows.loading || snapshot.loading) return <Skeleton active />
+  if (rows.status === 403) return <Alert type="warning" showIcon message="Access denied" description={rows.error} />
+  const modules = rows.data ?? []
+  const roles = snapshot.data?.collections.roles ?? []
   return (
     <div>
       <Typography.Title level={3}>Module configuration</Typography.Title>
       <Typography.Paragraph>
         Entitlement comes from the subscription plan. Activation is a company switch. Membership decides who can open the module. Permission decides which actions those members can take. These four controls stay separate.
       </Typography.Paragraph>
+      {modules.length === 0 ? <Typography.Text type="secondary">No modules are configured for this company.</Typography.Text> : null}
       <Row gutter={[16, 16]}>
-        {rows.map((row) => (
+        {modules.map((row) => (
           <Col xs={24} md={12} key={row.id}>
             <Card title={row.title} extra={<StatusTag value={row.status} />}>
               <p><strong>Entitled:</strong> {row.entitled ? 'Yes, included on the Enterprise plan' : 'No'}</p>
               <p><strong>Activated:</strong> {row.activated ? 'Yes' : 'No'}</p>
-              <p><strong>Membership:</strong> {Array.isArray(row.membershipRoleIds) ? row.membershipRoleIds.join(', ') : '—'}</p>
+              <p><strong>Membership:</strong> {Array.isArray(row.membershipRoleIds) ? row.membershipRoleIds.map((id) => {
+                const role = roles.find((item) => item.id === id)
+                return role ? `${role.ref} · ${role.title}` : 'Role removed'
+              }).join(', ') : '—'}</p>
               <p><strong>Permission:</strong> Role permissions remain on the Roles page. This switch does not grant actions.</p>
               <Button
                 type={row.status === 'ACTIVE' ? 'default' : 'primary'}
                 danger={row.status === 'ACTIVE'}
-                onClick={() => {
+                onClick={async () => {
                   const action = row.status === 'ACTIVE' ? 'deactivate' : 'activate'
                   const comment = action === 'deactivate' ? 'Deactivated from module configuration.' : undefined
-                  const result = transitionRecord(actor, 'moduleConfigs', row.id, action, { comment, expectedVersion: row.version })
+                  const result = await transitionRecord(actor, 'moduleConfigs', row.id, action, { comment, expectedVersion: row.version })
                   if (!result.ok) message.error(result.error.message)
                   else message.success(`${row.title} is now ${result.data.status}`)
                 }}
@@ -74,25 +85,31 @@ export function ModuleConfigPage() {
 }
 
 export function ReportsPage() {
-  const { actor } = useActor()
+  const { actor, revision } = useActor()
+  const employees = useApiResult(() => listAll(actor, 'employees'), [actor.id, revision])
+  const users = useApiResult(() => listAll(actor, 'users'), [actor.id, revision])
+  const approvals = useApiResult(() => listAll(actor, 'approvals'), [actor.id, revision])
+  const workOrders = useApiResult(() => listAll(actor, 'workOrders'), [actor.id, revision])
+  const sites = useApiResult(() => listAll(actor, 'sites'), [actor.id, revision])
   if (!actorHas(actor, 'report.company.view') && actor.id !== 'system_super_admin') {
     return <Alert type="warning" showIcon message="Access denied" description="Company reports are available to the Company Admin." />
   }
-  const employees = listAll(actor, 'employees')
-  const users = listAll(actor, 'users')
-  const approvals = listAll(actor, 'approvals')
-  const workOrders = listAll(actor, 'workOrders')
-  const sites = listAll(actor, 'sites')
+  if ([employees, users, approvals, workOrders, sites].some((item) => item.loading)) return <Skeleton active />
+  const employeeRows = employees.data ?? []
+  const userRows = users.data ?? []
+  const approvalRows = approvals.data ?? []
+  const workRows = workOrders.data ?? []
+  const siteRows = sites.data ?? []
   return (
     <div>
       <Typography.Title level={3}>Company reports</Typography.Title>
       <Row gutter={[16, 16]}>
-        <Col xs={12} md={6}><Card><Statistic title="Sites" value={sites.length} /></Card></Col>
-        <Col xs={12} md={6}><Card><Statistic title="Employees" value={employees.length} /></Card></Col>
-        <Col xs={12} md={6}><Card><Statistic title="Active users" value={users.filter((item) => item.status === 'ACTIVE').length} /></Card></Col>
-        <Col xs={12} md={6}><Card><Statistic title="Pending approvals" value={approvals.filter((item) => item.status === 'PENDING').length} /></Card></Col>
-        <Col xs={12} md={6}><Card><Statistic title="Open work orders" value={workOrders.filter((item) => !['CLOSED'].includes(item.status)).length} /></Card></Col>
-        <Col xs={12} md={6}><Card><Statistic title="Employees on leave" value={employees.filter((item) => item.status === 'ON_LEAVE').length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Sites" value={siteRows.length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Employees" value={employeeRows.length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Active users" value={userRows.filter((item) => item.status === 'ACTIVE').length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Pending approvals" value={approvalRows.filter((item) => item.status === 'PENDING').length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Open work orders" value={workRows.filter((item) => !['CLOSED'].includes(item.status)).length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Employees on leave" value={employeeRows.filter((item) => item.status === 'ON_LEAVE').length} /></Card></Col>
       </Row>
     </div>
   )

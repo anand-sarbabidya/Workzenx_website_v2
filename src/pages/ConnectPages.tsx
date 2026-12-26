@@ -9,7 +9,7 @@ import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'
 import { FORMS } from '../metadata/forms'
 import { LISTS } from '../metadata/lists'
-import { getRecord, listAll } from '../store/api'
+import { getCachedRecord, listCached } from '../services/api'
 import {
   API_SCOPES,
   CONNECTORS,
@@ -23,10 +23,10 @@ import {
   saveWebhook,
   testConnection,
   testSync,
-} from '../store/connect'
-import { loadDb } from '../store/db'
-import { todayWorkDate } from '../store/attendance'
-import { labelFor } from '../store/labels'
+} from '../services/api'
+import { readCachedDb } from '../services/api'
+import { todayWorkDate } from '../services/api'
+import { labelsFor } from '../services/api'
 
 const METHODS = ['PLUGIN', 'REST_API', 'WEBHOOK', 'SFTP', 'OAUTH'].map((value) => ({ label: value, value }))
 const AUTH = ['OAuth2', 'OAUTH2', 'API_KEY', 'BASIC', 'CUSTOM'].map((value) => ({ label: value === 'OAUTH2' ? 'OAuth2' : value, value }))
@@ -39,7 +39,7 @@ export function ConnectedAppsPage() {
   const { actor } = useActor()
   if (!actorHas(actor, 'connect.integration.view')) return denied('You cannot view connected apps.')
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <SchemaList schema={LISTS.integrations} collection="integrations" createPath="/connect/apps/new" createPermission="connect.integration.configure" />
     </Space>
   )
@@ -49,13 +49,13 @@ export function IntegrationWizardPage() {
   const { id } = useParams()
   const { actor, revision } = useActor()
   const navigate = useNavigate()
-  const existing = id && id !== 'new' ? getRecord(actor, 'integrations', id) : null
+  const existing = id && id !== 'new' ? getCachedRecord(actor, 'integrations', id) : null
   const [step, setStep] = useState(existing?.ok ? 1 : 0)
   const [draftId, setDraftId] = useState(existing?.ok ? existing.data.id : '')
   const [testing, setTesting] = useState(false)
   const [form] = Form.useForm()
   void revision
-  const current = draftId ? loadDb().collections.integrations.find((row) => row.id === draftId) : undefined
+  const current = draftId ? readCachedDb().collections.integrations.find((row) => row.id === draftId) : undefined
 
   if (!actorHas(actor, 'connect.integration.configure')) return denied('You cannot configure integrations.')
   if (existing && !existing.ok) return <Alert type="error" message={existing.error.message} />
@@ -95,8 +95,8 @@ export function IntegrationWizardPage() {
             scopes: initial?.scopes ?? [],
             credentials: '',
           }}
-          onFinish={(values) => {
-            const saved = saveIntegration(actor, {
+          onFinish={async (values) => {
+            const saved = await saveIntegration(actor, {
               id: draftId || undefined,
               name: String(values.name ?? ''),
               integrationType: String(values.integrationType ?? ''),
@@ -138,7 +138,7 @@ export function IntegrationWizardPage() {
         </Form>
       ) : null}
       {step === 2 ? (
-        <Space direction="vertical">
+        <Space orientation="vertical">
           <Typography.Paragraph>Test connection contacts the connector and updates the health badge. The enabled switch stays off until this succeeds.</Typography.Paragraph>
           {current ? <StatusTag value={current.status} /> : null}
           {current?.lastTestMessage ? <Alert type={current.lastTestOk ? 'success' : 'error'} message={String(current.lastTestMessage)} /> : null}
@@ -162,7 +162,7 @@ export function IntegrationWizardPage() {
         <MappingEditor integrationId={draftId} onBack={() => setStep(2)} onNext={() => setStep(4)} />
       ) : null}
       {step === 4 ? (
-        <Space direction="vertical">
+        <Space orientation="vertical">
           <Typography.Paragraph>Test sync writes an event log row and updates last sync.</Typography.Paragraph>
           {current?.lastSyncAt ? <Typography.Text>Last sync {String(current.lastSyncAt)}</Typography.Text> : null}
           <Space>
@@ -182,13 +182,13 @@ export function IntegrationWizardPage() {
         </Space>
       ) : null}
       {step === 5 ? (
-        <Space direction="vertical">
+        <Space orientation="vertical">
           <Space>
             <Typography.Text>Enabled</Typography.Text>
-            <Switch checked={Boolean(current?.enabled)} disabled={current?.lastTestOk !== true} onChange={(checked) => {
+            <Switch checked={Boolean(current?.enabled)} disabled={current?.lastTestOk !== true} onChange={async (checked) => {
               if (!draftId) return
               if (!checked) return
-              const result = activateIntegration(actor, draftId)
+              const result = await activateIntegration(actor, draftId)
               if (!result.ok) message.error(result.error.message)
               else message.success(`${result.data.ref} is active`)
             }} />
@@ -204,13 +204,13 @@ export function IntegrationWizardPage() {
 function MappingEditor({ integrationId, onBack, onNext, showNav = true }: { integrationId: string; onBack?: () => void; onNext?: () => void; showNav?: boolean }) {
   const { actor, revision } = useActor()
   void revision
-  const rows = listAll(actor, 'fieldMappings').filter((row) => row.integrationId === integrationId)
+  const rows = listCached(actor, 'fieldMappings').filter((row) => row.integrationId === integrationId)
   const [sourceField, setSourceField] = useState('')
   const [targetField, setTargetField] = useState('')
   const [transform, setTransform] = useState('DIRECT')
   const canEdit = actorHas(actor, 'connect.integration.configure')
   return (
-    <Space direction="vertical" style={{ width: '100%' }}>
+    <Space orientation="vertical" style={{ width: '100%' }}>
       <Table
         rowKey="id"
         pagination={false}
@@ -227,8 +227,8 @@ function MappingEditor({ integrationId, onBack, onNext, showNav = true }: { inte
                 value={String(value || 'DIRECT')}
                 style={{ width: 140 }}
                 options={['DIRECT', 'UPPERCASE', 'LOWERCASE', 'TRIM'].map((item) => ({ label: item, value: item }))}
-                onChange={(next) => {
-                  const saved = saveMapping(actor, {
+                onChange={async (next) => {
+                  const saved = await saveMapping(actor, {
                     id: row.id,
                     integrationId,
                     title: row.title,
@@ -248,8 +248,8 @@ function MappingEditor({ integrationId, onBack, onNext, showNav = true }: { inte
           <Input placeholder="Source field" value={sourceField} onChange={(event) => setSourceField(event.target.value)} />
           <Input placeholder="Target field" value={targetField} onChange={(event) => setTargetField(event.target.value)} />
           <Select value={transform} style={{ width: 140 }} options={['DIRECT', 'UPPERCASE', 'LOWERCASE', 'TRIM'].map((item) => ({ label: item, value: item }))} onChange={setTransform} />
-          <Button onClick={() => {
-            const saved = saveMapping(actor, { integrationId, title: `${sourceField} to ${targetField}`, sourceField, targetField, transform })
+          <Button onClick={async () => {
+            const saved = await saveMapping(actor, { integrationId, title: `${sourceField} to ${targetField}`, sourceField, targetField, transform })
             if (!saved.ok) message.error(saved.error.message)
             else {
               setSourceField('')
@@ -274,7 +274,7 @@ export function IntegrationDetailPage() {
   const [testing, setTesting] = useState(false)
   if (!actorHas(actor, 'connect.integration.view') && !actorHas(actor, 'platform.integration.monitor')) return denied('You cannot open this integration.')
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <StandardDetailPage collection="integrations" id={id} />
       {actorHas(actor, 'connect.integration.configure') ? (
         <Space>
@@ -298,16 +298,16 @@ export function ApiClientsPage() {
   const [scopes, setScopes] = useState<string[]>([])
   const [secret, setSecret] = useState<string | null>(null)
   void revision
-  const clients = listAll(actor, 'apiClients')
+  const clients = listCached(actor, 'apiClients')
   if (!actorHas(actor, 'connect.integration.view')) return denied('You cannot view API clients.')
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Card title="Create API client">
         <Space wrap>
           <Input placeholder="Client name" value={name} onChange={(event) => setName(event.target.value)} style={{ width: 240 }} />
           <Select mode="multiple" placeholder="Least-privilege scopes" style={{ minWidth: 280 }} value={scopes} onChange={setScopes} options={API_SCOPES.map((value) => ({ label: value, value }))} />
-          <Button type="primary" disabled={!actorHas(actor, 'connect.integration.configure')} onClick={() => {
-            const created = createApiClient(actor, { name, scopes })
+          <Button type="primary" disabled={!actorHas(actor, 'connect.integration.configure')} onClick={async () => {
+            const created = await createApiClient(actor, { name, scopes })
             if (!created.ok) {
               message.error(created.error.message)
               return
@@ -329,8 +329,8 @@ export function ApiClientsPage() {
             { title: 'Scopes', render: (_, row) => Array.isArray(row.scopes) ? row.scopes.join(', ') : '—' },
             { title: 'Secret', dataIndex: 'credentialMask' },
             { title: 'Status', dataIndex: 'status', render: (value: string) => <StatusTag value={value} /> },
-            { title: '', render: (_, row) => row.status === 'ACTIVE' ? <Button danger onClick={() => {
-              const result = revokeApiClient(actor, row.id, row.version)
+            { title: '', render: (_, row) => row.status === 'ACTIVE' ? <Button danger onClick={async () => {
+              const result = await revokeApiClient(actor, row.id, row.version)
               if (!result.ok) message.error(result.error.message)
               else message.success(`${result.data.ref} revoked`)
             }}>Revoke</Button> : null },
@@ -365,8 +365,8 @@ export function WebhookCreatePage() {
         initialValues={{ isActive: true, retryPolicy: 'EXPONENTIAL', events: [] }}
         submitLabel="Create webhook"
         onCancel={() => navigate('/connect/webhooks')}
-        onSubmit={(values) => {
-          const saved = saveWebhook(actor, {
+        onSubmit={async (values) => {
+          const saved = await saveWebhook(actor, {
             url: String(values.url ?? ''),
             events: Array.isArray(values.events) ? values.events.map(String) : [],
             isActive: values.isActive !== false,
@@ -389,7 +389,7 @@ export function WebhookEditPage() {
   const { id = '' } = useParams()
   const { actor } = useActor()
   const navigate = useNavigate()
-  const current = getRecord(actor, 'webhooks', id)
+  const current = getCachedRecord(actor, 'webhooks', id)
   if (!actorHas(actor, 'connect.webhook.manage')) return denied('You cannot manage webhooks.')
   if (!current.ok) return <Alert type="error" message={current.error.message} />
   return (
@@ -401,8 +401,8 @@ export function WebhookEditPage() {
         initialValues={{ url: current.data.url, events: current.data.events, isActive: current.data.isActive !== false, retryPolicy: current.data.retryPolicy ?? 'EXPONENTIAL' }}
         submitLabel="Save webhook"
         onCancel={() => navigate(`/connect/webhooks/${id}`)}
-        onSubmit={(values) => {
-          const saved = saveWebhook(actor, {
+        onSubmit={async (values) => {
+          const saved = await saveWebhook(actor, {
             id,
             url: String(values.url ?? ''),
             events: Array.isArray(values.events) ? values.events.map(String) : [],
@@ -423,10 +423,10 @@ export function WebhookDetailPage() {
   const { actor } = useActor()
   const [secret, setSecret] = useState<string | null>(null)
   return (
-    <Space direction="vertical" style={{ width: '100%' }}>
+    <Space orientation="vertical" style={{ width: '100%' }}>
       <StandardDetailPage collection="webhooks" id={id} editPath={`/connect/webhooks/${id}/edit`} editPermission="connect.webhook.manage" />
-      {actorHas(actor, 'connect.webhook.manage') ? <Button onClick={() => {
-        const rotated = rotateWebhookSecret(actor, id)
+      {actorHas(actor, 'connect.webhook.manage') ? <Button onClick={async () => {
+        const rotated = await rotateWebhookSecret(actor, id)
         if (!rotated.ok) message.error(rotated.error.message)
         else setSecret(rotated.data.secret)
       }}>Rotate signing secret</Button> : null}
@@ -441,11 +441,11 @@ export function WebhookDetailPage() {
 export function MappingsPage() {
   const { actor, revision } = useActor()
   void revision
-  const integrations = listAll(actor, 'integrations')
+  const integrations = listCached(actor, 'integrations')
   const [integrationId, setIntegrationId] = useState(integrations[0]?.id ?? '')
   if (!actorHas(actor, 'connect.integration.view')) return denied('You cannot view mappings.')
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Card title="Mappings" extra={<Select style={{ width: 260 }} value={integrationId} onChange={setIntegrationId} options={integrations.map((item) => ({ label: `${item.ref} · ${item.title}`, value: item.id }))} />}>
         <MappingEditor integrationId={integrationId} showNav={false} />
       </Card>
@@ -457,8 +457,8 @@ export function MappingsPage() {
 export function SyncRulesPage() {
   const { actor, revision } = useActor()
   void revision
-  const integrations = listAll(actor, 'integrations')
-  const rules = listAll(actor, 'syncRules')
+  const integrations = listCached(actor, 'integrations')
+  const rules = listCached(actor, 'syncRules')
   const [title, setTitle] = useState('')
   const [integrationId, setIntegrationId] = useState(integrations[0]?.id ?? '')
   const [direction, setDirection] = useState('INBOUND')
@@ -466,7 +466,7 @@ export function SyncRulesPage() {
   const canEdit = actorHas(actor, 'connect.integration.configure')
   if (!actorHas(actor, 'connect.integration.view')) return denied('You cannot view sync rules.')
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       {canEdit ? (
         <Card title="Add sync rule">
           <Space wrap>
@@ -479,8 +479,8 @@ export function SyncRulesPage() {
               { label: 'Hourly', value: 'HOURLY' },
               { label: 'Daily at 02:00', value: 'DAILY_02' },
             ]} />
-            <Button type="primary" onClick={() => {
-              const saved = saveSyncRule(actor, { integrationId, title, direction, schedule, enabled: true })
+            <Button type="primary" onClick={async () => {
+              const saved = await saveSyncRule(actor, { integrationId, title, direction, schedule, enabled: true })
               if (!saved.ok) message.error(saved.error.message)
               else setTitle('')
             }}>Save rule</Button>
@@ -495,7 +495,7 @@ export function SyncRulesPage() {
           locale={{ emptyText: 'No sync rules yet.' }}
           columns={[
             { title: 'Rule', dataIndex: 'title' },
-            { title: 'Integration', render: (_, row) => labelFor(loadDb(), 'integrations', row.integrationId) },
+            { title: 'Integration', render: (_, row) => labelsFor(readCachedDb(), 'integrations', row.integrationId) },
             {
               title: 'Direction',
               dataIndex: 'direction',
@@ -504,8 +504,8 @@ export function SyncRulesPage() {
                   value={String(value || 'INBOUND')}
                   style={{ width: 140 }}
                   options={[{ label: 'Inbound', value: 'INBOUND' }, { label: 'Outbound', value: 'OUTBOUND' }]}
-                  onChange={(next) => {
-                    const saved = saveSyncRule(actor, { id: row.id, integrationId: String(row.integrationId), title: row.title, direction: next, schedule: String(row.schedule ?? 'EVERY_15_MIN'), enabled: row.enabled === true })
+                  onChange={async (next) => {
+                    const saved = await saveSyncRule(actor, { id: row.id, integrationId: String(row.integrationId), title: row.title, direction: next, schedule: String(row.schedule ?? 'EVERY_15_MIN'), enabled: row.enabled === true })
                     if (!saved.ok) message.error(saved.error.message)
                   }}
                 />
@@ -524,16 +524,16 @@ export function SyncRulesPage() {
                     { label: 'Hourly', value: 'HOURLY' },
                     { label: 'Daily at 02:00', value: 'DAILY_02' },
                   ]}
-                  onChange={(next) => {
-                    const saved = saveSyncRule(actor, { id: row.id, integrationId: String(row.integrationId), title: row.title, direction: String(row.direction ?? 'INBOUND'), schedule: next, enabled: row.enabled === true })
+                  onChange={async (next) => {
+                    const saved = await saveSyncRule(actor, { id: row.id, integrationId: String(row.integrationId), title: row.title, direction: String(row.direction ?? 'INBOUND'), schedule: next, enabled: row.enabled === true })
                     if (!saved.ok) message.error(saved.error.message)
                   }}
                 />
               ) : String(value || '—'),
             },
             { title: 'Status', dataIndex: 'status', render: (value: string) => <StatusTag value={value} /> },
-            { title: '', render: (_, row) => canEdit ? <Button onClick={() => {
-              const saved = saveSyncRule(actor, { id: row.id, integrationId: String(row.integrationId), title: row.title, direction: String(row.direction ?? 'INBOUND'), schedule: String(row.schedule ?? 'EVERY_15_MIN'), enabled: row.enabled !== true })
+            { title: '', render: (_, row) => canEdit ? <Button onClick={async () => {
+              const saved = await saveSyncRule(actor, { id: row.id, integrationId: String(row.integrationId), title: row.title, direction: String(row.direction ?? 'INBOUND'), schedule: String(row.schedule ?? 'EVERY_15_MIN'), enabled: row.enabled !== true })
               if (!saved.ok) message.error(saved.error.message)
             }}>{row.enabled === true ? 'Disable' : 'Enable'}</Button> : null },
           ]}
@@ -558,8 +558,8 @@ export function EventDetailPage() {
 export function ApiUsagePage() {
   const { actor, revision } = useActor()
   void revision
-  const clients = listAll(actor, 'apiClients')
-  const events = listAll(actor, 'integrationEvents')
+  const clients = listCached(actor, 'apiClients')
+  const events = listCached(actor, 'integrationEvents')
   const rows = useMemo(() => clients.map((client) => ({ id: client.id, title: client.title, calls: Number(client.callsToday ?? 0), status: client.status })), [clients])
   if (!actorHas(actor, 'connect.integration.view')) return denied('You cannot view API usage.')
   return (

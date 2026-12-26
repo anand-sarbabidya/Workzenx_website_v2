@@ -1,15 +1,16 @@
-import { Alert, Button, Card, Col, List, Row, Select, Space, Statistic, Table, Typography, message } from 'antd'
+import { Alert, Button, Card, Col, Row, Select, Space, Statistic, Table, Typography, message } from 'antd'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
-import { listAll } from '../store/api'
-import { todayWorkDate } from '../store/attendance'
-import { loadDb } from '../store/db'
-import { reassignTask } from '../store/governance'
-import { labelFor } from '../store/labels'
+import { listCached } from '../services/api'
+import { todayWorkDate } from '../services/api'
+import { readCachedDb } from '../services/api'
+import { reassignTask } from '../services/api'
+import { labelsFor } from '../services/api'
 import type { DemoRecord } from '../types/domain'
+import { RecordList } from '../components/RecordList'
 
 const ROOM_STATES = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'DND', 'OOO'] as const
 
@@ -27,8 +28,8 @@ export function SiteWorkforcePage() {
   const actor = useSite()
   if (actor.id !== 'site_manager' || !actorHas(actor, 'workforce.employee.view')) return denied()
   const today = todayWorkDate()
-  const employees = listAll(actor, 'employees')
-  const records = listAll(actor, 'attendanceRecords').filter((item) => item.workDate === today)
+  const employees = listCached(actor, 'employees')
+  const records = listCached(actor, 'attendanceRecords').filter((item) => item.workDate === today)
   const byEmployee = new Map(records.map((item) => [String(item.employeeId), item]))
   return (
     <Card title="Workforce overview">
@@ -39,7 +40,7 @@ export function SiteWorkforcePage() {
         pagination={false}
         columns={[
           { title: 'Employee', render: (_, row) => <Link to={`/m/employees/${row.id}`}>{row.ref} · {row.title}</Link> },
-          { title: 'Department', render: (_, row) => labelFor(loadDb(), 'departments', row.departmentId) },
+          { title: 'Department', render: (_, row) => labelsFor(readCachedDb(), 'departments', row.departmentId) },
           { title: 'Employment', dataIndex: 'status', render: (value: string) => <StatusTag value={value} /> },
           {
             title: 'Today',
@@ -58,11 +59,11 @@ export function SiteAttendancePage() {
   const actor = useSite()
   if (actor.id !== 'site_manager' || !actorHas(actor, 'attendance.record.view')) return denied()
   const today = todayWorkDate()
-  const employees = listAll(actor, 'employees').filter((item) => item.status === 'ACTIVE' && item.attendanceRequired !== false)
-  const records = listAll(actor, 'attendanceRecords')
+  const employees = listCached(actor, 'employees').filter((item) => item.status === 'ACTIVE' && item.attendanceRequired !== false)
+  const records = listCached(actor, 'attendanceRecords')
   const todayRecords = records.filter((item) => item.workDate === today)
   const presentIds = new Set(todayRecords.filter((item) => item.clockInAt).map((item) => String(item.employeeId)))
-  const corrections = listAll(actor, 'attendanceCorrections').filter((item) => item.status === 'PENDING')
+  const corrections = listCached(actor, 'attendanceCorrections').filter((item) => item.status === 'PENDING')
   const exceptions = [
     ...records.filter((item) => item.status === 'LATE' || item.status === 'MISSING_CHECKOUT' || item.status === 'ABSENT'),
     ...employees.filter((item) => !presentIds.has(item.id)).map((item) => ({
@@ -74,9 +75,9 @@ export function SiteAttendancePage() {
     })),
   ]
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Row gutter={[16, 16]}>
-        <Col xs={12} md={6}><Card><Statistic title="Headcount" value={listAll(actor, 'employees').filter((item) => item.status === 'ACTIVE').length} /></Card></Col>
+        <Col xs={12} md={6}><Card><Statistic title="Headcount" value={listCached(actor, 'employees').filter((item) => item.status === 'ACTIVE').length} /></Card></Col>
         <Col xs={12} md={6}><Card><Statistic title="Present" value={todayRecords.filter((item) => item.status === 'PRESENT' || item.status === 'LATE').length} /></Card></Col>
         <Col xs={12} md={6}><Card><Statistic title="Late" value={todayRecords.filter((item) => item.status === 'LATE').length} /></Card></Col>
         <Col xs={12} md={6}><Card><Statistic title="Absent" value={employees.filter((item) => !presentIds.has(item.id)).length} /></Card></Col>
@@ -84,27 +85,27 @@ export function SiteAttendancePage() {
         <Col xs={12} md={6}><Card><Statistic title="Pending corrections" value={corrections.length} /></Card></Col>
       </Row>
       <Card title="Attendance exceptions">
-        <List
+        <RecordList
           dataSource={exceptions}
-          locale={{ emptyText: 'No attendance exceptions on this site.' }}
+          emptyText={'No attendance exceptions on this site.'}
           renderItem={(item) => (
-            <List.Item actions={[
+            <RecordList.Item actions={[
               item.employeeId ? <Link key="emp" to={`/m/employees/${String(item.employeeId)}`}>Employee</Link> : null,
               String(item.id).startsWith('absent-') ? null : <Link key="att" to={`/m/attendanceRecords/${item.id}`}>Attendance</Link>,
             ].filter(Boolean)}>
-              <List.Item.Meta title={`${item.ref} · ${item.title}`} description={<StatusTag value={item.status} />} />
-            </List.Item>
+              <RecordList.Item.Meta title={`${item.ref} · ${item.title}`} description={<StatusTag value={item.status} />} />
+            </RecordList.Item>
           )}
         />
       </Card>
       <Card title="Pending attendance corrections">
-        <List
+        <RecordList
           dataSource={corrections}
-          locale={{ emptyText: 'No pending corrections for this site.' }}
+          emptyText={'No pending corrections for this site.'}
           renderItem={(item) => (
-            <List.Item actions={[<Link key="open" to={`/corrections/${item.id}`}>Review</Link>]}>
-              <List.Item.Meta title={`${item.ref} · ${item.title}`} description={labelFor(loadDb(), 'employees', item.employeeId)} />
-            </List.Item>
+            <RecordList.Item actions={[<Link key="open" to={`/corrections/${item.id}`}>Review</Link>]}>
+              <RecordList.Item.Meta title={`${item.ref} · ${item.title}`} description={labelsFor(readCachedDb(), 'employees', item.employeeId)} />
+            </RecordList.Item>
           )}
         />
       </Card>
@@ -118,7 +119,7 @@ export function SiteTasksPage() {
   const [taskId, setTaskId] = useState<string | null>(null)
   const [assignee, setAssignee] = useState<string>()
   if (actor.id !== 'site_manager' || !actorHas(actor, 'tasks.task.view')) return denied()
-  const tasks = listAll(actor, 'tasks')
+  const tasks = listCached(actor, 'tasks')
   const filtered = tasks.filter((item) => {
     if (status === 'ALL') return true
     if (status === 'OVERDUE') return item.status === 'OVERDUE' || (item.dueAt && String(item.dueAt) < new Date().toISOString() && !['DONE', 'CANCELLED'].includes(item.status))
@@ -128,9 +129,9 @@ export function SiteTasksPage() {
     return item.status === status
   })
   const selected = tasks.find((item) => item.id === taskId)
-  const employees = listAll(actor, 'employees').filter((item) => item.status === 'ACTIVE')
+  const employees = listCached(actor, 'employees').filter((item) => item.status === 'ACTIVE')
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Card title="Task oversight" extra={<Select value={status} onChange={setStatus} style={{ width: 220 }} options={[
         { label: 'All tasks', value: 'ALL' },
         { label: 'Overdue', value: 'OVERDUE' },
@@ -145,7 +146,7 @@ export function SiteTasksPage() {
           columns={[
             { title: 'Task', render: (_, row) => <Link to={`/m/tasks/${row.id}`}>{row.ref} · {row.title}</Link> },
             { title: 'Status', dataIndex: 'status', render: (value: string) => <StatusTag value={value} /> },
-            { title: 'Assignees', render: (_, row) => Array.isArray(row.assigneeEmployeeIds) ? row.assigneeEmployeeIds.map((id) => labelFor(loadDb(), 'employees', id)).join(', ') : '—' },
+            { title: 'Assignees', render: (_, row) => Array.isArray(row.assigneeEmployeeIds) ? row.assigneeEmployeeIds.map((id) => labelsFor(readCachedDb(), 'employees', id)).join(', ') : '—' },
             { title: 'Due', dataIndex: 'dueAt', render: (value: unknown) => value ? String(value).replace('T', ' ').slice(0, 16) : '—' },
             { title: '', render: (_, row) => <Button onClick={() => { setTaskId(row.id); setAssignee(Array.isArray(row.assigneeEmployeeIds) ? String(row.assigneeEmployeeIds[0] ?? '') : undefined) }}>Inspect</Button> },
           ]}
@@ -165,12 +166,12 @@ export function SiteTasksPage() {
             <Button
               type="primary"
               disabled={!actorHas(actor, 'tasks.task.create') || ['DONE', 'CANCELLED'].includes(selected.status)}
-              onClick={() => {
+              onClick={async () => {
                 if (!assignee) {
                   message.warning('Select an employee.')
                   return
                 }
-                const result = reassignTask(actor, selected.id, assignee, selected.version)
+                const result = await reassignTask(actor, selected.id, assignee, selected.version)
                 if (!result.ok) {
                   message.error(result.error.message)
                   return
@@ -194,10 +195,10 @@ export function SiteHousekeepingPage() {
   const actor = useSite()
   const [status, setStatus] = useState<string>('ALL')
   if (actor.id !== 'site_manager') return denied()
-  const rooms = listAll(actor, 'rooms')
+  const rooms = listCached(actor, 'rooms')
   const visible = status === 'ALL' ? rooms : rooms.filter((item) => item.status === status)
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Row gutter={[16, 16]}>
         {ROOM_STATES.map((item) => (
           <Col xs={12} md={6} key={item}>
@@ -229,13 +230,13 @@ export function SiteFacilityPage() {
   const actor = useSite()
   if (actor.id !== 'site_manager') return denied()
   const now = new Date().toISOString()
-  const requests = listAll(actor, 'serviceRequests').filter((item) => !['REJECTED', 'RESOLVED', 'CONVERTED'].includes(item.status))
-  const orders = listAll(actor, 'workOrders')
+  const requests = listCached(actor, 'serviceRequests').filter((item) => !['REJECTED', 'RESOLVED', 'CONVERTED'].includes(item.status))
+  const orders = listCached(actor, 'workOrders')
   const critical = orders.filter((item) => item.priority === 'CRITICAL' && item.status !== 'CLOSED')
   const risk = [...requests, ...orders].filter((item) => item.slaDueAt && String(item.slaDueAt) < now && !['CLOSED', 'RESOLVED', 'REJECTED', 'CONVERTED'].includes(item.status))
-  const assets = listAll(actor, 'assets').filter((item) => item.status === 'OUT_OF_SERVICE')
+  const assets = listCached(actor, 'assets').filter((item) => item.status === 'OUT_OF_SERVICE')
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Row gutter={[16, 16]}>
         <Col xs={12} md={6}><Card><Statistic title="Open service requests" value={requests.length} /></Card></Col>
         <Col xs={12} md={6}><Card><Statistic title="Critical work orders" value={critical.length} /></Card></Col>
@@ -253,13 +254,13 @@ export function SiteFacilityPage() {
 function FacilityList({ title, rows, path }: { title: string; rows: DemoRecord[]; path: (row: DemoRecord) => string }) {
   return (
     <Card title={title}>
-      <List
+      <RecordList
         dataSource={rows}
-        locale={{ emptyText: 'None on this site.' }}
+        emptyText={'None on this site.'}
         renderItem={(item) => (
-          <List.Item actions={[<Link key="open" to={path(item)}>Open</Link>]}>
-            <List.Item.Meta title={`${item.ref} · ${item.title}`} description={<StatusTag value={item.status} />} />
-          </List.Item>
+          <RecordList.Item actions={[<Link key="open" to={path(item)}>Open</Link>]}>
+            <RecordList.Item.Meta title={`${item.ref} · ${item.title}`} description={<StatusTag value={item.status} />} />
+          </RecordList.Item>
         )}
       />
     </Card>
@@ -270,14 +271,14 @@ export function SiteReportsPage() {
   const actor = useSite()
   if (actor.id !== 'site_manager') return denied()
   const today = todayWorkDate()
-  const rooms = listAll(actor, 'rooms')
-  const tasks = listAll(actor, 'tasks')
-  const records = listAll(actor, 'attendanceRecords')
-  const orders = listAll(actor, 'workOrders')
-  const meetings = listAll(actor, 'meetings')
-  const approvals = listAll(actor, 'approvals')
+  const rooms = listCached(actor, 'rooms')
+  const tasks = listCached(actor, 'tasks')
+  const records = listCached(actor, 'attendanceRecords')
+  const orders = listCached(actor, 'workOrders')
+  const meetings = listCached(actor, 'meetings')
+  const approvals = listCached(actor, 'approvals')
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Typography.Title level={3}>Site reports</Typography.Title>
       <Row gutter={[16, 16]}>
         <Col xs={12} md={8}><Card><Statistic title="Ready rooms" value={rooms.filter((item) => item.status === 'READY').length} /></Card></Col>
@@ -288,14 +289,14 @@ export function SiteReportsPage() {
         <Col xs={12} md={8}><Card><Statistic title="Pending approvals" value={approvals.filter((item) => item.status === 'PENDING').length} /></Card></Col>
       </Row>
       <Card title="Completed today">
-        <List
+        <RecordList
           dataSource={[
             ...tasks.filter((item) => item.status === 'DONE' && todayWorkDate(new Date(String(item.updatedAt))) === today).map((item) => ({ id: item.id, label: `${item.ref} · ${item.title}`, path: `/m/tasks/${item.id}` })),
             ...orders.filter((item) => item.status === 'CLOSED' && todayWorkDate(new Date(String(item.updatedAt))) === today).map((item) => ({ id: item.id, label: `${item.ref} · ${item.title}`, path: `/m/workOrders/${item.id}` })),
             ...meetings.filter((item) => item.status === 'COMPLETED' && todayWorkDate(new Date(String(item.updatedAt))) === today).map((item) => ({ id: item.id, label: `${item.ref} · ${item.title}`, path: `/m/meetings/${item.id}` })),
           ]}
-          locale={{ emptyText: 'Nothing has been completed on this site today.' }}
-          renderItem={(item) => <List.Item><Link to={item.path}>{item.label}</Link></List.Item>}
+          emptyText={'Nothing has been completed on this site today.'}
+          renderItem={(item) => <RecordList.Item><Link to={item.path}>{item.label}</Link></RecordList.Item>}
         />
       </Card>
       <Typography.Paragraph type="secondary">These figures are read from the live site store, including housekeeping, facility, attendance, meetings, and approvals.</Typography.Paragraph>
