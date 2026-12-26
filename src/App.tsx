@@ -41,6 +41,9 @@ import {
   VerifyQueuePage,
   VerifyWorkOrderPage,
 } from './pages/OperationsPages'
+import { ApprovalDecisionPage, ApprovalQueuePage, DecisionHistoryPage } from './pages/ApprovalPages'
+import { MeetingActionsPage, MeetingCalendarPage, MeetingCreatePage, MeetingDetailPage } from './pages/MeetingPages'
+import { SiteAttendancePage, SiteFacilityPage, SiteHousekeepingPage, SiteReportsPage, SiteTasksPage, SiteWorkforcePage } from './pages/SitePages'
 
 export default function App() {
   return (
@@ -85,6 +88,19 @@ export default function App() {
           <Route path="/fac/sla" element={<SlaMonitorPage />} />
           <Route path="/fac/workload" element={<FacWorkloadPage />} />
           <Route path="/fac/reports" element={<FacReportsPage />} />
+          <Route path="/site/workforce" element={<SiteWorkforcePage />} />
+          <Route path="/site/attendance" element={<SiteAttendancePage />} />
+          <Route path="/site/tasks" element={<SiteTasksPage />} />
+          <Route path="/site/housekeeping" element={<SiteHousekeepingPage />} />
+          <Route path="/site/facility" element={<SiteFacilityPage />} />
+          <Route path="/site/reports" element={<SiteReportsPage />} />
+          <Route path="/meetings" element={<MeetingCalendarPage />} />
+          <Route path="/meetings/new" element={<MeetingCreatePage />} />
+          <Route path="/meetings/actions" element={<MeetingActionsPage />} />
+          <Route path="/meetings/:id" element={<MeetingDetailPage />} />
+          <Route path="/approvals" element={<ApprovalQueuePage />} />
+          <Route path="/approvals/history" element={<DecisionHistoryPage />} />
+          <Route path="/approvals/:id" element={<ApprovalDecisionPage />} />
           <Route path="/m/:moduleKey" element={<ModuleListPage />} />
           <Route path="/m/:moduleKey/new" element={<ModuleCreatePage />} />
           <Route path="/m/:moduleKey/:id" element={<ModuleDetailRoute />} />

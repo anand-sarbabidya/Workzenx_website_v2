@@ -34,12 +34,14 @@ export const MENUS: Record<ActorId, NavItem[]> = {
   ],
   site_manager: [
     { key: 'dashboard', label: 'Site dashboard', path: '/' },
-    { key: 'employees', label: 'Workforce overview', path: '/m/employees' },
-    { key: 'tasks', label: 'Task oversight', path: '/m/tasks' },
-    { key: 'hk', label: 'Housekeeping readiness', path: '/m/housekeepingAssignments' },
-    { key: 'fac', label: 'Facility SLA', path: '/m/workOrders' },
+    { key: 'workforce', label: 'Workforce overview', path: '/site/workforce' },
+    { key: 'attendance', label: 'Attendance exceptions', path: '/site/attendance' },
+    { key: 'tasks', label: 'Task oversight', path: '/site/tasks' },
+    { key: 'hk', label: 'Housekeeping readiness', path: '/site/housekeeping' },
+    { key: 'fac', label: 'Facility SLA', path: '/site/facility' },
     { key: 'meetings', label: 'Meetings', path: '/m/meetings' },
     { key: 'approvals', label: 'Approvals', path: '/m/approvals' },
+    { key: 'reports', label: 'Reports', path: '/site/reports' },
   ],
   hr_admin: [
     { key: 'dashboard', label: 'Dashboard', path: '/' },
@@ -113,12 +115,16 @@ export const MENUS: Record<ActorId, NavItem[]> = {
   ],
   meeting_organizer: [
     { key: 'dashboard', label: 'Dashboard', path: '/' },
-    { key: 'meetings', label: 'Meetings', path: '/m/meetings' },
-    { key: 'tasks', label: 'Action items', path: '/m/tasks' },
+    { key: 'calendar', label: 'Calendar', path: '/meetings' },
+    { key: 'create', label: 'Create meeting', path: '/meetings/new' },
+    { key: 'actions', label: 'Action items', path: '/meetings/actions' },
+    { key: 'inbox', label: 'Inbox', path: '/inbox' },
   ],
   approver: [
     { key: 'dashboard', label: 'Dashboard', path: '/' },
-    { key: 'approvals', label: 'My approvals', path: '/m/approvals' },
+    { key: 'approvals', label: 'My approvals', path: '/approvals' },
+    { key: 'history', label: 'Decision history', path: '/approvals/history' },
+    { key: 'inbox', label: 'Inbox', path: '/inbox' },
   ],
   integration_admin: [
     { key: 'dashboard', label: 'Dashboard', path: '/' },

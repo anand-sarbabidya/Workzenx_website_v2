@@ -149,7 +149,7 @@ export type CollectionName =
   | 'pmPlans'
 
 export type DemoDb = {
-  schemaVersion: 3
+  schemaVersion: 4
   collections: Record<CollectionName, DemoRecord[]>
 }
 

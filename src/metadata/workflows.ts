@@ -95,9 +95,9 @@ export const WORKFLOWS: Partial<Record<CollectionName, WorkflowAction[]>> = {
     { key: 'reject', label: 'Reject', permission: 'attendance.correction.approve', from: ['PENDING'], to: 'REJECTED', commentRequired: true, danger: true },
   ],
   serviceRequests: [
-    { key: 'triage', label: 'Mark triaged', permission: 'facility.request.manage', from: ['NEW'], to: 'TRIAGED' },
-    { key: 'reject', label: 'Reject', permission: 'facility.request.manage', from: ['NEW', 'TRIAGED'], to: 'REJECTED', commentRequired: true, danger: true },
-    { key: 'convert', label: 'Convert to work order', permission: 'facility.request.manage', from: ['NEW', 'TRIAGED'], to: 'CONVERTED' },
+    { key: 'triage', label: 'Mark triaged', permission: 'facility.request.manage', from: ['NEW', 'APPROVED'], to: 'TRIAGED' },
+    { key: 'reject', label: 'Reject', permission: 'facility.request.manage', from: ['NEW', 'TRIAGED', 'APPROVED'], to: 'REJECTED', commentRequired: true, danger: true },
+    { key: 'convert', label: 'Convert to work order', permission: 'facility.request.manage', from: ['NEW', 'TRIAGED', 'APPROVED'], to: 'CONVERTED' },
   ],
   workOrders: [
     { key: 'assign', label: 'Assign', permission: 'facility.work_order.assign', from: ['OPEN'], to: 'ASSIGNED' },

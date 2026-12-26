@@ -23,7 +23,7 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   featureFlags: ['platform.flag.manage'],
   companies: ['core.tenant.configure'],
   sites: ['core.tenant.configure', 'site.dashboard.view', 'workforce.employee.view', 'facility.request.create', 'tasks.task.create', 'attendance.clock.execute'],
-  locations: ['core.tenant.configure', 'site.dashboard.view', 'facility.request.create'],
+  locations: ['core.tenant.configure', 'site.dashboard.view', 'facility.request.create', 'meetings.meeting.view', 'meetings.meeting.create'],
   departments: ['core.tenant.configure', 'workforce.employee.view', 'workforce.department.manage', 'tasks.task.create'],
   teams: ['core.tenant.configure', 'workforce.employee.view', 'workforce.team.manage', 'tasks.task.create'],
   employees: ['workforce.employee.view', 'workforce.employee.create'],
@@ -173,6 +173,7 @@ export function optionsFor(actor: Actor, source: string, dependsOnValue?: string
     locations: 'locations',
     assets: 'assets',
     rooms: 'rooms',
+    meetingRooms: 'locations',
     slaPolicies: 'slaPolicies',
     plans: 'plans',
     tenants: 'tenants',
@@ -213,6 +214,7 @@ export function optionsFor(actor: Actor, source: string, dependsOnValue?: string
   }
   if (source === 'roles') rows = rows.filter((row) => row.grantable !== false && row.status === 'ACTIVE')
   if (source === 'shifts') rows = rows.filter((row) => row.status === 'ACTIVE')
+  if (source === 'meetingRooms') rows = rows.filter((row) => row.status === 'ACTIVE' && ['SPACE', 'ROOM', 'BUILDING', 'FLOOR'].includes(String(row.locationType)))
   return {
     ok: true,
     data: rows.map((row) => ({
@@ -331,6 +333,10 @@ export function createRecord(
   }
   if (collection === 'serviceRequests') {
     notify(db, 'emp-09', `New service request: ${record.ref}`, String(record.title), `/fac/triage/${record.id}`)
+  }
+  if (collection === 'meetings') {
+    const participants = Array.isArray(record.participantEmployeeIds) ? record.participantEmployeeIds.map(String) : []
+    participants.forEach((employeeId) => notify(db, employeeId, `Meeting invitation: ${record.ref}`, String(record.title), `/m/meetings/${record.id}`))
   }
   saveDb(db)
   return { ok: true, data: record }
@@ -475,6 +481,28 @@ export function transitionRecord(
   if (collection === 'approvals') {
     current.decidedAt = nowIso()
     current.decisionComment = input.comment ?? ''
+    current.decisionActor = actor.name
+    if (current.sourceCollection === 'leaveRequests' && current.sourceId) {
+      const leave = db.collections.leaveRequests.find((row) => row.id === current.sourceId)
+      if (leave && leave.status === 'PENDING') {
+        const leaveTo = action.key === 'approve' ? 'APPROVED' : 'REJECTED'
+        leave.status = leaveTo
+        leave.updatedAt = nowIso()
+        leave.version += 1
+        leave.lastComment = input.comment ?? ''
+        appendAudit(db, actor, `leaveRequests.${action.key}`, 'leaveRequests', leave, input.comment, `PENDING → ${leaveTo}`)
+        if (leaveTo === 'APPROVED') {
+          const employee = db.collections.employees.find((row) => row.id === leave.employeeId)
+          if (employee && String(leave.startDate) <= todayWorkDate() && String(leave.endDate) >= todayWorkDate() && employee.status === 'ACTIVE') {
+            employee.status = 'ON_LEAVE'
+            employee.employmentStatus = 'ON_LEAVE'
+            employee.updatedAt = nowIso()
+            employee.version += 1
+          }
+          recalculateAttendance(db, String(leave.employeeId), todayWorkDate())
+        }
+      }
+    }
   }
   if (collection === 'housekeepingAssignments') {
     syncRoomFromAssignment(db, current, action.key)
@@ -852,6 +880,25 @@ function validatePayload(
     if (!payload.assetId) fields.assetId = 'Select an asset.'
     if (!payload.nextDueAt) fields.nextDueAt = 'Enter the next due date.'
   }
+  if (collection === 'meetings') {
+    if (!String(payload.title ?? '').trim()) fields.title = 'Meeting title is required.'
+    if (!payload.startsAt) fields.startsAt = 'Start time is required.'
+    if (!payload.endsAt) fields.endsAt = 'End time is required.'
+    if (payload.startsAt && payload.endsAt && String(payload.endsAt) <= String(payload.startsAt)) fields.endsAt = 'End time must be after the start time.'
+    if (!String(payload.timezone ?? '').trim()) fields.timezone = 'Select a timezone.'
+    const participants = Array.isArray(payload.participantEmployeeIds) ? payload.participantEmployeeIds : Array.isArray(payload.participants) ? payload.participants : []
+    if (!participants.length) fields.participantEmployeeIds = 'Select at least one participant.'
+    if (payload.virtualMeetingUrl && !/^https?:\/\/\S+$/i.test(String(payload.virtualMeetingUrl))) fields.virtualMeetingUrl = 'Enter a valid meeting URL.'
+    if (payload.locationId) {
+      const location = db.collections.locations.find((row) => row.id === payload.locationId)
+      if (!location || location.status !== 'ACTIVE') fields.locationId = 'Select an active meeting room or resource.'
+      else if (actor.siteIds.length && location.siteId && !actor.siteIds.includes(String(location.siteId))) fields.locationId = 'This room is outside your site scope.'
+    }
+    if (payload.locationId && payload.startsAt && payload.endsAt && !fields.locationId) {
+      const clash = db.collections.meetings.find((row) => row.id !== current?.id && row.locationId === payload.locationId && row.status !== 'CANCELLED' && String(row.startsAt) < String(payload.endsAt) && String(row.endsAt) > String(payload.startsAt))
+      if (clash) fields.locationId = `${clash.ref} already books this room during that time.`
+    }
+  }
   if (collection === 'tenants') {
     if (!String(payload.title ?? '').trim()) fields.title = 'Tenant name is required.'
     if (!String(payload.contactEmail ?? '').includes('@')) fields.contactEmail = 'Enter a contact email.'
@@ -1097,6 +1144,28 @@ function buildRecord(actor: Actor, db: DemoDb, collection: CollectionName, paylo
     base.unit = payload.unit || 'pcs'
     base.reorderPoint = Number(payload.reorderPoint ?? 0)
     base.category = payload.category || 'LINEN'
+  } else if (collection === 'meetings') {
+    const participants = Array.isArray(payload.participantEmployeeIds) ? payload.participantEmployeeIds.map(String) : Array.isArray(payload.participants) ? payload.participants.map(String) : []
+    const location = db.collections.locations.find((row) => row.id === payload.locationId)
+    base.ref = `MTG-${300 + db.collections.meetings.length + 1}`
+    base.title = String(payload.title).trim()
+    base.status = 'SCHEDULED'
+    base.description = payload.description ?? ''
+    base.startsAt = payload.startsAt
+    base.endsAt = payload.endsAt
+    base.timezone = payload.timezone || 'Asia/Dhaka'
+    base.participantEmployeeIds = participants
+    base.organizerEmployeeId = actor.employeeId
+    base.locationId = payload.locationId ?? null
+    base.siteId = location?.siteId ?? actor.siteIds[0] ?? null
+    base.departmentId = actor.departmentId
+    base.teamId = actor.teamId
+    base.virtualMeetingUrl = payload.virtualMeetingUrl ?? ''
+    base.agendaItems = Array.isArray(payload.agendaItems) ? payload.agendaItems : []
+    base.attachments = normalizeAttachments(payload.attachments, actor)
+    base.minutes = ''
+    base.actionItems = []
+    base.occurredAt = String(payload.startsAt)
   } else if (collection === 'pmPlans') {
     const asset = db.collections.assets.find((row) => row.id === payload.assetId)
     base.ref = `PM-${db.collections.pmPlans.length + 1}`.padStart(4, '0')

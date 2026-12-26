@@ -18,7 +18,7 @@ type Props = {
   editPermission?: string
 }
 
-const HIDDEN = new Set(['id', 'activity', 'workflowHistory', 'attachments', 'related', 'version', 'companyId', 'checklist'])
+const HIDDEN = new Set(['id', 'activity', 'workflowHistory', 'attachments', 'related', 'version', 'companyId', 'checklist', 'agendaItems', 'actionItems', 'minutes'])
 
 export function StandardDetailPage({ collection, id, editPath, editPermission }: Props) {
   const { actor, revision } = useActor()

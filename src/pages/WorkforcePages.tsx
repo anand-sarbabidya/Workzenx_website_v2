@@ -7,6 +7,7 @@ import { StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
 import { SchemaForm } from '../engines/SchemaForm'
 import { SchemaList } from '../engines/SchemaList'
+import { StandardDetailPage } from '../engines/StandardDetailPage'
 import { FORMS } from '../metadata/forms'
 import { LISTS } from '../metadata/lists'
 import { clockSnapshot, executeClock, getRecord, listAll, markNotificationRead, submitCorrection, transitionRecord } from '../store/api'
@@ -236,6 +237,7 @@ export function CorrectionReviewPage() {
   const [approvedValue, setApprovedValue] = useState<string>('')
   void revision
   if (!actorHas(actor, 'attendance.correction.approve') && !actorHas(actor, 'attendance.correction.create')) {
+    if (actorHas(actor, 'attendance.record.view')) return <StandardDetailPage collection="attendanceCorrections" id={id} />
     return <Alert type="warning" showIcon message="Access denied" description="You cannot review this correction." />
   }
   const result = getRecord(actor, 'attendanceCorrections', id)

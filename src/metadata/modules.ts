@@ -46,7 +46,7 @@ export const MODULES: Record<string, ModuleConfig> = {
   consumables: { collection: 'consumables', list: LISTS.consumables, form: FORMS.consumable, createPermission: 'housekeeping.consumable.manage', editPermission: 'housekeeping.consumable.manage' },
   pmPlans: { collection: 'pmPlans', list: LISTS.pmPlans, form: FORMS.pmPlan, createPermission: 'facility.pm.manage', editPermission: 'facility.pm.manage' },
   handovers: { collection: 'handovers', list: LISTS.handovers, form: FORMS.handover, createPermission: 'housekeeping.handover.manage' },
-  meetings: { collection: 'meetings', list: LISTS.meetings },
+  meetings: { collection: 'meetings', list: LISTS.meetings, form: FORMS.meeting, createPermission: 'meetings.meeting.create', editPermission: 'meetings.meeting.create' },
   approvals: { collection: 'approvals', list: LISTS.approvals },
   securityEvents: { collection: 'securityEvents', list: LISTS.securityEvents },
   sessions: { collection: 'sessions', list: LISTS.sessions },

@@ -13,6 +13,7 @@ import { createRecord as createLocation } from '../store/api'
 import { loadDb } from '../store/db'
 import { useState } from 'react'
 import { CorrectionReviewPage } from './WorkforcePages'
+import { MeetingDetailPage } from './MeetingPages'
 
 function createPermissionFor(moduleKey: string, actorPermission: string | undefined, actor: { permissions: string[] }): string | undefined {
   if (moduleKey === 'leaveRequests') return actor.permissions.includes('leave.manage') ? 'leave.manage' : 'leave.request'
@@ -53,7 +54,9 @@ export function ModuleCreatePage() {
         ? { employeeId: actor.employeeId }
         : moduleKey === 'lostFound'
           ? { foundBy: actor.name }
-          : undefined
+          : moduleKey === 'meetings'
+            ? { timezone: 'Asia/Dhaka', participantEmployeeIds: actor.employeeId ? [actor.employeeId] : [] }
+            : undefined
   return (
     <Card>
       <Typography.Title level={3}>{config.form.title}</Typography.Title>
@@ -80,6 +83,7 @@ export function ModuleDetailRoute() {
   const config = MODULES[moduleKey]
   if (!config) return <Alert type="error" message="Record type not found." />
   if (moduleKey === 'attendanceCorrections') return <CorrectionReviewPage />
+  if (moduleKey === 'meetings') return <MeetingDetailPage />
   if (moduleKey === 'housekeepingAssignments' && actor.id === 'housekeeping_staff') return <Navigate to={`/hk/rooms/${id}`} replace />
   if (moduleKey === 'housekeepingAssignments' && actor.id === 'housekeeping_supervisor') return <Navigate to={`/hk/inspect/${id}`} replace />
   if (moduleKey === 'workOrders' && actor.id === 'facility_technician') return <Navigate to={`/fac/work/${id}`} replace />

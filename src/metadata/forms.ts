@@ -568,6 +568,30 @@ export const FORMS: Record<string, FormSchema> = {
       ],
     }],
   },
+  meeting: {
+    key: 'meeting',
+    title: 'Create meeting',
+    endpoint: '/meetings',
+    permission: 'meetings.meeting.create',
+    sections: [
+      {
+        key: 'meeting',
+        title: 'Meeting',
+        fields: [
+          { name: 'title', label: 'Meeting title', type: 'text', description: 'Purpose or name of the meeting.', rules: [{ required: true, max: 220 }] },
+          { name: 'description', label: 'Description', type: 'textarea', description: 'Context and agenda summary.' },
+          { name: 'startsAt', label: 'Start', type: 'datetime', description: 'Meeting start. Stored in UTC and shown in the selected timezone.', rules: [{ required: true }] },
+          { name: 'endsAt', label: 'End', type: 'datetime', description: 'Meeting end. Must be after the start.', rules: [{ required: true }] },
+          { name: 'timezone', label: 'Timezone', type: 'select', description: 'Display and interpretation timezone.', defaultValue: 'Asia/Dhaka', options: timezones, rules: [{ required: true }] },
+          { name: 'participantEmployeeIds', label: 'Participants', type: 'multiSelect', description: 'Employees invited to this meeting.', apiOptions: { source: 'employees' }, rules: [{ required: true }] },
+          { name: 'locationId', label: 'Meeting room', type: 'remoteSelect', description: 'Physical room or resource. Overlapping bookings on the same room are blocked.', apiOptions: { source: 'meetingRooms' } },
+          { name: 'virtualMeetingUrl', label: 'Virtual URL', type: 'url', description: 'Optional online meeting link.' },
+          { name: 'agendaItems', label: 'Agenda', type: 'repeatable', description: 'Ordered agenda entries.', repeatableFields: [{ name: 'title', label: 'Agenda item', type: 'text', required: true }] },
+          { name: 'attachments', label: 'Attachments', type: 'upload', description: 'Meeting files. Names stay in this browser demo.' },
+        ],
+      },
+    ],
+  },
   featureFlag: {
     key: 'featureFlag',
     title: 'Feature flag',

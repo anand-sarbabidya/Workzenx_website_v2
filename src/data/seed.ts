@@ -326,6 +326,7 @@ export function createSeed(): DemoDb {
     rec({ id: 'loc-mgd-f9', siteId: MGD, ref: 'MGD-F9', title: 'Floor 9', status: 'ACTIVE', locationType: 'FLOOR', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-901', siteId: MGD, ref: 'MGD-901', title: 'Room 901', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f9', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-lobby', siteId: MGD, ref: 'MGD-LBY', title: 'Lobby', status: 'ACTIVE', locationType: 'SPACE', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
+    rec({ id: 'loc-mgd-board', siteId: MGD, ref: 'MGD-BRD', title: 'Boardroom', status: 'ACTIVE', locationType: 'SPACE', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-plant', siteId: MGD, ref: 'MGD-PLT', title: 'Plant room', status: 'ACTIVE', locationType: 'ZONE', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
     rec({ id: 'loc-hrc-lodge', siteId: HRC, ref: 'HRC-LDG', title: 'Main lodge', status: 'ACTIVE', locationType: 'BUILDING', parentId: null, siteCode: 'HRC' }),
     rec({ id: 'loc-hrc-f1', siteId: HRC, ref: 'HRC-F1', title: 'Floor 1', status: 'ACTIVE', locationType: 'FLOOR', parentId: 'loc-hrc-lodge', siteCode: 'HRC' }),
@@ -987,6 +988,9 @@ export function createSeed(): DemoDb {
       participantEmployeeIds: ['emp-02', 'emp-04', 'emp-05', 'emp-07', 'emp-09', 'emp-10'],
       locationId: 'loc-mgd-lobby',
       description: 'Review overnight exceptions, arrivals, and open critical work.',
+      agendaItems: [{ title: 'Overnight exceptions' }, { title: 'Arrivals and VIP rooms' }, { title: 'Open critical work' }],
+      minutes: '',
+      actionItems: [],
     }),
     rec({
       id: 'mt-2',
@@ -1316,7 +1320,7 @@ export function createSeed(): DemoDb {
     rec({ id: 'pm-lift', siteId: MGD, departmentId: 'dept-fac', ref: 'PM-0003', title: 'Guest lift B inspection', status: 'OVERDUE', assetId: 'asset-lift', frequency: 'MONTHLY', nextDueAt: '2026-12-20T04:00:00.000Z', slaDueAt: '2026-12-20T04:00:00.000Z' }),
   ]
 
-  return { schemaVersion: 3, collections }
+  return { schemaVersion: 4, collections }
 }
 
 function companyPerms(): string[] {

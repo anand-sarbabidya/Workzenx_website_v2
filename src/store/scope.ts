@@ -75,6 +75,7 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
       return ownsRecord(actor, record)
     case 'CONFIGURED':
       if (collection === 'approvals') return record.approverUserId === actor.userId
+      if (actor.id === 'approver' && actor.siteIds.includes(String(record.siteId ?? actor.siteIds[0]))) return true
       return ownsRecord(actor, record) || record.approverUserId === actor.userId
     default:
       return false

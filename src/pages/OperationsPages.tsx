@@ -671,7 +671,7 @@ export function ScanAssetPage() {
 
 export function TriageQueuePage() {
   const { actor } = useActor()
-  const rows = listAll(actor, 'serviceRequests').filter((item) => item.status === 'NEW' || item.status === 'TRIAGED')
+  const rows = listAll(actor, 'serviceRequests').filter((item) => item.status === 'NEW' || item.status === 'TRIAGED' || item.status === 'APPROVED')
   if (!actorHas(actor, 'facility.request.manage')) return <Alert type="warning" message="Access denied" />
   return (
     <Card title="Service request triage">
@@ -723,7 +723,7 @@ export function TriageRequestPage() {
     <Card title={`${request.ref} · ${request.title}`}>
       <Typography.Paragraph>{String(request.description ?? '')}</Typography.Paragraph>
       <Space style={{ marginBottom: 12 }}><StatusTag value={request.status} /><Typography.Text>{labelFor(db, 'employees', request.requesterEmployeeId)}</Typography.Text></Space>
-      {request.status === 'NEW' || request.status === 'TRIAGED' ? (
+      {request.status === 'NEW' || request.status === 'TRIAGED' || request.status === 'APPROVED' ? (
         <SchemaForm
           schema={schema}
           initialValues={{ categoryId: request.categoryId ?? request.category, priority: request.priority ?? 'MEDIUM', decision: 'CONVERT', teamId: 'team-fac-hvac', slaPolicyId: request.priority === 'CRITICAL' ? 'sla-critical' : 'sla-high' }}
