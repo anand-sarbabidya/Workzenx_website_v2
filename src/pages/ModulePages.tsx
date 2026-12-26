@@ -28,7 +28,7 @@ export function ModuleListPage() {
   const { moduleKey = '' } = useParams()
   const { actor } = useActor()
   const config = MODULES[moduleKey]
-  if (!config) return <Alert type="error" message="This workspace page is not available." />
+  if (!config) return <Alert type="error" title="This workspace page is not available." />
   const createPermission = createPermissionFor(moduleKey, config.createPermission, actor)
   if (moduleKey === 'webhooks') return <Navigate to="/connect/webhooks" replace />
   if (moduleKey === 'approvalRules') return <Navigate to="/admin/approval-rules" replace />
@@ -59,9 +59,9 @@ export function ModuleCreatePage() {
   const navigate = useNavigate()
   const createPermission = createPermissionFor(moduleKey, config?.createPermission, actor)
   if (moduleKey === 'webhooks') return <Navigate to="/connect/webhooks/new" replace />
-  if (!config?.form || !createPermission) return <Alert type="error" message="Create is not available for this module." />
+  if (!config?.form || !createPermission) return <Alert type="error" title="Create is not available for this module." />
   if (!actorHas(actor, createPermission)) {
-    return <Alert type="warning" showIcon message="Access denied" description="You do not have permission to create this record." />
+    return <Alert type="warning" showIcon title="Access denied" description="You do not have permission to create this record." />
   }
   const initialValues = moduleKey === 'tasks'
     ? { siteId: actor.siteIds[0], departmentId: actor.departmentId, priority: 'MEDIUM', assigneeEmployeeIds: actor.id === 'employee' && actor.employeeId ? [actor.employeeId] : [], requiresVerification: actor.id === 'team_leader' }
@@ -98,7 +98,7 @@ export function ModuleDetailRoute() {
   const { moduleKey = '', id = '' } = useParams()
   const { actor } = useActor()
   const config = MODULES[moduleKey]
-  if (!config) return <Alert type="error" message="Record type not found." />
+  if (!config) return <Alert type="error" title="Record type not found." />
   if (moduleKey === 'attendanceCorrections') return <CorrectionReviewPage />
   if (moduleKey === 'meetings') return <MeetingDetailPage />
   if (moduleKey === 'housekeepingAssignments' && actor.id === 'housekeeping_staff') return <Navigate to={`/hk/rooms/${id}`} replace />
@@ -133,10 +133,10 @@ export function ModuleEditPage() {
   }, [actor, config, id, revision])
   if (moduleKey === 'webhooks') return <Navigate to={`/connect/webhooks/${id}/edit`} replace />
   if (moduleKey === 'integrations') return <Navigate to={`/connect/apps/${id}/edit`} replace />
-  if (!config?.form || !config.editPermission) return <Alert type="error" message="Edit is not available." />
-  if (!actorHas(actor, config.editPermission)) return <Alert type="warning" message="Access denied" description="You cannot edit this record." />
+  if (!config?.form || !config.editPermission) return <Alert type="error" title="Edit is not available." />
+  if (!actorHas(actor, config.editPermission)) return <Alert type="warning" title="Access denied" description="You cannot edit this record." />
   if (!current) return <Card loading />
-  if (!current.ok) return <Alert type={current.error.status === 403 ? 'warning' : 'error'} message={current.error.message} />
+  if (!current.ok) return <Alert type={current.error.status === 403 ? 'warning' : 'error'} title={current.error.message} />
   const record = current.data
   const readOnly = moduleKey === 'sites' ? ['isActive', 'siteCode'] : moduleKey === 'users' ? ['email'] : []
   return (

@@ -1,5 +1,5 @@
 import { PlusOutlined, ReloadOutlined } from '@ant-design/icons'
-import { Button, DatePicker, Empty, Input, Select, Space, Table, Tag, Typography, Alert, Skeleton } from 'antd'
+import { Button, DatePicker, Empty, Input, Pagination, Select, Space, Table, Typography, Alert, Skeleton } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
 import dayjs from 'dayjs'
 import { useEffect, useMemo, useState } from 'react'
@@ -9,7 +9,9 @@ import { useActor } from '../context/AppContext'
 import { displayRecordValue, listRecords, optionsFor, readDb } from '../services/api'
 import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
 import type { ListSchema } from '../types/schema'
-import { StatusTag } from '../components/StatusTag'
+import { PriorityTag, StatusTag } from '../components/StatusTag'
+import { RecordList } from '../components/RecordList'
+import { isMobileActor, useUi } from '../context/UiContext'
 
 type Props = {
   schema: ListSchema
@@ -22,6 +24,8 @@ type Props = {
 
 export function SchemaList({ schema, collection, createPath, createPermission, exportLabel, onExport }: Props) {
   const { actor, revision } = useActor()
+  const { mobilePreview } = useUi()
+  const fieldMobile = mobilePreview && isMobileActor(actor.id)
   const navigate = useNavigate()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -77,7 +81,7 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
         width: column.width,
         render: (value: unknown, record: DemoRecord) => {
           if (column.type === 'status') return <StatusTag value={String(value ?? record.status)} />
-          if (column.type === 'priority') return value ? <Tag color={priorityColor(String(value))}>{String(value)}</Tag> : '—'
+          if (column.type === 'priority') return value ? <PriorityTag value={String(value)} /> : '—'
           if (column.type === 'dateTime') return value ? dayjs(String(value)).format('DD MMM YYYY HH:mm') : '—'
           if (column.type === 'boolean') return value ? 'Yes' : 'No'
           if (column.dataIndex === 'siteId' || column.dataIndex.endsWith('Id')) return db ? displayRecordValue(db, record, column.dataIndex, value) : '—'
@@ -101,7 +105,7 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
   const canCreate = Boolean(createPath && createPermission && actorHas(actor, createPermission))
 
   if (forbidden) {
-    return <Alert type="warning" showIcon message="Access denied" description={forbidden} />
+    return <Alert type="warning" showIcon title="Access denied" description={forbidden} />
   }
 
   return (
@@ -166,8 +170,39 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
           />
         </Space>
       ) : null}
-      {error ? <Alert type="error" showIcon message={error} style={{ marginBottom: 12 }} /> : null}
-      {loading ? <Skeleton active paragraph={{ rows: 6 }} /> : (
+      {error ? <Alert type="error" showIcon title={error} style={{ marginBottom: 12 }} /> : null}
+      {loading ? <Skeleton active paragraph={{ rows: 6 }} /> : fieldMobile ? (
+        <RecordList
+          dataSource={rows}
+          emptyText="No records match this view."
+          renderItem={(record) => (
+            <RecordList.Item actions={[<Button key="open" onClick={() => navigate(`/m/${collection}/${record.id}`)}>Open</Button>]}>
+              <RecordList.Item.Meta
+                title={`${record.ref} · ${record.title}`}
+                description={schema.columns.filter((column) => column.type !== 'status' && column.type !== 'priority' && column.dataIndex !== 'title' && column.dataIndex !== 'ref').slice(0, 2).map((column) => {
+                  const value = record[column.dataIndex]
+                  if (column.type === 'dateTime') return value ? dayjs(String(value)).format('DD MMM YYYY HH:mm') : '—'
+                  return value == null || value === '' ? '—' : String(value)
+                }).join(' · ')}
+              />
+              <Space wrap>
+                <StatusTag value={record.status} />
+                {record.priority ? <PriorityTag value={String(record.priority)} /> : null}
+              </Space>
+            </RecordList.Item>
+          )}
+        />
+      ) : null}
+      {fieldMobile && !loading && total > pageSize ? (
+        <Pagination
+          current={page}
+          pageSize={pageSize}
+          total={total}
+          style={{ marginTop: 12 }}
+          onChange={(nextPage, nextSize) => { setPage(nextPage); setPageSize(nextSize) }}
+        />
+      ) : null}
+      {!loading && !fieldMobile && (
         <Table
           rowKey="id"
           columns={columns}
@@ -233,11 +268,4 @@ function FilterControl({
       onChange={onChange}
     />
   )
-}
-
-function priorityColor(value: string): string {
-  if (value === 'CRITICAL') return 'red'
-  if (value === 'HIGH') return 'orange'
-  if (value === 'MEDIUM') return 'gold'
-  return 'default'
 }

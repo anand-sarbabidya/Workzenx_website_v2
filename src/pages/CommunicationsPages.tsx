@@ -31,7 +31,7 @@ function audienceLabel(row: DemoRecord, db: DemoDb | null): string {
 }
 
 function Forbidden({ text }: { text: string }) {
-  return <Alert type="warning" showIcon message="Access denied" description={text} action={<Link to="/">Back to dashboard</Link>} />
+  return <Alert type="warning" showIcon title="Access denied" description={text} action={<Link to="/">Back to dashboard</Link>} />
 }
 
 export function InboxPage() {
@@ -169,7 +169,7 @@ export function TemplatesPage() {
             <Button onClick={() => setPreview(renderTemplate(String(form.getFieldValue('body') || ''), { employee_name: 'Rafiul Islam', room_no: '812', sla_due: '16:00', task_ref: 'TSK-2401', work_order_ref: 'WO-5522', result: 'ready' }))}>Preview with sample values</Button>
           </Space>
         </Form>
-        {preview ? <Alert style={{ marginTop: 12 }} type="info" message={preview} /> : null}
+        {preview ? <Alert style={{ marginTop: 12 }} type="info" title={preview} /> : null}
       </Card>
       <Table
         rowKey="id"

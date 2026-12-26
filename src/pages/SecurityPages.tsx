@@ -8,7 +8,7 @@ import { message } from '../ui/message'
 
 export function AuditTrailPage() {
   const { actor } = useActor()
-  if (!actorHas(actor, 'audit.view')) return <Alert type="warning" showIcon message="Access denied" description="You cannot view the audit trail." />
+  if (!actorHas(actor, 'audit.view')) return <Alert type="warning" showIcon title="Access denied" description="You cannot view the audit trail." />
   return (
     <Space orientation="vertical" style={{ width: '100%' }}>
       <SchemaList

@@ -1066,15 +1066,17 @@ export function createSeed(): DemoDb {
   collections.approvals = [
     rec({
       id: 'ap-1',
-      siteId: MGD,
+      siteId: HRC,
+      departmentId: 'dept-hr',
+      teamId: 'team-hr',
       ref: 'APR-771',
       title: 'Leave: Sumaiya Akhter, 28–30 Dec',
       status: 'PENDING',
       module: 'Leave',
       requesterEmployeeId: 'emp-15',
       approverUserId: 'user-shabnam',
-      sourceCollection: 'employees',
-      sourceId: 'emp-15',
+      sourceCollection: 'leaveRequests',
+      sourceId: 'lv-sumaiya-dec',
       submittedAt: '2026-12-26T06:10:00.000Z',
       description: 'Family travel. Coverage proposed by Nusrat Jahan.',
     }),
@@ -1224,6 +1226,7 @@ export function createSeed(): DemoDb {
   collections.leaveRequests = [
     rec({ id: 'lv-sumaiya', siteId: HRC, departmentId: 'dept-hr', teamId: 'team-hr', ref: 'LV-01', title: 'Sumaiya Akhter · ANNUAL', status: 'APPROVED', employeeId: 'emp-15', leaveType: 'ANNUAL', startDate: dhakaDate(-1), endDate: dhakaDate(2), reason: 'Family travel already covered by the resort HR coordinator.', occurredAt: dhakaIso(-3, 11) }),
     rec({ id: 'lv-rafiul', siteId: MGD, departmentId: 'dept-fo', teamId: 'team-fo-mgd', ref: 'LV-02', title: 'Rafiul Islam · CASUAL', status: 'PENDING', employeeId: 'emp-04', leaveType: 'CASUAL', startDate: dhakaDate(4), endDate: dhakaDate(4), reason: 'University registration appointment in the afternoon.', occurredAt: dhakaIso(0, 8) }),
+    rec({ id: 'lv-sumaiya-dec', siteId: HRC, departmentId: 'dept-hr', teamId: 'team-hr', ref: 'LV-03', title: 'Sumaiya Akhter · ANNUAL', status: 'PENDING', employeeId: 'emp-15', leaveType: 'ANNUAL', startDate: '2026-12-28', endDate: '2026-12-30', reason: 'Family travel. Coverage proposed by Nusrat Jahan.', occurredAt: dhakaIso(-1, 12) }),
   ]
 
   collections.notifications = [
@@ -1424,7 +1427,7 @@ export function createSeed(): DemoDb {
     rec({ id: 'chk-wo', ref: 'CHK-04', title: 'Facility work order completion', status: 'ACTIVE', appliesTo: 'WORK_ORDER', items: [{ id: 'wo-1', label: 'Make the area safe', required: true }, { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true }, { id: 'wo-3', label: 'Record the meter or test reading', required: false }] }),
   ]
 
-  return { schemaVersion: 8, collections, idempotency: {} }
+  return { schemaVersion: 9, collections, idempotency: {} }
 }
 
 function companyPerms(): string[] {

@@ -49,7 +49,7 @@ export function cachedList(actor: Actor, collection: CollectionName): DemoRecord
 
 export function cachedRecord(actor: Actor, collection: CollectionName, id: string): ApiResult<DemoRecord> {
   if (getQaMode() === 'forbidden') return { ok: false, error: { status: 403, message: 'This workspace is forbidden for the current QA simulation.' } }
-  return api.getRecord(actor, collection, id)
+  return api.getRecord(actor, collection, id, { recordDenial: false })
 }
 
 export function cachedDb(): DemoDb {

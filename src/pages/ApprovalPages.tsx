@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Descriptions, Input, Segmented, Select, Skeleton, Space, Table, Typography, Upload } from 'antd'
+import { Alert, App, Button, Card, Descriptions, Input, Segmented, Select, Skeleton, Space, Table, Typography, Upload } from 'antd'
 import { InboxOutlined } from '@ant-design/icons'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -18,10 +18,10 @@ export function ApprovalQueuePage() {
   const [search, setSearch] = useState('')
   const queue = useApiResult(() => approvalQueue(actor), [actor.id, revision])
   if (!actorHas(actor, 'approval.view') && !actorHas(actor, '*.approve')) {
-    return <Alert type="warning" showIcon message="Access denied" description="You cannot open the approval queue." />
+    return <Alert type="warning" showIcon title="Access denied" description="You cannot open the approval queue." />
   }
   if (queue.loading) return <Skeleton active />
-  if (queue.status === 403) return <Alert type="warning" showIcon message="Access denied" description={queue.error} />
+  if (queue.status === 403) return <Alert type="warning" showIcon title="Access denied" description={queue.error} />
   const all = queue.data ?? []
   const rows = all.filter((item) => (module === 'ALL' || item.module === module) && `${item.ref} ${item.title} ${item.module}`.toLowerCase().includes(search.toLowerCase()))
   const modules = ['ALL', ...new Set(all.map((item) => item.module))]
@@ -54,6 +54,7 @@ export function ApprovalDecisionPage() {
   const { id = '' } = useParams()
   const queueId = decodeURIComponent(id)
   const { actor, revision } = useActor()
+  const { modal } = App.useApp()
   const navigate = useNavigate()
   const [decision, setDecision] = useState<'APPROVE' | 'REJECT'>('APPROVE')
   const [comment, setComment] = useState('')
@@ -72,10 +73,10 @@ export function ApprovalDecisionPage() {
     getRecord(actor, collection, item.sourceId).then(setSource)
   }, [actor, item])
 
-  if (!actorHas(actor, '*.approve')) return <Alert type="warning" showIcon message="Access denied" description="You cannot decide approvals." />
+  if (!actorHas(actor, '*.approve')) return <Alert type="warning" showIcon title="Access denied" description="You cannot decide approvals." />
   if (queue.loading) return <Skeleton active />
   if (!item) {
-    return <Alert type="info" showIcon message="This request is not waiting for a decision." description={<Link to="/approvals/history">Open decision history</Link>} />
+    return <Alert type="info" showIcon title="This request is not waiting for a decision." description={<Link to="/approvals/history">Open decision history</Link>} />
   }
 
   const commentRequired = decision === 'REJECT' || item.commentRequired
@@ -93,10 +94,10 @@ export function ApprovalDecisionPage() {
           <Typography.Paragraph style={{ marginTop: 16 }}>
             {source.data.ref} is currently {source.data.status}. {String(source.data.description ?? source.data.reason ?? source.data.title)}
           </Typography.Paragraph>
-        ) : source && !source.ok ? <Alert style={{ marginTop: 16 }} type="warning" message={source.error.message} /> : null}
+        ) : source && !source.ok ? <Alert style={{ marginTop: 16 }} type="warning" title={source.error.message} /> : null}
       </Card>
       <Card title="Decision">
-        {error ? <Alert style={{ marginBottom: 16 }} type="error" message={error} /> : null}
+        {error ? <Alert style={{ marginBottom: 16 }} type="error" title={error} /> : null}
         <Space orientation="vertical" style={{ width: '100%' }} size="middle">
           <div>
             <Typography.Text>Decision</Typography.Text>
@@ -116,10 +117,23 @@ export function ApprovalDecisionPage() {
             <p className="ant-upload-text">Drop optional decision evidence</p>
           </Upload.Dragger>
           <Space>
-            <Button type="primary" onClick={async () => {
+            <Button type="primary" danger={decision === 'REJECT'} onClick={async () => {
               if (commentRequired && !comment.trim()) {
                 setError('A comment is required for this decision.')
                 return
+              }
+              if (decision === 'REJECT') {
+                const confirmed = await new Promise<boolean>((resolve) => {
+                  modal.confirm({
+                    title: 'Reject this request?',
+                    content: 'The source record will be marked rejected and the decision will appear in Decision history.',
+                    okText: 'Reject request',
+                    okButtonProps: { danger: true },
+                    onOk: () => resolve(true),
+                    onCancel: () => resolve(false),
+                  })
+                })
+                if (!confirmed) return
               }
               const result = await decideQueueItem(actor, item.id, { decision, comment, attachments: files })
               if (!result.ok) {
@@ -143,7 +157,7 @@ export function DecisionHistoryPage() {
   const [module, setModule] = useState('ALL')
   const [search, setSearch] = useState('')
   const history = useApiResult(() => decisionHistory(actor), [actor.id, revision])
-  if (!actorHas(actor, 'approval.view')) return <Alert type="warning" message="Access denied" />
+  if (!actorHas(actor, 'approval.view')) return <Alert type="warning" title="Access denied" />
   if (history.loading) return <Skeleton active />
   const rows = history.data ?? []
   const modules = ['ALL', ...new Set(rows.map((item) => String(item.module ?? 'Approval')))]

@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Descriptions, Empty, Form, Input, Modal, Skeleton, Space, Tabs, Timeline, Typography, Upload } from 'antd'
+import { Alert, App, Button, Card, Descriptions, Empty, Form, Input, Modal, Popconfirm, Skeleton, Space, Tabs, Timeline, Typography, Upload } from 'antd'
 import dayjs from 'dayjs'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -20,6 +20,7 @@ const HIDDEN = new Set(['id', 'activity', 'workflowHistory', 'attachments', 'rel
 
 export function StandardDetailPage({ collection, id, editPath, editPermission }: Props) {
   const { actor, revision } = useActor()
+  const { modal } = App.useApp()
   const navigate = useNavigate()
   const [actionKey, setActionKey] = useState<string | null>(null)
   const [comment, setComment] = useState('')
@@ -47,10 +48,10 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
 
   if (!result) return <Skeleton active />
   if (!result.ok && result.error.status === 403) {
-    return <Alert type="warning" showIcon message="Access denied" description={result.error.message} action={<Button onClick={() => navigate('/')}>Back to dashboard</Button>} />
+    return <Alert type="warning" showIcon title="Access denied" description={result.error.message} action={<Button onClick={() => navigate('/')}>Back to dashboard</Button>} />
   }
   if (!result.ok) {
-    return <Alert type="error" showIcon message={result.error.message} />
+    return <Alert type="error" showIcon title={result.error.message} />
   }
   if (!record || !db) return <Skeleton active />
 
@@ -76,14 +77,31 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
         </div>
         <Space wrap>
           {canEdit ? <Button onClick={() => navigate(editPath!)}>Edit</Button> : null}
-          {actions.map((action) => (
-            <Button key={action.key} danger={action.danger} type={action.danger ? 'default' : 'primary'} onClick={() => { setActionKey(action.key); setComment(''); setChecklist((record.checklistResponses as Record<string, boolean>) ?? {}); setActionError(null) }}>
-              {action.key === 'complete' && record.requiresVerification ? 'Submit for verification' : action.label}
-            </Button>
-          ))}
+          {actions.map((action) => {
+            const openAction = () => { setActionKey(action.key); setComment(''); setChecklist((record.checklistResponses as Record<string, boolean>) ?? {}); setActionError(null) }
+            const button = (
+              <Button key={action.key} danger={action.danger} type={action.danger ? 'default' : 'primary'} onClick={action.danger ? undefined : openAction}>
+                {action.key === 'complete' && record.requiresVerification ? 'Submit for verification' : action.label}
+              </Button>
+            )
+            if (!action.danger) return button
+            return (
+              <Popconfirm
+                key={action.key}
+                placement="bottomRight"
+                title={`${action.label}?`}
+                description="This action is recorded and cannot be undone from this screen."
+                okText={action.label}
+                okButtonProps={{ danger: true }}
+                onConfirm={openAction}
+              >
+                {button}
+              </Popconfirm>
+            )
+          })}
         </Space>
       </div>
-      {conflict ? <Alert type="warning" showIcon message="Record changed" description={conflict} style={{ marginBottom: 12 }} /> : null}
+      {conflict ? <Alert type="warning" showIcon title="Record changed" description={conflict} style={{ marginBottom: 12 }} /> : null}
       <Tabs
         items={[
           {
@@ -177,6 +195,20 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
         onCancel={() => setActionKey(null)}
         onOk={async () => {
           if (!actionKey || !record) return
+          const action = actions.find((item) => item.key === actionKey)
+          if (action?.danger) {
+            const confirmed = await new Promise<boolean>((resolve) => {
+              modal.confirm({
+                title: `${action.label}?`,
+                content: 'Confirm this irreversible action before it is saved.',
+                okText: action.label,
+                okButtonProps: { danger: true },
+                onOk: () => resolve(true),
+                onCancel: () => resolve(false),
+              })
+            })
+            if (!confirmed) return
+          }
           const outcome = await transitionRecord(actor, collection, record.id, actionKey, {
             comment,
             checklist,
@@ -190,7 +222,7 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
           setActionKey(null)
         }}
       >
-        {actionError ? <Alert type="error" showIcon message={actionError} style={{ marginBottom: 12 }} /> : null}
+        {actionError ? <Alert type="error" showIcon title={actionError} style={{ marginBottom: 12 }} /> : null}
         <Form layout="vertical">
           <Form.Item label="Comment" required={actions.find((item) => item.key === actionKey)?.commentRequired}>
             <Input.TextArea rows={3} value={comment} onChange={(event) => setComment(event.target.value)} />

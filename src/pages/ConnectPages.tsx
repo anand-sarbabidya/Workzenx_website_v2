@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Form, Input, Modal, Select, Space, Steps, Switch, Table, Typography } from 'antd'
+import { Alert, Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Steps, Switch, Table, Typography } from 'antd'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
@@ -33,7 +33,7 @@ const METHODS = ['PLUGIN', 'REST_API', 'WEBHOOK', 'SFTP', 'OAUTH'].map((value) =
 const AUTH = ['OAuth2', 'OAUTH2', 'API_KEY', 'BASIC', 'CUSTOM'].map((value) => ({ label: value === 'OAUTH2' ? 'OAuth2' : value, value }))
 
 function denied(text: string) {
-  return <Alert type="warning" showIcon message="Access denied" description={text} />
+  return <Alert type="warning" showIcon title="Access denied" description={text} />
 }
 
 export function ConnectedAppsPage() {
@@ -59,7 +59,7 @@ export function IntegrationWizardPage() {
   const current = draftId ? readCachedDb().collections.integrations.find((row) => row.id === draftId) : undefined
 
   if (!actorHas(actor, 'connect.integration.configure')) return denied('You cannot configure integrations.')
-  if (existing && !existing.ok) return <Alert type="error" message={existing.error.message} />
+  if (existing && !existing.ok) return <Alert type="error" title={existing.error.message} />
 
   const initial = existing?.ok ? existing.data : current
 
@@ -142,7 +142,7 @@ export function IntegrationWizardPage() {
         <Space orientation="vertical">
           <Typography.Paragraph>Test connection contacts the connector and updates the health badge. The enabled switch stays off until this succeeds.</Typography.Paragraph>
           {current ? <StatusTag value={current.status} /> : null}
-          {current?.lastTestMessage ? <Alert type={current.lastTestOk ? 'success' : 'error'} message={String(current.lastTestMessage)} /> : null}
+          {current?.lastTestMessage ? <Alert type={current.lastTestOk ? 'success' : 'error'} title={String(current.lastTestMessage)} /> : null}
           <Space>
             <Button onClick={() => setStep(1)}>Back</Button>
             <Button type="primary" loading={testing} onClick={async () => {
@@ -330,11 +330,21 @@ export function ApiClientsPage() {
             { title: 'Scopes', render: (_, row) => Array.isArray(row.scopes) ? row.scopes.join(', ') : '—' },
             { title: 'Secret', dataIndex: 'credentialMask' },
             { title: 'Status', dataIndex: 'status', render: (value: string) => <StatusTag value={value} /> },
-            { title: '', render: (_, row) => row.status === 'ACTIVE' ? <Button danger onClick={async () => {
-              const result = await revokeApiClient(actor, row.id, row.version)
-              if (!result.ok) message.error(result.error.message)
-              else message.success(`${result.data.ref} revoked`)
-            }}>Revoke</Button> : null },
+            { title: '', render: (_, row) => row.status === 'ACTIVE' ? (
+              <Popconfirm
+                title="Revoke this API client?"
+                description="Calls using this client will stop. The secret cannot be restored."
+                okText="Revoke client"
+                okButtonProps={{ danger: true }}
+                onConfirm={async () => {
+                  const result = await revokeApiClient(actor, row.id, row.version)
+                  if (!result.ok) message.error(result.error.message)
+                  else message.success(`${result.data.ref} revoked`)
+                }}
+              >
+                <Button danger>Revoke</Button>
+              </Popconfirm>
+            ) : null },
           ]}
         />
       </Card>
@@ -392,7 +402,7 @@ export function WebhookEditPage() {
   const navigate = useNavigate()
   const current = getCachedRecord(actor, 'webhooks', id)
   if (!actorHas(actor, 'connect.webhook.manage')) return denied('You cannot manage webhooks.')
-  if (!current.ok) return <Alert type="error" message={current.error.message} />
+  if (!current.ok) return <Alert type="error" title={current.error.message} />
   return (
     <Card>
       <Typography.Title level={3}>Edit {current.data.ref}</Typography.Title>

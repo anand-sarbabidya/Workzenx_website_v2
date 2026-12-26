@@ -22,7 +22,7 @@ function useSite() {
 }
 
 function denied() {
-  return <Alert type="warning" showIcon message="Access denied" description="This site workspace is available to the Property / Site Manager." />
+  return <Alert type="warning" showIcon title="Access denied" description="This site workspace is available to the Property / Site Manager." />
 }
 
 export function SiteWorkforcePage() {
@@ -185,7 +185,7 @@ export function SiteTasksPage() {
             </Button>
             <Link to={`/m/tasks/${selected.id}`}>Open task</Link>
           </Space>
-          {!actorHas(actor, 'tasks.task.create') ? <Alert style={{ marginTop: 12 }} type="info" message="You can inspect this task. Reassignment is not permitted." /> : null}
+          {!actorHas(actor, 'tasks.task.create') ? <Alert style={{ marginTop: 12 }} type="info" title="You can inspect this task. Reassignment is not permitted." /> : null}
         </Card>
       ) : null}
     </Space>

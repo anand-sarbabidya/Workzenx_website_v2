@@ -1,12 +1,24 @@
-import { MenuFoldOutlined, MenuUnfoldOutlined, ReloadOutlined } from '@ant-design/icons'
-import { Alert, App, Button, Drawer, Grid, Layout, Menu, Select, Skeleton, Space, Typography } from 'antd'
-import { useEffect, useMemo, useState } from 'react'
+import {
+  CheckSquareOutlined,
+  HomeOutlined,
+  InboxOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+  MoonOutlined,
+  ReloadOutlined,
+  SunOutlined,
+  ThunderboltOutlined,
+  UserOutlined,
+} from '@ant-design/icons'
+import { Alert, App, Button, Drawer, Grid, Layout, Menu, Select, Skeleton, Space, Switch, Typography } from 'antd'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ACTORS } from '../auth/actors'
 import { GlobalSearch } from '../components/GlobalSearch'
 import { QaToolbar } from '../components/QaToolbar'
 import { TestFlowsDrawer } from '../components/TestFlowsDrawer'
 import { useActor } from '../context/AppContext'
+import { isMobileActor, useUi } from '../context/UiContext'
 import { clearFlowSession, ensureBaseline } from '../demo/flows'
 import { MENUS } from '../nav/menus'
 import { actorScopeLabel, readDb } from '../services/api'
@@ -19,8 +31,61 @@ function CardLoading() {
   return <Skeleton active paragraph={{ rows: 8 }} />
 }
 
+const FIELD_TABS: Record<string, Array<{ key: string; label: string; path: string; icon: ReactNode }>> = {
+  employee: [
+    { key: 'day', label: 'My Day', path: '/', icon: <HomeOutlined /> },
+    { key: 'work', label: 'Work', path: '/m/tasks', icon: <CheckSquareOutlined /> },
+    { key: 'quick', label: 'Quick Action', path: '', icon: <ThunderboltOutlined /> },
+    { key: 'inbox', label: 'Inbox', path: '/inbox', icon: <InboxOutlined /> },
+    { key: 'me', label: 'Me', path: '/me', icon: <UserOutlined /> },
+  ],
+  housekeeping_staff: [
+    { key: 'day', label: 'My Day', path: '/', icon: <HomeOutlined /> },
+    { key: 'work', label: 'Work', path: '/hk/rooms', icon: <CheckSquareOutlined /> },
+    { key: 'quick', label: 'Quick Action', path: '', icon: <ThunderboltOutlined /> },
+    { key: 'inbox', label: 'Inbox', path: '/inbox', icon: <InboxOutlined /> },
+    { key: 'me', label: 'Me', path: '/me', icon: <UserOutlined /> },
+  ],
+  facility_technician: [
+    { key: 'day', label: 'My Day', path: '/', icon: <HomeOutlined /> },
+    { key: 'work', label: 'Work', path: '/fac/work', icon: <CheckSquareOutlined /> },
+    { key: 'quick', label: 'Quick Action', path: '', icon: <ThunderboltOutlined /> },
+    { key: 'inbox', label: 'Inbox', path: '/inbox', icon: <InboxOutlined /> },
+    { key: 'me', label: 'Me', path: '/me', icon: <UserOutlined /> },
+  ],
+}
+
+const QUICK_ACTIONS: Record<string, Array<{ label: string; path: string }>> = {
+  employee: [
+    { label: 'Clock in / out', path: '/clock' },
+    { label: 'Request attendance correction', path: '/attendance/correct' },
+    { label: 'New service request', path: '/m/serviceRequests/new' },
+  ],
+  housekeeping_staff: [
+    { label: 'Open today’s rooms', path: '/hk/rooms' },
+    { label: 'Log lost and found', path: '/m/lostFound/new' },
+    { label: 'Shift handover', path: '/hk/handover' },
+  ],
+  facility_technician: [
+    { label: 'Scan asset', path: '/fac/scan' },
+    { label: 'My work orders', path: '/fac/work' },
+    { label: 'Open assigned assets', path: '/m/assets' },
+  ],
+}
+
+function tabActive(path: string, pathname: string, actorId: string): boolean {
+  if (!path) return false
+  if (path === '/') return pathname === '/'
+  if (actorId === 'employee' && path === '/m/tasks') return pathname.startsWith('/m/tasks') || pathname.startsWith('/m/serviceRequests')
+  if (actorId === 'housekeeping_staff' && path === '/hk/rooms') return pathname.startsWith('/hk/')
+  if (actorId === 'facility_technician' && path === '/fac/work') return pathname.startsWith('/fac/work')
+  if (path === '/me') return pathname === '/me' || pathname === '/profile'
+  return pathname.startsWith(path)
+}
+
 export function AppShell() {
   const { actor, setActorId, resetDemo, revision, cacheReady, forbidden } = useActor()
+  const { themeMode, setThemeMode, mobilePreview, setMobilePreview } = useUi()
   const { modal } = App.useApp()
   const location = useLocation()
   const navigate = useNavigate()
@@ -28,6 +93,7 @@ export function AppShell() {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [flowsOpen, setFlowsOpen] = useState(false)
+  const [quickOpen, setQuickOpen] = useState(false)
   const [db, setDb] = useState<DemoDb | null>(null)
   useEffect(() => {
     readDb().then((result) => {
@@ -37,8 +103,9 @@ export function AppShell() {
     })
   }, [revision, actor.id])
   const items = MENUS[actor.id]
-  const selected = items.find((item) => item.path !== '/' && location.pathname.startsWith(item.path))?.key ?? 'dashboard'
-  const mobile = !screens.lg
+  const selected = items.find((item) => item.path !== '/' && location.pathname.startsWith(item.path))?.key ?? (location.pathname === '/' ? 'dashboard' : '')
+  const narrow = !screens.lg
+  const fieldMobile = mobilePreview && isMobileActor(actor.id)
 
   const menu = useMemo(
     () => (
@@ -55,9 +122,127 @@ export function AppShell() {
     [items, selected],
   )
 
+  const confirmReset = () => {
+    modal.confirm({
+      title: 'Reset demo data?',
+      content: 'This restores the seeded Harborline workspace and clears changes saved in this browser.',
+      okText: 'Reset demo data',
+      okButtonProps: { danger: true },
+      onOk: () => {
+        clearFlowSession()
+        resetDemo()
+        message.success('Demo data restored')
+        navigate('/')
+      },
+    })
+  }
+
+  const actorSelect = (
+    <Select
+      value={actor.id}
+      style={{ minWidth: fieldMobile || narrow ? 160 : 240 }}
+      aria-label="Actor"
+      onChange={(value) => {
+        setActorId(value as ActorId)
+        navigate('/')
+        message.success(`Switched to ${ACTORS.find((item) => item.id === value)?.title}`)
+      }}
+      options={ACTORS.map((item) => ({
+        value: item.id,
+        label: `${item.title} · ${item.scope}`,
+      }))}
+    />
+  )
+
+  const preferenceControls = (
+    <Space wrap>
+      <Button
+        icon={themeMode === 'dark' ? <SunOutlined /> : <MoonOutlined />}
+        onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : 'dark')}
+      >
+        {themeMode === 'dark' ? 'Light' : 'Dark'}
+      </Button>
+      <Space size={6}>
+        <Switch checked={mobilePreview} onChange={setMobilePreview} aria-label="Mobile View" />
+        <Typography.Text className={fieldMobile ? undefined : 'topbar-label'}>Mobile View</Typography.Text>
+      </Space>
+    </Space>
+  )
+
+  const drawers = (
+    <>
+      <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} placement="left" styles={{ body: { padding: 0, background: '#12302E' } }}>
+        <div className="brand"><span className="brand-mark">WZ</span><strong style={{ color: 'white' }}>WorkzenX</strong></div>
+        {menu}
+      </Drawer>
+      <Drawer title="Quick Action" placement="bottom" open={quickOpen} onClose={() => setQuickOpen(false)} size={280} destroyOnHidden getContainer={() => document.querySelector('.phone-frame') ?? document.body}>
+        <Space orientation="vertical" style={{ width: '100%' }}>
+          {(QUICK_ACTIONS[actor.id] ?? []).map((action) => (
+            <Button
+              key={action.path}
+              block
+              size="large"
+              onClick={() => {
+                setQuickOpen(false)
+                navigate(action.path)
+              }}
+            >
+              {action.label}
+            </Button>
+          ))}
+        </Space>
+      </Drawer>
+      <TestFlowsDrawer open={flowsOpen} onClose={() => setFlowsOpen(false)} />
+    </>
+  )
+
+  const page = !cacheReady ? <CardLoading /> : forbidden ? <Alert type="warning" showIcon title="Access denied" description={forbidden} /> : <Outlet />
+
+  if (fieldMobile) {
+    const tabs = FIELD_TABS[actor.id] ?? []
+    return (
+      <div className="phone-stage">
+        <div className="phone-toolbar">
+          <Space wrap>
+            {actorSelect}
+            {preferenceControls}
+            <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
+            <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>
+          </Space>
+        </div>
+        <div className="phone-frame" data-testid="phone-frame">
+          <header className="phone-header">
+            <strong>WorkzenX</strong>
+            <GlobalSearch compact />
+            <span>{actor.name}</span>
+          </header>
+          <div className="phone-body">{page}</div>
+          <nav className="mobile-tabs" aria-label="Field navigation">
+            {tabs.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                className={tab.key !== 'quick' && tabActive(tab.path, location.pathname, actor.id) ? 'active' : undefined}
+                onClick={() => {
+                  if (tab.key === 'quick') setQuickOpen(true)
+                  else navigate(tab.path)
+                }}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </nav>
+        </div>
+        <QaToolbar />
+        {drawers}
+      </div>
+    )
+  }
+
   return (
     <Layout style={{ minHeight: '100vh' }}>
-      {!mobile ? (
+      {!narrow ? (
         <Sider collapsible collapsed={collapsed} trigger={null} width={268}>
           <div className="brand">
             <span className="brand-mark">WZ</span>
@@ -77,60 +262,36 @@ export function AppShell() {
             <Button
               type="text"
               className="icon-btn"
-              icon={mobile ? <MenuUnfoldOutlined /> : collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-              onClick={() => (mobile ? setMobileOpen(true) : setCollapsed((value) => !value))}
+              icon={narrow ? <MenuUnfoldOutlined /> : collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              onClick={() => (narrow ? setMobileOpen(true) : setCollapsed((value) => !value))}
             />
             <div className="actor-switch">
               <Typography.Text className="topbar-label">Actor</Typography.Text>
-              <Select
-                value={actor.id}
-                style={{ minWidth: mobile ? 180 : 280 }}
-                onChange={(value) => {
-                  setActorId(value as ActorId)
-                  navigate('/')
-                  message.success(`Switched to ${ACTORS.find((item) => item.id === value)?.title}`)
-                }}
-                options={ACTORS.map((item) => ({
-                  value: item.id,
-                  label: `${item.title} · ${item.scope}`,
-                }))}
-              />
+              {actorSelect}
             </div>
           </Space>
           <Space wrap>
-            <GlobalSearch compact={mobile} />
+            {preferenceControls}
+            <GlobalSearch compact={narrow} />
             <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
             <div className="scope-chip">{actor.name} · {db ? actorScopeLabel(actor, db.collections.sites) : actor.scopeMeaning}</div>
-            <Button
-              icon={<ReloadOutlined />}
-              onClick={() => {
-                modal.confirm({
-                  title: 'Reset demo data?',
-                  content: 'This restores the seeded Harborline workspace and clears changes saved in this browser.',
-                  okText: 'Reset demo data',
-                  onOk: () => {
-                    clearFlowSession()
-                    resetDemo()
-                    message.success('Demo data restored')
-                    navigate('/')
-                  },
-                })
-              }}
-            >
-              Reset Demo Data
-            </Button>
+            <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>
           </Space>
         </Header>
         <Content className="content">
-          {!cacheReady ? <CardLoading /> : forbidden ? <Alert type="warning" showIcon message="Access denied" description={forbidden} /> : <Outlet />}
+          {mobilePreview && !isMobileActor(actor.id) ? (
+            <Alert
+              type="info"
+              showIcon
+              style={{ marginBottom: 12 }}
+              title="Mobile View is for Employee, Housekeeping Staff, and Facility Technician. Switch to one of those actors to open the field layout."
+            />
+          ) : null}
+          {page}
         </Content>
         <QaToolbar />
       </Layout>
-      <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} placement="left" styles={{ body: { padding: 0, background: '#12302E' } }}>
-        <div className="brand"><span className="brand-mark">WZ</span><strong style={{ color: 'white' }}>WorkzenX</strong></div>
-        {menu}
-      </Drawer>
-      <TestFlowsDrawer open={flowsOpen} onClose={() => setFlowsOpen(false)} />
+      {drawers}
     </Layout>
   )
 }

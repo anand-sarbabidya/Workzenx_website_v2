@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Col, Row, Skeleton, Statistic, Typography } from 'antd'
+import { Alert, Button, Card, Col, Popconfirm, Row, Skeleton, Statistic, Typography } from 'antd'
 import { actorHas } from '../auth/actors'
 import { useActor } from '../context/AppContext'
 import { SchemaForm } from '../engines/SchemaForm'
@@ -12,10 +12,10 @@ export function CompanySetupPage() {
   const { actor, revision } = useActor()
   const current = useApiResult(() => actor.companyId ? getRecord(actor, 'companies', actor.companyId) : Promise.resolve({ ok: false as const, error: { status: 403 as const, message: 'No company is linked to this actor.' } }), [actor.id, revision])
   if (!actorHas(actor, 'core.tenant.configure') || !actor.companyId) {
-    return <Alert type="warning" showIcon message="Access denied" description="Company setup is available to the Company Admin." />
+    return <Alert type="warning" showIcon title="Access denied" description="Company setup is available to the Company Admin." />
   }
   if (current.loading) return <Skeleton active />
-  if (!current.data) return <Alert type={current.status === 403 ? 'warning' : 'error'} message={current.error ?? 'Company record could not be loaded.'} />
+  if (!current.data) return <Alert type={current.status === 403 ? 'warning' : 'error'} title={current.error ?? 'Company record could not be loaded.'} />
   const company = current.data
   return (
     <Card>
@@ -40,10 +40,10 @@ export function ModuleConfigPage() {
   const rows = useApiResult(() => listAll(actor, 'moduleConfigs'), [actor.id, revision])
   const snapshot = useApiResult(() => readDb(), [revision])
   if (!actorHas(actor, 'core.module.configure')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Module configuration is limited to the Company Admin." />
+    return <Alert type="warning" showIcon title="Access denied" description="Module configuration is limited to the Company Admin." />
   }
   if (rows.loading || snapshot.loading) return <Skeleton active />
-  if (rows.status === 403) return <Alert type="warning" showIcon message="Access denied" description={rows.error} />
+  if (rows.status === 403) return <Alert type="warning" showIcon title="Access denied" description={rows.error} />
   const modules = rows.data ?? []
   const roles = snapshot.data?.collections.roles ?? []
   return (
@@ -64,19 +64,32 @@ export function ModuleConfigPage() {
                 return role ? `${role.ref} · ${role.title}` : 'Role removed'
               }).join(', ') : '—'}</p>
               <p><strong>Permission:</strong> Role permissions remain on the Roles page. This switch does not grant actions.</p>
-              <Button
-                type={row.status === 'ACTIVE' ? 'default' : 'primary'}
-                danger={row.status === 'ACTIVE'}
-                onClick={async () => {
-                  const action = row.status === 'ACTIVE' ? 'deactivate' : 'activate'
-                  const comment = action === 'deactivate' ? 'Deactivated from module configuration.' : undefined
-                  const result = await transitionRecord(actor, 'moduleConfigs', row.id, action, { comment, expectedVersion: row.version })
-                  if (!result.ok) message.error(result.error.message)
-                  else message.success(`${row.title} is now ${result.data.status}`)
-                }}
-              >
-                {row.status === 'ACTIVE' ? 'Deactivate module' : 'Activate module'}
-              </Button>
+              {row.status === 'ACTIVE' ? (
+                <Popconfirm
+                  title="Deactivate this module?"
+                  description="Users lose access to this module until it is activated again."
+                  okText="Deactivate module"
+                  okButtonProps={{ danger: true }}
+                  onConfirm={async () => {
+                    const result = await transitionRecord(actor, 'moduleConfigs', row.id, 'deactivate', { comment: 'Deactivated from module configuration.', expectedVersion: row.version })
+                    if (!result.ok) message.error(result.error.message)
+                    else message.success(`${row.title} is now ${result.data.status}`)
+                  }}
+                >
+                  <Button danger>Deactivate module</Button>
+                </Popconfirm>
+              ) : (
+                <Button
+                  type="primary"
+                  onClick={async () => {
+                    const result = await transitionRecord(actor, 'moduleConfigs', row.id, 'activate', { expectedVersion: row.version })
+                    if (!result.ok) message.error(result.error.message)
+                    else message.success(`${row.title} is now ${result.data.status}`)
+                  }}
+                >
+                  Activate module
+                </Button>
+              )}
             </Card>
           </Col>
         ))}
@@ -93,7 +106,7 @@ export function ReportsPage() {
   const workOrders = useApiResult(() => listAll(actor, 'workOrders'), [actor.id, revision])
   const sites = useApiResult(() => listAll(actor, 'sites'), [actor.id, revision])
   if (!actorHas(actor, 'report.company.view') && actor.id !== 'system_super_admin') {
-    return <Alert type="warning" showIcon message="Access denied" description="Company reports are available to the Company Admin." />
+    return <Alert type="warning" showIcon title="Access denied" description="Company reports are available to the Company Admin." />
   }
   if ([employees, users, approvals, workOrders, sites].some((item) => item.loading)) return <Skeleton active />
   const employeeRows = employees.data ?? []

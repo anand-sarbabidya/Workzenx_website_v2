@@ -1,8 +1,9 @@
-import { Alert, Button, Card, Col, Drawer, Empty, Input, Row, Space, Statistic, Table, Typography } from 'antd'
+import { Alert, App, Button, Card, Col, Drawer, Empty, Input, Row, Space, Statistic, Table, Typography } from 'antd'
+import dayjs from 'dayjs'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
-import { StatusTag } from '../components/StatusTag'
+import { PriorityTag, StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
 import { SchemaForm } from '../engines/SchemaForm'
 import { SchemaList } from '../engines/SchemaList'
@@ -33,6 +34,7 @@ import {
 import type { DemoRecord } from '../types/domain'
 import type { FormSchema } from '../types/schema'
 import { RecordList } from '../components/RecordList'
+import { MobileActionSheet } from '../components/MobileActionSheet'
 import { message } from '../ui/message'
 
 const PRIORITY_OPTIONS = [
@@ -72,7 +74,7 @@ export function TodayRoomsPage() {
     { title: 'Waiting inspection', statuses: ['PENDING_INSPECTION'] },
     { title: 'Completed today', statuses: ['READY'] },
   ]
-  if (!actorHas(actor, 'housekeeping.assignment.view')) return <Alert type="warning" message="Access denied" description="You cannot view today’s rooms." />
+  if (!actorHas(actor, 'housekeeping.assignment.view')) return <Alert type="warning" title="Access denied" description="You cannot view today’s rooms." />
   return (
     <div>
       <Typography.Title level={3}>Today’s rooms</Typography.Title>
@@ -112,8 +114,8 @@ export function ExecuteCleaningPage() {
   const db = useDb()
   const [draft, setDraft] = useState<Record<string, unknown>>({})
   const result = getCachedRecord(actor, 'housekeepingAssignments', id)
-  if (!actorHas(actor, 'housekeeping.cleaning.execute')) return <Alert type="warning" message="Access denied" description="You cannot execute room cleaning." />
-  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} message={result.error.message} />
+  if (!actorHas(actor, 'housekeeping.cleaning.execute')) return <Alert type="warning" title="Access denied" description="You cannot execute room cleaning." />
+  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} title={result.error.message} />
   const assignment = result.data
   const room = db.collections.rooms.find((item) => item.id === assignment.roomId)
   const checklist = Array.isArray(assignment.checklist) && assignment.checklist.length
@@ -142,32 +144,59 @@ export function ExecuteCleaningPage() {
             <Typography.Text>{String(assignment.serviceType ?? '').replaceAll('_', ' ')}</Typography.Text>
           </Space>
         </div>
-        <Space wrap>
-          {assignment.status === 'ASSIGNED' ? <Button type="primary" onClick={() => run('accept')}>Accept</Button> : null}
-          {assignment.status === 'ACCEPTED' || assignment.status === 'REWORK' ? <Button type="primary" onClick={() => run('start')}>Start</Button> : null}
-          {assignment.status === 'IN_PROGRESS' ? (
-            <Button
-              type="primary"
-              onClick={async () => {
-                const payload = { ...cleaningInitial(assignment), ...draft }
-                const actionKey = `clean-${assignment.id}`
-                const submitted = await submitCleaning(actor, assignment.id, payload, assignment.version, retryKey(actionKey))
-                if (!submitted.ok) {
-                  message.error(submitted.error.message)
-                  return
-                }
-                clearRetryKey(actionKey)
-                message.success(submitted.data.serviceRequestId ? `${assignment.ref} submitted and a service request was opened` : `${assignment.ref} submitted for inspection`)
-                navigate('/hk/rooms')
-              }}
-            >
-              Submit inspection
-            </Button>
-          ) : null}
-        </Space>
+        <MobileActionSheet
+          actions={[
+            ...(assignment.status === 'ASSIGNED' ? [{ key: 'accept', label: 'Accept', primary: true, onClick: () => { void run('accept') } }] : []),
+            ...(assignment.status === 'ACCEPTED' || assignment.status === 'REWORK' ? [{ key: 'start', label: 'Start', primary: true, onClick: () => { void run('start') } }] : []),
+            ...(assignment.status === 'IN_PROGRESS' ? [{
+              key: 'submit',
+              label: 'Submit inspection',
+              primary: true,
+              onClick: () => {
+                void (async () => {
+                  const payload = { ...cleaningInitial(assignment), ...draft }
+                  const actionKey = `clean-${assignment.id}`
+                  const submitted = await submitCleaning(actor, assignment.id, payload, assignment.version, retryKey(actionKey))
+                  if (!submitted.ok) {
+                    message.error(submitted.error.message)
+                    return
+                  }
+                  clearRetryKey(actionKey)
+                  message.success(submitted.data.serviceRequestId ? `${assignment.ref} submitted and a service request was opened` : `${assignment.ref} submitted for inspection`)
+                  navigate('/hk/rooms')
+                })()
+              },
+            }] : []),
+          ]}
+          fallback={(
+            <Space wrap>
+              {assignment.status === 'ASSIGNED' ? <Button type="primary" onClick={() => run('accept')}>Accept</Button> : null}
+              {assignment.status === 'ACCEPTED' || assignment.status === 'REWORK' ? <Button type="primary" onClick={() => run('start')}>Start</Button> : null}
+              {assignment.status === 'IN_PROGRESS' ? (
+                <Button
+                  type="primary"
+                  onClick={async () => {
+                    const payload = { ...cleaningInitial(assignment), ...draft }
+                    const actionKey = `clean-${assignment.id}`
+                    const submitted = await submitCleaning(actor, assignment.id, payload, assignment.version, retryKey(actionKey))
+                    if (!submitted.ok) {
+                      message.error(submitted.error.message)
+                      return
+                    }
+                    clearRetryKey(actionKey)
+                    message.success(submitted.data.serviceRequestId ? `${assignment.ref} submitted and a service request was opened` : `${assignment.ref} submitted for inspection`)
+                    navigate('/hk/rooms')
+                  }}
+                >
+                  Submit inspection
+                </Button>
+              ) : null}
+            </Space>
+          )}
+        />
       </div>
-      {assignment.status === 'REWORK' ? <Alert type="warning" showIcon message="Rework requested" description={String(assignment.inspectionNotes || assignment.lastComment || 'The supervisor returned this room.')} /> : null}
-      {assignment.status === 'ASSIGNED' ? <Alert type="info" showIcon message="Accept the room before starting the clean." /> : null}
+      {assignment.status === 'REWORK' ? <Alert type="warning" showIcon title="Rework requested" description={String(assignment.inspectionNotes || assignment.lastComment || 'The supervisor returned this room.')} /> : null}
+      {assignment.status === 'ASSIGNED' ? <Alert type="info" showIcon title="Accept the room before starting the clean." /> : null}
       {canEdit ? (
         <Card title="Cleaning record">
           <SchemaForm
@@ -184,7 +213,7 @@ export function ExecuteCleaningPage() {
             }}
           />
         </Card>
-      ) : (
+      ) : assignment.status === 'ASSIGNED' ? null : (
         <StandardDetailPage collection="housekeepingAssignments" id={assignment.id} />
       )}
     </Space>
@@ -239,7 +268,7 @@ export function HandoverPage() {
   const { actor } = useActor()
   const db = useDb()
   const rows = listCached(actor, 'handovers')
-  if (!actorHas(actor, 'housekeeping.handover.manage')) return <Alert type="warning" message="Access denied" description="You cannot manage shift handovers." />
+  if (!actorHas(actor, 'housekeeping.handover.manage')) return <Alert type="warning" title="Access denied" description="You cannot manage shift handovers." />
   return (
     <Row gutter={[16, 16]}>
       <Col xs={24} lg={10}>
@@ -284,7 +313,7 @@ export function RoomBoardPage() {
   const today = todayWorkDate()
   const eligible = rooms.filter((room) => room.status === 'DIRTY' && !assignments.some((item) => item.roomId === room.id && item.serviceDate === today && !['READY', 'CANCELLED'].includes(item.status)))
   const columns = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'DND', 'OOO']
-  if (!actorHas(actor, 'housekeeping.assignment.view')) return <Alert type="warning" message="Access denied" />
+  if (!actorHas(actor, 'housekeeping.assignment.view')) return <Alert type="warning" title="Access denied" />
   const assignSchema: FormSchema = {
     key: 'assignRooms',
     title: 'Assign rooms',
@@ -371,7 +400,7 @@ export function RoomBoardPage() {
 export function InspectionQueuePage() {
   const { actor } = useActor()
   const rows = listCached(actor, 'housekeepingAssignments').filter((item) => item.status === 'PENDING_INSPECTION' || item.status === 'REWORK')
-  if (!actorHas(actor, 'housekeeping.inspection.verify')) return <Alert type="warning" message="Access denied" description="You cannot inspect rooms." />
+  if (!actorHas(actor, 'housekeeping.inspection.verify')) return <Alert type="warning" title="Access denied" description="You cannot inspect rooms." />
   return (
     <Card title="Inspection queue">
       <RecordList
@@ -393,7 +422,7 @@ export function InspectRoomPage() {
   const { actor } = useActor()
   const navigate = useNavigate()
   const result = getCachedRecord(actor, 'housekeepingAssignments', id)
-  if (!result.ok) return <Alert type="error" message={result.error.message} />
+  if (!result.ok) return <Alert type="error" title={result.error.message} />
   const assignment = result.data
   const storedInspection = Array.isArray(assignment.inspectionChecklist) ? assignment.inspectionChecklist as Array<{ id: string; label: string; required: boolean }> : []
   const checklist = storedInspection.length ? storedInspection : checklistFor('HOUSEKEEPING_INSPECTION')
@@ -421,7 +450,7 @@ export function InspectRoomPage() {
   return (
     <Card title={`Inspect ${assignment.ref} · ${roomName(assignment.roomId)}`}>
       <Space style={{ marginBottom: 12 }}><StatusTag value={assignment.status} /><Typography.Text>{String(assignment.notes ?? '')}</Typography.Text></Space>
-      {assignment.status !== 'PENDING_INSPECTION' ? <Alert type="info" message="This room is not waiting for inspection." /> : (
+      {assignment.status !== 'PENDING_INSPECTION' ? <Alert type="info" title="This room is not waiting for inspection." /> : (
         <SchemaForm
           schema={schema}
           initialValues={{ result: 'PASS', checklistResults: {} }}
@@ -493,7 +522,7 @@ export function HkReportsPage() {
 export function MyWorkOrdersPage() {
   const { actor } = useActor()
   const rows = listCached(actor, 'workOrders')
-  if (!actorHas(actor, 'facility.work_order.view')) return <Alert type="warning" message="Access denied" />
+  if (!actorHas(actor, 'facility.work_order.view')) return <Alert type="warning" title="Access denied" />
   return (
     <Card title="My work orders">
       <RecordList
@@ -502,7 +531,10 @@ export function MyWorkOrdersPage() {
         renderItem={(item) => (
           <RecordList.Item actions={[<Link key="open" to={`/fac/work/${item.id}`}>Open</Link>]}>
             <RecordList.Item.Meta title={`${item.ref} · ${item.title}`} description={String(item.description ?? '')} />
-            <StatusTag value={item.status} />
+            <Space wrap>
+              <StatusTag value={item.status} />
+              {item.priority ? <PriorityTag value={String(item.priority)} /> : null}
+            </Space>
           </RecordList.Item>
         )}
       />
@@ -517,8 +549,8 @@ export function ExecuteWorkOrderPage() {
   const [draft, setDraft] = useState<Record<string, unknown>>({})
   const [timerOn, setTimerOn] = useState(false)
   const result = getCachedRecord(actor, 'workOrders', id)
-  if (!actorHas(actor, 'facility.work_order.execute')) return <Alert type="warning" message="Access denied" />
-  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} message={result.error.message} />
+  if (!actorHas(actor, 'facility.work_order.execute')) return <Alert type="warning" title="Access denied" />
+  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} title={result.error.message} />
   const wo = result.data
   const checklist = Array.isArray(wo.checklist) ? wo.checklist as Array<{ id: string; label: string; required: boolean }> : []
   const logs = Array.isArray(draft.timeLogs) ? draft.timeLogs as Array<Record<string, unknown>> : Array.isArray(wo.timeLogs) ? wo.timeLogs as Array<Record<string, unknown>> : []
@@ -532,7 +564,7 @@ export function ExecuteWorkOrderPage() {
       title: 'Work record',
       fields: [
         { name: 'checklistResponses', label: 'Checklist', type: 'checklist', checklistItems: checklist },
-        { name: 'parts', label: 'Parts', type: 'repeatable', description: 'Quantity must be greater than 0.', repeatableFields: [
+        { name: 'parts', label: 'Parts', type: 'repeatable', description: 'Add each part used, with a quantity greater than 0.', repeatableFields: [
           { name: 'item', label: 'Item', type: 'text' },
           { name: 'qty', label: 'Quantity', type: 'number' },
           { name: 'unit', label: 'Unit', type: 'text' },
@@ -574,16 +606,28 @@ export function ExecuteWorkOrderPage() {
           <Typography.Title level={3} style={{ margin: '4px 0' }}>{wo.title}</Typography.Title>
           <StatusTag value={wo.status} />
         </div>
-        <Space wrap>
-          {wo.status === 'ASSIGNED' ? <Button type="primary" onClick={() => act('accept')}>Accept</Button> : null}
-          {wo.status === 'ACCEPTED' ? <Button type="primary" onClick={() => act('arrive')}>Arrive</Button> : null}
-          {wo.status === 'ARRIVED' ? <Button type="primary" onClick={() => act('start')}>Start</Button> : null}
-          {wo.status === 'IN_PROGRESS' ? <Button onClick={() => act('hold')}>Hold</Button> : null}
-          {wo.status === 'ON_HOLD' ? <Button type="primary" onClick={() => act('resume')}>Resume</Button> : null}
-          {wo.status === 'IN_PROGRESS' ? <Button type="primary" onClick={() => act('submit_complete')}>Submit complete</Button> : null}
-        </Space>
+        <MobileActionSheet
+          actions={[
+            ...(wo.status === 'ASSIGNED' ? [{ key: 'accept', label: 'Accept', primary: true, onClick: () => { void act('accept') } }] : []),
+            ...(wo.status === 'ACCEPTED' ? [{ key: 'arrive', label: 'Arrive', primary: true, onClick: () => { void act('arrive') } }] : []),
+            ...(wo.status === 'ARRIVED' ? [{ key: 'start', label: 'Start', primary: true, onClick: () => { void act('start') } }] : []),
+            ...(wo.status === 'IN_PROGRESS' ? [{ key: 'hold', label: 'Hold', onClick: () => { void act('hold') } }] : []),
+            ...(wo.status === 'ON_HOLD' ? [{ key: 'resume', label: 'Resume', primary: true, onClick: () => { void act('resume') } }] : []),
+            ...(wo.status === 'IN_PROGRESS' ? [{ key: 'complete', label: 'Submit complete', primary: true, onClick: () => { void act('submit_complete') } }] : []),
+          ]}
+          fallback={(
+            <Space wrap>
+              {wo.status === 'ASSIGNED' ? <Button type="primary" onClick={() => act('accept')}>Accept</Button> : null}
+              {wo.status === 'ACCEPTED' ? <Button type="primary" onClick={() => act('arrive')}>Arrive</Button> : null}
+              {wo.status === 'ARRIVED' ? <Button type="primary" onClick={() => act('start')}>Start</Button> : null}
+              {wo.status === 'IN_PROGRESS' ? <Button onClick={() => act('hold')}>Hold</Button> : null}
+              {wo.status === 'ON_HOLD' ? <Button type="primary" onClick={() => act('resume')}>Resume</Button> : null}
+              {wo.status === 'IN_PROGRESS' ? <Button type="primary" onClick={() => act('submit_complete')}>Submit complete</Button> : null}
+            </Space>
+          )}
+        />
       </div>
-      {wo.status === 'ON_HOLD' ? <Alert type="warning" message="On hold" description={String(wo.holdReason || wo.lastComment || '')} /> : null}
+      {wo.status === 'ON_HOLD' ? <Alert type="warning" title="On hold" description={String(wo.holdReason || wo.lastComment || '')} /> : null}
       {['IN_PROGRESS', 'ON_HOLD', 'ARRIVED', 'ACCEPTED'].includes(wo.status) ? (
         <Card
           title="Execution"
@@ -605,7 +649,7 @@ export function ExecuteWorkOrderPage() {
             </Button>
           )}
         >
-          <Typography.Paragraph type="secondary">Time log: {logs.length ? logs.map((log) => `${String(log.startedAt)}${log.endedAt ? ` → ${String(log.endedAt)}` : ' · running'}`).join('; ') : 'No time logged yet.'}</Typography.Paragraph>
+          <Typography.Paragraph type="secondary">Time log: {logs.length ? logs.map((log) => `${dayjs(String(log.startedAt)).format('DD MMM YYYY HH:mm')}${log.endedAt ? ` → ${dayjs(String(log.endedAt)).format('DD MMM YYYY HH:mm')}` : ' · running'}`).join('; ') : 'No time logged yet.'}</Typography.Paragraph>
           <SchemaForm
             schema={schema}
             initialValues={payload()}
@@ -648,7 +692,7 @@ export function ScanAssetPage() {
           <Button onClick={() => search(code)}>Look up</Button>
         </Space>
         <Typography.Paragraph type="secondary" style={{ marginTop: 12 }}>Site context: {actor.siteIds.map((id) => labelsFor(db, 'sites', id)).join(', ')}. Try QR-CH-01, QR-LF-02, or QR-GN-01.</Typography.Paragraph>
-        {error ? <Alert type="error" showIcon message={error} /> : null}
+        {error ? <Alert type="error" showIcon title={error} /> : null}
       </Card>
       {found?.ok ? (
         <Card title={`${found.data.asset.ref} · ${found.data.asset.title}`} extra={<StatusTag value={found.data.asset.status} />}>
@@ -681,7 +725,7 @@ export function ScanAssetPage() {
 export function TriageQueuePage() {
   const { actor } = useActor()
   const rows = listCached(actor, 'serviceRequests').filter((item) => item.status === 'NEW' || item.status === 'TRIAGED' || item.status === 'APPROVED')
-  if (!actorHas(actor, 'facility.request.manage')) return <Alert type="warning" message="Access denied" />
+  if (!actorHas(actor, 'facility.request.manage')) return <Alert type="warning" title="Access denied" />
   return (
     <Card title="Service request triage">
       <RecordList
@@ -701,10 +745,11 @@ export function TriageQueuePage() {
 export function TriageRequestPage() {
   const { id = '' } = useParams()
   const { actor } = useActor()
+  const { modal } = App.useApp()
   const navigate = useNavigate()
   const db = useDb()
   const result = getCachedRecord(actor, 'serviceRequests', id)
-  if (!result.ok) return <Alert type="error" message={result.error.message} />
+  if (!result.ok) return <Alert type="error" title={result.error.message} />
   const request = result.data
   const schema: FormSchema = {
     key: 'triage',
@@ -739,12 +784,26 @@ export function TriageRequestPage() {
           submitLabel="Apply decision"
           onCancel={() => navigate('/fac/triage')}
           onSubmit={async (values) => {
+            const decision = values.decision as 'APPROVE' | 'REJECT' | 'CONVERT'
+            if (decision === 'REJECT') {
+              const confirmed = await new Promise<boolean>((resolve) => {
+                modal.confirm({
+                  title: 'Reject this request?',
+                  content: 'The requester will see the request as rejected. This decision is recorded in the audit log.',
+                  okText: 'Reject request',
+                  okButtonProps: { danger: true },
+                  onOk: () => resolve(true),
+                  onCancel: () => resolve(false),
+                })
+              })
+              if (!confirmed) return { form: 'Rejection was cancelled.' }
+            }
             const saved = await triageRequest(actor, request.id, {
               categoryId: String(values.categoryId ?? ''),
               priority: String(values.priority ?? ''),
               slaPolicyId: values.slaPolicyId ? String(values.slaPolicyId) : undefined,
               teamId: values.teamId ? String(values.teamId) : undefined,
-              decision: values.decision as 'APPROVE' | 'REJECT' | 'CONVERT',
+              decision,
               reason: values.reason ? String(values.reason) : undefined,
               expectedVersion: request.version,
             })
@@ -806,7 +865,7 @@ export function DispatchWorkOrderPage() {
       ],
     }],
   }), [])
-  if (!result.ok) return <Alert type="error" message={result.error.message} />
+  if (!result.ok) return <Alert type="error" title={result.error.message} />
   const wo = result.data
   return (
     <Space orientation="vertical" style={{ width: '100%' }} size="large">
@@ -829,7 +888,7 @@ export function DispatchWorkOrderPage() {
               message.success(`${saved.data.ref} assigned`)
             }}
           />
-        ) : <Alert type="info" message={`This work order is ${wo.status.replaceAll('_', ' ')}.`} />}
+        ) : <Alert type="info" title={`This work order is ${wo.status.replaceAll('_', ' ')}.`} />}
       </Card>
       <StandardDetailPage collection="workOrders" id={wo.id} />
     </Space>
@@ -860,7 +919,7 @@ export function VerifyWorkOrderPage() {
   const { actor } = useActor()
   const navigate = useNavigate()
   const result = getCachedRecord(actor, 'workOrders', id)
-  if (!result.ok) return <Alert type="error" message={result.error.message} />
+  if (!result.ok) return <Alert type="error" title={result.error.message} />
   const wo = result.data
   const schema: FormSchema = {
     key: 'verifyWo',
@@ -882,7 +941,7 @@ export function VerifyWorkOrderPage() {
   return (
     <Card title={`Verify ${wo.ref}`}>
       <Typography.Paragraph>{String(wo.resolution ?? 'No resolution recorded.')}</Typography.Paragraph>
-      {wo.status !== 'PENDING_VERIFICATION' ? <Alert type="info" message="Verification is available only after the technician submits completion." /> : (
+      {wo.status !== 'PENDING_VERIFICATION' ? <Alert type="info" title="Verification is available only after the technician submits completion." /> : (
         <SchemaForm
           schema={schema}
           initialValues={{ verificationResult: 'PASS' }}

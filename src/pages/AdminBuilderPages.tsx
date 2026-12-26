@@ -13,9 +13,9 @@ export function ApprovalRulesBuilderPage() {
   const query = useLiveQuery(() => listAll(actor, 'approvalRules'), [actor.id, revision])
   const refs = useLiveQuery(() => readDb(), [revision])
   const [moduleAction, setModuleAction] = useState('LEAVE')
-  if (!actorHas(actor, 'approval.rule.manage')) return <Alert type="warning" showIcon message="Access denied" description="Approval rules are managed by the Company Admin." action={<Link to="/">Back to dashboard</Link>} />
+  if (!actorHas(actor, 'approval.rule.manage')) return <Alert type="warning" showIcon title="Access denied" description="Approval rules are managed by the Company Admin." action={<Link to="/">Back to dashboard</Link>} />
   if (query.loading || refs.loading) return <Card loading />
-  if (query.data && !query.data.ok) return <Alert type="warning" message="Access denied" description={query.data.error.message} />
+  if (query.data && !query.data.ok) return <Alert type="warning" title="Access denied" description={query.data.error.message} />
   const rows = query.data?.ok ? query.data.data : []
   const db = refs.data?.ok ? refs.data.data : null
   return (
@@ -88,9 +88,9 @@ export function ChecklistTemplateBuilderPage() {
   const [items, setItems] = useState([{ id: 'i1', label: '', required: true }])
   const [editing, setEditing] = useState<string | undefined>()
   const [form] = Form.useForm()
-  if (!actorHas(actor, 'checklist.template.manage')) return <Alert type="warning" showIcon message="Access denied" description="Checklist templates are managed by the Company Admin." />
+  if (!actorHas(actor, 'checklist.template.manage')) return <Alert type="warning" showIcon title="Access denied" description="Checklist templates are managed by the Company Admin." />
   if (query.loading) return <Card loading />
-  if (query.data && !query.data.ok) return <Alert type="warning" message="Access denied" description={query.data.error.message} />
+  if (query.data && !query.data.ok) return <Alert type="warning" title="Access denied" description={query.data.error.message} />
   const rows = query.data?.ok ? query.data.data : []
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>

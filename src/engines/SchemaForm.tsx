@@ -69,7 +69,7 @@ export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOn
         }
       }}
     >
-      {summary ? <Alert type="error" showIcon message={summary} style={{ marginBottom: 16 }} /> : null}
+      {summary ? <Alert type="error" showIcon title={summary} style={{ marginBottom: 16 }} /> : null}
       {schema.sections.map((section) => (
         <section key={section.key} style={{ marginBottom: 8 }}>
           <Typography.Title level={5}>{section.title}</Typography.Title>

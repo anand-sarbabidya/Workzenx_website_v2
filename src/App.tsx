@@ -40,6 +40,7 @@ import {
   VerifyWorkOrderPage,
 } from './pages/OperationsPages'
 import { ApprovalDecisionPage, ApprovalQueuePage, DecisionHistoryPage } from './pages/ApprovalPages'
+import { MobileMePage } from './pages/MobileMePage'
 import { MeetingActionsPage, MeetingCalendarPage, MeetingCreatePage, MeetingDetailPage } from './pages/MeetingPages'
 import { SiteAttendancePage, SiteFacilityPage, SiteHousekeepingPage, SiteTasksPage, SiteWorkforcePage } from './pages/SitePages'
 import {
@@ -82,6 +83,7 @@ export default function App() {
           <Route path="/admin/approval-rules" element={<ApprovalRulesBuilderPage />} />
           <Route path="/admin/checklists" element={<ChecklistTemplateBuilderPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/me" element={<MobileMePage />} />
           <Route path="/team-attendance" element={<TeamAttendancePage />} />
           <Route path="/verification" element={<VerificationQueuePage />} />
           <Route path="/workload" element={<WorkloadPage />} />

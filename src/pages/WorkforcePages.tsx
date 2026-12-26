@@ -1,9 +1,9 @@
-import { Alert, Button, Card, Col, DatePicker, Descriptions, Empty, Form, Input, Row, Select, Space, Statistic, Table, Tag, Typography } from 'antd'
+import { Alert, Button, Card, Col, DatePicker, Descriptions, Empty, Form, Input, Popconfirm, Row, Select, Space, Statistic, Table, Typography } from 'antd'
 import dayjs from 'dayjs'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
-import { StatusTag } from '../components/StatusTag'
+import { PriorityTag, StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
 import { SchemaForm } from '../engines/SchemaForm'
 import { SchemaList } from '../engines/SchemaList'
@@ -25,7 +25,7 @@ const SITE_COORDS: Record<string, { latitude: number; longitude: number }> = {
 export function ShiftsRostersPage() {
   const { actor } = useActor()
   if (!actorHas(actor, 'workforce.shift.manage') && !actorHas(actor, 'workforce.roster.manage')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Shifts and rosters are managed by HR." />
+    return <Alert type="warning" showIcon title="Access denied" description="Shifts and rosters are managed by HR." />
   }
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>
@@ -40,7 +40,7 @@ export function ClockPage() {
   const [siteId, setSiteId] = useState(actor.siteIds[0] ?? '')
   void revision
   if (!actorHas(actor, 'attendance.clock.execute')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Clock actions are available to employees who record attendance." />
+    return <Alert type="warning" showIcon title="Access denied" description="Clock actions are available to employees who record attendance." />
   }
   const snapshot = clockCached(actor)
   const coords = SITE_COORDS[siteId]
@@ -118,7 +118,7 @@ export function MyAttendancePage() {
   const navigate = useNavigate()
   void revision
   if (!actorHas(actor, 'attendance.record.view')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Attendance history is limited to your own records." />
+    return <Alert type="warning" showIcon title="Access denied" description="Attendance history is limited to your own records." />
   }
   const rows = listCached(actor, 'attendanceRecords')
   return (
@@ -177,7 +177,7 @@ export function CorrectionRequestPage() {
   const record = recordId ? getCachedRecord(actor, 'attendanceRecords', recordId) : null
   const fallback = records.find((row) => row.status === 'LATE' || row.status === 'MISSING_CHECKOUT') ?? records[0]
   if (!actorHas(actor, 'attendance.correction.create')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Only the employee can submit a correction for their own attendance." />
+    return <Alert type="warning" showIcon title="Access denied" description="Only the employee can submit a correction for their own attendance." />
   }
   const source = record?.ok ? record.data : fallback
   const initial = source ? {
@@ -210,7 +210,7 @@ export function CorrectionQueuePage() {
   const { actor, revision } = useActor()
   void revision
   if (!actorHas(actor, 'attendance.correction.approve')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Attendance correction review is limited to HR." />
+    return <Alert type="warning" showIcon title="Access denied" description="Attendance correction review is limited to HR." />
   }
   const rows = listCached(actor, 'attendanceCorrections')
   return (
@@ -243,10 +243,10 @@ export function CorrectionReviewPage() {
   void revision
   if (!actorHas(actor, 'attendance.correction.approve') && !actorHas(actor, 'attendance.correction.create')) {
     if (actorHas(actor, 'attendance.record.view')) return <StandardDetailPage collection="attendanceCorrections" id={id} />
-    return <Alert type="warning" showIcon message="Access denied" description="You cannot review this correction." />
+    return <Alert type="warning" showIcon title="Access denied" description="You cannot review this correction." />
   }
   const result = getCachedRecord(actor, 'attendanceCorrections', id)
-  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} message={result.error.message} />
+  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} title={result.error.message} />
   const record = result.data
   const db = readCachedDb()
   const canDecide = actorHas(actor, 'attendance.correction.approve') && record.status === 'PENDING'
@@ -314,9 +314,12 @@ export function CorrectionReviewPage() {
               >
                 Approve
               </Button>
-              <Button
-                danger
-                onClick={async () => {
+              <Popconfirm
+                title="Reject this request?"
+                description="The employee will see the correction as rejected. A comment is required."
+                okText="Reject request"
+                okButtonProps={{ danger: true }}
+                onConfirm={async () => {
                   const outcome = await transitionRecord(actor, 'attendanceCorrections', record.id, 'reject', {
                     comment,
                     expectedVersion: record.version,
@@ -328,8 +331,8 @@ export function CorrectionReviewPage() {
                   }
                 }}
               >
-                Reject
-              </Button>
+                <Button danger>Reject</Button>
+              </Popconfirm>
             </Space>
           </Form>
         </Card>
@@ -386,7 +389,7 @@ export function SchedulePage() {
 export function InboxPage() {
   const { actor, revision } = useActor()
   void revision
-  if (!actorHas(actor, 'inbox.view')) return <Alert type="warning" message="Access denied" description="Inbox is not available for this actor." />
+  if (!actorHas(actor, 'inbox.view')) return <Alert type="warning" title="Access denied" description="Inbox is not available for this actor." />
   const rows = listCached(actor, 'notifications')
   return (
     <div>
@@ -415,9 +418,9 @@ export function InboxPage() {
 
 export function ProfilePage() {
   const { actor } = useActor()
-  if (!actor.employeeId) return <Alert type="warning" message="No employee profile" description="This actor is not linked to an employee record." />
+  if (!actor.employeeId) return <Alert type="warning" title="No employee profile" description="This actor is not linked to an employee record." />
   const result = getCachedRecord(actor, 'employees', actor.employeeId)
-  if (!result.ok) return <Alert type="error" message={result.error.message} />
+  if (!result.ok) return <Alert type="error" title={result.error.message} />
   const db = readCachedDb()
   const record = result.data
   return (
@@ -436,7 +439,7 @@ export function TeamAttendancePage() {
   const { actor, revision } = useActor()
   void revision
   if (actor.id !== 'team_leader' || !actorHas(actor, 'attendance.record.view')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Team attendance is read-only and limited to your team." />
+    return <Alert type="warning" showIcon title="Access denied" description="Team attendance is read-only and limited to your team." />
   }
   const rows = listCached(actor, 'attendanceRecords')
   return (
@@ -463,7 +466,7 @@ export function VerificationQueuePage() {
   const { actor, revision } = useActor()
   void revision
   if (!actorHas(actor, 'tasks.task.verify')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Task verification is limited to the team leader." />
+    return <Alert type="warning" showIcon title="Access denied" description="Task verification is limited to the team leader." />
   }
   const rows = listCached(actor, 'tasks').filter((row) => row.status === 'PENDING_VERIFICATION')
   return (
@@ -477,7 +480,7 @@ export function VerificationQueuePage() {
           columns={[
             { title: 'Ref', dataIndex: 'ref' },
             { title: 'Task', dataIndex: 'title' },
-            { title: 'Priority', dataIndex: 'priority', render: (value: string) => <Tag>{value}</Tag> },
+            { title: 'Priority', dataIndex: 'priority', render: (value: string) => <PriorityTag value={value} /> },
             { title: 'Open', render: (_: unknown, record: DemoRecord) => <Link to={`/m/tasks/${record.id}`}>Review</Link> },
           ]}
         />
@@ -489,7 +492,7 @@ export function VerificationQueuePage() {
 export function WorkloadPage() {
   const { actor, revision } = useActor()
   void revision
-  if (actor.id !== 'team_leader') return <Alert type="warning" message="Access denied" description="Workload is available to the team leader." />
+  if (actor.id !== 'team_leader') return <Alert type="warning" title="Access denied" description="Workload is available to the team leader." />
   const employees = listCached(actor, 'employees')
   const tasks = listCached(actor, 'tasks')
   const rows = employees.map((employee) => {
@@ -523,7 +526,7 @@ export function WorkforceReportsPage() {
   const { actor, revision } = useActor()
   void revision
   if (!actorHas(actor, 'report.workforce.view')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Workforce reports are available to HR." />
+    return <Alert type="warning" showIcon title="Access denied" description="Workforce reports are available to HR." />
   }
   const employees = listCached(actor, 'employees')
   const records = listCached(actor, 'attendanceRecords').filter((row) => row.workDate === todayWorkDate())
@@ -550,7 +553,7 @@ export function TeamReportsPage() {
   const { actor, revision } = useActor()
   void revision
   if (!actorHas(actor, 'report.team.view')) {
-    return <Alert type="warning" showIcon message="Access denied" description="Team reports are available to the team leader." />
+    return <Alert type="warning" showIcon title="Access denied" description="Team reports are available to the team leader." />
   }
   const tasks = listCached(actor, 'tasks')
   const today = todayWorkDate()

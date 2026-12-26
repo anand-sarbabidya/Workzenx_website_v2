@@ -107,6 +107,15 @@ function canView(actor: Actor, collection: CollectionName): boolean {
   return needed.some((permission) => actorHas(actor, permission))
 }
 
+function canPreviewQueuedSource(actor: Actor, collection: CollectionName, id: string): boolean {
+  if (!actorHas(actor, '*.approve') && !actorHas(actor, 'approval.view')) return false
+  return loadDb().collections.approvals.some((row) => (
+    row.approverUserId === actor.userId
+    && row.sourceCollection === collection
+    && row.sourceId === id
+  ))
+}
+
 function matchesSearch(record: DemoRecord, search: string, fields: string[]): boolean {
   const hay = fields
     .map((field) => record[field])
@@ -198,9 +207,9 @@ export function listAll(actor: Actor, collection: CollectionName): DemoRecord[] 
   return db.collections[collection].filter((record) => inScope(actor, collection, record))
 }
 
-export function getRecord(actor: Actor, collection: CollectionName, id: string): ApiResult<DemoRecord> {
-  if (!canView(actor, collection)) {
-    recordDenied(actor, `${collection}.view`, `Denied ${collection} record`)
+export function getRecord(actor: Actor, collection: CollectionName, id: string, options?: { recordDenial?: boolean }): ApiResult<DemoRecord> {
+  if (!canView(actor, collection) && !canPreviewQueuedSource(actor, collection, id)) {
+    if (options?.recordDenial !== false) recordDenied(actor, `${collection}.view`, `Denied ${collection} record`)
     return fail(403, 'You do not have permission to open this record.')
   }
   const db = loadDb()

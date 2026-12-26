@@ -50,7 +50,7 @@ export function MeetingCalendarPage() {
     : Array.from({ length: range.end.diff(range.start, 'day') }, (_, index) => range.start.add(index, 'day'))
 
   if (!actorHas(actor, 'meetings.meeting.view')) {
-    return <Alert type="warning" showIcon message="Access denied" description="You cannot view meetings." />
+    return <Alert type="warning" showIcon title="Access denied" description="You cannot view meetings." />
   }
 
   return (
@@ -68,7 +68,7 @@ export function MeetingCalendarPage() {
         }
       >
         <Typography.Paragraph type="secondary">{range.start.format('DD MMM YYYY')} – {range.end.subtract(1, 'day').format('DD MMM YYYY')}</Typography.Paragraph>
-        {visible.length === 0 ? <Alert type="info" message="No meetings in this range." /> : null}
+        {visible.length === 0 ? <Alert type="info" title="No meetings in this range." /> : null}
         <Row gutter={[12, 12]}>
           {days.map((day) => {
             const dayMeetings = visible.filter((item) => dhakaStamp(String(item.startsAt)).isSame(day, 'day'))
@@ -101,12 +101,12 @@ export function MeetingCreatePage() {
   const navigate = useNavigate()
   const [conflict, setConflict] = useState<string | null>(null)
   if (!actorHas(actor, 'meetings.meeting.create')) {
-    return <Alert type="warning" showIcon message="Access denied" description="You cannot create meetings." />
+    return <Alert type="warning" showIcon title="Access denied" description="You cannot create meetings." />
   }
   return (
     <Card>
       <Typography.Title level={3}>Create meeting</Typography.Title>
-      {conflict ? <Alert style={{ marginBottom: 16 }} type="error" showIcon message="Room conflict" description={conflict} /> : <Alert style={{ marginBottom: 16 }} type="info" showIcon message="Room availability is checked as you choose the room and times." />}
+      {conflict ? <Alert style={{ marginBottom: 16 }} type="error" showIcon title="Room conflict" description={conflict} /> : <Alert style={{ marginBottom: 16 }} type="info" showIcon title="Room availability is checked as you choose the room and times." />}
       <SchemaForm
         schema={FORMS.meeting}
         initialValues={{ timezone: 'Asia/Dhaka', participantEmployeeIds: actor.employeeId ? [actor.employeeId] : [] }}
@@ -138,7 +138,7 @@ export function MeetingDetailPage() {
   const [dueAt, setDueAt] = useState<Dayjs | null>(null)
   void revision
   const result = getCachedRecord(actor, 'meetings', id)
-  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} message={result.error.message} />
+  if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} title={result.error.message} />
   const meeting = result.data
   const actionItems = Array.isArray(meeting.actionItems) ? meeting.actionItems as Array<Record<string, unknown>> : []
   const agenda = Array.isArray(meeting.agendaItems) ? meeting.agendaItems as Array<Record<string, unknown>> : []
@@ -235,7 +235,7 @@ export function MeetingActionsPage() {
     const items = Array.isArray(meeting.actionItems) ? meeting.actionItems as Array<Record<string, unknown>> : []
     return items.map((item) => ({ ...item, meetingId: meeting.id, meetingRef: meeting.ref, meetingTitle: meeting.title, meetingVersion: meeting.version })) as Array<Record<string, unknown>>
   })
-  if (!actorHas(actor, 'meetings.meeting.view')) return <Alert type="warning" message="Access denied" />
+  if (!actorHas(actor, 'meetings.meeting.view')) return <Alert type="warning" title="Access denied" />
   return (
     <Card title="Action items">
       <Table

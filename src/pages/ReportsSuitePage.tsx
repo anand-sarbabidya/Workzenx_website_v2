@@ -75,7 +75,7 @@ export function ReportsSuitePage() {
   }), [actor, bags, filters.from, filters.to, filters.siteId, filters.departmentId])
 
   if (loading) return <Card loading />
-  if (error) return <Alert type="warning" showIcon message="Reports unavailable" description={error} />
+  if (error) return <Alert type="warning" showIcon title="Reports unavailable" description={error} />
 
   const exportCsv = () => {
     downloadCsv(`workzenx-reports-${actor.id}.csv`, reportCsv(sections))
