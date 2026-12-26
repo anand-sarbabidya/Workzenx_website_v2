@@ -3,7 +3,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { StatusTag } from '../components/StatusTag'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
+import { useNowIso } from '../hooks/useNow'
+import { useQueryFilter } from '../hooks/useQueryFilter'
 import { listCached } from '../services/api'
 import { todayWorkDate } from '../services/api'
 import { readCachedDb } from '../services/api'
@@ -116,14 +118,17 @@ export function SiteAttendancePage() {
 
 export function SiteTasksPage() {
   const actor = useSite()
-  const [status, setStatus] = useState<string>('ALL')
+  const openOnly = useQueryFilter('open')
+  const [status, setStatus] = useState<string>(openOnly.includes('1') ? 'OPEN' : 'ALL')
   const [taskId, setTaskId] = useState<string | null>(null)
   const [assignee, setAssignee] = useState<string>()
+  const now = useNowIso()
   if (actor.id !== 'site_manager' || !actorHas(actor, 'tasks.task.view')) return denied()
   const tasks = listCached(actor, 'tasks')
   const filtered = tasks.filter((item) => {
     if (status === 'ALL') return true
-    if (status === 'OVERDUE') return item.status === 'OVERDUE' || (item.dueAt && String(item.dueAt) < new Date().toISOString() && !['DONE', 'CANCELLED'].includes(item.status))
+    if (status === 'OPEN') return !['DONE', 'CANCELLED'].includes(item.status)
+    if (status === 'OVERDUE') return item.status === 'OVERDUE' || (item.dueAt && String(item.dueAt) < now && !['DONE', 'CANCELLED'].includes(item.status))
     if (status === 'IN_PROGRESS') return item.status === 'IN_PROGRESS'
     if (status === 'PENDING_VERIFICATION') return item.status === 'PENDING_VERIFICATION'
     if (status === 'DONE') return item.status === 'DONE'
@@ -135,6 +140,7 @@ export function SiteTasksPage() {
     <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <Card title="Task oversight" extra={<Select value={status} onChange={setStatus} style={{ width: 220 }} options={[
         { label: 'All tasks', value: 'ALL' },
+        { label: 'Open tasks', value: 'OPEN' },
         { label: 'Overdue', value: 'OVERDUE' },
         { label: 'In progress', value: 'IN_PROGRESS' },
         { label: 'Pending verification', value: 'PENDING_VERIFICATION' },
@@ -229,8 +235,8 @@ export function SiteHousekeepingPage() {
 
 export function SiteFacilityPage() {
   const actor = useSite()
+  const now = useNowIso()
   if (actor.id !== 'site_manager') return denied()
-  const now = new Date().toISOString()
   const requests = listCached(actor, 'serviceRequests').filter((item) => !['REJECTED', 'RESOLVED', 'CONVERTED'].includes(item.status))
   const orders = listCached(actor, 'workOrders')
   const critical = orders.filter((item) => item.priority === 'CRITICAL' && item.status !== 'CLOSED')

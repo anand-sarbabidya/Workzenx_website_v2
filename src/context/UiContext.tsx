@@ -1,18 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-
-type ThemeMode = 'light' | 'dark'
-
-type UiContextValue = {
-  themeMode: ThemeMode
-  setThemeMode: (mode: ThemeMode) => void
-  mobilePreview: boolean
-  setMobilePreview: (value: boolean) => void
-}
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { UiContext, type ThemeMode, type UiContextValue } from './uiState'
 
 const THEME_KEY = 'workzenx.ui.theme'
 const MOBILE_KEY = 'workzenx.ui.mobile'
-
-const UiContext = createContext<UiContextValue | null>(null)
 
 export function UiProvider({ children }: { children: ReactNode }) {
   const [themeMode, setThemeModeState] = useState<ThemeMode>(() => localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light')
@@ -35,16 +25,4 @@ export function UiProvider({ children }: { children: ReactNode }) {
   }), [themeMode, mobilePreview])
 
   return <UiContext.Provider value={value}>{children}</UiContext.Provider>
-}
-
-export function useUi(): UiContextValue {
-  const value = useContext(UiContext)
-  if (!value) throw new Error('UI context missing')
-  return value
-}
-
-export const MOBILE_ACTORS = ['employee', 'housekeeping_staff', 'facility_technician'] as const
-
-export function isMobileActor(actorId: string): boolean {
-  return (MOBILE_ACTORS as readonly string[]).includes(actorId)
 }

@@ -163,10 +163,47 @@ html[data-theme='dark'] .ant-result-subtitle { color: #e7f3f1; }
 .flow-block { margin-bottom: 18px; }
 .flow-step { padding: 10px 0; border-bottom: 1px solid #efe8dc; }
 
+.person-mark {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex: none;
+}
+
+.actor-chip, .scope-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kpi-link { color: inherit; display: block; height: 100%; }
+.kpi-card { height: 100%; }
+.kpi-trend { margin-top: 8px; font-size: 12px; color: #5c6766; }
+.kpi-up { color: #0F6E6B; }
+.kpi-down { color: #8C4A3A; }
+.kpi-drill { margin-top: 4px; font-size: 12px; color: #0F6E6B; }
+.print-only { display: none; }
+
+html[data-theme='dark'] .kpi-trend { color: #b7c7c4; }
+html[data-theme='dark'] .kpi-up, html[data-theme='dark'] .kpi-drill { color: #8ee0da; }
+html[data-theme='dark'] .kpi-down { color: #f0b2a4; }
+
 @media print {
-  .ant-layout-sider, .topbar, .qa-toolbar, .no-print, .ant-drawer { display: none !important; }
-  .content { margin: 0; padding: 0; background: white; }
-  .report-suite .ant-card { break-inside: avoid; box-shadow: none; }
+  @page { margin: 14mm; }
+  html, body { background: white !important; color: #1c2423 !important; }
+  .ant-layout-sider, .topbar, .qa-toolbar, .no-print, .ant-drawer, .phone-toolbar, .mobile-tabs, .ant-pagination, .ant-modal-root, .guide-btn { display: none !important; }
+  .content { margin: 0; padding: 0; background: white !important; box-shadow: none; border-radius: 0; }
+  .print-only { display: block !important; margin-bottom: 12px; }
+  .report-suite .ant-card, .record-detail .ant-card, .record-detail .ant-descriptions, .record-detail .ant-timeline { break-inside: avoid; box-shadow: none; }
+  .report-suite .ant-card, .record-detail .ant-card { border: 1px solid #d9d3c7; }
+  .record-detail .ant-tabs-nav, .record-detail .ant-btn, .detail-hero .ant-btn, .ant-table-wrapper { break-inside: avoid; }
+  .record-detail .ant-tabs-nav, .detail-hero .ant-space:last-child { display: none !important; }
+  .recharts-wrapper, .ant-statistic { break-inside: avoid; }
+  a { color: inherit !important; text-decoration: none; }
+  .ant-tag { border: 1px solid #ccc; }
 }
 
 @media (max-width: 1400px) {

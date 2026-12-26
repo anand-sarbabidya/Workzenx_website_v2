@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { StatusTag } from '../components/StatusTag'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
+import { useNowIso } from '../hooks/useNow'
+import { useQueryFilter } from '../hooks/useQueryFilter'
 import { useApiResult } from '../hooks/useApi'
 import { approvalQueue, decideQueueItem, decisionHistory, getRecord } from '../services/api'
 import type { CollectionName, DemoRecord } from '../types/domain'
@@ -16,6 +18,8 @@ export function ApprovalQueuePage() {
   const { actor, revision } = useActor()
   const [module, setModule] = useState<string>('ALL')
   const [search, setSearch] = useState('')
+  const overdue = useQueryFilter('overdue')
+  const now = useNowIso()
   const queue = useApiResult(() => approvalQueue(actor), [actor.id, revision])
   if (!actorHas(actor, 'approval.view') && !actorHas(actor, '*.approve')) {
     return <Alert type="warning" showIcon title="Access denied" description="You cannot open the approval queue." />
@@ -23,7 +27,7 @@ export function ApprovalQueuePage() {
   if (queue.loading) return <Skeleton active />
   if (queue.status === 403) return <Alert type="warning" showIcon title="Access denied" description={queue.error} />
   const all = queue.data ?? []
-  const rows = all.filter((item) => (module === 'ALL' || item.module === module) && `${item.ref} ${item.title} ${item.module}`.toLowerCase().includes(search.toLowerCase()))
+  const rows = all.filter((item) => (module === 'ALL' || item.module === module) && `${item.ref} ${item.title} ${item.module}`.toLowerCase().includes(search.toLowerCase()) && (!overdue.includes('1') || item.submittedAt.slice(0, 10) < now.slice(0, 10)))
   const modules = ['ALL', ...new Set(all.map((item) => item.module))]
   return (
     <Card title="My approvals" extra={<Link to="/approvals/history">Decision history</Link>}>
@@ -65,12 +69,13 @@ export function ApprovalDecisionPage() {
   const [source, setSource] = useState<ApiResult<DemoRecord> | null>(null)
 
   useEffect(() => {
-    if (!item) {
-      setSource(null)
-      return
-    }
+    if (!item) return
+    let cancelled = false
     const collection = item.sourceCollection !== 'approvals' ? item.sourceCollection : 'approvals'
-    getRecord(actor, collection, item.sourceId).then(setSource)
+    getRecord(actor, collection, item.sourceId).then((result) => {
+      if (!cancelled) setSource(result)
+    })
+    return () => { cancelled = true }
   }, [actor, item])
 
   if (!actorHas(actor, '*.approve')) return <Alert type="warning" showIcon title="Access denied" description="You cannot decide approvals." />
@@ -90,7 +95,7 @@ export function ApprovalDecisionPage() {
           <Descriptions.Item label="Status"><StatusTag value={item.status} /></Descriptions.Item>
           <Descriptions.Item label="Source record"><Link to={item.previewPath}>Open source preview</Link></Descriptions.Item>
         </Descriptions>
-        {source?.ok ? (
+        {item && source?.ok ? (
           <Typography.Paragraph style={{ marginTop: 16 }}>
             {source.data.ref} is currently {source.data.status}. {String(source.data.description ?? source.data.reason ?? source.data.title)}
           </Typography.Paragraph>

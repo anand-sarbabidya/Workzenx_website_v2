@@ -4,7 +4,9 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { StatusTag } from '../components/StatusTag'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
+import { useNowIso } from '../hooks/useNow'
+import { useQueryFilter } from '../hooks/useQueryFilter'
 import { SchemaForm } from '../engines/SchemaForm'
 import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'
@@ -35,7 +37,14 @@ export function MeetingCalendarPage() {
   const { actor } = useActor()
   const [mode, setMode] = useState<CalendarMode>('week')
   const [cursor, setCursor] = useState(dhakaNow())
-  const meetings = listCached(actor, 'meetings')
+  const statuses = useQueryFilter('status')
+  const overdue = useQueryFilter('overdue')
+  const now = useNowIso()
+  const meetings = listCached(actor, 'meetings').filter((item) => {
+    if (statuses.length && !statuses.includes(item.status)) return false
+    if (overdue.includes('1') && !(item.status === 'SCHEDULED' && String(item.endsAt) < now)) return false
+    return true
+  })
   const range = useMemo(() => {
     if (mode === 'day') return { start: startOfDay(cursor), end: startOfDay(cursor).add(1, 'day') }
     if (mode === 'week') return { start: cursor.startOf('week'), end: cursor.startOf('week').add(7, 'day') }
@@ -231,10 +240,11 @@ export function MeetingDetailPage() {
 export function MeetingActionsPage() {
   const { actor } = useActor()
   const meetings = listCached(actor, 'meetings')
+  const pending = useQueryFilter('pending')
   const rows = meetings.flatMap((meeting) => {
     const items = Array.isArray(meeting.actionItems) ? meeting.actionItems as Array<Record<string, unknown>> : []
     return items.map((item) => ({ ...item, meetingId: meeting.id, meetingRef: meeting.ref, meetingTitle: meeting.title, meetingVersion: meeting.version })) as Array<Record<string, unknown>>
-  })
+  }).filter((item) => !pending.includes('1') || !item.taskId)
   if (!actorHas(actor, 'meetings.meeting.view')) return <Alert type="warning" title="Access denied" />
   return (
     <Card title="Action items">

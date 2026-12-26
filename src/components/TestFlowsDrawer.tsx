@@ -1,7 +1,7 @@
 import { Button, Drawer, Space, Tag, Typography } from 'antd'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
 import { DEMO_FLOWS, ensureBaseline, readManualChecks, writeManualChecks, type FlowBaseline } from '../demo/flows'
 import { readDb } from '../services/api'
 import type { ActorId, DemoDb } from '../types/domain'

@@ -2,7 +2,7 @@ import { Alert, Button, Card, Col, DatePicker, Empty, Row, Select, Space, Statis
 import dayjs, { type Dayjs } from 'dayjs'
 import { useEffect, useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
 import { buildReports, reportCsv, type ReportFilters } from '../reports/model'
 import { downloadCsv, labelsFor, listForReport, readDb } from '../services/api'
 import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
@@ -16,10 +16,12 @@ function dhakaToday(): Dayjs {
 
 export function ReportsSuitePage() {
   const { actor, revision } = useActor()
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [db, setDb] = useState<DemoDb | null>(null)
-  const [bags, setBags] = useState<Partial<Record<CollectionName, DemoRecord[]>>>({})
+  const queryKey = `${actor.id}:${revision}`
+  const [loaded, setLoaded] = useState<{ key: string; error: string | null; db: DemoDb | null; bags: Partial<Record<CollectionName, DemoRecord[]>> }>({ key: '', error: null, db: null, bags: {} })
+  const loading = loaded.key !== queryKey
+  const error = loaded.error
+  const db = loaded.db
+  const bags = loaded.bags
   const [range, setRange] = useState<[Dayjs, Dayjs]>(() => {
     const today = dhakaToday()
     return [today.subtract(6, 'day'), today]
@@ -29,14 +31,12 @@ export function ReportsSuitePage() {
 
   useEffect(() => {
     let cancelled = false
-    setLoading(true)
     const collections: CollectionName[] = ['employees', 'departments', 'sites', 'attendanceRecords', 'attendanceCorrections', 'rooms', 'housekeepingAssignments', 'workOrders', 'assets', 'tasks', 'meetings', 'locations']
     Promise.all([readDb(), ...collections.map((collection) => listForReport(actor, collection))]).then(([database, ...results]) => {
       if (cancelled) return
       const failed = [database, ...results].find((item) => !item.ok)
       if (failed && !failed.ok) {
-        setError(failed.error.message)
-        setLoading(false)
+        setLoaded({ key: queryKey, error: failed.error.message, db: null, bags: {} })
         return
       }
       const next: Partial<Record<CollectionName, DemoRecord[]>> = {}
@@ -44,20 +44,17 @@ export function ReportsSuitePage() {
         const result = results[index]
         next[collection] = result?.ok ? result.data : []
       })
-      setDb(database.ok ? database.data : null)
-      setBags(next)
-      setError(null)
-      setLoading(false)
+      setLoaded({ key: queryKey, error: null, db: database.ok ? database.data : null, bags: next })
     })
     return () => { cancelled = true }
-  }, [actor, revision])
+  }, [actor, queryKey, revision])
 
-  const filters: ReportFilters = {
+  const filters: ReportFilters = useMemo(() => ({
     from: range[0].format('YYYY-MM-DD'),
     to: range[1].format('YYYY-MM-DD'),
     siteId,
     departmentId,
-  }
+  }), [range, siteId, departmentId])
   const sections = useMemo(() => buildReports({
     actor,
     filters,
@@ -72,7 +69,7 @@ export function ReportsSuitePage() {
     tasks: bags.tasks ?? [],
     meetings: bags.meetings ?? [],
     locations: bags.locations ?? [],
-  }), [actor, bags, filters.from, filters.to, filters.siteId, filters.departmentId])
+  }), [actor, bags, filters])
 
   if (loading) return <Card loading />
   if (error) return <Alert type="warning" showIcon title="Reports unavailable" description={error} />
@@ -83,7 +80,11 @@ export function ReportsSuitePage() {
   }
 
   return (
-    <Space orientation="vertical" size="large" style={{ width: '100%' }} className="report-suite">
+    <Space orientation="vertical" size="large" style={{ width: '100%' }} className="report-suite record-detail">
+      <div className="print-only">
+        <Typography.Title level={3} style={{ marginBottom: 0 }}>WorkzenX reports</Typography.Title>
+        <Typography.Paragraph type="secondary">One Platform. Every Operation. · {actor.title} · {filters.from} to {filters.to}</Typography.Paragraph>
+      </div>
       <div className="page-head">
         <div>
           <Typography.Title level={3}>Reports</Typography.Title>
@@ -103,7 +104,7 @@ export function ReportsSuitePage() {
         <Card key={section.key} title={section.title}>
           <Row gutter={[16, 16]}>
             {section.stats.map((stat) => (
-              <Col xs={12} md={6} key={stat.label}><Statistic title={stat.label} value={stat.value} /></Col>
+              <Col xs={12} md={6} key={stat.label}><Statistic title={stat.label} value={stat.value} formatter={(value) => typeof value === 'number' ? new Intl.NumberFormat('en-GB').format(value) : String(value)} /></Col>
             ))}
           </Row>
           <Row gutter={[16, 16]} style={{ marginTop: 16 }}>

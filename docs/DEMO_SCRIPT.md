@@ -1,6 +1,6 @@
 # WorkzenX five-minute demo
 
-Harborline Hospitality is already seeded. Company Admin is the starting actor. Use the Actor menu to change roles. Reset Demo Data restores the seed and clears Test Flows checks.
+Harborline Hospitality is already seeded. Company Admin is the starting actor. The first visit opens the Demo guide; dismiss it, or open Demo guide again from the header. Use the Actor menu to change roles. Reset Demo Data restores the seed and clears Test Flows checks.
 
 ## Minute 1 — platform and company
 

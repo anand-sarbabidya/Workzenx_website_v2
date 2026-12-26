@@ -1,6 +1,7 @@
 import { Alert, Button, Card, Col, Popconfirm, Row, Skeleton, Statistic, Typography } from 'antd'
 import { actorHas } from '../auth/actors'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
+import { useQueryFilter } from '../hooks/useQueryFilter'
 import { SchemaForm } from '../engines/SchemaForm'
 import { useApiResult } from '../hooks/useApi'
 import { FORMS } from '../metadata/forms'
@@ -37,6 +38,7 @@ export function CompanySetupPage() {
 
 export function ModuleConfigPage() {
   const { actor, revision } = useActor()
+  const statuses = useQueryFilter('status')
   const rows = useApiResult(() => listAll(actor, 'moduleConfigs'), [actor.id, revision])
   const snapshot = useApiResult(() => readDb(), [revision])
   if (!actorHas(actor, 'core.module.configure')) {
@@ -44,7 +46,7 @@ export function ModuleConfigPage() {
   }
   if (rows.loading || snapshot.loading) return <Skeleton active />
   if (rows.status === 403) return <Alert type="warning" showIcon title="Access denied" description={rows.error} />
-  const modules = rows.data ?? []
+  const modules = (rows.data ?? []).filter((row) => statuses.length === 0 || statuses.includes(row.status))
   const roles = snapshot.data?.collections.roles ?? []
   return (
     <div>

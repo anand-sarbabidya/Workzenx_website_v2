@@ -1,9 +1,10 @@
 import { Alert, Button, Card, Checkbox, Empty, Form, Input, Select, Space, Table, Tag, Typography } from 'antd'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { StatusTag } from '../components/StatusTag'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
+import { useQueryFilter } from '../hooks/useQueryFilter'
 import { useLiveQuery } from '../hooks/useLiveQuery'
 import {
   listAll,
@@ -37,11 +38,12 @@ function Forbidden({ text }: { text: string }) {
 export function InboxPage() {
   const { actor, revision } = useActor()
   const navigate = useNavigate()
+  const statuses = useQueryFilter('status')
   const query = useLiveQuery(() => listAll(actor, 'notifications'), [actor.id, revision])
   if (!actorHas(actor, 'inbox.view')) return <Forbidden text="Inbox is not available for this actor." />
   if (query.loading) return <Card loading />
   if (query.data && !query.data.ok) return <Forbidden text={query.data.error.message} />
-  const rows = query.data?.ok ? query.data.data : []
+  const rows = (query.data?.ok ? query.data.data : []).filter((row) => statuses.length === 0 || statuses.includes(row.status))
   return (
     <div>
       <Typography.Title level={3}>Inbox</Typography.Title>
@@ -233,12 +235,15 @@ export function DeliveryLogsPage() {
 export function PreferencesPage() {
   const { actor, revision } = useActor()
   const query = useLiveQuery(() => listAll(actor, 'notificationPreferences'), [actor.id, revision])
-  const [values, setValues] = useState({ inApp: true, email: false, push: false })
   const mine = query.data?.ok ? query.data.data.find((row) => row.userId === actor.userId) : undefined
-  useEffect(() => {
-    if (!mine) return
-    setValues({ inApp: mine.inApp !== false, email: mine.email === true, push: mine.push === true })
-  }, [mine])
+  const loaded = { inApp: mine?.inApp !== false, email: mine?.email === true, push: mine?.push === true }
+  const [draft, setDraft] = useState<{ inApp: boolean; email: boolean; push: boolean } | null>(null)
+  const [draftUser, setDraftUser] = useState(actor.userId)
+  if (draftUser !== actor.userId) {
+    setDraftUser(actor.userId)
+    setDraft(null)
+  }
+  const values = draft ?? loaded
   if (!actorHas(actor, 'inbox.view') && !actorHas(actor, 'communications.preferences.manage')) return <Forbidden text="Notification preferences are not available for this actor." />
   if (query.loading) return <Card loading />
   if (query.data && !query.data.ok) return <Forbidden text={query.data.error.message} />
@@ -246,9 +251,9 @@ export function PreferencesPage() {
     <Card title="Notification preferences">
       <Typography.Paragraph type="secondary">Choose how WorkzenX reaches you. At least one channel stays on.</Typography.Paragraph>
       <Space orientation="vertical">
-        <Checkbox checked={values.inApp} onChange={(event) => setValues((current) => ({ ...current, inApp: event.target.checked }))}>In-app</Checkbox>
-        <Checkbox checked={values.email} onChange={(event) => setValues((current) => ({ ...current, email: event.target.checked }))}>Email</Checkbox>
-        <Checkbox checked={values.push} onChange={(event) => setValues((current) => ({ ...current, push: event.target.checked }))}>Push</Checkbox>
+        <Checkbox checked={values.inApp} onChange={(event) => setDraft({ ...values, inApp: event.target.checked })}>In-app</Checkbox>
+        <Checkbox checked={values.email} onChange={(event) => setDraft({ ...values, email: event.target.checked })}>Email</Checkbox>
+        <Checkbox checked={values.push} onChange={(event) => setDraft({ ...values, push: event.target.checked })}>Push</Checkbox>
         <Button type="primary" onClick={async () => {
           const result = await savePreferences(actor, values)
           if (!result.ok) message.error(result.error.message)

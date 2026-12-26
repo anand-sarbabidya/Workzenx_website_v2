@@ -5,7 +5,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { PendingSyncTag } from '../components/PendingSyncTag'
 import { PriorityTag, StatusTag } from '../components/StatusTag'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
+import { useNowIso } from '../hooks/useNow'
+import { useQueryFilter } from '../hooks/useQueryFilter'
 import { SchemaForm } from '../engines/SchemaForm'
 import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'
@@ -211,11 +213,12 @@ export function CorrectionRequestPage() {
 
 export function CorrectionQueuePage() {
   const { actor, revision } = useActor()
+  const statuses = useQueryFilter('status')
   void revision
   if (!actorHas(actor, 'attendance.correction.approve')) {
     return <Alert type="warning" showIcon title="Access denied" description="Attendance correction review is limited to HR." />
   }
-  const rows = listCached(actor, 'attendanceCorrections')
+  const rows = listCached(actor, 'attendanceCorrections').filter((item) => statuses.length === 0 || statuses.includes(item.status))
   return (
     <div>
       <Typography.Title level={3}>Attendance corrections</Typography.Title>
@@ -494,6 +497,7 @@ export function VerificationQueuePage() {
 
 export function WorkloadPage() {
   const { actor, revision } = useActor()
+  const now = useNowIso()
   void revision
   if (actor.id !== 'team_leader') return <Alert type="warning" title="Access denied" description="Workload is available to the team leader." />
   const employees = listCached(actor, 'employees')
@@ -504,7 +508,7 @@ export function WorkloadPage() {
       id: employee.id,
       name: employee.title,
       open: assigned.filter((task) => !['DONE', 'CANCELLED'].includes(task.status)).length,
-      overdue: assigned.filter((task) => task.status === 'OVERDUE' || (task.dueAt && String(task.dueAt) < new Date().toISOString() && task.status !== 'DONE')).length,
+      overdue: assigned.filter((task) => task.status === 'OVERDUE' || (task.dueAt && String(task.dueAt) < now && task.status !== 'DONE')).length,
       verification: assigned.filter((task) => task.status === 'PENDING_VERIFICATION').length,
     }
   })

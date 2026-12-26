@@ -15,10 +15,12 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ACTORS } from '../auth/actors'
 import { GlobalSearch } from '../components/GlobalSearch'
+import { PersonMark } from '../components/PersonMark'
 import { QaToolbar } from '../components/QaToolbar'
 import { TestFlowsDrawer } from '../components/TestFlowsDrawer'
-import { useActor } from '../context/AppContext'
-import { isMobileActor, useUi } from '../context/UiContext'
+import { WelcomeGuide } from '../components/WelcomeGuide'
+import { useActor } from '../context/actorContext'
+import { isMobileActor, useUi } from '../context/uiState'
 import { clearFlowSession, ensureBaseline } from '../demo/flows'
 import { MENUS } from '../nav/menus'
 import { actorScopeLabel, isOfflineMode, readDb, readOfflineQueue, subscribeOffline } from '../services/api'
@@ -218,6 +220,7 @@ export function AppShell() {
             {preferenceControls}
             {syncChip}
             <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
+            <WelcomeGuide />
             <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>
           </Space>
         </div>
@@ -225,7 +228,7 @@ export function AppShell() {
           <header className="phone-header">
             <strong>WorkzenX</strong>
             <GlobalSearch compact />
-            <span>{actor.name}</span>
+            <span className="actor-chip"><PersonMark name={actor.name} size={24} />{actor.name}</span>
           </header>
           <div className="phone-body">{page}</div>
           <nav className="mobile-tabs" aria-label="Field navigation">
@@ -287,7 +290,8 @@ export function AppShell() {
             <GlobalSearch compact={narrow} />
             {syncChip}
             <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
-            <div className="scope-chip">{actor.name} · {db ? actorScopeLabel(actor, db.collections.sites) : actor.scopeMeaning}</div>
+            <WelcomeGuide />
+            <div className="scope-chip"><PersonMark name={actor.name} size={22} />{actor.name} · {db ? actorScopeLabel(actor, db.collections.sites) : actor.scopeMeaning}</div>
             <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>
           </Space>
         </Header>

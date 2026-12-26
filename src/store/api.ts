@@ -137,8 +137,14 @@ function matchesFilters(record: DemoRecord, filters: Record<string, unknown> | u
     if (key === 'requestId' || key === 'actorName' || key === 'action' || key === 'module') {
       return String(record[key] ?? '').toLowerCase().includes(String(value).toLowerCase())
     }
+    if (key === 'openOnly') return !['DONE', 'CLOSED', 'CANCELLED', 'READY', 'RESOLVED'].includes(record.status)
+    if (key === 'overdueOnly') {
+      const due = record.slaDueAt ?? record.dueAt
+      return record.status === 'OVERDUE' || Boolean(due && String(due) < new Date().toISOString() && !['DONE', 'CLOSED', 'CANCELLED', 'READY', 'RESOLVED'].includes(record.status))
+    }
     const current = record[key] ?? (key === 'site_id' ? record.siteId : undefined)
     if (Array.isArray(value)) return value.map(String).includes(String(current ?? record.status))
+    if (typeof value === 'string' && value.includes(',')) return value.split(',').map((item) => item.trim()).includes(String(current ?? record.status))
     return String(current ?? '') === String(value)
   })
 }

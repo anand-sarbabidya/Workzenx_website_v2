@@ -28,7 +28,9 @@ Deep links fall back to `index.html` through `vercel.json` and `public/_redirect
 
 ## How to use the demo
 
+- The first visit opens a Demo guide. It explains the Actor switcher, Test Flows, Mobile View, the Dev / QA toolbar, and Reset Demo Data. Dismiss it once and the browser remembers that choice. Demo guide in the header opens it again.
 - Use the Actor dropdown in the top bar to switch among the 14 WorkzenX actors. The sidebar, dashboard, data scope, and action buttons follow the selected actor.
+- Dashboard cards show a formatted figure, a trend against yesterday’s updates, and a link that opens the matching filtered list.
 - Use Light or Dark in the header to switch the Ant Design theme. Status and priority badges use the shared StatusTag colors on every module.
 - Turn on Mobile View, then switch to Employee, Housekeeping Staff, or Facility Technician. The phone frame uses My Day, Work, Quick Action, Inbox, and Me. The same store and workflow actions render as cards and bottom action sheets.
 - Open Dev / QA and turn on Offline Mode to queue clock in/out, cleaning submit, and work-order actions. Queued rows show Pending Sync and the header shows the pending count. Turn Offline Mode off, or use Sync Now, to replay each queued action once with its original idempotency key.

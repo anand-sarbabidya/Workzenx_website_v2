@@ -332,7 +332,9 @@ export function createSeed(): DemoDb {
     rec({ id: 'loc-mgd-803', siteId: MGD, ref: 'MGD-803', title: 'Room 803', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f8', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-804', siteId: MGD, ref: 'MGD-804', title: 'Room 804', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f8', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-f9', siteId: MGD, ref: 'MGD-F9', title: 'Floor 9', status: 'ACTIVE', locationType: 'FLOOR', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
+    rec({ id: 'loc-mgd-805', siteId: MGD, ref: 'MGD-805', title: 'Room 805', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f8', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-901', siteId: MGD, ref: 'MGD-901', title: 'Room 901', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f9', siteCode: 'MGD' }),
+    rec({ id: 'loc-mgd-902', siteId: MGD, ref: 'MGD-902', title: 'Room 902', status: 'ACTIVE', locationType: 'ROOM', parentId: 'loc-mgd-f9', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-lobby', siteId: MGD, ref: 'MGD-LBY', title: 'Lobby', status: 'ACTIVE', locationType: 'SPACE', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-board', siteId: MGD, ref: 'MGD-BRD', title: 'Boardroom', status: 'ACTIVE', locationType: 'SPACE', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
     rec({ id: 'loc-mgd-plant', siteId: MGD, ref: 'MGD-PLT', title: 'Plant room', status: 'ACTIVE', locationType: 'ZONE', parentId: 'loc-mgd-a', siteCode: 'MGD' }),
@@ -616,10 +618,10 @@ export function createSeed(): DemoDb {
     rec({ id: 'room-802', siteId: MGD, ref: '802', title: 'Room 802', status: 'ASSIGNED', roomType: 'Deluxe twin', locationId: 'loc-mgd-802', occupancy: 'STAYOVER' }),
     rec({ id: 'room-803', siteId: MGD, ref: '803', title: 'Room 803', status: 'CLEANING', roomType: 'Deluxe king', locationId: 'loc-mgd-803', occupancy: 'CHECKOUT' }),
     rec({ id: 'room-901', siteId: MGD, ref: '901', title: 'Room 901', status: 'PENDING_INSPECTION', roomType: 'Suite', locationId: 'loc-mgd-901', occupancy: 'CHECKOUT' }),
-    rec({ id: 'room-902', siteId: MGD, ref: '902', title: 'Room 902', status: 'READY', roomType: 'Suite', locationId: 'loc-mgd-f9', occupancy: 'VACANT' }),
+    rec({ id: 'room-902', siteId: MGD, ref: '902', title: 'Room 902', status: 'READY', roomType: 'Suite', locationId: 'loc-mgd-902', occupancy: 'VACANT' }),
     rec({ id: 'room-101', siteId: HRC, ref: '101', title: 'Suite 101', status: 'DIRTY', roomType: 'Sea suite', locationId: 'loc-hrc-101', occupancy: 'CHECKOUT' }),
     rec({ id: 'room-102', siteId: HRC, ref: '102', title: 'Suite 102', status: 'DND', roomType: 'Sea suite', locationId: 'loc-hrc-102', occupancy: 'STAYOVER' }),
-    rec({ id: 'room-ooo', siteId: MGD, ref: '805', title: 'Room 805', status: 'OOO', roomType: 'Deluxe king', locationId: 'loc-mgd-f8', occupancy: 'OUT_OF_ORDER' }),
+    rec({ id: 'room-ooo', siteId: MGD, ref: '805', title: 'Room 805', status: 'OOO', roomType: 'Deluxe king', locationId: 'loc-mgd-805', occupancy: 'OUT_OF_ORDER' }),
   ]
 
   collections.housekeepingAssignments = [

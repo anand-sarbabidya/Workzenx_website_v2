@@ -6,7 +6,7 @@ import { actorHas } from '../auth/actors'
 import { ForbiddenView } from '../components/ForbiddenView'
 import { PendingSyncTag } from '../components/PendingSyncTag'
 import { StatusTag } from '../components/StatusTag'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
 import { WORKFLOWS } from '../metadata/workflows'
 import { displayRecordValue, getRecord, readDb, siteLabel, transitionRecord } from '../services/api'
 import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
@@ -66,7 +66,11 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
   const related = relatedLinks(db, record)
 
   return (
-    <div>
+    <div className="record-detail">
+      <div className="print-only">
+        <Typography.Text strong>WorkzenX</Typography.Text>
+        <Typography.Paragraph type="secondary">One Platform. Every Operation. · {record.ref} · {record.title}</Typography.Paragraph>
+      </div>
       <div className="detail-hero">
         <div>
           <Typography.Text type="secondary">{record.ref}</Typography.Text>
@@ -78,7 +82,8 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
             {sla ? <Typography.Text type={dayjs(String(sla)).isBefore(dayjs()) ? 'danger' : undefined}>Due {dayjs(String(sla)).format('DD MMM YYYY HH:mm')}</Typography.Text> : null}
           </Space>
         </div>
-        <Space wrap>
+        <Space wrap className="no-print">
+          <Button onClick={() => window.print()}>Print</Button>
           {canEdit ? <Button onClick={() => navigate(editPath!)}>Edit</Button> : null}
           {actions.map((action) => {
             const openAction = () => { setActionKey(action.key); setComment(''); setChecklist((record.checklistResponses as Record<string, boolean>) ?? {}); setActionError(null) }

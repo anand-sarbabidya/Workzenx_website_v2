@@ -1,6 +1,6 @@
 import { Alert, Space } from 'antd'
 import { actorHas } from '../auth/actors'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
 import { SchemaList } from '../engines/SchemaList'
 import { LISTS } from '../metadata/lists'
 import { downloadCsv, exportAuditCsv } from '../services/api'

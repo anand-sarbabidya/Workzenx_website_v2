@@ -2,7 +2,7 @@ import { SearchOutlined } from '@ant-design/icons'
 import { Empty, Input, Modal, Typography } from 'antd'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
 import { globalSearch, type SearchHit } from '../services/api'
 
 export function GlobalSearch({ compact }: { compact: boolean }) {
@@ -10,8 +10,10 @@ export function GlobalSearch({ compact }: { compact: boolean }) {
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const [hits, setHits] = useState<SearchHit[]>([])
-  const [loading, setLoading] = useState(false)
+  const [result, setResult] = useState<{ key: string; hits: SearchHit[] }>({ key: '', hits: [] })
+  const searchKey = open ? `${actor.id}|${query}` : ''
+  const hits = result.key === searchKey ? result.hits : []
+  const loading = open && result.key !== searchKey
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -27,14 +29,12 @@ export function GlobalSearch({ compact }: { compact: boolean }) {
   useEffect(() => {
     if (!open) return
     let cancelled = false
-    setLoading(true)
-    globalSearch(actor, query).then((result) => {
+    globalSearch(actor, query).then((found) => {
       if (cancelled) return
-      setHits(result.ok ? result.data : [])
-      setLoading(false)
+      setResult({ key: searchKey, hits: found.ok ? found.data : [] })
     })
     return () => { cancelled = true }
-  }, [actor, open, query])
+  }, [actor, open, query, searchKey])
 
   const go = (hit: SearchHit) => {
     setOpen(false)

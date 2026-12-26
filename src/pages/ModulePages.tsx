@@ -1,7 +1,7 @@
 import { Alert, Button, Card, Space, Typography } from 'antd'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
 import { SchemaForm } from '../engines/SchemaForm'
 import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'

@@ -1,7 +1,7 @@
 import { Button, Drawer, Space } from 'antd'
 import { useState, type ReactNode } from 'react'
-import { useActor } from '../context/AppContext'
-import { isMobileActor, useUi } from '../context/UiContext'
+import { useActor } from '../context/actorContext'
+import { isMobileActor, useUi } from '../context/uiState'
 
 export type SheetAction = {
   key: string

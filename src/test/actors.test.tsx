@@ -17,6 +17,7 @@ vi.mock('recharts', async () => {
 describe('actor dashboards and sidebars', () => {
   beforeEach(() => {
     localStorage.clear()
+    localStorage.setItem('workzenx.ui.welcome', 'seen')
     sessionStorage.clear()
     resetDb()
     window.history.pushState({}, '', '/')

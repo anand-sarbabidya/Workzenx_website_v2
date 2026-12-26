@@ -15,8 +15,8 @@ import {
   Alert,
 } from 'antd'
 import dayjs, { type Dayjs } from 'dayjs'
-import { useEffect, useState } from 'react'
-import { useActor } from '../context/AppContext'
+import { useEffect, useMemo, useState } from 'react'
+import { useActor } from '../context/actorContext'
 import { optionsFor } from '../services/api'
 import type { FormField, FormSchema, OptionItem } from '../types/schema'
 import { matchesCondition } from './conditions'
@@ -34,18 +34,23 @@ type Props = {
 
 export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOnlyNames = [], onSubmit, onCancel, onValuesChange, hideSubmit = false }: Props) {
   const [form] = Form.useForm()
-  const [values, setValues] = useState<Record<string, unknown>>(initialValues ?? {})
   const [summary, setSummary] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
   const initialKey = JSON.stringify(initialValues ?? {})
   const schemaKey = JSON.stringify(schema)
+  const formKey = `${schemaKey}:${initialKey}`
+  const prepared = useMemo(() => prepareInitial(schema, initialValues ?? {}), [schema, initialValues])
+  const [seenKey, setSeenKey] = useState(formKey)
+  const [values, setValues] = useState<Record<string, unknown>>(prepared)
+  if (seenKey !== formKey) {
+    setSeenKey(formKey)
+    setValues(prepared)
+  }
 
   useEffect(() => {
-    const prepared = prepareInitial(schema, initialValues ?? {})
     form.setFieldsValue(prepared)
-    setValues(prepared)
-  }, [form, initialKey, schemaKey])
+  }, [form, formKey, prepared])
 
   return (
     <Form

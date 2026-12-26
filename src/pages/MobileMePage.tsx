@@ -1,5 +1,5 @@
 import { Card, Descriptions, Typography } from 'antd'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
 import { getCachedRecord, readCachedDb, displayRecordValue } from '../services/api'
 import { StatusTag } from '../components/StatusTag'
 

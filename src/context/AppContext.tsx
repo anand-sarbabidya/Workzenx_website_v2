@@ -1,21 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ACTORS, getActor } from '../auth/actors'
 import { loadActorId, loadDb, resetDb, saveActorId, subscribeDb } from '../store/db'
 import { refreshCache } from '../services/api/cache'
 import { clearOfflineQueue } from '../store/offline'
 import { subscribeQaMode } from '../services/api/modes'
-import type { Actor, ActorId } from '../types/domain'
-
-type AppContextValue = {
-  actor: Actor
-  setActorId: (id: ActorId) => void
-  revision: number
-  cacheReady: boolean
-  forbidden: string | null
-  resetDemo: () => void
-}
-
-const AppContext = createContext<AppContextValue | null>(null)
+import type { ActorId } from '../types/domain'
+import { AppContext, type AppContextValue } from './actorContext'
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [actorId, setActorIdState] = useState<ActorId>(() => {
@@ -23,8 +13,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return ACTORS.some((actor) => actor.id === stored) ? (stored as ActorId) : 'company_admin'
   })
   const [revision, setRevision] = useState(0)
-  const [cacheReady, setCacheReady] = useState(false)
-  const [forbidden, setForbidden] = useState<string | null>(null)
+  const [cache, setCache] = useState({ key: '', forbidden: null as string | null })
+  const cacheKey = `${actorId}:${revision}`
 
   useEffect(() => {
     loadDb()
@@ -39,14 +29,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false
-    setCacheReady(false)
     refreshCache(getActor(actorId)).then((result) => {
       if (cancelled) return
-      setForbidden(result.ok ? null : result.error.message)
-      setCacheReady(true)
+      setCache({ key: `${actorId}:${revision}`, forbidden: result.ok ? null : result.error.message })
     })
     return () => { cancelled = true }
   }, [actorId, revision])
+
+  const cacheReady = cache.key === cacheKey
+  const forbidden = cacheReady ? cache.forbidden : null
 
   const value = useMemo<AppContextValue>(
     () => ({
@@ -67,10 +58,4 @@ export function AppProvider({ children }: { children: ReactNode }) {
   )
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
-}
-
-export function useActor(): AppContextValue {
-  const value = useContext(AppContext)
-  if (!value) throw new Error('App context missing')
-  return value
 }

@@ -5,7 +5,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { PendingSyncTag } from '../components/PendingSyncTag'
 import { PriorityTag, StatusTag } from '../components/StatusTag'
-import { useActor } from '../context/AppContext'
+import { useActor } from '../context/actorContext'
+import { useNowIso } from '../hooks/useNow'
+import { matchesQuery, useQueryFilter } from '../hooks/useQueryFilter'
 import { SchemaForm } from '../engines/SchemaForm'
 import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'
@@ -68,7 +70,16 @@ function roomName(roomId: unknown): string {
 export function TodayRoomsPage() {
   const { actor } = useActor()
   const db = useDb()
-  const rooms = listCached(actor, 'housekeepingAssignments')
+  const now = useNowIso()
+  const statuses = useQueryFilter('status')
+  const overdue = useQueryFilter('overdue')
+  const openOnly = useQueryFilter('open')
+  const rooms = listCached(actor, 'housekeepingAssignments').filter((item) => {
+    if (!matchesQuery(item.status, statuses)) return false
+    if (overdue.includes('1') && !(item.status !== 'READY' && item.slaDueAt && String(item.slaDueAt) < now)) return false
+    if (openOnly.includes('1') && item.status === 'READY') return false
+    return true
+  })
   const groups = [
     { title: 'To accept', statuses: ['ASSIGNED'] },
     { title: 'In progress', statuses: ['ACCEPTED', 'IN_PROGRESS'] },
@@ -311,11 +322,12 @@ export function RoomBoardPage() {
   const { actor } = useActor()
   const db = useDb()
   const [open, setOpen] = useState(false)
+  const statusFilter = useQueryFilter('status')
   const rooms = listCached(actor, 'rooms').filter((room) => room.siteId === actor.siteIds[0])
   const assignments = listCached(actor, 'housekeepingAssignments')
   const today = todayWorkDate()
   const eligible = rooms.filter((room) => room.status === 'DIRTY' && !assignments.some((item) => item.roomId === room.id && item.serviceDate === today && !['READY', 'CANCELLED'].includes(item.status)))
-  const columns = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'DND', 'OOO']
+  const columns = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'DND', 'OOO'].filter((status) => statusFilter.length === 0 || statusFilter.includes(status))
   if (!actorHas(actor, 'housekeeping.assignment.view')) return <Alert type="warning" title="Access denied" />
   const assignSchema: FormSchema = {
     key: 'assignRooms',
@@ -402,7 +414,8 @@ export function RoomBoardPage() {
 
 export function InspectionQueuePage() {
   const { actor } = useActor()
-  const rows = listCached(actor, 'housekeepingAssignments').filter((item) => item.status === 'PENDING_INSPECTION' || item.status === 'REWORK')
+  const statuses = useQueryFilter('status')
+  const rows = listCached(actor, 'housekeepingAssignments').filter((item) => (item.status === 'PENDING_INSPECTION' || item.status === 'REWORK') && matchesQuery(item.status, statuses))
   if (!actorHas(actor, 'housekeeping.inspection.verify')) return <Alert type="warning" title="Access denied" description="You cannot inspect rooms." />
   return (
     <Card title="Inspection queue">
@@ -524,7 +537,15 @@ export function HkReportsPage() {
 
 export function MyWorkOrdersPage() {
   const { actor } = useActor()
-  const rows = listCached(actor, 'workOrders')
+  const statuses = useQueryFilter('status')
+  const due = useQueryFilter('due')
+  const now = useNowIso()
+  const soon = new Date(Date.parse(now) + 4 * 3600000).toISOString()
+  const rows = listCached(actor, 'workOrders').filter((item) => {
+    if (!matchesQuery(item.status, statuses)) return false
+    if (due.includes('soon')) return item.status !== 'CLOSED' && Boolean(item.slaDueAt) && String(item.slaDueAt) <= soon && String(item.slaDueAt) >= now
+    return true
+  })
   if (!actorHas(actor, 'facility.work_order.view')) return <Alert type="warning" title="Access denied" />
   return (
     <Card title="My work orders">
@@ -729,7 +750,8 @@ export function ScanAssetPage() {
 
 export function TriageQueuePage() {
   const { actor } = useActor()
-  const rows = listCached(actor, 'serviceRequests').filter((item) => item.status === 'NEW' || item.status === 'TRIAGED' || item.status === 'APPROVED')
+  const statuses = useQueryFilter('status')
+  const rows = listCached(actor, 'serviceRequests').filter((item) => (item.status === 'NEW' || item.status === 'TRIAGED' || item.status === 'APPROVED') && matchesQuery(item.status, statuses))
   if (!actorHas(actor, 'facility.request.manage')) return <Alert type="warning" title="Access denied" />
   return (
     <Card title="Service request triage">
@@ -824,7 +846,8 @@ export function TriageRequestPage() {
 
 export function DispatchBoardPage() {
   const { actor } = useActor()
-  const rows = listCached(actor, 'workOrders').filter((item) => item.status !== 'CLOSED')
+  const priority = useQueryFilter('priority')
+  const rows = listCached(actor, 'workOrders').filter((item) => item.status !== 'CLOSED' && (priority.length === 0 || priority.includes(String(item.priority ?? ''))))
   const columns = ['OPEN', 'ASSIGNED', 'ACCEPTED', 'ARRIVED', 'IN_PROGRESS', 'ON_HOLD', 'PENDING_VERIFICATION']
   return (
     <div>
@@ -972,7 +995,7 @@ export function SlaMonitorPage() {
   const { actor } = useActor()
   const requests = listCached(actor, 'serviceRequests')
   const orders = listCached(actor, 'workOrders')
-  const now = new Date().toISOString()
+  const now = useNowIso()
   const risk = [...requests, ...orders].filter((item) => item.slaDueAt && String(item.slaDueAt) < now && !['CLOSED', 'RESOLVED', 'REJECTED', 'READY'].includes(item.status))
   return (
     <Card title="SLA monitor">

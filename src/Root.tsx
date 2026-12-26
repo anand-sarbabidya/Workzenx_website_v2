@@ -1,7 +1,8 @@
 import { ConfigProvider, App as AntApp, theme } from 'antd'
 import App from './App'
 import { AppProvider } from './context/AppContext'
-import { UiProvider, useUi } from './context/UiContext'
+import { UiProvider } from './context/UiContext'
+import { useUi } from './context/uiState'
 import { darkTheme, lightTheme } from './theme'
 import { MessageBinder } from './ui/MessageBinder'
 

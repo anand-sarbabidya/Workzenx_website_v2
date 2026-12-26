@@ -9,6 +9,7 @@ import { loadDb, resetDb } from '../store/db'
 describe('hardening', () => {
   beforeEach(() => {
     localStorage.clear()
+    localStorage.setItem('workzenx.ui.welcome', 'seen')
     sessionStorage.clear()
     resetDb()
   })

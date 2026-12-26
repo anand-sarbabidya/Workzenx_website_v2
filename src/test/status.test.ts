@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { priorityColor, statusColor } from '../components/StatusTag'
+import { priorityColor, statusColor } from '../components/statusColors'
 
 describe('shared status and priority colors', () => {
   it('maps operational statuses to the shared badge colors', () => {
