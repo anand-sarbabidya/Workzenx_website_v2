@@ -1,0 +1,152 @@
+import { Alert, Button, Card, Space, Typography, message } from 'antd'
+import { useNavigate, useParams } from 'react-router-dom'
+import { actorHas } from '../auth/actors'
+import { useActor } from '../context/AppContext'
+import { SchemaForm } from '../engines/SchemaForm'
+import { SchemaList } from '../engines/SchemaList'
+import { StandardDetailPage } from '../engines/StandardDetailPage'
+import { MODULES } from '../metadata/modules'
+import { createRecord, getRecord, updateRecord } from '../store/api'
+import { FORMS } from '../metadata/forms'
+import { SchemaForm as LocationForm } from '../engines/SchemaForm'
+import { createRecord as createLocation } from '../store/api'
+import { loadDb } from '../store/db'
+import { useState } from 'react'
+
+export function ModuleListPage() {
+  const { moduleKey = '' } = useParams()
+  const config = MODULES[moduleKey]
+  if (!config) return <Alert type="error" message="This workspace page is not available." />
+  return (
+    <SchemaList
+      schema={config.list}
+      collection={config.collection}
+      createPath={config.form ? `/m/${moduleKey}/new` : undefined}
+      createPermission={config.createPermission}
+    />
+  )
+}
+
+export function ModuleCreatePage() {
+  const { moduleKey = '' } = useParams()
+  const config = MODULES[moduleKey]
+  const { actor } = useActor()
+  const navigate = useNavigate()
+  if (!config?.form || !config.createPermission) return <Alert type="error" message="Create is not available for this module." />
+  if (!actorHas(actor, config.createPermission)) {
+    return <Alert type="warning" showIcon message="Access denied" description="You do not have permission to create this record." />
+  }
+  return (
+    <Card>
+      <Typography.Title level={3}>{config.form.title}</Typography.Title>
+      <SchemaForm
+        schema={config.form}
+        submitLabel="Create"
+        readOnlyNames={moduleKey === 'sites' ? [] : []}
+        onCancel={() => navigate(`/m/${moduleKey}`)}
+        onSubmit={(values) => {
+          const result = createRecord(actor, config.collection, config.createPermission!, values)
+          if (!result.ok) return result.error.fields ?? { form: result.error.message }
+          message.success(`${result.data.ref} saved`)
+          navigate(`/m/${moduleKey}/${result.data.id}`)
+        }}
+      />
+    </Card>
+  )
+}
+
+export function ModuleDetailRoute() {
+  const { moduleKey = '', id = '' } = useParams()
+  const config = MODULES[moduleKey]
+  if (!config) return <Alert type="error" message="Record type not found." />
+  return (
+    <Space direction="vertical" style={{ width: '100%' }} size="large">
+      <StandardDetailPage
+        collection={config.collection}
+        id={id}
+        editPath={config.form ? `/m/${moduleKey}/${id}/edit` : undefined}
+        editPermission={config.editPermission}
+      />
+      {moduleKey === 'sites' ? <SiteLocations siteId={id} /> : null}
+    </Space>
+  )
+}
+
+export function ModuleEditPage() {
+  const { moduleKey = '', id = '' } = useParams()
+  const config = MODULES[moduleKey]
+  const { actor } = useActor()
+  const navigate = useNavigate()
+  if (!config?.form || !config.editPermission) return <Alert type="error" message="Edit is not available." />
+  if (!actorHas(actor, config.editPermission)) return <Alert type="warning" message="Access denied" description="You cannot edit this record." />
+  const current = getRecord(actor, config.collection, id)
+  if (!current.ok) return <Alert type={current.error.status === 403 ? 'warning' : 'error'} message={current.error.message} />
+  const readOnly = moduleKey === 'sites' ? ['isActive', 'siteCode'] : moduleKey === 'users' ? ['email'] : []
+  return (
+    <Card>
+      <Typography.Title level={3}>Edit {current.data.ref}</Typography.Title>
+      <SchemaForm
+        schema={config.form}
+        initialValues={current.data}
+        submitLabel="Save changes"
+        readOnlyNames={readOnly}
+        onCancel={() => navigate(`/m/${moduleKey}/${id}`)}
+        onSubmit={(values) => {
+          const result = updateRecord(actor, config.collection, id, config.editPermission!, values, current.data.version)
+          if (!result.ok) {
+            if (result.error.status === 409) message.warning(result.error.message)
+            return result.error.fields ?? { form: result.error.message }
+          }
+          message.success('Changes saved')
+          navigate(`/m/${moduleKey}/${id}`)
+        }}
+      />
+    </Card>
+  )
+}
+
+function SiteLocations({ siteId }: { siteId: string }) {
+  const { actor, revision } = useActor()
+  const [open, setOpen] = useState(false)
+  const db = loadDb()
+  void revision
+  const locations = db.collections.locations.filter((item) => item.siteId === siteId)
+  if (!actorHas(actor, 'core.tenant.configure') && actor.id !== 'site_manager') return null
+  return (
+    <Card title="Location hierarchy" extra={actorHas(actor, 'core.tenant.configure') ? <Button onClick={() => setOpen((value) => !value)}>{open ? 'Close form' : 'Add location'}</Button> : null}>
+      {locations.length === 0 ? <Typography.Text type="secondary">No locations yet. Add a building, floor, zone, room, or space.</Typography.Text> : (
+        <ul className="location-tree">
+          {locations.filter((item) => !item.parentId).map((root) => (
+            <LocationNode key={root.id} node={root} all={locations} />
+          ))}
+        </ul>
+      )}
+      {open ? (
+        <div style={{ marginTop: 16 }}>
+          <LocationForm
+            schema={FORMS.location}
+            initialValues={{ siteId }}
+            submitLabel="Add location"
+            onCancel={() => setOpen(false)}
+            onSubmit={(values) => {
+              const result = createLocation(actor, 'locations', 'core.tenant.configure', { ...values, siteId })
+              if (!result.ok) return result.error.fields ?? { form: result.error.message }
+              message.success('Location added')
+              setOpen(false)
+            }}
+          />
+        </div>
+      ) : null}
+    </Card>
+  )
+}
+
+function LocationNode({ node, all }: { node: { id: string; title: string; locationType?: unknown; ref: string }; all: Array<{ id: string; title: string; parentId?: unknown; locationType?: unknown; ref: string }> }) {
+  const children = all.filter((item) => item.parentId === node.id)
+  return (
+    <li>
+      <strong>{node.title}</strong> <Typography.Text type="secondary">{String(node.locationType ?? '')} · {node.ref}</Typography.Text>
+      {children.length ? <ul>{children.map((child) => <LocationNode key={child.id} node={child} all={all} />)}</ul> : null}
+    </li>
+  )
+}

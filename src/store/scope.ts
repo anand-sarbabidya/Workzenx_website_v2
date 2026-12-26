@@ -1,0 +1,87 @@
+import type { Actor, CollectionName, DemoRecord } from '../types/domain'
+
+const PLATFORM_COLLECTIONS: CollectionName[] = [
+  'tenants',
+  'plans',
+  'subscriptions',
+  'catalogModules',
+  'platformUsers',
+  'healthServices',
+  'featureFlags',
+]
+
+export function inScope(actor: Actor, collection: CollectionName, record: DemoRecord): boolean {
+  if (actor.scope === 'SYSTEM') return true
+
+  if (PLATFORM_COLLECTIONS.includes(collection)) {
+    return false
+  }
+
+  if (collection === 'auditEvents' || collection === 'sessions' || collection === 'devices' || collection === 'securityEvents' || collection === 'deniedActions' || collection === 'syncConflicts') {
+    if (actor.id === 'security_admin' || actor.id === 'company_admin') {
+      if (!record.companyId) return actor.id === 'security_admin'
+      return record.companyId === actor.companyId
+    }
+    if (actor.id === 'system_super_admin') return true
+    return false
+  }
+
+  if (record.companyId && actor.companyId && record.companyId !== actor.companyId) return false
+  if (!record.companyId && actor.companyId && !PLATFORM_COLLECTIONS.includes(collection)) {
+    return collection === 'companies' ? record.id === actor.companyId : false
+  }
+
+  switch (actor.scope) {
+    case 'COMPANY':
+    case 'COMPANY/SITE':
+    case 'COMPANY/SYSTEM':
+      return true
+    case 'SITE':
+    case 'DEPARTMENT/SITE': {
+      if (!record.siteId) return actor.scope === 'DEPARTMENT/SITE' ? record.departmentId === actor.departmentId || !record.departmentId : true
+      if (!actor.siteIds.includes(String(record.siteId))) return false
+      if (actor.scope === 'DEPARTMENT/SITE' && record.departmentId) return record.departmentId === actor.departmentId
+      return true
+    }
+    case 'TEAM/DEPARTMENT':
+      if (record.teamId) return record.teamId === actor.teamId
+      if (record.departmentId) return record.departmentId === actor.departmentId
+      if (record.siteId) return actor.siteIds.includes(String(record.siteId))
+      return true
+    case 'OWN':
+    case 'OWN/ASSIGNED':
+    case 'OWN/TEAM':
+      return ownsRecord(actor, record)
+    case 'CONFIGURED':
+      if (collection === 'approvals') return record.approverUserId === actor.userId
+      return ownsRecord(actor, record) || record.approverUserId === actor.userId
+    default:
+      return false
+  }
+}
+
+function ownsRecord(actor: Actor, record: DemoRecord): boolean {
+  const employeeId = actor.employeeId
+  if (!employeeId) return record.createdBy === actor.userId
+  if (record.id === employeeId) return true
+  if (record.employeeId === employeeId) return true
+  if (record.ownerEmployeeId === employeeId) return true
+  if (record.requesterEmployeeId === employeeId) return true
+  if (record.assigneeEmployeeId === employeeId) return true
+  if (record.organizerEmployeeId === employeeId) return true
+  if (Array.isArray(record.assigneeEmployeeIds) && record.assigneeEmployeeIds.includes(employeeId)) return true
+  if (Array.isArray(record.participantEmployeeIds) && record.participantEmployeeIds.includes(employeeId)) return true
+  if (actor.scope === 'OWN/TEAM' && record.teamId && record.teamId === actor.teamId) return true
+  if (record.createdBy === actor.userId) return true
+  return false
+}
+
+export function scopeLabel(actor: Actor, sites: DemoRecord[]): string {
+  if (actor.scope === 'SYSTEM') return 'All tenants'
+  if (actor.scope === 'COMPANY' || actor.scope === 'COMPANY/SITE' || actor.scope === 'COMPANY/SYSTEM') return 'Harborline Hospitality Group'
+  if (actor.siteIds.length === 1) {
+    const site = sites.find((item) => item.id === actor.siteIds[0])
+    return site ? String(site.title) : actor.scope
+  }
+  return actor.scopeMeaning
+}

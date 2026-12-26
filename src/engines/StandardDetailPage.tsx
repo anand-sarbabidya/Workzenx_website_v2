@@ -1,0 +1,237 @@
+import { Alert, Button, Card, Descriptions, Empty, Form, Input, Modal, Skeleton, Space, Tabs, Timeline, Typography, Upload } from 'antd'
+import dayjs from 'dayjs'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { actorHas } from '../auth/actors'
+import { StatusTag } from '../components/StatusTag'
+import { useActor } from '../context/AppContext'
+import { WORKFLOWS } from '../metadata/workflows'
+import { getRecord, transitionRecord } from '../store/api'
+import { loadDb } from '../store/db'
+import { displayValue, siteName } from '../store/labels'
+import type { CollectionName, DemoRecord } from '../types/domain'
+
+type Props = {
+  collection: CollectionName
+  id: string
+  editPath?: string
+  editPermission?: string
+}
+
+const HIDDEN = new Set(['id', 'activity', 'workflowHistory', 'attachments', 'related', 'version', 'companyId', 'checklist'])
+
+export function StandardDetailPage({ collection, id, editPath, editPermission }: Props) {
+  const { actor, revision } = useActor()
+  const navigate = useNavigate()
+  const [actionKey, setActionKey] = useState<string | null>(null)
+  const [comment, setComment] = useState('')
+  const [checklist, setChecklist] = useState<Record<string, boolean>>({})
+  const [actionError, setActionError] = useState<string | null>(null)
+  const [conflict, setConflict] = useState<string | null>(null)
+  const db = loadDb()
+  const result = getRecord(actor, collection, id)
+  void revision
+
+  const record = result.ok ? result.data : null
+  const actions = useMemo(() => {
+    if (!record) return []
+    return (WORKFLOWS[collection] ?? []).filter((action) => action.from.includes(record.status) && actorHas(actor, action.permission))
+  }, [actor, collection, record])
+
+  if (!result.ok && result.error.status === 403) {
+    return <Alert type="warning" showIcon message="Access denied" description={result.error.message} action={<Button onClick={() => navigate('/')}>Back to dashboard</Button>} />
+  }
+  if (!result.ok) {
+    return <Alert type="error" showIcon message={result.error.message} />
+  }
+  if (!record) return <Skeleton active />
+
+  const sla = record.slaDueAt ?? record.dueAt ?? record.endsAt
+  const canEdit = Boolean(editPath && editPermission && actorHas(actor, editPermission) && collection !== 'auditEvents')
+  const showTechnical = actor.id === 'system_super_admin' || actor.id === 'company_admin' || actor.id === 'integration_admin' || actor.id === 'security_admin'
+  const activity = Array.isArray(record.activity) ? (record.activity as Array<{ id: string; at: string; actorName: string; action: string; comment?: string }>) : []
+  const history = Array.isArray(record.workflowHistory) ? (record.workflowHistory as Array<{ id: string; at: string; actorName: string; action: string; from: string; to: string; comment?: string }>) : []
+  const attachments = Array.isArray(record.attachments) ? (record.attachments as Array<{ id: string; name: string; scanStatus: string }>) : []
+  const related = relatedLinks(db, record)
+
+  return (
+    <div>
+      <div className="detail-hero">
+        <div>
+          <Typography.Text type="secondary">{record.ref}</Typography.Text>
+          <Typography.Title level={3} style={{ margin: '4px 0' }}>{record.title}</Typography.Title>
+          <Space wrap>
+            <StatusTag value={record.status} />
+            <Typography.Text>{siteName(db, record.siteId)}</Typography.Text>
+            {sla ? <Typography.Text type={dayjs(String(sla)).isBefore(dayjs()) ? 'danger' : undefined}>Due {dayjs(String(sla)).format('DD MMM YYYY HH:mm')}</Typography.Text> : null}
+          </Space>
+        </div>
+        <Space wrap>
+          {canEdit ? <Button onClick={() => navigate(editPath!)}>Edit</Button> : null}
+          {actions.map((action) => (
+            <Button key={action.key} danger={action.danger} type={action.danger ? 'default' : 'primary'} onClick={() => { setActionKey(action.key); setComment(''); setActionError(null) }}>
+              {action.label}
+            </Button>
+          ))}
+        </Space>
+      </div>
+      {conflict ? <Alert type="warning" showIcon message="Record changed" description={conflict} style={{ marginBottom: 12 }} /> : null}
+      <Tabs
+        items={[
+          {
+            key: 'overview',
+            label: 'Overview',
+            children: (
+              <Descriptions bordered size="small" column={{ xs: 1, md: 2 }}>
+                {Object.entries(record)
+                  .filter(([key]) => !HIDDEN.has(key) && key !== 'title')
+                  .map(([key, value]) => (
+                    <Descriptions.Item key={key} label={labelize(key)}>
+                      {key === 'status' ? <StatusTag value={String(value)} /> : displayValue(db, record, key, value)}
+                    </Descriptions.Item>
+                  ))}
+              </Descriptions>
+            ),
+          },
+          {
+            key: 'activity',
+            label: 'Activity',
+            children: activity.length ? (
+              <Timeline
+                items={activity.map((item) => ({
+                  children: (
+                    <div>
+                      <strong>{item.actorName}</strong> · {item.action}
+                      <div>{dayjs(item.at).format('DD MMM YYYY HH:mm')}</div>
+                      {item.comment ? <Typography.Paragraph>{item.comment}</Typography.Paragraph> : null}
+                    </div>
+                  ),
+                }))}
+              />
+            ) : <Empty description="No activity recorded yet. Workflow actions append to this timeline." />,
+          },
+          {
+            key: 'attachments',
+            label: 'Attachments',
+            children: attachments.length ? (
+              <Space direction="vertical">
+                {attachments.map((file) => (
+                  <Card key={file.id} size="small">{file.name} · scan {file.scanStatus}</Card>
+                ))}
+              </Space>
+            ) : (
+              <Empty description="No attachments on this record.">
+                {canEdit ? <Upload beforeUpload={() => false}><Button>Add evidence</Button></Upload> : null}
+              </Empty>
+            ),
+          },
+          {
+            key: 'related',
+            label: 'Related records',
+            children: related.length ? (
+              <Space direction="vertical">
+                {related.map((item) => (
+                  <Link key={`${item.collection}-${item.id}`} to={`/m/${item.collection}/${item.id}`}>{item.label}</Link>
+                ))}
+              </Space>
+            ) : <Empty description="No linked records." />,
+          },
+          {
+            key: 'workflow',
+            label: 'Workflow history',
+            children: history.length ? (
+              <Timeline
+                items={history.map((item) => ({
+                  children: `${item.actorName} · ${item.action}: ${item.from} → ${item.to}${item.comment ? ` · ${item.comment}` : ''}`,
+                }))}
+              />
+            ) : <Empty description="No state changes yet." />,
+          },
+          ...(showTechnical ? [{
+            key: 'tech',
+            label: 'Technical metadata',
+            children: (
+              <Descriptions bordered size="small" column={1}>
+                <Descriptions.Item label="Internal id">{record.id}</Descriptions.Item>
+                <Descriptions.Item label="Version">{record.version}</Descriptions.Item>
+                <Descriptions.Item label="Created by">{record.createdBy}</Descriptions.Item>
+                <Descriptions.Item label="Company id">{String(record.companyId ?? 'Platform')}</Descriptions.Item>
+                <Descriptions.Item label="Request trace">{String(record.requestId ?? '—')}</Descriptions.Item>
+                <Descriptions.Item label="Updated">{dayjs(record.updatedAt).format('DD MMM YYYY HH:mm')}</Descriptions.Item>
+              </Descriptions>
+            ),
+          }] : []),
+        ]}
+      />
+      <Modal
+        open={Boolean(actionKey)}
+        title={actions.find((item) => item.key === actionKey)?.label}
+        onCancel={() => setActionKey(null)}
+        onOk={() => {
+          if (!actionKey || !record) return
+          const outcome = transitionRecord(actor, collection, record.id, actionKey, {
+            comment,
+            checklist,
+            expectedVersion: record.version,
+          })
+          if (!outcome.ok) {
+            if (outcome.error.status === 409) setConflict(outcome.error.message)
+            setActionError(outcome.error.message)
+            return
+          }
+          setActionKey(null)
+        }}
+      >
+        {actionError ? <Alert type="error" showIcon message={actionError} style={{ marginBottom: 12 }} /> : null}
+        <Form layout="vertical">
+          <Form.Item label="Comment" required={actions.find((item) => item.key === actionKey)?.commentRequired}>
+            <Input.TextArea rows={3} value={comment} onChange={(event) => setComment(event.target.value)} />
+          </Form.Item>
+          {actions.find((item) => item.key === actionKey)?.checklistRequired ? (
+            <Form.Item label="Checklist">
+              <Space direction="vertical">
+                {(Array.isArray(record.checklist) ? record.checklist as Array<{ id: string; label: string; required: boolean }> : []).map((item) => (
+                  <label key={item.id}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(checklist[item.id])}
+                      onChange={(event) => setChecklist((current) => ({ ...current, [item.id]: event.target.checked }))}
+                    />{' '}
+                    {item.label}
+                  </label>
+                ))}
+              </Space>
+            </Form.Item>
+          ) : null}
+        </Form>
+      </Modal>
+    </div>
+  )
+}
+
+function labelize(key: string): string {
+  return key.replace(/([A-Z])/g, ' $1').replace(/^./, (char) => char.toUpperCase())
+}
+
+function relatedLinks(db: ReturnType<typeof loadDb>, record: DemoRecord): Array<{ collection: string; id: string; label: string }> {
+  const links: Array<{ collection: string; id: string; label: string }> = []
+  const pairs: Array<[string, CollectionName]> = [
+    ['employeeId', 'employees'],
+    ['assigneeEmployeeId', 'employees'],
+    ['requesterEmployeeId', 'employees'],
+    ['assetId', 'assets'],
+    ['roomId', 'rooms'],
+    ['requestId', 'serviceRequests'],
+    ['workOrderId', 'workOrders'],
+    ['siteId', 'sites'],
+    ['planId', 'plans'],
+    ['integrationId', 'integrations'],
+  ]
+  pairs.forEach(([field, collection]) => {
+    const id = record[field]
+    if (!id || field === 'requestId' && collection === 'serviceRequests' && !String(record.ref).startsWith('WO') && !String(record.ref).startsWith('AUD')) return
+    const target = db.collections[collection]?.find((item) => item.id === id)
+    if (target) links.push({ collection, id: String(id), label: `${target.ref} · ${target.title}` })
+  })
+  return links
+}

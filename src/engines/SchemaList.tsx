@@ -1,0 +1,226 @@
+import { PlusOutlined, ReloadOutlined } from '@ant-design/icons'
+import { Button, DatePicker, Empty, Input, Select, Space, Table, Tag, Typography, Alert, Skeleton } from 'antd'
+import type { ColumnsType } from 'antd/es/table'
+import dayjs from 'dayjs'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { actorHas } from '../auth/actors'
+import { useActor } from '../context/AppContext'
+import { listRecords, optionsFor } from '../store/api'
+import { displayValue } from '../store/labels'
+import { loadDb } from '../store/db'
+import type { CollectionName, DemoRecord } from '../types/domain'
+import type { ListSchema } from '../types/schema'
+import { StatusTag } from '../components/StatusTag'
+
+type Props = {
+  schema: ListSchema
+  collection: CollectionName
+  createPath?: string
+  createPermission?: string
+}
+
+export function SchemaList({ schema, collection, createPath, createPermission }: Props) {
+  const { actor, revision } = useActor()
+  const navigate = useNavigate()
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [forbidden, setForbidden] = useState<string | null>(null)
+  const [rows, setRows] = useState<DemoRecord[]>([])
+  const [total, setTotal] = useState(0)
+  const [search, setSearch] = useState('')
+  const [filters, setFilters] = useState<Record<string, unknown>>({})
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
+  const [advanced, setAdvanced] = useState(false)
+  const db = loadDb()
+
+  useEffect(() => {
+    setLoading(true)
+    const handle = window.setTimeout(() => {
+      const result = listRecords(actor, collection, { search, filters, page, pageSize }, schema.defaultSort, schema.quickSearch)
+      if (!result.ok) {
+        setForbidden(result.error.status === 403 ? result.error.message : null)
+        setError(result.error.status === 403 ? null : result.error.message)
+        setRows([])
+        setTotal(0)
+      } else {
+        setForbidden(null)
+        setError(null)
+        setRows(result.data.rows)
+        setTotal(result.data.total)
+      }
+      setLoading(false)
+    }, 180)
+    return () => window.clearTimeout(handle)
+  }, [actor, collection, filters, page, pageSize, revision, schema, search])
+
+  const columns: ColumnsType<DemoRecord> = useMemo(
+    () => [
+      ...schema.columns.map((column) => ({
+        title: column.title,
+        dataIndex: column.dataIndex,
+        width: column.width,
+        render: (value: unknown, record: DemoRecord) => {
+          if (column.type === 'status') return <StatusTag value={String(value ?? record.status)} />
+          if (column.type === 'priority') return value ? <Tag color={priorityColor(String(value))}>{String(value)}</Tag> : '—'
+          if (column.type === 'dateTime') return value ? dayjs(String(value)).format('DD MMM YYYY HH:mm') : '—'
+          if (column.type === 'boolean') return value ? 'Yes' : 'No'
+          if (column.dataIndex === 'siteId' || column.dataIndex.endsWith('Id')) return displayValue(db, record, column.dataIndex, value)
+          return value == null || value === '' ? '—' : String(value)
+        },
+      })),
+      {
+        title: 'Actions',
+        key: 'actions',
+        width: 120,
+        render: (_: unknown, record: DemoRecord) => (
+          <Button type="link" onClick={() => navigate(`/m/${collection}/${record.id}`)}>
+            Open
+          </Button>
+        ),
+      },
+    ],
+    [collection, db, navigate, schema.columns],
+  )
+
+  const canCreate = Boolean(createPath && createPermission && actorHas(actor, createPermission))
+
+  if (forbidden) {
+    return <Alert type="warning" showIcon message="Access denied" description={forbidden} />
+  }
+
+  return (
+    <div>
+      <div className="page-head">
+        <div>
+          <Typography.Title level={3} style={{ margin: 0 }}>{schema.title}</Typography.Title>
+          <Typography.Text type="secondary">Scoped to {actor.scopeMeaning}</Typography.Text>
+        </div>
+        <Space wrap>
+          <Button icon={<ReloadOutlined />} onClick={() => setFilters({ ...filters })}>Refresh</Button>
+          {canCreate ? (
+            <Button type="primary" icon={<PlusOutlined />} onClick={() => navigate(createPath!)}>
+              {schema.createLabel ?? 'Create'}
+            </Button>
+          ) : null}
+        </Space>
+      </div>
+      <Space wrap style={{ marginBottom: 12 }}>
+        <Input.Search
+          allowClear
+          placeholder="Search reference, title, or code"
+          onSearch={(value) => { setPage(1); setSearch(value) }}
+          style={{ width: 280 }}
+        />
+        <Button onClick={() => setAdvanced((value) => !value)}>{advanced ? 'Hide filters' : 'Advanced filters'}</Button>
+      </Space>
+      {advanced ? (
+        <Space wrap style={{ marginBottom: 12 }}>
+          {schema.filters.map((filter) => (
+            <FilterControl
+              key={filter.name}
+              filterName={filter.name}
+              label={filter.label}
+              type={filter.type}
+              source={filter.apiOptions?.source}
+              value={filters[filter.name]}
+              onChange={(value) => { setPage(1); setFilters((current) => ({ ...current, [filter.name]: value })) }}
+            />
+          ))}
+          <DatePicker.RangePicker
+            onChange={(range) => {
+              setPage(1)
+              setFilters((current) => ({
+                ...current,
+                dateFrom: range?.[0] ? range[0].startOf('day').toISOString() : undefined,
+                dateTo: range?.[1] ? range[1].endOf('day').toISOString() : undefined,
+              }))
+            }}
+          />
+          <Select
+            allowClear
+            placeholder="Department / team"
+            style={{ width: 200 }}
+            options={[
+              ...optionsList('departments'),
+              ...optionsList('teams'),
+            ]}
+            onChange={(value) => {
+              setPage(1)
+              setFilters((current) => ({ ...current, departmentId: value }))
+            }}
+          />
+        </Space>
+      ) : null}
+      {error ? <Alert type="error" showIcon message={error} style={{ marginBottom: 12 }} /> : null}
+      {loading ? <Skeleton active paragraph={{ rows: 6 }} /> : (
+        <Table
+          rowKey="id"
+          columns={columns}
+          dataSource={rows}
+          scroll={{ x: 800 }}
+          pagination={{
+            current: page,
+            pageSize,
+            total,
+            showSizeChanger: true,
+            onChange: (nextPage, nextSize) => { setPage(nextPage); setPageSize(nextSize) },
+          }}
+          locale={{
+            emptyText: (
+              <Empty description="No records match this view.">
+                {canCreate ? <Link to={createPath!}>{schema.createLabel ?? 'Create the first record'}</Link> : null}
+              </Empty>
+            ),
+          }}
+        />
+      )}
+    </div>
+  )
+
+  function optionsList(source: string) {
+    const result = optionsFor(actor, source)
+    return result.ok ? result.data : []
+  }
+}
+
+function FilterControl({
+  filterName,
+  label,
+  type,
+  source,
+  value,
+  onChange,
+}: {
+  filterName: string
+  label: string
+  type: string
+  source?: string
+  value: unknown
+  onChange: (value: unknown) => void
+}) {
+  const { actor } = useActor()
+  const statusOptions = ['ACTIVE', 'INACTIVE', 'INVITED', 'CREATED', 'SUSPENDED', 'PENDING', 'NEW', 'OPEN', 'IN_PROGRESS', 'HEALTHY', 'ERROR', 'WARNING', 'ENABLED', 'DISABLED', 'PUBLISHED', 'DRAFT', 'PROVISIONING']
+  const remote = source ? optionsFor(actor, source) : null
+  const options = remote && remote.ok ? remote.data : statusOptions.map((item) => ({ label: item, value: item }))
+  void filterName
+  return (
+    <Select
+      allowClear
+      mode={type === 'multiSelect' ? 'multiple' : undefined}
+      placeholder={label}
+      style={{ minWidth: 180 }}
+      options={options}
+      value={value as string}
+      onChange={onChange}
+    />
+  )
+}
+
+function priorityColor(value: string): string {
+  if (value === 'CRITICAL') return 'red'
+  if (value === 'HIGH') return 'orange'
+  if (value === 'MEDIUM') return 'gold'
+  return 'default'
+}
