@@ -115,6 +115,33 @@ body { margin: 0; }
 .record-list-desc { color: #5c6766; }
 .record-list-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
+.search-hit {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  padding: 10px 0;
+  border-bottom: 1px solid #efe8dc;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.search-hit span { color: #5c6766; font-size: 12px; }
+
+.flow-block { margin-bottom: 18px; }
+.flow-step { padding: 10px 0; border-bottom: 1px solid #efe8dc; }
+
+@media print {
+  .ant-layout-sider, .topbar, .qa-toolbar, .no-print, .ant-drawer { display: none !important; }
+  .content { margin: 0; padding: 0; background: white; }
+  .report-suite .ant-card { break-inside: avoid; box-shadow: none; }
+}
+
 @media (max-width: 992px) {
   .schema-grid { grid-template-columns: 1fr; }
   .content { margin: 8px; padding: 12px; }

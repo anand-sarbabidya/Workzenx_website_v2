@@ -11,7 +11,7 @@ export async function laravelRequest<T>(path: string, options: HttpOptions = {})
   if (!base) return { ok: false, error: { status: 403, message: 'VITE_API_BASE_URL is required when the mock API is disabled.' } }
   const headers: Record<string, string> = { Accept: 'application/json', 'Content-Type': 'application/json' }
   if (options.idempotencyKey) headers['Idempotency-Key'] = options.idempotencyKey
-  const response = await fetch(`${base}${path}`, {
+  const response = await fetch(`${base}/api/v1${path}`, {
     method: options.method ?? 'GET',
     headers,
     body: options.body === undefined ? undefined : JSON.stringify(options.body),

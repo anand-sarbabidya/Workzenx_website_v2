@@ -39,6 +39,7 @@ const companyAdmin = [
   'housekeeping.assignment.view',
   'assets.asset.view',
   'approval.view',
+  'attendance.record.view',
   'security.view',
 ]
 

@@ -157,7 +157,7 @@ export type CollectionName =
   | 'checklistTemplates'
 
 export type DemoDb = {
-  schemaVersion: 7
+  schemaVersion: 8
   idempotency: Record<string, { fingerprint: string; result: unknown; createdAt: string }>
   collections: Record<CollectionName, DemoRecord[]>
 }

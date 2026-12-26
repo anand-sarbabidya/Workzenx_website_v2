@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Col, Row, Select, Space, Statistic, Table, Typography, message } from 'antd'
+import { Alert, Button, Card, Col, Row, Select, Space, Statistic, Table, Typography } from 'antd'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
@@ -11,6 +11,7 @@ import { reassignTask } from '../services/api'
 import { labelsFor } from '../services/api'
 import type { DemoRecord } from '../types/domain'
 import { RecordList } from '../components/RecordList'
+import { message } from '../ui/message'
 
 const ROOM_STATES = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'DND', 'OOO'] as const
 

@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './layout/AppShell'
-import { CompanySetupPage, ModuleConfigPage, ReportsPage } from './pages/CompanyPages'
+import { CompanySetupPage, ModuleConfigPage } from './pages/CompanyPages'
+import { ReportsSuitePage } from './pages/ReportsSuitePage'
 import { DashboardPage } from './pages/DashboardPage'
 import { ModuleCreatePage, ModuleDetailRoute, ModuleEditPage, ModuleListPage } from './pages/ModulePages'
 import { ApprovalRulesBuilderPage, ChecklistTemplateBuilderPage } from './pages/AdminBuilderPages'
@@ -15,20 +16,16 @@ import {
   SchedulePage,
   ShiftsRostersPage,
   TeamAttendancePage,
-  TeamReportsPage,
   VerificationQueuePage,
   WorkloadPage,
-  WorkforceReportsPage,
 } from './pages/WorkforcePages'
 import {
   DispatchBoardPage,
   DispatchWorkOrderPage,
   ExecuteCleaningPage,
   ExecuteWorkOrderPage,
-  FacReportsPage,
   FacWorkloadPage,
   HandoverPage,
-  HkReportsPage,
   HkWorkloadPage,
   InspectRoomPage,
   InspectionQueuePage,
@@ -44,7 +41,7 @@ import {
 } from './pages/OperationsPages'
 import { ApprovalDecisionPage, ApprovalQueuePage, DecisionHistoryPage } from './pages/ApprovalPages'
 import { MeetingActionsPage, MeetingCalendarPage, MeetingCreatePage, MeetingDetailPage } from './pages/MeetingPages'
-import { SiteAttendancePage, SiteFacilityPage, SiteHousekeepingPage, SiteReportsPage, SiteTasksPage, SiteWorkforcePage } from './pages/SitePages'
+import { SiteAttendancePage, SiteFacilityPage, SiteHousekeepingPage, SiteTasksPage, SiteWorkforcePage } from './pages/SitePages'
 import {
   ApiClientsPage,
   ApiUsagePage,
@@ -69,7 +66,7 @@ export default function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/company" element={<CompanySetupPage />} />
           <Route path="/modules" element={<ModuleConfigPage />} />
-          <Route path="/reports" element={<ReportsPage />} />
+          <Route path="/reports" element={<ReportsSuitePage />} />
           <Route path="/shifts" element={<ShiftsRostersPage />} />
           <Route path="/clock" element={<ClockPage />} />
           <Route path="/attendance" element={<MyAttendancePage />} />
@@ -88,8 +85,8 @@ export default function App() {
           <Route path="/team-attendance" element={<TeamAttendancePage />} />
           <Route path="/verification" element={<VerificationQueuePage />} />
           <Route path="/workload" element={<WorkloadPage />} />
-          <Route path="/workforce-reports" element={<WorkforceReportsPage />} />
-          <Route path="/team-reports" element={<TeamReportsPage />} />
+          <Route path="/workforce-reports" element={<Navigate to="/reports" replace />} />
+          <Route path="/team-reports" element={<Navigate to="/reports" replace />} />
           <Route path="/hk/rooms" element={<TodayRoomsPage />} />
           <Route path="/hk/rooms/:id" element={<ExecuteCleaningPage />} />
           <Route path="/hk/handover" element={<HandoverPage />} />
@@ -97,7 +94,7 @@ export default function App() {
           <Route path="/hk/inspect" element={<InspectionQueuePage />} />
           <Route path="/hk/inspect/:id" element={<InspectRoomPage />} />
           <Route path="/hk/workload" element={<HkWorkloadPage />} />
-          <Route path="/hk/reports" element={<HkReportsPage />} />
+          <Route path="/hk/reports" element={<Navigate to="/reports" replace />} />
           <Route path="/fac/work" element={<MyWorkOrdersPage />} />
           <Route path="/fac/work/:id" element={<ExecuteWorkOrderPage />} />
           <Route path="/fac/scan" element={<ScanAssetPage />} />
@@ -109,13 +106,13 @@ export default function App() {
           <Route path="/fac/verify/:id" element={<VerifyWorkOrderPage />} />
           <Route path="/fac/sla" element={<SlaMonitorPage />} />
           <Route path="/fac/workload" element={<FacWorkloadPage />} />
-          <Route path="/fac/reports" element={<FacReportsPage />} />
+          <Route path="/fac/reports" element={<Navigate to="/reports" replace />} />
           <Route path="/site/workforce" element={<SiteWorkforcePage />} />
           <Route path="/site/attendance" element={<SiteAttendancePage />} />
           <Route path="/site/tasks" element={<SiteTasksPage />} />
           <Route path="/site/housekeeping" element={<SiteHousekeepingPage />} />
           <Route path="/site/facility" element={<SiteFacilityPage />} />
-          <Route path="/site/reports" element={<SiteReportsPage />} />
+          <Route path="/site/reports" element={<Navigate to="/reports" replace />} />
           <Route path="/meetings" element={<MeetingCalendarPage />} />
           <Route path="/meetings/new" element={<MeetingCreatePage />} />
           <Route path="/meetings/actions" element={<MeetingActionsPage />} />

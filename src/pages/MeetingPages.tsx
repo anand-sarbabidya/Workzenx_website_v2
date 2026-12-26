@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Col, DatePicker, Input, Row, Segmented, Select, Space, Table, Typography, message } from 'antd'
+import { Alert, Button, Card, Col, DatePicker, Input, Row, Segmented, Select, Space, Table, Typography } from 'antd'
 import dayjs, { type Dayjs } from 'dayjs'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -15,6 +15,7 @@ import { readCachedDb } from '../services/api'
 import { addActionItem, convertActionItem, roomConflictSync, saveMeetingNotes } from '../services/api'
 import { labelsFor } from '../services/api'
 import { RecordList } from '../components/RecordList'
+import { message } from '../ui/message'
 
 type CalendarMode = 'day' | 'week' | 'month'
 

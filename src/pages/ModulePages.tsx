@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Space, Typography, message } from 'antd'
+import { Alert, Button, Card, Space, Typography } from 'antd'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { useActor } from '../context/AppContext'
@@ -17,6 +17,7 @@ import { CorrectionReviewPage } from './WorkforcePages'
 import { MeetingDetailPage } from './MeetingPages'
 import { IntegrationDetailPage, WebhookDetailPage } from './ConnectPages'
 import { downloadCsv, exportAuditCsv } from '../services/api'
+import { message } from '../ui/message'
 
 function createPermissionFor(moduleKey: string, actorPermission: string | undefined, actor: { permissions: string[] }): string | undefined {
   if (moduleKey === 'leaveRequests') return actor.permissions.includes('leave.manage') ? 'leave.manage' : 'leave.request'

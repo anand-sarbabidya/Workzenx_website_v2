@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Col, Drawer, Empty, Input, Row, Space, Statistic, Table, Typography, message } from 'antd'
+import { Alert, Button, Card, Col, Drawer, Empty, Input, Row, Space, Statistic, Table, Typography } from 'antd'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
@@ -33,6 +33,7 @@ import {
 import type { DemoRecord } from '../types/domain'
 import type { FormSchema } from '../types/schema'
 import { RecordList } from '../components/RecordList'
+import { message } from '../ui/message'
 
 const PRIORITY_OPTIONS = [
   { label: 'Low', value: 'LOW' },

@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Col, DatePicker, Descriptions, Empty, Form, Input, Row, Select, Space, Statistic, Table, Tag, Typography, message } from 'antd'
+import { Alert, Button, Card, Col, DatePicker, Descriptions, Empty, Form, Input, Row, Select, Space, Statistic, Table, Tag, Typography } from 'antd'
 import dayjs from 'dayjs'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -15,6 +15,7 @@ import { readCachedDb } from '../services/api'
 import { displayRecordValue, labelsFor } from '../services/api'
 import { todayWorkDate } from '../services/api'
 import type { DemoRecord } from '../types/domain'
+import { message } from '../ui/message'
 
 const SITE_COORDS: Record<string, { latitude: number; longitude: number }> = {
   'site-mgd': { latitude: 23.7925, longitude: 90.4078 },

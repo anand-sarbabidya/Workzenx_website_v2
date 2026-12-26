@@ -1,13 +1,17 @@
 import { MenuFoldOutlined, MenuUnfoldOutlined, ReloadOutlined } from '@ant-design/icons'
-import { Alert, Button, Drawer, Grid, Layout, Menu, Modal, Select, Skeleton, Space, Typography, message } from 'antd'
+import { Alert, App, Button, Drawer, Grid, Layout, Menu, Select, Skeleton, Space, Typography } from 'antd'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ACTORS } from '../auth/actors'
-import { useActor } from '../context/AppContext'
-import { MENUS } from '../nav/menus'
+import { GlobalSearch } from '../components/GlobalSearch'
 import { QaToolbar } from '../components/QaToolbar'
+import { TestFlowsDrawer } from '../components/TestFlowsDrawer'
+import { useActor } from '../context/AppContext'
+import { clearFlowSession, ensureBaseline } from '../demo/flows'
+import { MENUS } from '../nav/menus'
 import { actorScopeLabel, readDb } from '../services/api'
 import type { ActorId, DemoDb } from '../types/domain'
+import { message } from '../ui/message'
 
 const { Header, Sider, Content } = Layout
 
@@ -17,14 +21,20 @@ function CardLoading() {
 
 export function AppShell() {
   const { actor, setActorId, resetDemo, revision, cacheReady, forbidden } = useActor()
+  const { modal } = App.useApp()
   const location = useLocation()
   const navigate = useNavigate()
   const screens = Grid.useBreakpoint()
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [flowsOpen, setFlowsOpen] = useState(false)
   const [db, setDb] = useState<DemoDb | null>(null)
   useEffect(() => {
-    readDb().then((result) => { if (result.ok) setDb(result.data) })
+    readDb().then((result) => {
+      if (!result.ok) return
+      setDb(result.data)
+      ensureBaseline(result.data)
+    })
   }, [revision, actor.id])
   const items = MENUS[actor.id]
   const selected = items.find((item) => item.path !== '/' && location.pathname.startsWith(item.path))?.key ?? 'dashboard'
@@ -88,15 +98,18 @@ export function AppShell() {
             </div>
           </Space>
           <Space wrap>
+            <GlobalSearch compact={mobile} />
+            <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
             <div className="scope-chip">{actor.name} · {db ? actorScopeLabel(actor, db.collections.sites) : actor.scopeMeaning}</div>
             <Button
               icon={<ReloadOutlined />}
               onClick={() => {
-                Modal.confirm({
+                modal.confirm({
                   title: 'Reset demo data?',
                   content: 'This restores the seeded Harborline workspace and clears changes saved in this browser.',
                   okText: 'Reset demo data',
                   onOk: () => {
+                    clearFlowSession()
                     resetDemo()
                     message.success('Demo data restored')
                     navigate('/')
@@ -117,6 +130,7 @@ export function AppShell() {
         <div className="brand"><span className="brand-mark">WZ</span><strong style={{ color: 'white' }}>WorkzenX</strong></div>
         {menu}
       </Drawer>
+      <TestFlowsDrawer open={flowsOpen} onClose={() => setFlowsOpen(false)} />
     </Layout>
   )
 }

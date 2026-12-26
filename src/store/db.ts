@@ -21,7 +21,7 @@ export function loadDb(): DemoDb {
   }
   try {
     const parsed = JSON.parse(raw) as DemoDb
-    if (parsed.schemaVersion !== 7 || !parsed.collections) throw new Error('schema')
+    if (parsed.schemaVersion !== 8 || !parsed.collections) throw new Error('schema')
     if (!parsed.idempotency) parsed.idempotency = {}
     const seed = createSeed()
     for (const name of Object.keys(seed.collections) as CollectionName[]) {

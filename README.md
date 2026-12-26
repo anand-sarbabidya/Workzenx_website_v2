@@ -16,7 +16,9 @@ The dev server listens on `http://127.0.0.1:4317`.
 ## How to use the demo
 
 - Use the Actor dropdown in the top bar to switch among the 14 WorkzenX actors. The sidebar, dashboard, data scope, and action buttons follow the selected actor.
-- Company Admin starts as the default actor and can manage company setup, sites and locations, users, roles, employees, module configuration, approval rules, integrations, reports, and audit.
+- Use Test Flows in the top bar to walk the attendance, housekeeping, facility, meeting, and approval journeys. Switch to actor opens the right person and screen. A step checks itself when the demo data changes, and you can mark a step yourself.
+- Search the header or press Ctrl+K / Cmd+K to find employees, sites, locations, tasks, rooms, assets, service requests, work orders, meetings, and audit events that the current actor is allowed to see. A result opens that record.
+- Every actor has Reports. Charts and tables follow that actor’s data scope. Filter by date, site, and department, then export CSV or print / save PDF.
 - Switch to System Super Admin for tenant provisioning, plans, the module catalog, platform users, system health, feature flags, global integration monitoring, and audit.
 - Switch to HR / Workforce Admin to manage employees, departments, teams, shifts, rosters, attendance policies, leave, and attendance corrections.
 - Switch to Employee for My Day, clock in and out, attendance corrections, tasks, service requests, inbox, and profile.
@@ -36,7 +38,7 @@ The dev server listens on `http://127.0.0.1:4317`.
 
 ## Data
 
-The UI calls `src/services/api`. With `VITE_USE_MOCK_API=true`, that layer uses the local demo database in `localStorage` under `workzenx.demo.db.v1` and returns the same 422, 403, and 409 shapes a Laravel API would return. Set `VITE_USE_MOCK_API=false` and `VITE_API_BASE_URL` to point the same service methods at Laravel REST endpoints. Sample data covers two sites, departments, teams, employees, shifts, rosters, attendance, leave, rooms, housekeeping assignments, lost and found, linen stock, assets, preventive maintenance, SLA policies, tasks, service requests, work orders, meetings, approvals, announcements, notification templates, delivery logs, checklist templates, integrations, API clients, webhooks, field mappings, sync rules, sessions, devices, and audit events. Reset Demo Data clears the stored database and reloads the current seed, including when an older browser copy is still present.
+The UI calls `src/services/api`. With `VITE_USE_MOCK_API=true`, that layer uses the local demo database in `localStorage` under `workzenx.demo.db.v1` and returns the same 422, 403, and 409 shapes a Laravel API would return. Set `VITE_USE_MOCK_API=false` and `VITE_API_BASE_URL` to point the same service methods at Laravel REST endpoints under `/api/v1`. The Laravel mapping is in `docs/API_CONTRACT.md`. A five-minute walkthrough is in `docs/DEMO_SCRIPT.md`. Sample data covers two sites, departments, teams, employees, shifts, rosters, attendance, leave, rooms, housekeeping assignments, lost and found, linen stock, assets, preventive maintenance, SLA policies, tasks, service requests, work orders, meetings, approvals, announcements, notification templates, delivery logs, checklist templates, integrations, API clients, webhooks, field mappings, sync rules, sessions, devices, and audit events. Reset Demo Data clears the stored database and reloads the current seed, including when an older browser copy is still present.
 
 ## Stack
 

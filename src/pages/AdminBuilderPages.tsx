@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Empty, Form, Input, InputNumber, Select, Space, Switch, Table, Typography, message } from 'antd'
+import { Alert, Button, Card, Empty, Form, Input, InputNumber, Select, Space, Switch, Table, Typography } from 'antd'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
@@ -6,6 +6,7 @@ import { StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
 import { useLiveQuery } from '../hooks/useLiveQuery'
 import { listAll, readDb, saveApprovalRule, saveChecklistTemplate, transitionRecord } from '../services/api'
+import { message } from '../ui/message'
 
 export function ApprovalRulesBuilderPage() {
   const { actor, revision } = useActor()

@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Form, Input, Modal, Select, Space, Steps, Switch, Table, Typography, message } from 'antd'
+import { Alert, Button, Card, Form, Input, Modal, Select, Space, Steps, Switch, Table, Typography } from 'antd'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
@@ -27,6 +27,7 @@ import {
 import { readCachedDb } from '../services/api'
 import { todayWorkDate } from '../services/api'
 import { labelsFor } from '../services/api'
+import { message } from '../ui/message'
 
 const METHODS = ['PLUGIN', 'REST_API', 'WEBHOOK', 'SFTP', 'OAUTH'].map((value) => ({ label: value, value }))
 const AUTH = ['OAuth2', 'OAUTH2', 'API_KEY', 'BASIC', 'CUSTOM'].map((value) => ({ label: value === 'OAUTH2' ? 'OAuth2' : value, value }))

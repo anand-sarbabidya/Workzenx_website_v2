@@ -1,9 +1,10 @@
-import { Alert, Space, message } from 'antd'
+import { Alert, Space } from 'antd'
 import { actorHas } from '../auth/actors'
 import { useActor } from '../context/AppContext'
 import { SchemaList } from '../engines/SchemaList'
 import { LISTS } from '../metadata/lists'
 import { downloadCsv, exportAuditCsv } from '../services/api'
+import { message } from '../ui/message'
 
 export function AuditTrailPage() {
   const { actor } = useActor()

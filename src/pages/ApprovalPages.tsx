@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Descriptions, Input, Segmented, Select, Skeleton, Space, Table, Typography, Upload, message } from 'antd'
+import { Alert, Button, Card, Descriptions, Input, Segmented, Select, Skeleton, Space, Table, Typography, Upload } from 'antd'
 import { InboxOutlined } from '@ant-design/icons'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -10,6 +10,7 @@ import { approvalQueue, decideQueueItem, decisionHistory, getRecord } from '../s
 import type { CollectionName, DemoRecord } from '../types/domain'
 import type { ApiResult } from '../types/domain'
 import { RecordList } from '../components/RecordList'
+import { message } from '../ui/message'
 
 export function ApprovalQueuePage() {
   const { actor, revision } = useActor()

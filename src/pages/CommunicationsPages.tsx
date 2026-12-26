@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Checkbox, Empty, Form, Input, Select, Space, Table, Tag, Typography, message } from 'antd'
+import { Alert, Button, Card, Checkbox, Empty, Form, Input, Select, Space, Table, Tag, Typography } from 'antd'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
@@ -19,6 +19,7 @@ import {
   visibleAnnouncements,
 } from '../services/api'
 import type { DemoDb, DemoRecord } from '../types/domain'
+import { message } from '../ui/message'
 
 function audienceLabel(row: DemoRecord, db: DemoDb | null): string {
   if (row.audience === 'ALL') return 'Everyone'

@@ -33,11 +33,65 @@ async function mockOrHttp<T>(mock: () => ApiResult<T> | T | Promise<ApiResult<T>
 }
 
 export function listRecords(actor: Actor, collection: CollectionName, query: ListQuery = {}, sort: 'ops' | 'newest' = 'newest', searchFields: string[] = []) {
-  return mockOrHttp(() => api.listRecords(actor, collection, query, sort, searchFields), () => laravelRequest<{ rows: DemoRecord[]; total: number }>(`/${collection}`), { list: true })
+  const params = new URLSearchParams()
+  if (query.page) params.set('page', String(query.page))
+  if (query.pageSize) params.set('pageSize', String(query.pageSize))
+  if (query.search) params.set('search', query.search)
+  if (query.filters) params.set('filters', JSON.stringify(query.filters))
+  params.set('sort', sort)
+  const suffix = params.toString() ? `?${params.toString()}` : ''
+  return mockOrHttp(() => api.listRecords(actor, collection, query, sort, searchFields), () => laravelRequest<{ rows: DemoRecord[]; total: number }>(`/${collection}${suffix}`), { list: true })
 }
 
 export function listAll(actor: Actor, collection: CollectionName) {
   return mockOrHttp(() => ({ ok: true as const, data: api.listAll(actor, collection) }), () => laravelRequest<DemoRecord[]>(`/${collection}/all`), { list: true })
+}
+
+export function listForReport(actor: Actor, collection: CollectionName) {
+  return mockOrHttp(() => {
+    const scoped = api.listAll(actor, collection)
+    if (scoped.length || actor.scope !== 'SYSTEM') return { ok: true as const, data: scoped }
+    return { ok: true as const, data: loadDb().collections[collection] ?? [] }
+  }, () => laravelRequest<DemoRecord[]>(`/reports/${collection}`), { list: true })
+}
+
+export type SearchHit = {
+  collection: CollectionName
+  id: string
+  ref: string
+  title: string
+  path: string
+}
+
+const SEARCH_PATH: Partial<Record<CollectionName, (id: string, record: DemoRecord) => string>> = {
+  employees: (id) => `/m/employees/${id}`,
+  sites: (id) => `/m/sites/${id}`,
+  locations: (_id, record) => record.siteId ? `/m/sites/${String(record.siteId)}` : '/m/sites',
+  tasks: (id) => `/m/tasks/${id}`,
+  rooms: (id) => `/m/rooms/${id}`,
+  assets: (id) => `/m/assets/${id}`,
+  serviceRequests: (id) => `/m/serviceRequests/${id}`,
+  workOrders: (id) => `/m/workOrders/${id}`,
+  meetings: (id) => `/m/meetings/${id}`,
+  auditEvents: (id) => `/m/auditEvents/${id}`,
+}
+
+export function globalSearch(actor: Actor, query: string) {
+  return mockOrHttp(() => {
+    const needle = query.trim().toLowerCase()
+    if (!needle) return { ok: true as const, data: [] as SearchHit[] }
+    const hits: SearchHit[] = []
+    ;(Object.keys(SEARCH_PATH) as CollectionName[]).forEach((collection) => {
+      api.listAll(actor, collection).forEach((record) => {
+        const haystack = `${record.ref} ${record.title} ${record.status}`.toLowerCase()
+        if (!haystack.includes(needle)) return
+        const pathFor = SEARCH_PATH[collection]
+        if (!pathFor) return
+        hits.push({ collection, id: record.id, ref: record.ref, title: record.title, path: pathFor(record.id, record) })
+      })
+    })
+    return { ok: true as const, data: hits.slice(0, 20) }
+  }, () => laravelRequest<SearchHit[]>(`/search?q=${encodeURIComponent(query)}`), { list: true })
 }
 
 export function listCached(actor: Actor, collection: CollectionName): DemoRecord[] {

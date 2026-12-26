@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Col, Row, Skeleton, Statistic, Typography, message } from 'antd'
+import { Alert, Button, Card, Col, Row, Skeleton, Statistic, Typography } from 'antd'
 import { actorHas } from '../auth/actors'
 import { useActor } from '../context/AppContext'
 import { SchemaForm } from '../engines/SchemaForm'
@@ -6,6 +6,7 @@ import { useApiResult } from '../hooks/useApi'
 import { FORMS } from '../metadata/forms'
 import { getRecord, listAll, readDb, transitionRecord, updateRecord } from '../services/api'
 import { StatusTag } from '../components/StatusTag'
+import { message } from '../ui/message'
 
 export function CompanySetupPage() {
   const { actor, revision } = useActor()

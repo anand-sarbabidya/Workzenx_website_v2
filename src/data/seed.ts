@@ -1168,6 +1168,37 @@ export function createSeed(): DemoDb {
     rec({ id: 'ar-habib-today', siteId: MGD, departmentId: 'dept-fac', teamId: 'team-fac-elec', ref: 'ATT-16-' + today.replaceAll('-', ''), title: `Habib Rahman · ${today}`, status: 'PRESENT', employeeId: 'emp-16', workDate: today, shiftId: 'shift-fac', clockInAt: dhakaIso(0, 8, 4), clockOutAt: null, lateMinutes: 0, occurredAt: dhakaIso(0, 8, 4) }),
   ]
 
+  const historyPeople = [
+    ['emp-02', 'Imran Chowdhury', 'dept-fo', 'team-fo-mgd', MGD, 'shift-fo-day'],
+    ['emp-04', 'Rafiul Islam', 'dept-fo', 'team-fo-mgd', MGD, 'shift-fo-day'],
+    ['emp-05', 'Sadia Karim', 'dept-fo', 'team-fo-mgd', MGD, 'shift-fo-day'],
+    ['emp-06', 'Mina Akter', 'dept-hk', 'team-hk-floor8', MGD, 'shift-hk-am'],
+    ['emp-08', 'Tanvir Ahmed', 'dept-fac', 'team-fac-hvac', MGD, 'shift-fac'],
+  ] as const
+  for (let offset = -6; offset <= -2; offset += 1) {
+    const workDate = dhakaDate(offset)
+    historyPeople.forEach(([employeeId, name, departmentId, teamId, siteId, shiftId], index) => {
+      const late = (offset + index) % 3 === 0
+      const absent = offset === -4 && employeeId === 'emp-04'
+      collections.attendanceRecords.push(rec({
+        id: `ar-hist-${employeeId}-${workDate}`,
+        siteId,
+        departmentId,
+        teamId,
+        ref: `ATT-${employeeId.slice(-2)}-${workDate.replaceAll('-', '')}`,
+        title: `${name} · ${workDate}`,
+        status: absent ? 'ABSENT' : late ? 'LATE' : 'PRESENT',
+        employeeId,
+        workDate,
+        shiftId,
+        clockInAt: absent ? null : dhakaIso(offset, late ? 9 : 8, late ? 24 : 5),
+        clockOutAt: absent ? null : dhakaIso(offset, 17, 10),
+        lateMinutes: late && !absent ? 18 : 0,
+        occurredAt: dhakaIso(offset, 8, 5),
+      }))
+    })
+  }
+
   collections.attendanceCorrections = [
     rec({
       id: 'cor-habib',
@@ -1393,7 +1424,7 @@ export function createSeed(): DemoDb {
     rec({ id: 'chk-wo', ref: 'CHK-04', title: 'Facility work order completion', status: 'ACTIVE', appliesTo: 'WORK_ORDER', items: [{ id: 'wo-1', label: 'Make the area safe', required: true }, { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true }, { id: 'wo-3', label: 'Record the meter or test reading', required: false }] }),
   ]
 
-  return { schemaVersion: 7, collections, idempotency: {} }
+  return { schemaVersion: 8, collections, idempotency: {} }
 }
 
 function companyPerms(): string[] {
