@@ -47,11 +47,16 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
       if (actor.scope === 'DEPARTMENT/SITE' && record.departmentId) return record.departmentId === actor.departmentId
       return true
     }
-    case 'TEAM/DEPARTMENT':
+    case 'TEAM/DEPARTMENT': {
+      const reference = collection === 'sites' || collection === 'locations' || collection === 'departments' || collection === 'teams' || collection === 'shifts' || collection === 'assets' || collection === 'rooms'
+      if (reference) {
+        if (!record.siteId) return true
+        return actor.siteIds.includes(String(record.siteId)) || record.id === actor.siteIds[0]
+      }
       if (record.teamId) return record.teamId === actor.teamId
       if (record.departmentId) return record.departmentId === actor.departmentId
-      if (record.siteId) return actor.siteIds.includes(String(record.siteId))
-      return true
+      return ownsRecord(actor, record)
+    }
     case 'OWN':
     case 'OWN/ASSIGNED':
     case 'OWN/TEAM':
