@@ -147,9 +147,12 @@ export type CollectionName =
   | 'consumables'
   | 'slaPolicies'
   | 'pmPlans'
+  | 'apiClients'
+  | 'fieldMappings'
+  | 'syncRules'
 
 export type DemoDb = {
-  schemaVersion: 4
+  schemaVersion: 5
   collections: Record<CollectionName, DemoRecord[]>
 }
 

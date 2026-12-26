@@ -53,4 +53,8 @@ export const MODULES: Record<string, ModuleConfig> = {
   devices: { collection: 'devices', list: LISTS.devices },
   deniedActions: { collection: 'deniedActions', list: LISTS.deniedActions },
   syncConflicts: { collection: 'syncConflicts', list: LISTS.syncConflicts },
+  webhooks: { collection: 'webhooks', list: LISTS.webhooks, form: FORMS.webhook, createPermission: 'connect.webhook.manage', editPermission: 'connect.webhook.manage' },
+  apiClients: { collection: 'apiClients', list: LISTS.apiClients },
+  fieldMappings: { collection: 'fieldMappings', list: LISTS.fieldMappings },
+  syncRules: { collection: 'syncRules', list: LISTS.syncRules },
 }

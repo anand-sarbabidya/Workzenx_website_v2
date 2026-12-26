@@ -68,6 +68,9 @@ const empty = (): Record<CollectionName, DemoRecord[]> => ({
   consumables: [],
   slaPolicies: [],
   pmPlans: [],
+  apiClients: [],
+  fieldMappings: [],
+  syncRules: [],
 })
 
 function dhakaDate(offsetDays = 0): string {
@@ -513,10 +516,12 @@ export function createSeed(): DemoDb {
       baseUrl: 'https://pms.harborline.example/api',
       authType: 'OAUTH2',
       credentialSet: true,
+      credentialMask: '••••pms1',
       scopes: ['rooms.read', 'reservations.read'],
       enabled: true,
       lastTestOk: true,
-      lastSyncAt: '2026-12-26T18:10:00.000Z',
+      lastSyncOk: true,
+      lastSyncAt: dhakaIso(0, 8, 10),
     }),
     rec({
       id: 'int-bio',
@@ -528,10 +533,12 @@ export function createSeed(): DemoDb {
       baseUrl: '',
       authType: 'API_KEY',
       credentialSet: true,
+      credentialMask: '••••bio4',
       scopes: ['attendance.write'],
       enabled: true,
       lastTestOk: true,
-      lastSyncAt: '2026-12-26T16:40:00.000Z',
+      lastSyncOk: true,
+      lastSyncAt: dhakaIso(0, 7, 40),
     }),
     rec({
       id: 'int-payroll',
@@ -543,9 +550,11 @@ export function createSeed(): DemoDb {
       baseUrl: 'sftp://payroll.harborline.example',
       authType: 'BASIC',
       credentialSet: true,
+      credentialMask: '••••pay9',
       scopes: ['workforce.read'],
       enabled: false,
       lastTestOk: false,
+      lastSyncOk: false,
       lastSyncAt: '2026-12-25T02:00:00.000Z',
     }),
   ]
@@ -565,10 +574,29 @@ export function createSeed(): DemoDb {
   ]
 
   collections.integrationEvents = [
-    rec({ id: 'ie-1', ref: 'EVT-901', title: 'Room status sync', status: 'SUCCESS', integrationId: 'int-pms', siteId: MGD, occurredAt: '2026-12-26T18:10:00.000Z', detail: '42 room states updated from PMS.' }),
-    rec({ id: 'ie-2', ref: 'EVT-902', title: 'Biometric batch', status: 'WARNING', integrationId: 'int-bio', siteId: MGD, occurredAt: '2026-12-26T16:40:00.000Z', detail: '3 punches arrived without a registered device.' }),
-    rec({ id: 'ie-3', ref: 'EVT-903', title: 'Payroll export', status: 'FAILED', integrationId: 'int-payroll', siteId: MGD, occurredAt: '2026-12-25T02:04:00.000Z', detail: 'SFTP authentication rejected. Retry exhausted.' }),
-    rec({ id: 'ie-4', ref: 'EVT-904', title: 'Resort occupancy pull', status: 'RETRYING', integrationId: 'int-pms', siteId: HRC, occurredAt: '2026-12-26T19:02:00.000Z', detail: 'Timeout on page 2. Retry scheduled.' }),
+    rec({ id: 'ie-1', ref: 'EVT-901', title: 'Room status sync', status: 'DELIVERED', direction: 'INBOUND', integrationId: 'int-pms', siteId: MGD, occurredAt: dhakaIso(0, 8, 10), detail: '42 room states updated from PMS.', attempts: 1 }),
+    rec({ id: 'ie-2', ref: 'EVT-902', title: 'Biometric batch', status: 'RETRYING', direction: 'INBOUND', integrationId: 'int-bio', siteId: MGD, occurredAt: dhakaIso(0, 7, 40), detail: '3 punches arrived without a registered device.', attempts: 2 }),
+    rec({ id: 'ie-3', ref: 'EVT-903', title: 'Payroll export', status: 'FAILED', direction: 'OUTBOUND', integrationId: 'int-payroll', siteId: MGD, occurredAt: dhakaIso(0, 6, 4), detail: 'SFTP authentication rejected.', attempts: 3 }),
+    rec({ id: 'ie-4', ref: 'EVT-904', title: 'Resort occupancy pull', status: 'RETRYING', direction: 'INBOUND', integrationId: 'int-pms', siteId: HRC, occurredAt: dhakaIso(0, 9, 2), detail: 'Timeout on page 2. Retry scheduled.', attempts: 2 }),
+    rec({ id: 'ie-5', ref: 'EVT-905', title: 'Webhook task.completed', status: 'DEAD_LETTER', direction: 'OUTBOUND', integrationId: 'int-pms', siteId: MGD, occurredAt: dhakaIso(-1, 21, 15), detail: 'Operations callback returned HTTP 500 until the retry budget was exhausted.', attempts: 5 }),
+    rec({ id: 'ie-6', ref: 'EVT-906', title: 'Attendance corrected delivery', status: 'DELIVERED', direction: 'OUTBOUND', integrationId: 'int-bio', siteId: MGD, occurredAt: dhakaIso(0, 10, 5), detail: 'attendance.corrected delivered to the operations callback.', attempts: 1 }),
+  ]
+
+  collections.apiClients = [
+    rec({ id: 'cli-ops', ref: 'CLI-01', title: 'Operations mobile client', status: 'ACTIVE', clientId: 'wz_ops_7f3a', scopes: ['tasks.read', 'attendance.write'], callsToday: 128, lastUsedAt: dhakaIso(0, 9, 15), credentialMask: '••••c91a' }),
+    rec({ id: 'cli-report', ref: 'CLI-02', title: 'Finance reporting client', status: 'ACTIVE', clientId: 'wz_fin_19bd', scopes: ['workforce.read', 'approvals.read'], callsToday: 46, lastUsedAt: dhakaIso(0, 8, 50), credentialMask: '••••91bd' }),
+  ]
+
+  collections.fieldMappings = [
+    rec({ id: 'map-pms-room', ref: 'MAP-01', title: 'PMS room status', status: 'ACTIVE', integrationId: 'int-pms', sourceField: 'roomStatus', targetField: 'rooms.status', transform: 'UPPERCASE' }),
+    rec({ id: 'map-pms-occ', ref: 'MAP-02', title: 'PMS occupancy', status: 'ACTIVE', integrationId: 'int-pms', sourceField: 'occupancyCode', targetField: 'rooms.occupancy', transform: 'DIRECT' }),
+    rec({ id: 'map-bio-emp', ref: 'MAP-03', title: 'Biometric employee code', status: 'ACTIVE', integrationId: 'int-bio', sourceField: 'badgeId', targetField: 'employees.ref', transform: 'DIRECT' }),
+  ]
+
+  collections.syncRules = [
+    rec({ id: 'syncr-pms', ref: 'RULE-01', title: 'PMS room pull', status: 'ACTIVE', integrationId: 'int-pms', direction: 'INBOUND', schedule: 'EVERY_15_MIN', enabled: true }),
+    rec({ id: 'syncr-bio', ref: 'RULE-02', title: 'Biometric punch pull', status: 'ACTIVE', integrationId: 'int-bio', direction: 'INBOUND', schedule: 'EVERY_5_MIN', enabled: true }),
+    rec({ id: 'syncr-pay', ref: 'RULE-03', title: 'Payroll export', status: 'INACTIVE', integrationId: 'int-payroll', direction: 'OUTBOUND', schedule: 'DAILY_02', enabled: false }),
   ]
 
   collections.rooms = [
@@ -1320,7 +1348,7 @@ export function createSeed(): DemoDb {
     rec({ id: 'pm-lift', siteId: MGD, departmentId: 'dept-fac', ref: 'PM-0003', title: 'Guest lift B inspection', status: 'OVERDUE', assetId: 'asset-lift', frequency: 'MONTHLY', nextDueAt: '2026-12-20T04:00:00.000Z', slaDueAt: '2026-12-20T04:00:00.000Z' }),
   ]
 
-  return { schemaVersion: 4, collections }
+  return { schemaVersion: 5, collections }
 }
 
 function companyPerms(): string[] {
@@ -1354,5 +1382,8 @@ function audit(
     updatedAt: at,
     requestId: `req-${id}`,
     companyId: siteId ? CO : null,
+    delta: JSON.stringify({ action, targetCollection, targetId }),
+    before: JSON.stringify({ status: 'PREVIOUS' }),
+    after: JSON.stringify({ status: 'RECORDED', title }),
   })
 }

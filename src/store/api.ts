@@ -61,10 +61,39 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   consumables: ['housekeeping.consumable.manage', 'housekeeping.cleaning.execute'],
   slaPolicies: ['facility.request.manage', 'facility.work_order.view'],
   pmPlans: ['facility.pm.manage', 'facility.work_order.view'],
+  apiClients: ['connect.integration.configure', 'connect.integration.view'],
+  fieldMappings: ['connect.integration.configure', 'connect.integration.view'],
+  syncRules: ['connect.integration.configure', 'connect.integration.view'],
 }
 
 function fail<T>(status: 403 | 404 | 409 | 422, message: string, fields?: Record<string, string>): ApiResult<T> {
   return { ok: false, error: { status, message, fields } }
+}
+
+export function recordDenied(actor: Actor, action: string, title: string): void {
+  const db = loadDb()
+  if (!db.collections.deniedActions) return
+  const recent = db.collections.deniedActions.find((row) => row.createdBy === actor.userId && row.action === action && row.title === title && Date.now() - Date.parse(String(row.occurredAt)) < 4000)
+  if (recent) return
+  const record: DemoRecord = {
+    id: newId('den'),
+    companyId: actor.companyId,
+    siteId: actor.siteIds[0] ?? null,
+    createdAt: nowIso(),
+    updatedAt: nowIso(),
+    createdBy: actor.userId,
+    version: 1,
+    status: 'RECORDED',
+    ref: `DEN-${db.collections.deniedActions.length + 21}`,
+    title,
+    actorName: actor.name,
+    action,
+    detail: 'Permission denied. No data returned.',
+    occurredAt: nowIso(),
+  }
+  db.collections.deniedActions.unshift(record)
+  appendAudit(db, actor, 'security.deny', 'deniedActions', record, undefined, JSON.stringify({ action, result: 'DENIED' }))
+  saveDb(db)
 }
 
 function canView(actor: Actor, collection: CollectionName): boolean {
@@ -86,6 +115,13 @@ function matchesFilters(record: DemoRecord, filters: Record<string, unknown> | u
   return Object.entries(filters).every(([key, value]) => {
     if (value == null || value === '' || (Array.isArray(value) && value.length === 0)) return true
     if (key === 'dateFrom' || key === 'dateTo') return true
+    if (key === 'target') {
+      const hay = `${record.targetCollection ?? ''} ${record.targetId ?? ''} ${record.ref} ${record.title} ${record.module ?? ''}`.toLowerCase()
+      return hay.includes(String(value).toLowerCase())
+    }
+    if (key === 'requestId' || key === 'actorName' || key === 'action' || key === 'module') {
+      return String(record[key] ?? '').toLowerCase().includes(String(value).toLowerCase())
+    }
     const current = record[key] ?? (key === 'site_id' ? record.siteId : undefined)
     if (Array.isArray(value)) return value.map(String).includes(String(current ?? record.status))
     return String(current ?? '') === String(value)
@@ -134,7 +170,10 @@ export function listRecords(
   sort: 'ops' | 'newest' = 'newest',
   searchFields: string[] = [],
 ): ApiResult<{ rows: DemoRecord[]; total: number }> {
-  if (!canView(actor, collection)) return fail(403, 'You do not have permission to view this list.')
+  if (!canView(actor, collection)) {
+    recordDenied(actor, `${collection}.view`, `Denied ${collection} list`)
+    return fail(403, 'You do not have permission to view this list.')
+  }
   const db = loadDb()
   let rows = db.collections[collection].filter((record) => inScope(actor, collection, record))
   if (query.search) rows = rows.filter((record) => matchesSearch(record, query.search ?? '', searchFields))
@@ -154,7 +193,10 @@ export function listAll(actor: Actor, collection: CollectionName): DemoRecord[] 
 }
 
 export function getRecord(actor: Actor, collection: CollectionName, id: string): ApiResult<DemoRecord> {
-  if (!canView(actor, collection)) return fail(403, 'You do not have permission to open this record.')
+  if (!canView(actor, collection)) {
+    recordDenied(actor, `${collection}.view`, `Denied ${collection} record`)
+    return fail(403, 'You do not have permission to open this record.')
+  }
   const db = loadDb()
   const record = db.collections[collection].find((item) => item.id === id)
   if (!record) return fail(404, 'Record not found.')
@@ -245,7 +287,9 @@ function appendAudit(db: DemoDb, actor: Actor, action: string, collection: Colle
     occurredAt: nowIso(),
     requestId: newId('req'),
     comment: comment ?? '',
-    delta: delta ?? '',
+    delta: delta ?? JSON.stringify({ after: { status: record.status, title: record.title, ref: record.ref } }),
+    before: '',
+    after: JSON.stringify({ status: record.status, title: record.title }),
   }
   db.collections.auditEvents.unshift(event)
   const activity = Array.isArray(record.activity) ? [...(record.activity as unknown[])] : []
@@ -311,7 +355,10 @@ export function createRecord(
   permission: string,
   payload: Record<string, unknown>,
 ): ApiResult<DemoRecord> {
-  if (!actorHas(actor, permission)) return fail(403, 'You do not have permission to create this record.')
+  if (!actorHas(actor, permission)) {
+    recordDenied(actor, permission, `Denied create on ${collection}`)
+    return fail(403, 'You do not have permission to create this record.')
+  }
   const db = loadDb()
   const validation = validatePayload(actor, db, collection, payload, null)
   if (validation) return fail(422, 'Please correct the highlighted fields.', validation)
@@ -403,7 +450,10 @@ export function transitionRecord(
   const actions = WORKFLOWS[collection] ?? []
   const action = actions.find((item) => item.key === actionKey)
   if (!action) return fail(422, 'Unknown workflow action.')
-  if (!actorHas(actor, action.permission)) return fail(403, 'You do not have permission for this action.')
+  if (!actorHas(actor, action.permission)) {
+    recordDenied(actor, action.permission, `Denied ${collection}.${actionKey}`)
+    return fail(403, 'You do not have permission for this action.')
+  }
   const db = loadDb()
   const index = db.collections[collection].findIndex((item) => item.id === id)
   if (index < 0) return fail(404, 'Record not found.')
@@ -447,16 +497,30 @@ export function transitionRecord(
   let to = action.to
   if (collection === 'tasks' && action.key === 'complete' && current.requiresVerification === true) to = 'PENDING_VERIFICATION'
   if (collection === 'integrations' && action.key === 'test') {
-    current.lastTestOk = current.id !== 'int-payroll'
-    to = current.lastTestOk ? 'HEALTHY' : 'ERROR'
-    current.lastSyncAt = nowIso()
+    const stalePayroll = (current.integrationType === 'PAYROLL' || String(current.baseUrl ?? '').includes('payroll.harborline')) && current.credentialMask === '••••pay9'
+    current.lastTestOk = Boolean(current.credentialSet) && !stalePayroll
+    current.lastTestAt = nowIso()
+    current.lastTestMessage = current.lastTestOk ? 'Connection succeeded. Credentials were accepted.' : 'Payroll bridge rejected the saved credentials.'
+    to = current.lastTestOk ? (current.enabled ? 'HEALTHY' : 'WARNING') : 'ERROR'
+    if (!current.lastTestOk) current.enabled = false
   }
   if (collection === 'integrations' && action.key === 'retry') {
-    to = current.id === 'int-payroll' ? 'ERROR' : 'HEALTHY'
+    to = current.lastTestOk === false ? 'ERROR' : 'HEALTHY'
     current.lastSyncAt = nowIso()
+    current.lastSyncOk = to === 'HEALTHY'
   }
   if (collection === 'integrations' && action.key === 'disable') current.enabled = false
   if (collection === 'integrations' && action.key === 'enable') current.enabled = true
+  if (collection === 'integrationEvents' && action.key === 'retry') {
+    const integration = db.collections.integrations.find((row) => row.id === current.integrationId)
+    const delivered = integration?.status !== 'ERROR' && integration?.lastTestOk !== false
+    to = delivered ? 'DELIVERED' : 'RETRYING'
+    current.attempts = Number(current.attempts ?? 0) + 1
+    current.detail = delivered ? 'Retry succeeded and the event was delivered.' : 'Retry accepted. Delivery is still retrying because the connector is unhealthy.'
+    current.occurredAt = nowIso()
+  }
+  if (collection === 'webhooks' && action.key === 'disable') current.isActive = false
+  if (collection === 'apiClients' && action.key === 'revoke') current.status = 'REVOKED'
   if (collection === 'employees') current.employmentStatus = to
   if (collection === 'moduleConfigs') current.activated = to === 'ACTIVE'
 

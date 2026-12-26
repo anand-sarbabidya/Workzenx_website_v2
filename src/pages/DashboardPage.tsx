@@ -16,6 +16,7 @@ export function DashboardPage() {
       <Typography.Title level={3} style={{ marginBottom: 4 }}>{actor.id === 'employee' ? 'My Day' : `${actor.title} dashboard`}</Typography.Title>
       <Typography.Paragraph type="secondary">{actor.purpose}. Scope: {actor.scope} — {actor.scopeMeaning}.</Typography.Paragraph>
       {actor.id === 'employee' ? <EmployeeDaySummary /> : null}
+      {actor.id === 'integration_admin' ? <LastSyncNote /> : null}
       <Row gutter={[16, 16]}>
         {widgets.map((widget) => (
           <Col xs={12} md={8} xl={6} key={widget.label}>
@@ -58,6 +59,21 @@ export function DashboardPage() {
         </Col>
       </Row>
     </div>
+  )
+}
+
+function LastSyncNote() {
+  const { actor, revision } = useActor()
+  void revision
+  const latest = safe(actor, 'integrations')
+    .map((item) => String(item.lastSyncAt ?? ''))
+    .filter(Boolean)
+    .sort()
+    .at(-1)
+  return (
+    <Typography.Paragraph>
+      Last sync: <strong>{latest ? new Date(latest).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' }) : 'No sync recorded'} Asia/Dhaka</strong>
+    </Typography.Paragraph>
   )
 }
 
@@ -165,20 +181,28 @@ function widgetsFor(actor: Actor): Array<{ label: string; value: number; path: s
   }
   if (actor.id === 'integration_admin') {
     const integrations = safe(actor, 'integrations')
+    const events = safe(actor, 'integrationEvents')
+    const today = todayWorkDate()
     return [
-      { label: 'Connected systems', value: integrations.length, path: '/m/integrations' },
-      { label: 'Healthy', value: integrations.filter((item) => item.status === 'HEALTHY').length, path: '/m/integrations' },
-      { label: 'Warning or error', value: integrations.filter((item) => item.status !== 'HEALTHY').length, path: '/m/integrations' },
-      { label: 'Failed events', value: safe(actor, 'integrationEvents').filter((item) => item.status === 'FAILED').length, path: '/m/integrationEvents' },
+      { label: 'Connected systems', value: integrations.length, path: '/connect/apps' },
+      { label: 'Healthy', value: integrations.filter((item) => item.status === 'HEALTHY').length, path: '/connect/apps' },
+      { label: 'Warning', value: integrations.filter((item) => item.status === 'WARNING').length, path: '/connect/apps' },
+      { label: 'Error', value: integrations.filter((item) => item.status === 'ERROR').length, path: '/connect/apps' },
+      { label: 'Events today', value: events.filter((item) => todayWorkDate(new Date(String(item.occurredAt ?? item.updatedAt))) === today).length, path: '/connect/events' },
+      { label: 'Failures', value: events.filter((item) => item.status === 'FAILED' || item.status === 'DEAD_LETTER').length, path: '/connect/events' },
+      { label: 'Retrying', value: events.filter((item) => item.status === 'RETRYING').length, path: '/connect/events' },
+      { label: 'API calls today', value: safe(actor, 'apiClients').reduce((sum, item) => sum + Number(item.callsToday ?? 0), 0), path: '/connect/usage' },
     ]
   }
   if (actor.id === 'security_admin') {
+    const privileged = safe(actor, 'auditEvents').filter((item) => /deny|revoke|wipe|export|suspend|integration|webhook|apiClients|security/i.test(String(item.action)))
     return [
       { label: 'Active sessions', value: safe(actor, 'sessions').filter((item) => item.status === 'ACTIVE').length, path: '/m/sessions' },
-      { label: 'Registered devices', value: safe(actor, 'devices').length, path: '/m/devices' },
+      { label: 'Registered devices', value: safe(actor, 'devices').filter((item) => item.status !== 'WIPED').length, path: '/m/devices' },
       { label: 'Denied actions', value: safe(actor, 'deniedActions').length, path: '/m/deniedActions' },
-      { label: 'Security events', value: safe(actor, 'securityEvents').filter((item) => item.status === 'OPEN').length, path: '/m/securityEvents' },
+      { label: 'Recent privileged changes', value: privileged.length, path: '/security/audit' },
       { label: 'Sync conflicts', value: safe(actor, 'syncConflicts').filter((item) => item.status === 'OPEN').length, path: '/m/syncConflicts' },
+      { label: 'Security events', value: safe(actor, 'securityEvents').filter((item) => item.status === 'OPEN').length, path: '/m/securityEvents' },
     ]
   }
   if (actor.id === 'site_manager') {
@@ -293,10 +317,24 @@ function chartTitle(actor: Actor): string {
   if (actor.id === 'site_manager') return 'Site operations by status'
   if (actor.id === 'meeting_organizer') return 'Meetings by status'
   if (actor.id === 'approver') return 'Approvals by status'
+  if (actor.id === 'integration_admin') return 'API usage'
+  if (actor.id === 'security_admin') return 'Security signals'
   return 'Work by status'
 }
 
 function chartData(actor: Actor): Array<{ name: string; value: number }> {
+  if (actor.id === 'integration_admin') {
+    return safe(actor, 'apiClients').map((client) => ({ name: client.title, value: Number(client.callsToday ?? 0) }))
+  }
+  if (actor.id === 'security_admin') {
+    return [
+      { name: 'Sessions', value: safe(actor, 'sessions').filter((item) => item.status === 'ACTIVE').length },
+      { name: 'Devices', value: safe(actor, 'devices').filter((item) => item.status !== 'WIPED').length },
+      { name: 'Denied', value: safe(actor, 'deniedActions').length },
+      { name: 'Conflicts', value: safe(actor, 'syncConflicts').filter((item) => item.status === 'OPEN').length },
+      { name: 'Events', value: safe(actor, 'securityEvents').filter((item) => item.status === 'OPEN').length },
+    ]
+  }
   const rows = actor.id === 'system_super_admin'
     ? listAll(actor, 'tenants')
     : actor.id === 'company_admin'
@@ -383,6 +421,19 @@ function attention(actor: Actor): Array<{ label: string; path: string }> {
   }
   if (actor.id === 'approver') {
     return approvalQueue(actor).slice(0, 8).map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/approvals/${encodeURIComponent(item.id)}` }))
+  }
+  if (actor.id === 'integration_admin') {
+    return [
+      ...safe(actor, 'integrations').filter((item) => item.status !== 'HEALTHY').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/connect/apps/${item.id}` })),
+      ...safe(actor, 'integrationEvents').filter((item) => item.status === 'FAILED' || item.status === 'DEAD_LETTER' || item.status === 'RETRYING').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/integrationEvents/${item.id}` })),
+    ].slice(0, 8)
+  }
+  if (actor.id === 'security_admin') {
+    return [
+      ...safe(actor, 'sessions').filter((item) => item.status === 'ACTIVE').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/sessions/${item.id}` })),
+      ...safe(actor, 'securityEvents').filter((item) => item.status === 'OPEN').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/securityEvents/${item.id}` })),
+      ...safe(actor, 'syncConflicts').filter((item) => item.status === 'OPEN').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/m/syncConflicts/${item.id}` })),
+    ].slice(0, 8)
   }
   return [...safe(actor, 'workOrders'), ...safe(actor, 'tasks'), ...safe(actor, 'approvals')]
     .filter((item) => ['OVERDUE', 'CRITICAL', 'PENDING', 'NEW', 'ON_HOLD'].includes(item.status) || item.priority === 'CRITICAL')

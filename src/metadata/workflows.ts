@@ -55,7 +55,6 @@ export const WORKFLOWS: Partial<Record<CollectionName, WorkflowAction[]>> = {
     { key: 'disable', label: 'Disable rule', permission: 'approval.rule.manage', from: ['ACTIVE'], to: 'INACTIVE', commentRequired: true },
   ],
   integrations: [
-    { key: 'test', label: 'Test connection', permission: 'connect.integration.configure', from: ['HEALTHY', 'WARNING', 'ERROR', 'DRAFT'], to: 'HEALTHY' },
     { key: 'enable', label: 'Enable', permission: 'connect.integration.configure', from: ['DISABLED', 'ERROR', 'WARNING', 'HEALTHY'], to: 'HEALTHY' },
     { key: 'disable', label: 'Disable', permission: 'connect.integration.configure', from: ['HEALTHY', 'WARNING', 'ERROR'], to: 'DISABLED', commentRequired: true, danger: true },
     { key: 'retry', label: 'Retry sync', permission: 'connect.integration.view', from: ['ERROR', 'WARNING', 'HEALTHY'], to: 'HEALTHY' },
@@ -131,6 +130,18 @@ export const WORKFLOWS: Partial<Record<CollectionName, WorkflowAction[]>> = {
   approvals: [
     { key: 'approve', label: 'Approve', permission: '*.approve', from: ['PENDING'], to: 'APPROVED', commentRequired: false },
     { key: 'reject', label: 'Reject', permission: '*.approve', from: ['PENDING'], to: 'REJECTED', commentRequired: true, danger: true },
+  ],
+  integrationEvents: [
+    { key: 'retry', label: 'Retry Event', permission: 'connect.event.view', from: ['FAILED', 'DEAD_LETTER'], to: 'DELIVERED' },
+  ],
+  sessions: [
+    { key: 'revoke', label: 'Revoke Session', permission: 'security.view', from: ['ACTIVE'], to: 'REVOKED', commentRequired: true, danger: true },
+  ],
+  devices: [
+    { key: 'wipe', label: 'Wipe Device', permission: 'security.view', from: ['ACTIVE', 'WARNING'], to: 'WIPED', commentRequired: true, danger: true },
+  ],
+  apiClients: [
+    { key: 'revoke', label: 'Revoke client', permission: 'connect.integration.configure', from: ['ACTIVE'], to: 'REVOKED', commentRequired: true, danger: true },
   ],
   meetings: [
     { key: 'complete', label: 'Mark completed', permission: 'meetings.meeting.create', from: ['SCHEDULED'], to: 'COMPLETED' },

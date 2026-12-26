@@ -18,7 +18,7 @@ type Props = {
   editPermission?: string
 }
 
-const HIDDEN = new Set(['id', 'activity', 'workflowHistory', 'attachments', 'related', 'version', 'companyId', 'checklist', 'agendaItems', 'actionItems', 'minutes'])
+const HIDDEN = new Set(['id', 'activity', 'workflowHistory', 'attachments', 'related', 'version', 'companyId', 'checklist', 'agendaItems', 'actionItems', 'minutes', 'credentials', 'signingSecret', 'clientSecret', 'secretHash'])
 
 export function StandardDetailPage({ collection, id, editPath, editPermission }: Props) {
   const { actor, revision } = useActor()
@@ -87,7 +87,7 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
                   .filter(([key]) => !HIDDEN.has(key) && key !== 'title')
                   .map(([key, value]) => (
                     <Descriptions.Item key={key} label={labelize(key)}>
-                      {key === 'status' ? <StatusTag value={String(value)} /> : displayValue(db, record, key, value)}
+                      {key === 'status' ? <StatusTag value={String(value)} /> : key === 'delta' || key === 'before' || key === 'after' ? <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{formatJson(value)}</pre> : displayValue(db, record, key, value)}
                     </Descriptions.Item>
                   ))}
               </Descriptions>
@@ -210,6 +210,18 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
       </Modal>
     </div>
   )
+}
+
+function formatJson(value: unknown): string {
+  if (value == null || value === '') return '—'
+  if (typeof value === 'string') {
+    try {
+      return JSON.stringify(JSON.parse(value), null, 2)
+    } catch {
+      return value
+    }
+  }
+  return JSON.stringify(value, null, 2)
 }
 
 function labelize(key: string): string {

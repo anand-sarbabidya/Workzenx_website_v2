@@ -59,6 +59,12 @@ const COLORS: Record<string, string> = {
   LOGGED: 'green',
   OUT_OF_SERVICE: 'red',
   IN_SERVICE: 'green',
+  DELIVERED: 'green',
+  RETRYING: 'orange',
+  DEAD_LETTER: 'red',
+  REVOKED: 'red',
+  WIPED: 'default',
+  DRAFT: 'default',
 }
 
 export function StatusTag({ value }: { value: string }) {

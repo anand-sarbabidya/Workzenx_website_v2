@@ -255,6 +255,9 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
     }
     return <ChecklistBuilder disabled={disabled} value={value} onChange={onChange} />
   }
+  if (field.sensitive) {
+    return <Input.Password disabled={disabled} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder ?? 'Enter a secret'} autoComplete="new-password" />
+  }
   return <Input disabled={disabled || field.type === 'readonly'} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder} type={field.type === 'email' ? 'email' : 'text'} />
 }
 

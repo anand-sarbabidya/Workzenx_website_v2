@@ -44,6 +44,21 @@ import {
 import { ApprovalDecisionPage, ApprovalQueuePage, DecisionHistoryPage } from './pages/ApprovalPages'
 import { MeetingActionsPage, MeetingCalendarPage, MeetingCreatePage, MeetingDetailPage } from './pages/MeetingPages'
 import { SiteAttendancePage, SiteFacilityPage, SiteHousekeepingPage, SiteReportsPage, SiteTasksPage, SiteWorkforcePage } from './pages/SitePages'
+import {
+  ApiClientsPage,
+  ApiUsagePage,
+  ConnectedAppsPage,
+  EventLogsPage,
+  IntegrationDetailPage,
+  IntegrationWizardPage,
+  MappingsPage,
+  SyncRulesPage,
+  WebhookCreatePage,
+  WebhookDetailPage,
+  WebhookEditPage,
+  WebhooksPage,
+} from './pages/ConnectPages'
+import { AuditTrailPage } from './pages/SecurityPages'
 
 export default function App() {
   return (
@@ -101,6 +116,20 @@ export default function App() {
           <Route path="/approvals" element={<ApprovalQueuePage />} />
           <Route path="/approvals/history" element={<DecisionHistoryPage />} />
           <Route path="/approvals/:id" element={<ApprovalDecisionPage />} />
+          <Route path="/connect/apps" element={<ConnectedAppsPage />} />
+          <Route path="/connect/apps/new" element={<IntegrationWizardPage />} />
+          <Route path="/connect/apps/:id/edit" element={<IntegrationWizardPage />} />
+          <Route path="/connect/apps/:id" element={<IntegrationDetailPage />} />
+          <Route path="/connect/clients" element={<ApiClientsPage />} />
+          <Route path="/connect/webhooks" element={<WebhooksPage />} />
+          <Route path="/connect/webhooks/new" element={<WebhookCreatePage />} />
+          <Route path="/connect/webhooks/:id/edit" element={<WebhookEditPage />} />
+          <Route path="/connect/webhooks/:id" element={<WebhookDetailPage />} />
+          <Route path="/connect/mappings" element={<MappingsPage />} />
+          <Route path="/connect/rules" element={<SyncRulesPage />} />
+          <Route path="/connect/events" element={<EventLogsPage />} />
+          <Route path="/connect/usage" element={<ApiUsagePage />} />
+          <Route path="/security/audit" element={<AuditTrailPage />} />
           <Route path="/m/:moduleKey" element={<ModuleListPage />} />
           <Route path="/m/:moduleKey/new" element={<ModuleCreatePage />} />
           <Route path="/m/:moduleKey/:id" element={<ModuleDetailRoute />} />

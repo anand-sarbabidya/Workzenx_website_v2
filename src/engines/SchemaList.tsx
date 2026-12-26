@@ -18,9 +18,11 @@ type Props = {
   collection: CollectionName
   createPath?: string
   createPermission?: string
+  exportLabel?: string
+  onExport?: (query: { search: string; filters: Record<string, unknown> }) => void
 }
 
-export function SchemaList({ schema, collection, createPath, createPermission }: Props) {
+export function SchemaList({ schema, collection, createPath, createPermission, exportLabel, onExport }: Props) {
   const { actor, revision } = useActor()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(true)
@@ -99,6 +101,7 @@ export function SchemaList({ schema, collection, createPath, createPermission }:
         </div>
         <Space wrap>
           <Button icon={<ReloadOutlined />} onClick={() => setFilters({ ...filters })}>Refresh</Button>
+          {onExport ? <Button onClick={() => onExport({ search, filters })}>{exportLabel ?? 'Export'}</Button> : null}
           {canCreate ? (
             <Button type="primary" icon={<PlusOutlined />} onClick={() => navigate(createPath!)}>
               {schema.createLabel ?? 'Create'}
@@ -124,6 +127,7 @@ export function SchemaList({ schema, collection, createPath, createPermission }:
               label={filter.label}
               type={filter.type}
               source={filter.apiOptions?.source}
+              choices={filter.options}
               value={filters[filter.name]}
               onChange={(value) => { setPage(1); setFilters((current) => ({ ...current, [filter.name]: value })) }}
             />
@@ -190,6 +194,7 @@ function FilterControl({
   label,
   type,
   source,
+  choices,
   value,
   onChange,
 }: {
@@ -197,14 +202,18 @@ function FilterControl({
   label: string
   type: string
   source?: string
+  choices?: Array<{ label: string; value: string }>
   value: unknown
   onChange: (value: unknown) => void
 }) {
   const { actor } = useActor()
-  const statusOptions = ['ACTIVE', 'INACTIVE', 'INVITED', 'CREATED', 'SUSPENDED', 'PENDING', 'NEW', 'OPEN', 'IN_PROGRESS', 'PENDING_VERIFICATION', 'DONE', 'OVERDUE', 'LATE', 'PRESENT', 'ABSENT', 'ON_LEAVE', 'MISSING_CHECKOUT', 'SCHEDULED', 'APPROVED', 'REJECTED', 'CANCELLED', 'HEALTHY', 'ERROR', 'WARNING', 'ENABLED', 'DISABLED', 'PUBLISHED', 'DRAFT', 'PROVISIONING']
+  const statusOptions = ['ACTIVE', 'INACTIVE', 'INVITED', 'CREATED', 'SUSPENDED', 'PENDING', 'NEW', 'OPEN', 'IN_PROGRESS', 'PENDING_VERIFICATION', 'DONE', 'OVERDUE', 'LATE', 'PRESENT', 'ABSENT', 'ON_LEAVE', 'MISSING_CHECKOUT', 'SCHEDULED', 'APPROVED', 'REJECTED', 'CANCELLED', 'HEALTHY', 'ERROR', 'WARNING', 'ENABLED', 'DISABLED', 'PUBLISHED', 'DRAFT', 'PROVISIONING', 'DELIVERED', 'RETRYING', 'FAILED', 'DEAD_LETTER', 'REVOKED', 'WIPED', 'RECORDED', 'CLOSED']
   const remote = source ? optionsFor(actor, source) : null
-  const options = remote && remote.ok ? remote.data : statusOptions.map((item) => ({ label: item, value: item }))
+  const options = choices ?? (remote && remote.ok ? remote.data : statusOptions.map((item) => ({ label: item, value: item })))
   void filterName
+  if (type === 'text') {
+    return <Input allowClear placeholder={label} style={{ width: 200 }} value={typeof value === 'string' ? value : ''} onChange={(event) => onChange(event.target.value)} />
+  }
   return (
     <Select
       allowClear

@@ -592,6 +592,34 @@ export const FORMS: Record<string, FormSchema> = {
       },
     ],
   },
+  webhook: {
+    key: 'webhook',
+    title: 'Webhook endpoint',
+    endpoint: '/webhooks',
+    permission: 'connect.webhook.manage',
+    sections: [
+      {
+        key: 'webhook',
+        title: 'Endpoint',
+        fields: [
+          { name: 'url', label: 'Webhook URL', type: 'url', description: 'HTTPS callback endpoint. Private and loopback hosts are rejected.', rules: [{ required: true }] },
+          { name: 'events', label: 'Subscribed events', type: 'multiSelect', description: 'Outbound events this endpoint receives.', options: [
+            { label: 'task.completed', value: 'task.completed' },
+            { label: 'work_order.created', value: 'work_order.created' },
+            { label: 'work_order.closed', value: 'work_order.closed' },
+            { label: 'attendance.corrected', value: 'attendance.corrected' },
+            { label: 'meeting.scheduled', value: 'meeting.scheduled' },
+          ], rules: [{ required: true }] },
+          { name: 'isActive', label: 'Active', type: 'switch', description: 'Delivery is enabled only while the endpoint is active.', defaultValue: true },
+          { name: 'retryPolicy', label: 'Retry policy', type: 'select', description: 'Backoff used after a failed delivery.', defaultValue: 'EXPONENTIAL', options: [
+            { label: 'Exponential', value: 'EXPONENTIAL' },
+            { label: 'Linear', value: 'LINEAR' },
+            { label: 'None', value: 'NONE' },
+          ] },
+        ],
+      },
+    ],
+  },
   featureFlag: {
     key: 'featureFlag',
     title: 'Feature flag',

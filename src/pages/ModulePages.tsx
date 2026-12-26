@@ -14,6 +14,8 @@ import { loadDb } from '../store/db'
 import { useState } from 'react'
 import { CorrectionReviewPage } from './WorkforcePages'
 import { MeetingDetailPage } from './MeetingPages'
+import { IntegrationDetailPage, WebhookDetailPage } from './ConnectPages'
+import { downloadCsv, exportAuditCsv } from '../store/security'
 
 function createPermissionFor(moduleKey: string, actorPermission: string | undefined, actor: { permissions: string[] }): string | undefined {
   if (moduleKey === 'leaveRequests') return actor.permissions.includes('leave.manage') ? 'leave.manage' : 'leave.request'
@@ -26,12 +28,23 @@ export function ModuleListPage() {
   const config = MODULES[moduleKey]
   if (!config) return <Alert type="error" message="This workspace page is not available." />
   const createPermission = createPermissionFor(moduleKey, config.createPermission, actor)
+  if (moduleKey === 'webhooks') return <Navigate to="/connect/webhooks" replace />
   return (
     <SchemaList
       schema={config.list}
       collection={config.collection}
       createPath={config.form && createPermission ? `/m/${moduleKey}/new` : undefined}
       createPermission={createPermission}
+      exportLabel={moduleKey === 'auditEvents' && actorHas(actor, 'audit.export') ? 'Export Audit (CSV)' : undefined}
+      onExport={moduleKey === 'auditEvents' && actorHas(actor, 'audit.export') ? ({ search, filters }) => {
+        const exported = exportAuditCsv(actor, { search, filters })
+        if (!exported.ok) {
+          message.error(exported.error.message)
+          return
+        }
+        downloadCsv('workzenx-audit.csv', exported.data)
+        message.success('Audit export downloaded')
+      } : undefined}
     />
   )
 }
@@ -42,6 +55,7 @@ export function ModuleCreatePage() {
   const { actor } = useActor()
   const navigate = useNavigate()
   const createPermission = createPermissionFor(moduleKey, config?.createPermission, actor)
+  if (moduleKey === 'webhooks') return <Navigate to="/connect/webhooks/new" replace />
   if (!config?.form || !createPermission) return <Alert type="error" message="Create is not available for this module." />
   if (!actorHas(actor, createPermission)) {
     return <Alert type="warning" showIcon message="Access denied" description="You do not have permission to create this record." />
@@ -89,6 +103,8 @@ export function ModuleDetailRoute() {
   if (moduleKey === 'workOrders' && actor.id === 'facility_technician') return <Navigate to={`/fac/work/${id}`} replace />
   if (moduleKey === 'workOrders' && actor.id === 'facility_supervisor') return <Navigate to={`/fac/dispatch/${id}`} replace />
   if (moduleKey === 'serviceRequests' && actor.id === 'facility_supervisor') return <Navigate to={`/fac/triage/${id}`} replace />
+  if (moduleKey === 'integrations') return <IntegrationDetailPage />
+  if (moduleKey === 'webhooks') return <WebhookDetailPage />
   return (
     <Space direction="vertical" style={{ width: '100%' }} size="large">
       <StandardDetailPage
@@ -107,6 +123,8 @@ export function ModuleEditPage() {
   const config = MODULES[moduleKey]
   const { actor } = useActor()
   const navigate = useNavigate()
+  if (moduleKey === 'webhooks') return <Navigate to={`/connect/webhooks/${id}/edit`} replace />
+  if (moduleKey === 'integrations') return <Navigate to={`/connect/apps/${id}/edit`} replace />
   if (!config?.form || !config.editPermission) return <Alert type="error" message="Edit is not available." />
   if (!actorHas(actor, config.editPermission)) return <Alert type="warning" message="Access denied" description="You cannot edit this record." />
   const current = getRecord(actor, config.collection, id)

@@ -2,7 +2,7 @@
 
 One Platform. Every Operation.
 
-WorkzenX is a frontend-only operations workspace. The shared metadata engines, localStorage demo database, and actor switcher support System Super Admin, Company Admin, HR / Workforce Admin, Employee, Team Leader, Housekeeping Staff, Housekeeping Supervisor, Facility Technician, Facility Supervisor, Property / Site Manager, Meeting Organizer / Manager, and Approver / Verifier.
+WorkzenX is a frontend-only operations workspace. The shared metadata engines, localStorage demo database, and actor switcher support all 14 actors: System Super Admin, Company Admin, HR / Workforce Admin, Employee, Team Leader, Housekeeping Staff, Housekeeping Supervisor, Facility Technician, Facility Supervisor, Property / Site Manager, Meeting Organizer / Manager, Approver / Verifier, Integration Admin / Developer, and Security / Audit Admin.
 
 ## Run locally
 
@@ -26,13 +26,15 @@ The dev server listens on `http://127.0.0.1:4317`.
 - Switch to Meeting Organizer / Manager to book a room, record minutes, add an action item, and convert it to a task. A second booking of the same room during an overlapping time is blocked.
 - Switch to Approver / Verifier to decide attendance corrections, leave, task verification, and service requests from My approvals. The source record updates and the decision appears in Decision history.
 - Switch to Property / Site Manager to see site workforce, attendance exceptions, task oversight, housekeeping readiness, facility SLA, meetings, approvals, and reports for Meridian Grand Dhaka.
+- Switch to Integration Admin / Developer to configure a connector through the wizard, test the connection, map fields, run a test sync, and activate it only after those checks. Create API clients, rotate a webhook signing secret, and retry a failed or dead-letter event. Credentials and secrets stay masked after they are saved.
+- Switch to Security / Audit Admin to search the live audit trail, export the filtered rows as CSV, revoke a session, and wipe a device. Denied actions, sync conflicts, and security events stay filterable, including permission denials recorded while another actor is testing.
 - Cross-actor checks: an employee correction appears in the HR queue, a team-leader task with verification returns to the leader after the employee submits it, the housekeeping and facility loops update the other actor’s queue immediately, a converted meeting action item appears in the assignee’s My Tasks, and an approver decision updates the source record and Decision history. Site Manager readiness, SLA, and attendance exceptions follow those same records.
 - Status is never edited from a dropdown. Open a record and use the workflow buttons. Required comments are enforced, and each action writes an audit entry.
 - Reset Demo Data restores the seeded Harborline Hospitality workspace.
 
 ## Data
 
-All creates, edits, workflow transitions, and audit events persist in `localStorage` under `workzenx.demo.db.v1`. There is no backend. Sample data covers two sites, departments, teams, employees, shifts, rosters, attendance, leave, rooms, housekeeping assignments, lost and found, linen stock, assets, preventive maintenance, SLA policies, tasks, service requests, work orders, meetings, approvals, integrations, and audit events. Reset Demo Data reloads the current seed if an older browser copy is still stored.
+All creates, edits, workflow transitions, integration changes, and audit events persist in `localStorage` under `workzenx.demo.db.v1`. There is no backend. Sample data covers two sites, departments, teams, employees, shifts, rosters, attendance, leave, rooms, housekeeping assignments, lost and found, linen stock, assets, preventive maintenance, SLA policies, tasks, service requests, work orders, meetings, approvals, integrations, API clients, webhooks, field mappings, sync rules, sessions, devices, and audit events. Reset Demo Data clears the stored database and reloads the current seed, including when an older browser copy is still present.
 
 ## Stack
 

@@ -105,7 +105,7 @@ export type ListColumn = {
 export type ListFilter = {
   name: string
   label: string
-  type: 'select' | 'multiSelect' | 'remoteSelect' | 'dateRange'
+  type: 'select' | 'multiSelect' | 'remoteSelect' | 'dateRange' | 'text'
   options?: OptionItem[]
   apiOptions?: ApiOptions
 }
