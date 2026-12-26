@@ -1,5 +1,5 @@
 import type { ApiResult } from '../../types/domain'
-import { getQaMode, useMockApi } from './modes'
+import { getQaMode, mockApiEnabled } from './modes'
 
 export type CallOptions = {
   write?: boolean
@@ -20,7 +20,7 @@ export async function callApi<T>(run: () => ApiResult<T> | T | Promise<ApiResult
     window.dispatchEvent(new CustomEvent('workzenx:conflict'))
     return { ok: false, error: { status: 409, message: 'Record changed—refresh before retry' } }
   }
-  if (!useMockApi()) {
+  if (!mockApiEnabled()) {
     return httpCall<T>(run, options)
   }
   const result = await run()

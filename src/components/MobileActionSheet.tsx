@@ -28,6 +28,8 @@ export function MobileActionSheet({ actions, fallback }: { actions: SheetAction[
         onClose={() => setOpen(false)}
         size={Math.min(420, 120 + actions.length * 56)}
         destroyOnHidden
+        keyboard
+        focusable={{ trap: true }}
         getContainer={() => document.querySelector('.phone-frame') ?? document.body}
       >
         <Space orientation="vertical" style={{ width: '100%' }}>

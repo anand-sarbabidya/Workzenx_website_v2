@@ -36,7 +36,7 @@ export function TestFlowsDrawer({ open, onClose }: { open: boolean; onClose: () 
   }
 
   return (
-    <Drawer open={open} onClose={onClose} title="Test flows" size={420} destroyOnHidden>
+    <Drawer open={open} onClose={onClose} title="Test flows" size={420} destroyOnHidden keyboard focusable={{ trap: true }}>
       <Typography.Paragraph type="secondary">Each step names the actor, the screen, and whether the demo data changed after this drawer was first opened. Mark a step yourself after you finish it.</Typography.Paragraph>
       {DEMO_FLOWS.map((flow) => (
         <section key={flow.id} className="flow-block">

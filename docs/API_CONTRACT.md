@@ -135,6 +135,6 @@ Report CSV and Print / Save PDF are produced in the browser from the scoped repo
 
 ## Browser-only helpers
 
-These methods do not call Laravel: `listCached`, `getCachedRecord`, `readDb`, `readCachedDb`, `clockCached`, `queueCached`, `historyCached`, `labelsFor`, `displayRecordValue`, `siteLabel`, `actorScopeLabel`, `downloadCsv`, `roomConflictSync`, `optionsCached`, `todayWorkDate`, `clearRetryKey`, `newIdempotencyKey`, `retryKey`, `getQaMode`, `setQaMode`, `subscribeQaMode`, and `useMockApi`.
+These methods do not call Laravel: `listCached`, `getCachedRecord`, `readDb`, `readCachedDb`, `clockCached`, `queueCached`, `historyCached`, `labelsFor`, `displayRecordValue`, `siteLabel`, `actorScopeLabel`, `downloadCsv`, `roomConflictSync`, `optionsCached`, `todayWorkDate`, `clearRetryKey`, `newIdempotencyKey`, `retryKey`, `getQaMode`, `setQaMode`, `subscribeQaMode`, and `mockApiEnabled`.
 
 `readDb` loads the demo snapshot. A Laravel deployment should not expose that snapshot. Each screen already calls the record, queue, and report endpoints above.

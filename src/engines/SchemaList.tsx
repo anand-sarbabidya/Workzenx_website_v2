@@ -9,6 +9,8 @@ import { useActor } from '../context/AppContext'
 import { displayRecordValue, listRecords, optionsFor, readDb } from '../services/api'
 import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
 import type { ListSchema } from '../types/schema'
+import { ForbiddenView } from '../components/ForbiddenView'
+import { PendingSyncTag } from '../components/PendingSyncTag'
 import { PriorityTag, StatusTag } from '../components/StatusTag'
 import { RecordList } from '../components/RecordList'
 import { isMobileActor, useUi } from '../context/UiContext'
@@ -80,7 +82,7 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
         dataIndex: column.dataIndex,
         width: column.width,
         render: (value: unknown, record: DemoRecord) => {
-          if (column.type === 'status') return <StatusTag value={String(value ?? record.status)} />
+          if (column.type === 'status') return <Space wrap><StatusTag value={String(value ?? record.status)} /><PendingSyncTag targetId={record.id} /></Space>
           if (column.type === 'priority') return value ? <PriorityTag value={String(value)} /> : '—'
           if (column.type === 'dateTime') return value ? dayjs(String(value)).format('DD MMM YYYY HH:mm') : '—'
           if (column.type === 'boolean') return value ? 'Yes' : 'No'
@@ -105,7 +107,7 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
   const canCreate = Boolean(createPath && createPermission && actorHas(actor, createPermission))
 
   if (forbidden) {
-    return <Alert type="warning" showIcon title="Access denied" description={forbidden} />
+    return <ForbiddenView detail={forbidden} />
   }
 
   return (
@@ -188,6 +190,7 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
               <Space wrap>
                 <StatusTag value={record.status} />
                 {record.priority ? <PriorityTag value={String(record.priority)} /> : null}
+                <PendingSyncTag targetId={record.id} />
               </Space>
             </RecordList.Item>
           )}

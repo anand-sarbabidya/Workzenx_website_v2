@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { ACTORS, getActor } from '../auth/actors'
 import { loadActorId, loadDb, resetDb, saveActorId, subscribeDb } from '../store/db'
 import { refreshCache } from '../services/api/cache'
+import { clearOfflineQueue } from '../store/offline'
 import { subscribeQaMode } from '../services/api/modes'
 import type { Actor, ActorId } from '../types/domain'
 
@@ -58,6 +59,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setActorIdState(id)
       },
       resetDemo: () => {
+        clearOfflineQueue()
         resetDb()
       },
     }),

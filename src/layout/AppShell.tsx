@@ -21,7 +21,9 @@ import { useActor } from '../context/AppContext'
 import { isMobileActor, useUi } from '../context/UiContext'
 import { clearFlowSession, ensureBaseline } from '../demo/flows'
 import { MENUS } from '../nav/menus'
-import { actorScopeLabel, readDb } from '../services/api'
+import { actorScopeLabel, isOfflineMode, readDb, readOfflineQueue, subscribeOffline } from '../services/api'
+import { routeAccess } from '../auth/access'
+import { ForbiddenView, MissingView } from '../components/ForbiddenView'
 import type { ActorId, DemoDb } from '../types/domain'
 import { message } from '../ui/message'
 
@@ -95,6 +97,12 @@ export function AppShell() {
   const [flowsOpen, setFlowsOpen] = useState(false)
   const [quickOpen, setQuickOpen] = useState(false)
   const [db, setDb] = useState<DemoDb | null>(null)
+  const [queued, setQueued] = useState(readOfflineQueue().length)
+  const [offline, setOffline] = useState(isOfflineMode())
+  useEffect(() => subscribeOffline(() => {
+    setQueued(readOfflineQueue().length)
+    setOffline(isOfflineMode())
+  }), [])
   useEffect(() => {
     readDb().then((result) => {
       if (!result.ok) return
@@ -171,11 +179,11 @@ export function AppShell() {
 
   const drawers = (
     <>
-      <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} placement="left" styles={{ body: { padding: 0, background: '#12302E' } }}>
+      <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} placement="left" keyboard focusable={{ trap: true }} styles={{ body: { padding: 0, background: '#12302E' } }}>
         <div className="brand"><span className="brand-mark">WZ</span><strong style={{ color: 'white' }}>WorkzenX</strong></div>
         {menu}
       </Drawer>
-      <Drawer title="Quick Action" placement="bottom" open={quickOpen} onClose={() => setQuickOpen(false)} size={280} destroyOnHidden getContainer={() => document.querySelector('.phone-frame') ?? document.body}>
+      <Drawer title="Quick Action" placement="bottom" open={quickOpen} onClose={() => setQuickOpen(false)} size={280} destroyOnHidden keyboard focusable={{ trap: true }} getContainer={() => document.querySelector('.phone-frame') ?? document.body}>
         <Space orientation="vertical" style={{ width: '100%' }}>
           {(QUICK_ACTIONS[actor.id] ?? []).map((action) => (
             <Button
@@ -196,7 +204,9 @@ export function AppShell() {
     </>
   )
 
-  const page = !cacheReady ? <CardLoading /> : forbidden ? <Alert type="warning" showIcon title="Access denied" description={forbidden} /> : <Outlet />
+  const access = routeAccess(actor, location.pathname)
+  const page = !cacheReady ? <CardLoading /> : access === 'missing' ? <MissingView /> : access === 'forbidden' ? <ForbiddenView /> : forbidden ? <ForbiddenView detail={forbidden} /> : <Outlet />
+  const syncChip = queued || offline ? <Typography.Text className="sync-chip">{offline ? 'Offline' : 'Online'} · {queued} pending</Typography.Text> : null
 
   if (fieldMobile) {
     const tabs = FIELD_TABS[actor.id] ?? []
@@ -206,6 +216,7 @@ export function AppShell() {
           <Space wrap>
             {actorSelect}
             {preferenceControls}
+            {syncChip}
             <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
             <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>
           </Space>
@@ -263,6 +274,7 @@ export function AppShell() {
               type="text"
               className="icon-btn"
               icon={narrow ? <MenuUnfoldOutlined /> : collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              aria-label={narrow ? 'Open navigation' : collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               onClick={() => (narrow ? setMobileOpen(true) : setCollapsed((value) => !value))}
             />
             <div className="actor-switch">
@@ -273,6 +285,7 @@ export function AppShell() {
           <Space wrap>
             {preferenceControls}
             <GlobalSearch compact={narrow} />
+            {syncChip}
             <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
             <div className="scope-chip">{actor.name} · {db ? actorScopeLabel(actor, db.collections.sites) : actor.scopeMeaning}</div>
             <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>

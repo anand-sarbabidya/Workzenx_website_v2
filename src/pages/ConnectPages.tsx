@@ -348,7 +348,7 @@ export function ApiClientsPage() {
           ]}
         />
       </Card>
-      <Modal open={Boolean(secret)} title="Copy the client secret now" onOk={() => setSecret(null)} onCancel={() => setSecret(null)} okText="I have copied the secret">
+      <Modal open={Boolean(secret)} title="Copy the client secret now" onOk={() => setSecret(null)} onCancel={() => setSecret(null)} okText="I have copied the secret" destroyOnHidden>
         <Typography.Paragraph>This secret is shown once. Later screens only show a mask.</Typography.Paragraph>
         <Typography.Text code>{secret}</Typography.Text>
       </Modal>
@@ -388,7 +388,7 @@ export function WebhookCreatePage() {
           setSecret(saved.data.secret)
         }}
       />
-      <Modal open={Boolean(secret)} title="Signing secret" onOk={() => { setSecret(null); navigate(`/connect/webhooks/${createdId}`) }} onCancel={() => { setSecret(null); navigate(`/connect/webhooks/${createdId}`) }} okText="I have copied the secret">
+      <Modal open={Boolean(secret)} title="Signing secret" onOk={() => { setSecret(null); navigate(`/connect/webhooks/${createdId}`) }} onCancel={() => { setSecret(null); navigate(`/connect/webhooks/${createdId}`) }} okText="I have copied the secret" destroyOnHidden>
         <Typography.Paragraph>This signing secret is shown once. Store it now. Later views only show a mask.</Typography.Paragraph>
         <Typography.Text code>{secret}</Typography.Text>
       </Modal>
@@ -441,7 +441,7 @@ export function WebhookDetailPage() {
         if (!rotated.ok) message.error(rotated.error.message)
         else setSecret(rotated.data.secret)
       }}>Rotate signing secret</Button> : null}
-      <Modal open={Boolean(secret)} title="New signing secret" onOk={() => setSecret(null)} onCancel={() => setSecret(null)}>
+      <Modal open={Boolean(secret)} title="New signing secret" onOk={() => setSecret(null)} onCancel={() => setSecret(null)} destroyOnHidden>
         <Typography.Paragraph>The previous secret no longer signs deliveries. This value is shown once.</Typography.Paragraph>
         <Typography.Text code>{secret}</Typography.Text>
       </Modal>

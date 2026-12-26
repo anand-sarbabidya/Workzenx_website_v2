@@ -11,20 +11,23 @@ import * as operations from '../../store/operations'
 import { scopeLabel } from '../../store/scope'
 import * as security from '../../store/security'
 import { cachedClock, cachedDb, cachedHistory, cachedList, cachedQueue, cachedRecord } from './cache'
+import { isOfflineMode, queueCleaning, queueClock, queueWorkAction } from '../../store/offline'
 import { callApi } from './client'
 import { laravelRequest } from './http'
-import { useMockApi } from './modes'
+import { mockApiEnabled } from './modes'
 
 export { API_SCOPES, CONNECTORS } from '../../store/connect'
 export type { IntegrationDraft } from '../../store/connect'
 export { clearRetryKey, newIdempotencyKey, retryKey } from './client'
-export { getQaMode, setQaMode, subscribeQaMode, useMockApi } from './modes'
+export { getQaMode, mockApiEnabled, setQaMode, subscribeQaMode } from './modes'
 export { todayWorkDate } from '../../store/attendance'
+export { clearOfflineQueue, isOfflineMode, pendingClock, pendingFor, readOfflineQueue, setOfflineMode, subscribeOffline, syncOfflineQueue } from '../../store/offline'
+export type { OfflineItem } from '../../store/offline'
 export type { ClockAction }
 export type { QueueItem } from '../../store/governance'
 
 async function mockOrHttp<T>(mock: () => ApiResult<T> | T | Promise<ApiResult<T>>, http: () => Promise<ApiResult<T>>, options?: { write?: boolean; list?: boolean }): Promise<ApiResult<T>> {
-  if (!useMockApi()) {
+  if (!mockApiEnabled()) {
     const modeResult = await callApi(() => ({ ok: true as const, data: null as T }), options)
     if (!modeResult.ok) return modeResult
     return http()
@@ -123,7 +126,7 @@ export function transitionRecord(actor: Actor, collection: CollectionName, id: s
 }
 
 export function executeClock(actor: Actor, action: ClockAction, input: { siteId?: string; latitude?: number; longitude?: number; idempotencyKey?: string }) {
-  return mockOrHttp(() => api.executeClock(actor, action, input), () => laravelRequest<DemoRecord>('/attendance/clock', { method: 'POST', body: { action, ...input }, idempotencyKey: input.idempotencyKey }), { write: true })
+  return mockOrHttp(() => (isOfflineMode() ? queueClock(actor, action, input) : api.executeClock(actor, action, input)), () => laravelRequest<DemoRecord>('/attendance/clock', { method: 'POST', body: { action, ...input }, idempotencyKey: input.idempotencyKey }), { write: true })
 }
 
 export function clockSnapshot(actor: Actor) {
@@ -263,7 +266,7 @@ export function saveCleaningDraft(actor: Actor, id: string, payload: Record<stri
 }
 
 export function submitCleaning(actor: Actor, id: string, payload: Record<string, unknown>, expectedVersion: number, idempotencyKey?: string) {
-  return mockOrHttp(() => operations.submitCleaning(actor, id, payload, expectedVersion, idempotencyKey), () => laravelRequest<DemoRecord>(`/housekeeping/${id}/submit`, { method: 'POST', body: { ...payload, expectedVersion }, idempotencyKey }), { write: true })
+  return mockOrHttp(() => (isOfflineMode() ? queueCleaning(actor, id, payload, expectedVersion, idempotencyKey) : operations.submitCleaning(actor, id, payload, expectedVersion, idempotencyKey)), () => laravelRequest<DemoRecord>(`/housekeeping/${id}/submit`, { method: 'POST', body: { ...payload, expectedVersion }, idempotencyKey }), { write: true })
 }
 
 export function inspectRoom(actor: Actor, id: string, input: Parameters<typeof operations.inspectRoom>[2]) {
@@ -283,7 +286,7 @@ export function saveWorkDraft(actor: Actor, id: string, payload: Record<string, 
 }
 
 export function runWorkAction(actor: Actor, id: string, action: Parameters<typeof operations.runWorkAction>[2], payload: Record<string, unknown>, expectedVersion: number, idempotencyKey?: string) {
-  return mockOrHttp(() => operations.runWorkAction(actor, id, action, payload, expectedVersion, idempotencyKey), () => laravelRequest<DemoRecord>(`/work-orders/${id}/actions/${action}`, { method: 'POST', body: { ...payload, expectedVersion }, idempotencyKey }), { write: true })
+  return mockOrHttp(() => (isOfflineMode() ? queueWorkAction(actor, id, action, payload, expectedVersion, idempotencyKey) : operations.runWorkAction(actor, id, action, payload, expectedVersion, idempotencyKey)), () => laravelRequest<DemoRecord>(`/work-orders/${id}/actions/${action}`, { method: 'POST', body: { ...payload, expectedVersion }, idempotencyKey }), { write: true })
 }
 
 export function verifyWorkOrder(actor: Actor, id: string, input: Parameters<typeof operations.verifyWorkOrder>[2]) {

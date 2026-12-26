@@ -314,12 +314,20 @@ export function assignWorkOrder(
 ): ApiResult<DemoRecord> {
   if (!actorHas(actor, 'facility.work_order.assign')) return fail(403, 'You cannot assign work orders.')
   if (!input.employeeId && !input.teamId) return fail(422, 'Assign a technician or a team.', { employeeId: 'Employee or team is required.' })
-  if (input.plannedStartAt && input.plannedEndAt && input.plannedEndAt < input.plannedStartAt) {
-    return fail(422, 'Planned end must be on or after planned start.', { plannedEndAt: 'End must be after start.' })
+  if (input.plannedStartAt && !Number.isFinite(Date.parse(input.plannedStartAt))) {
+    return fail(422, 'Enter a valid planned start.', { plannedStartAt: 'Enter a valid planned start.' })
+  }
+  if (input.plannedEndAt && !Number.isFinite(Date.parse(input.plannedEndAt))) {
+    return fail(422, 'Enter a valid planned end.', { plannedEndAt: 'Enter a valid planned end.' })
   }
   const db = loadDb()
   const wo = db.collections.workOrders.find((row) => row.id === id)
   if (!wo) return fail(404, 'Work order not found.')
+  const plannedStartAt = input.plannedStartAt ?? (typeof wo.plannedStartAt === 'string' ? wo.plannedStartAt : undefined)
+  const plannedEndAt = input.plannedEndAt ?? (typeof wo.plannedEndAt === 'string' ? wo.plannedEndAt : undefined)
+  if (plannedStartAt && plannedEndAt && plannedEndAt < plannedStartAt) {
+    return fail(422, 'Planned end must be on or after planned start.', { plannedEndAt: 'End must be after start.' })
+  }
   if (!inScope(actor, 'workOrders', wo)) return fail(403, 'This work order is outside your scope.')
   if (wo.version !== input.expectedVersion) return fail(409, 'This work order changed. Refresh and try again.')
   if (!['OPEN', 'ASSIGNED'].includes(wo.status)) return fail(409, `Cannot assign a work order that is ${wo.status}.`)

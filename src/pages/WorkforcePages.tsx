@@ -1,8 +1,9 @@
 import { Alert, Button, Card, Col, DatePicker, Descriptions, Empty, Form, Input, Popconfirm, Row, Select, Space, Statistic, Table, Typography } from 'antd'
 import dayjs from 'dayjs'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
+import { PendingSyncTag } from '../components/PendingSyncTag'
 import { PriorityTag, StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
 import { SchemaForm } from '../engines/SchemaForm'
@@ -10,7 +11,7 @@ import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'
 import { FORMS } from '../metadata/forms'
 import { LISTS } from '../metadata/lists'
-import { clearRetryKey, clockCached, executeClock, getCachedRecord, listCached, markNotificationRead, retryKey, submitCorrection, transitionRecord } from '../services/api'
+import { clearRetryKey, clockCached, executeClock, getCachedRecord, isOfflineMode, listCached, markNotificationRead, pendingClock, retryKey, submitCorrection, subscribeOffline, transitionRecord } from '../services/api'
 import { readCachedDb } from '../services/api'
 import { displayRecordValue, labelsFor } from '../services/api'
 import { todayWorkDate } from '../services/api'
@@ -38,6 +39,8 @@ export function ShiftsRostersPage() {
 export function ClockPage() {
   const { actor, revision } = useActor()
   const [siteId, setSiteId] = useState(actor.siteIds[0] ?? '')
+  const [, setOfflineTick] = useState(0)
+  useEffect(() => subscribeOffline(() => setOfflineTick((value) => value + 1)), [])
   void revision
   if (!actorHas(actor, 'attendance.clock.execute')) {
     return <Alert type="warning" showIcon title="Access denied" description="Clock actions are available to employees who record attendance." />
@@ -54,7 +57,7 @@ export function ClockPage() {
         <Col xs={24} lg={10}>
           <Card title="Current state">
             <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
-              <div>Status: <StatusTag value={snapshot.state === 'OUT' ? 'NOT_STARTED' : snapshot.state === 'IN' ? 'CLOCKED_IN' : snapshot.state === 'BREAK' ? 'ON_BREAK' : 'CLOCKED_OUT'} /></div>
+              <div>Status: <StatusTag value={snapshot.state === 'OUT' ? 'NOT_STARTED' : snapshot.state === 'IN' ? 'CLOCKED_IN' : snapshot.state === 'BREAK' ? 'ON_BREAK' : 'CLOCKED_OUT'} /> {pendingClock(actor) ? <PendingSyncTag targetId={pendingClock(actor)!.targetId} /> : null}</div>
               <div>Shift: {snapshot.shift ? `${snapshot.shift.title} · ${String(snapshot.shift.startTime)}–${String(snapshot.shift.endTime)}` : 'No rostered shift today'}</div>
               <div>
                 Work site
@@ -80,7 +83,7 @@ export function ClockPage() {
                       if (!result.ok) message.error(result.error.message)
                       else {
                         clearRetryKey(actionKey)
-                        message.success(`${action.replaceAll('_', ' ')} recorded`)
+                        message.success(isOfflineMode() ? `${action.replaceAll('_', ' ')} queued. Pending Sync.` : `${action.replaceAll('_', ' ')} recorded`)
                       }
                     }}
                   >
@@ -139,7 +142,7 @@ export function MyAttendancePage() {
           { title: 'Clock in', dataIndex: 'clockInAt', render: (value: string) => value ? dayjs(value).format('DD MMM HH:mm') : '—' },
           { title: 'Clock out', dataIndex: 'clockOutAt', render: (value: string) => value ? dayjs(value).format('DD MMM HH:mm') : '—' },
           { title: 'Late min', dataIndex: 'lateMinutes' },
-          { title: 'Status', dataIndex: 'status', render: (value: string) => <StatusTag value={value} /> },
+          { title: 'Status', dataIndex: 'status', render: (value: string, record: DemoRecord) => <Space wrap><StatusTag value={value} /><PendingSyncTag targetId={record.id} /></Space> },
           { title: 'Action', render: (_: unknown, record: DemoRecord) => <Link to={`/attendance/correct?record=${record.id}`}>Correct</Link> },
         ]}
       />

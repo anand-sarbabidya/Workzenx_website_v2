@@ -20,6 +20,6 @@ export function subscribeQaMode(listener: () => void): () => void {
   return () => listeners.delete(listener)
 }
 
-export function useMockApi(): boolean {
+export function mockApiEnabled(): boolean {
   return import.meta.env.VITE_USE_MOCK_API !== 'false'
 }

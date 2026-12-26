@@ -31,6 +31,7 @@ Deep links fall back to `index.html` through `vercel.json` and `public/_redirect
 - Use the Actor dropdown in the top bar to switch among the 14 WorkzenX actors. The sidebar, dashboard, data scope, and action buttons follow the selected actor.
 - Use Light or Dark in the header to switch the Ant Design theme. Status and priority badges use the shared StatusTag colors on every module.
 - Turn on Mobile View, then switch to Employee, Housekeeping Staff, or Facility Technician. The phone frame uses My Day, Work, Quick Action, Inbox, and Me. The same store and workflow actions render as cards and bottom action sheets.
+- Open Dev / QA and turn on Offline Mode to queue clock in/out, cleaning submit, and work-order actions. Queued rows show Pending Sync and the header shows the pending count. Turn Offline Mode off, or use Sync Now, to replay each queued action once with its original idempotency key.
 - Use Test Flows in the top bar to walk the attendance, housekeeping, facility, meeting, and approval journeys. Switch to actor opens the right person and screen. A step checks itself when the demo data changes, and you can mark a step yourself.
 - Search the header or press Ctrl+K / Cmd+K to find employees, sites, locations, tasks, rooms, assets, service requests, work orders, meetings, and audit events that the current actor is allowed to see. A result opens that record.
 - Every actor has Reports. Charts and tables follow that actor’s data scope. Filter by date, site, and department, then export CSV or print / save PDF.

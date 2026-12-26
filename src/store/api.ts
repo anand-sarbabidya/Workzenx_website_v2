@@ -847,7 +847,7 @@ function validatePayload(
     if (!String(payload.firstName ?? '').trim()) fields.firstName = 'First name is required.'
     if (String(payload.firstName ?? '').length > 100) fields.firstName = 'First name must be 100 characters or fewer.'
     if (payload.managerEmployeeId && payload.managerEmployeeId === current?.id) fields.managerEmployeeId = 'An employee cannot manage themselves.'
-    if (payload.managerEmployeeId && current?.id && managerCycle(db, current.id, String(payload.managerEmployeeId))) {
+    if (payload.managerEmployeeId && managerCycle(db, current?.id ?? '', String(payload.managerEmployeeId))) {
       fields.managerEmployeeId = 'This manager assignment would create a reporting cycle.'
     }
     if (payload.workEmail) {
@@ -856,7 +856,11 @@ function validatePayload(
       const duplicateEmail = db.collections.employees.find((row) => row.workEmail && normalizeEmail(String(row.workEmail)) === email && row.id !== current?.id)
       if (duplicateEmail) fields.workEmail = 'This work email is already used.'
     }
-    if (payload.terminationDate && payload.hireDate && String(payload.terminationDate) < String(payload.hireDate)) {
+    const hireDate = payload.hireDate ?? current?.hireDate
+    const terminationDate = payload.terminationDate ?? current?.terminationDate
+    if (invalidDate(payload.hireDate)) fields.hireDate = 'Enter a valid hire date.'
+    if (invalidDate(payload.terminationDate)) fields.terminationDate = 'Enter a valid termination date.'
+    if (terminationDate && hireDate && String(terminationDate) < String(hireDate)) {
       fields.terminationDate = 'Termination date cannot precede hire date.'
     }
     if (payload.departmentId && payload.primarySiteId) {
@@ -898,7 +902,11 @@ function validatePayload(
   if (collection === 'tasks') {
     if (!String(payload.title ?? '').trim()) fields.title = 'Task title is required.'
     if (String(payload.title ?? '').length > 220) fields.title = 'Task title must be 220 characters or fewer.'
-    if (payload.startsAt && payload.dueAt && String(payload.dueAt) < String(payload.startsAt)) fields.dueAt = 'Due time must be on or after the start time.'
+    const startsAt = payload.startsAt ?? current?.startsAt
+    const dueAt = payload.dueAt ?? current?.dueAt
+    if (invalidDate(payload.startsAt)) fields.startsAt = 'Enter a valid start time.'
+    if (invalidDate(payload.dueAt)) fields.dueAt = 'Enter a valid due time.'
+    if (startsAt && dueAt && String(dueAt) < String(startsAt)) fields.dueAt = 'Due time must be on or after the start time.'
     const assignees = Array.isArray(payload.assigneeEmployeeIds) ? payload.assigneeEmployeeIds.map(String) : []
     if (actor.scope === 'TEAM/DEPARTMENT' && assignees.some((id) => {
       const employee = db.collections.employees.find((row) => row.id === id)
@@ -954,6 +962,8 @@ function validatePayload(
     if (!String(payload.title ?? '').trim()) fields.title = 'Meeting title is required.'
     if (!payload.startsAt) fields.startsAt = 'Start time is required.'
     if (!payload.endsAt) fields.endsAt = 'End time is required.'
+    if (invalidDate(payload.startsAt)) fields.startsAt = 'Enter a valid start time.'
+    if (invalidDate(payload.endsAt)) fields.endsAt = 'Enter a valid end time.'
     if (payload.startsAt && payload.endsAt && String(payload.endsAt) <= String(payload.startsAt)) fields.endsAt = 'End time must be after the start time.'
     if (!String(payload.timezone ?? '').trim()) fields.timezone = 'Select a timezone.'
     const participants = Array.isArray(payload.participantEmployeeIds) ? payload.participantEmployeeIds : Array.isArray(payload.participants) ? payload.participants : []
@@ -981,6 +991,11 @@ function validatePayload(
     if (!String(payload.trigger ?? '').trim()) fields.trigger = 'Describe the trigger.'
   }
   return Object.keys(fields).length ? fields : null
+}
+
+function invalidDate(value: unknown): boolean {
+  if (value == null || value === '') return false
+  return !Number.isFinite(Date.parse(String(value)))
 }
 
 function managerCycle(db: DemoDb, employeeId: string, managerId: string): boolean {

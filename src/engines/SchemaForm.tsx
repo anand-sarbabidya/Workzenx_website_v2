@@ -137,7 +137,15 @@ function FieldControl({ field, values, readOnly }: { field: FormField; values: R
   )
 }
 
-function Control({ field, values, readOnly, value, checked, onChange }: { field: FormField; values: Record<string, unknown>; readOnly: boolean; value?: unknown; checked?: boolean; onChange?: (value: unknown) => void }) {
+type ControlA11y = {
+  id?: string
+  onBlur?: () => void
+  'aria-describedby'?: string
+  'aria-invalid'?: boolean
+  'aria-required'?: boolean
+}
+
+function Control({ field, values, readOnly, value, checked, onChange, id, onBlur, 'aria-describedby': describedBy, 'aria-invalid': invalid, 'aria-required': required }: { field: FormField; values: Record<string, unknown>; readOnly: boolean; value?: unknown; checked?: boolean; onChange?: (value: unknown) => void } & ControlA11y) {
   const { actor } = useActor()
   const [remote, setRemote] = useState<OptionItem[]>([])
   const dependsValue = field.apiOptions?.dependsOn ? String(values[field.apiOptions.dependsOn] ?? '') : ''
@@ -151,10 +159,11 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
 
   const options = field.options ?? remote
   const disabled = readOnly
+  const a11y = { id, onBlur, 'aria-describedby': describedBy, 'aria-invalid': invalid, 'aria-required': required }
 
-  if (field.type === 'textarea') return <Input.TextArea rows={3} disabled={disabled} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder} />
-  if (field.type === 'number') return <InputNumber style={{ width: '100%' }} disabled={disabled} min={field.min} max={field.max} value={value as number} onChange={(next) => onChange?.(next)} />
-  if (field.type === 'switch') return <Switch disabled={disabled} checked={Boolean(checked ?? value)} onChange={(next) => onChange?.(next)} />
+  if (field.type === 'textarea') return <Input.TextArea rows={3} disabled={disabled} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder} {...a11y} />
+  if (field.type === 'number') return <InputNumber style={{ width: '100%' }} disabled={disabled} min={field.min} max={field.max} value={value as number} onChange={(next) => onChange?.(next)} {...a11y} />
+  if (field.type === 'switch') return <Switch disabled={disabled} checked={Boolean(checked ?? value)} onChange={(next) => onChange?.(next)} {...a11y} />
   if (field.type === 'select' || field.type === 'remoteSelect' || field.type === 'multiSelect') {
     return (
       <Select
@@ -167,6 +176,7 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
         value={value as string | string[]}
         onChange={(next) => onChange?.(next)}
         placeholder={field.placeholder ?? `Select ${field.label.toLowerCase()}`}
+        {...a11y}
       />
     )
   }
@@ -181,6 +191,7 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
         value={value as string}
         onChange={(next) => onChange?.(next)}
         placeholder="Select parent location"
+        {...a11y}
       />
     )
   }
@@ -192,6 +203,7 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
         disabled={disabled}
         value={(value as Dayjs) ?? null}
         onChange={(next) => onChange?.(next)}
+        {...a11y}
       />
     )
   }
@@ -200,6 +212,7 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
       <Upload.Dragger
         multiple
         disabled={disabled}
+        {...a11y}
         beforeUpload={() => false}
         fileList={(Array.isArray(value) ? value : []) as never[]}
         onChange={(info) => onChange?.(info.fileList.map((file) => ({ uid: file.uid, name: file.name, size: file.size, type: file.type })))}
@@ -213,7 +226,7 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
   if (field.type === 'repeatable') {
     const rows = Array.isArray(value) ? (value as Array<Record<string, unknown>>) : []
     return (
-      <Space orientation="vertical" style={{ width: '100%' }}>
+      <Space orientation="vertical" style={{ width: '100%' }} id={id} aria-describedby={describedBy} aria-invalid={invalid} role="group" aria-label={field.label}>
         {rows.map((row, index) => (
           <Space key={index} wrap>
             {(field.repeatableFields ?? []).map((child) => (
@@ -240,7 +253,7 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
     if (items.length) {
       const current = (value as Record<string, boolean>) ?? {}
       return (
-        <Space orientation="vertical">
+        <Space orientation="vertical" id={id} aria-describedby={describedBy} aria-invalid={invalid} role="group" aria-label={field.label}>
           {items.map((item) => (
             <Checkbox
               key={item.id}
@@ -257,9 +270,9 @@ function Control({ field, values, readOnly, value, checked, onChange }: { field:
     return <ChecklistBuilder disabled={disabled} value={value} onChange={onChange} />
   }
   if (field.sensitive) {
-    return <Input.Password disabled={disabled} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder ?? 'Enter a secret'} autoComplete="new-password" />
+    return <Input.Password disabled={disabled} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder ?? 'Enter a secret'} autoComplete="new-password" {...a11y} />
   }
-  return <Input disabled={disabled || field.type === 'readonly'} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder} type={field.type === 'email' ? 'email' : 'text'} />
+  return <Input disabled={disabled || field.type === 'readonly'} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder} type={field.type === 'email' ? 'email' : 'text'} {...a11y} />
 }
 
 function ChecklistBuilder({ disabled, value, onChange }: { disabled: boolean; value?: unknown; onChange?: (value: unknown) => void }) {

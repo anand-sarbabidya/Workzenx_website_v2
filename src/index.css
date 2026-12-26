@@ -70,6 +70,24 @@ body { margin: 0; }
   font-size: 12px;
 }
 
+.sync-chip {
+  color: #e7f3f1;
+  background: #1e4a46;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.phone-toolbar .sync-chip { color: #12302e; background: #e7c27a; }
+
+.ant-form-item-explain-error { color: #a8071a; }
+
+html[data-theme='dark'] .ant-form-item-explain-error { color: #ffb4b4; }
+
+html[data-theme='dark'] .ant-form-item-label > label,
+html[data-theme='dark'] .ant-result-title,
+html[data-theme='dark'] .ant-result-subtitle { color: #e7f3f1; }
+
 .content {
   margin: 16px;
   padding: 20px;

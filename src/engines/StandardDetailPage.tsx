@@ -3,6 +3,8 @@ import dayjs from 'dayjs'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
+import { ForbiddenView } from '../components/ForbiddenView'
+import { PendingSyncTag } from '../components/PendingSyncTag'
 import { StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
 import { WORKFLOWS } from '../metadata/workflows'
@@ -48,7 +50,7 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
 
   if (!result) return <Skeleton active />
   if (!result.ok && result.error.status === 403) {
-    return <Alert type="warning" showIcon title="Access denied" description={result.error.message} action={<Button onClick={() => navigate('/')}>Back to dashboard</Button>} />
+    return <ForbiddenView detail={result.error.message} />
   }
   if (!result.ok) {
     return <Alert type="error" showIcon title={result.error.message} />
@@ -71,6 +73,7 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
           <Typography.Title level={3} style={{ margin: '4px 0' }}>{record.title}</Typography.Title>
           <Space wrap>
             <StatusTag value={record.status} />
+            <PendingSyncTag targetId={record.id} />
             <Typography.Text>{siteLabel(db, record.siteId)}</Typography.Text>
             {sla ? <Typography.Text type={dayjs(String(sla)).isBefore(dayjs()) ? 'danger' : undefined}>Due {dayjs(String(sla)).format('DD MMM YYYY HH:mm')}</Typography.Text> : null}
           </Space>

@@ -47,16 +47,18 @@ export function GlobalSearch({ compact }: { compact: boolean }) {
       <Input
         readOnly
         className="no-print"
+        aria-label="Search records"
         prefix={<SearchOutlined />}
         placeholder={compact ? 'Search' : 'Search records  Ctrl+K'}
         onFocus={() => setOpen(true)}
         onClick={() => setOpen(true)}
         style={{ width: compact ? 120 : 240 }}
       />
-      <Modal open={open} title="Search" footer={null} onCancel={() => setOpen(false)} destroyOnHidden>
+      <Modal open={open} title="Search" footer={null} onCancel={() => setOpen(false)} destroyOnHidden keyboard focusable={{ trap: true }}>
         <Input
           autoFocus
           allowClear
+          aria-label="Search query"
           value={query}
           placeholder="Employee, room, task, asset, meeting, or audit ref"
           onChange={(event) => setQuery(event.target.value)}

@@ -3,6 +3,7 @@ import dayjs from 'dayjs'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
+import { PendingSyncTag } from '../components/PendingSyncTag'
 import { PriorityTag, StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/AppContext'
 import { SchemaForm } from '../engines/SchemaForm'
@@ -22,6 +23,7 @@ import {
   inspectRoom,
   lookupAsset,
   clearRetryKey,
+  isOfflineMode,
   retryKey,
   reportAssetIssue,
   runWorkAction,
@@ -93,7 +95,7 @@ export function TodayRoomsPage() {
                         title={`${item.ref} · ${roomName(item.roomId)}`}
                         description={`${String(item.serviceType ?? '').replaceAll('_', ' ')} · ${String(item.priority ?? '')}`}
                       />
-                      <StatusTag value={item.status} />
+                      <Space wrap><StatusTag value={item.status} /><PendingSyncTag targetId={item.id} /></Space>
                     </RecordList.Item>
                   )}
                 />
@@ -141,6 +143,7 @@ export function ExecuteCleaningPage() {
           <Typography.Title level={3} style={{ margin: '4px 0' }}>{room?.title ?? assignment.title}</Typography.Title>
           <Space wrap>
             <StatusTag value={assignment.status} />
+            <PendingSyncTag targetId={assignment.id} />
             <Typography.Text>{String(assignment.serviceType ?? '').replaceAll('_', ' ')}</Typography.Text>
           </Space>
         </div>
@@ -162,8 +165,8 @@ export function ExecuteCleaningPage() {
                     return
                   }
                   clearRetryKey(actionKey)
-                  message.success(submitted.data.serviceRequestId ? `${assignment.ref} submitted and a service request was opened` : `${assignment.ref} submitted for inspection`)
-                  navigate('/hk/rooms')
+                  message.success(isOfflineMode() ? `${assignment.ref} queued. Pending Sync.` : submitted.data.serviceRequestId ? `${assignment.ref} submitted and a service request was opened` : `${assignment.ref} submitted for inspection`)
+                  if (!isOfflineMode()) navigate('/hk/rooms')
                 })()
               },
             }] : []),
@@ -184,8 +187,8 @@ export function ExecuteCleaningPage() {
                       return
                     }
                     clearRetryKey(actionKey)
-                    message.success(submitted.data.serviceRequestId ? `${assignment.ref} submitted and a service request was opened` : `${assignment.ref} submitted for inspection`)
-                    navigate('/hk/rooms')
+                    message.success(isOfflineMode() ? `${assignment.ref} queued. Pending Sync.` : submitted.data.serviceRequestId ? `${assignment.ref} submitted and a service request was opened` : `${assignment.ref} submitted for inspection`)
+                    if (!isOfflineMode()) navigate('/hk/rooms')
                   }}
                 >
                   Submit inspection
@@ -368,7 +371,7 @@ export function RoomBoardPage() {
           </Col>
         ))}
       </Row>
-      <Drawer title="Assign rooms" open={open} onClose={() => setOpen(false)} size={420} destroyOnHidden>
+      <Drawer title="Assign rooms" open={open} onClose={() => setOpen(false)} size={420} destroyOnHidden keyboard focusable={{ trap: true }}>
         {eligible.length === 0 ? <Empty description="No eligible dirty rooms remain for today." /> : (
           <SchemaForm
             schema={assignSchema}
@@ -534,6 +537,7 @@ export function MyWorkOrdersPage() {
             <Space wrap>
               <StatusTag value={item.status} />
               {item.priority ? <PriorityTag value={String(item.priority)} /> : null}
+              <PendingSyncTag targetId={item.id} />
             </Space>
           </RecordList.Item>
         )}
@@ -595,8 +599,8 @@ export function ExecuteWorkOrderPage() {
       return
     }
     clearRetryKey(actionKey)
-    message.success(`${wo.ref} is now ${next.data.status.replaceAll('_', ' ')}`)
-    if (action === 'submit_complete') navigate('/fac/work')
+    message.success(isOfflineMode() ? `${wo.ref} queued. Pending Sync.` : `${wo.ref} is now ${next.data.status.replaceAll('_', ' ')}`)
+    if (action === 'submit_complete' && !isOfflineMode()) navigate('/fac/work')
   }
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>
@@ -605,6 +609,7 @@ export function ExecuteWorkOrderPage() {
           <Typography.Text type="secondary">{wo.ref}</Typography.Text>
           <Typography.Title level={3} style={{ margin: '4px 0' }}>{wo.title}</Typography.Title>
           <StatusTag value={wo.status} />
+          <PendingSyncTag targetId={wo.id} />
         </div>
         <MobileActionSheet
           actions={[
