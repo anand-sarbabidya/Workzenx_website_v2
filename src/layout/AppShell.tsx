@@ -229,7 +229,7 @@ export function AppShell() {
 
   const drawers = (
     <>
-      <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} placement="left" keyboard focusable={{ trap: true }} styles={{ body: { padding: 0, background: '#12302E' } }}>
+      <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} placement="left" keyboard focusable={{ trap: true }} styles={{ body: { padding: 0, background: '#0B2412' } }}>
         <div className="brand"><span className="brand-mark">WZ</span><strong style={{ color: 'white' }}>WorkzenX</strong></div>
         {menu}
       </Drawer>

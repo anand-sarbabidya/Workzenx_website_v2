@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WorkzenX">
-  <rect width="64" height="64" rx="16" fill="#12302E"/>
-  <rect x="8" y="8" width="48" height="48" rx="12" fill="#1E4A46"/>
-  <path d="M16 44 L25.5 18 H33 L28.2 31.5 H36.2 L31.4 18 H39 L48.5 44 H40.6 L38.4 37.2 H26.2 L24 44 Z" fill="#E7C27A"/>
-  <circle cx="47" cy="18" r="5.5" fill="#3EAAA4"/>
+  <rect width="64" height="64" rx="16" fill="#0B2412"/>
+  <rect x="8" y="8" width="48" height="48" rx="12" fill="#163D22"/>
+  <path d="M16 44 L25.5 18 H33 L28.2 31.5 H36.2 L31.4 18 H39 L48.5 44 H40.6 L38.4 37.2 H26.2 L24 44 Z" fill="#3DDC55"/>
+  <circle cx="47" cy="18" r="5.5" fill="#B6F5A8"/>
 </svg>

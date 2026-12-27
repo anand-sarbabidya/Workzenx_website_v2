@@ -60,7 +60,7 @@ export function DashboardPage() {
                   <XAxis dataKey="name" />
                   <YAxis allowDecimals={false} />
                   <Tooltip />
-                  <Bar dataKey="value" fill="#0F6E6B" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="value" fill="#128C1E" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

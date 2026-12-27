@@ -8,7 +8,7 @@ import { downloadCsv, labelsFor, listForReport, readDb } from '../services/api'
 import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
 import { message } from '../ui/message'
 
-const COLORS = ['#0F6E6B', '#C9842A', '#3D5A80', '#8C4A3A', '#6B7F5A', '#7A5C8A']
+const COLORS = ['#128C1E', '#3DDC55', '#3D5A80', '#8C4A3A', '#6B7F5A', '#7A5C8A']
 
 function dhakaToday(): Dayjs {
   return dayjs(new Date(Date.now() + 6 * 3600000).toISOString().slice(0, 10))
@@ -129,7 +129,7 @@ export function ReportsSuitePage() {
                           <YAxis allowDecimals={false} />
                           <Tooltip />
                           <Legend />
-                          <Line type="monotone" dataKey="value" name="Present" stroke="#0F6E6B" />
+                          <Line type="monotone" dataKey="value" name="Present" stroke="#128C1E" />
                           <Line type="monotone" dataKey="late" name="Late" stroke="#C9842A" />
                           <Line type="monotone" dataKey="absent" name="Absent" stroke="#8C4A3A" />
                         </LineChart>
@@ -139,7 +139,7 @@ export function ReportsSuitePage() {
                           <XAxis dataKey="name" hide={chart.data.length > 6} />
                           <YAxis allowDecimals={false} />
                           <Tooltip />
-                          <Bar dataKey="value" fill="#0F6E6B" radius={[6, 6, 0, 0]} />
+                          <Bar dataKey="value" fill="#128C1E" radius={[6, 6, 0, 0]} />
                         </BarChart>
                       )}
                     </ResponsiveContainer>

@@ -1,4 +1,4 @@
-const TONES = ['#0F6E6B', '#1E4A46', '#8A6230', '#3D5A80', '#6B4F3A', '#245E58']
+const TONES = ['#128C1E', '#0B2412', '#1F7A4D', '#3D5A80', '#3D6B45', '#245E38']
 
 function initialsFor(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
