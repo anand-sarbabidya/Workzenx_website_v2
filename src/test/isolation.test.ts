@@ -152,7 +152,7 @@ describe('business isolation', () => {
     const siteCountBefore = legacy.collections.sites.length
     localStorage.setItem('workzenx.demo.db.v1', JSON.stringify(legacy))
     const once = loadDb()
-    expect(once.schemaVersion).toBe(13)
+    expect(once.schemaVersion).toBe(14)
     expect(once.collections.sites).toHaveLength(siteCountBefore)
     expect(once.collections.sites.every((row) => row.businessId === 'bus-harborline-legacy')).toBe(true)
     const businesses = once.collections.businesses.length

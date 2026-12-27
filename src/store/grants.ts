@@ -6,7 +6,7 @@ import { moduleEntitled, moduleIsActive, submoduleIsActive } from './eligibility
 const KNOWN = new Set([
   'core.tenant.configure', 'core.user.create', 'core.user.manage', 'core.role.manage', 'core.module.configure',
   'attendance.clock.execute', 'attendance.record.view', 'attendance.correction.create', 'attendance.correction.approve',
-  'attendance.policy.manage', 'attendance.employee.manage', 'property.configure', 'rooms.configure',
+  'attendance.policy.manage', 'attendance.employee.manage', 'property.configure', 'rooms.configure', 'rates.configure', 'reservations.policy.configure',
   'workforce.employee.view', 'workforce.employee.create', 'workforce.employee.update',
 ])
 
@@ -47,6 +47,10 @@ export function saveRoleGrant(actor: Actor, input: {
   if (input.permissions.includes('rooms.configure')) {
     const db = loadDb()
     if (!moduleIsActive(db, actor, 'MOD-002', input.businessId)) return fail(422, 'rooms.configure cannot be saved while MOD-002 is inactive.')
+  }
+  if (input.permissions.includes('rates.configure') || input.permissions.includes('reservations.policy.configure')) {
+    const db = loadDb()
+    if (!moduleIsActive(db, actor, 'MOD-003', input.businessId)) return fail(422, 'rates.configure and reservations.policy.configure cannot be saved while MOD-003 is inactive.')
   }
   if ((input.scope === 'TEAM' || input.scope === 'DEPARTMENT' || input.scope === 'SITE') && input.scopeIds.length === 0) {
     return fail(422, 'Select a named target for this scope.')

@@ -69,6 +69,14 @@ const CapacityPage = lazy(() => import('./pages/HotelPages').then((module) => ({
 const HotelRoomsPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.HotelRoomsPage })))
 const HotelRoomDetailPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.HotelRoomDetailPage })))
 const AmenitiesPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.AmenitiesPage })))
+const RatePlansPage = lazy(() => import('./pages/CommercialPages').then((module) => ({ default: module.RatePlansPage })))
+const RatePlanDetailPage = lazy(() => import('./pages/CommercialPages').then((module) => ({ default: module.RatePlanDetailPage })))
+const AvailabilityPage = lazy(() => import('./pages/CommercialPages').then((module) => ({ default: module.AvailabilityPage })))
+const ExceptionsPage = lazy(() => import('./pages/CommercialPages').then((module) => ({ default: module.ExceptionsPage })))
+const ReservationPolicyPage = lazy(() => import('./pages/CommercialPages').then((module) => ({ default: module.ReservationPolicyPage })))
+const GroupPolicyPage = lazy(() => import('./pages/CommercialPages').then((module) => ({ default: module.GroupPolicyPage })))
+const PropertyPolicyPage = lazy(() => import('./pages/CommercialPages').then((module) => ({ default: module.PropertyPolicyPage })))
+const RatesCalendarPage = lazy(() => import('./pages/RatesCalendar').then((module) => ({ default: module.RatesCalendarPage })))
 const PeoplePage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.PeoplePage })))
 const SiteTasksPage = lazy(() => import('./pages/SitePages').then((module) => ({ default: module.SiteTasksPage })))
 const SiteWorkforcePage = lazy(() => import('./pages/SitePages').then((module) => ({ default: module.SiteWorkforcePage })))
@@ -142,6 +150,14 @@ export default function App() {
             <Route path="/hotel/rooms" element={<HotelRoomsPage />} />
             <Route path="/hotel/rooms/:id" element={<HotelRoomDetailPage />} />
             <Route path="/hotel/amenities" element={<AmenitiesPage />} />
+            <Route path="/hotel/rate-plans" element={<RatePlansPage />} />
+            <Route path="/hotel/rate-plans/:id" element={<RatePlanDetailPage />} />
+            <Route path="/hotel/availability" element={<AvailabilityPage />} />
+            <Route path="/hotel/exceptions" element={<ExceptionsPage />} />
+            <Route path="/hotel/reservation-policies" element={<ReservationPolicyPage />} />
+            <Route path="/hotel/group-policy" element={<GroupPolicyPage />} />
+            <Route path="/hotel/property-policies" element={<PropertyPolicyPage />} />
+            <Route path="/hotel/rates" element={<RatesCalendarPage />} />
             <Route path="/organization/sites/new" element={<HarborSitePage />} />
             <Route path="/modules" element={<ModuleConfigPage />} />
             <Route path="/modules/health" element={<ModuleHealthPage />} />

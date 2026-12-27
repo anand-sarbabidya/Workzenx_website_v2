@@ -62,7 +62,7 @@ describe('storage guard', () => {
     localStorage.setItem('workzenx.demo.db.v1', JSON.stringify(legacy))
     const migrated = loadDb()
     expect(getStorageError()).toBeNull()
-    expect(migrated.schemaVersion).toBe(13)
+    expect(migrated.schemaVersion).toBe(14)
     expect(migrated.collections.tenants).toHaveLength(legacy.collections.tenants.length)
     expect(migrated.collections.tenants.find((row) => row.id === 'ten-harbor')?.planId).toBe('plan-ent')
   })

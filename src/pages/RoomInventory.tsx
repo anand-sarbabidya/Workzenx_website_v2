@@ -179,7 +179,7 @@ function TabsLike({ room, amenities, assignments, requests }: { room: DemoRecord
   const history = Array.isArray(room.history) ? room.history as Array<{ at: string; action: string; detail: string }> : []
   return (
     <div>
-      <Segmented value={tab} onChange={(value) => setTab(String(value))} options={['Overview', 'Amenities', 'Operations', 'History']} />
+      <Segmented value={tab} onChange={(value) => setTab(String(value))} options={['Overview', 'Amenities', 'Pricing', 'Operations', 'History']} />
       {tab === 'Overview' ? (
         <div style={{ marginTop: 12 }}>
           <p>Property {String(room.propertyId ?? 'Harborline site room')}</p>
@@ -191,6 +191,7 @@ function TabsLike({ room, amenities, assignments, requests }: { room: DemoRecord
         </div>
       ) : null}
       {tab === 'Amenities' ? <p style={{ marginTop: 12 }}>{amenities.length ? amenities.map((row) => <Tag key={row.id}>{row.title}</Tag>) : 'No amenities are linked to this room.'}</p> : null}
+      {tab === 'Pricing' ? <RoomPricing room={room} /> : null}
       {tab === 'Operations' ? (
         <div style={{ marginTop: 12 }}>
           {assignments.length === 0 && requests.length === 0 ? <Alert type="info" title="No linked assignment or request" description="This room has no operational record yet. No guest or reservation is shown." /> : null}
@@ -199,6 +200,22 @@ function TabsLike({ room, amenities, assignments, requests }: { room: DemoRecord
         </div>
       ) : null}
       {tab === 'History' ? <div style={{ marginTop: 12 }}>{history.length ? history.map((row) => <p key={`${row.at}-${row.action}`}>{row.action}: {row.detail}</p>) : <p>No configuration history is stored for this room.</p>}</div> : null}
+    </div>
+  )
+}
+
+function RoomPricing({ room }: { room: DemoRecord }) {
+  const db = loadDb()
+  const schedules = db.collections.rateSchedules.filter((row) => row.businessId === room.businessId && row.roomTypeId === room.roomTypeId)
+  const limit = db.collections.sellLimits.find((row) => row.businessId === room.businessId && row.roomTypeId === room.roomTypeId)
+  if (!room.businessId) return <p style={{ marginTop: 12 }}>Pricing is shown for a configured hotel room type.</p>
+  return (
+    <div style={{ marginTop: 12 }}>
+      <p>Room type {String(room.roomType ?? room.roomTypeId ?? 'Unknown')}</p>
+      <p>Saved schedules: {schedules.length ? schedules.map((row) => `${String(row.stayFrom)}–${String(row.stayTo)} ${String(row.amount)} ${String(row.currency)}`).join('; ') : 'None'}</p>
+      <p>Sell limit on file: {limit ? `${String(limit.limit)} on ${String(limit.date)}` : 'Not set'}</p>
+      <p>A room price is not shown as proof that the room is clean or assignable.</p>
+      <Link to="/hotel/rates">Open rates and availability</Link>
     </div>
   )
 }

@@ -35,7 +35,7 @@ const RULES: Rule[] = [
   { prefix: '/workload', permission: 'tasks.task.view' },
   { prefix: '/hk/rooms', anyOf: ['housekeeping.cleaning.execute', 'housekeeping.assignment.view'] },
   { prefix: '/hk/handover', permission: 'housekeeping.handover.manage' },
-  { prefix: '/hotel', anyOf: ['property.configure', 'rooms.configure', 'core.tenant.configure'] },
+  { prefix: '/hotel', anyOf: ['property.configure', 'rooms.configure', 'rates.configure', 'reservations.policy.configure', 'core.tenant.configure'] },
   { prefix: '/hk/board', anyOf: ['housekeeping.assignment.assign', 'housekeeping.assignment.view', 'site.dashboard.view', 'rooms.configure', 'property.configure'] },
   { prefix: '/hk/inspect', permission: 'housekeeping.inspection.verify' },
   { prefix: '/hk/workload', anyOf: ['housekeeping.assignment.view', 'housekeeping.inspection.verify'] },

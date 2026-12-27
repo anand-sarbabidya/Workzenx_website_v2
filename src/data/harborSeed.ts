@@ -138,5 +138,5 @@ export function createHarborSeed(): DemoDb {
   for (const name of Object.keys(collections) as CollectionName[]) {
     if (!collections[name]) collections[name] = []
   }
-  return { schemaVersion: 13, scenario: 'harbor', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
+  return { schemaVersion: 14, scenario: 'harbor', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
 }

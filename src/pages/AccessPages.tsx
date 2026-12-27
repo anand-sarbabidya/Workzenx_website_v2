@@ -22,6 +22,8 @@ const MATRIX: Array<{ module: string; cells: Partial<Record<(typeof COLUMNS)[num
   { module: 'Attendance corrections', cells: { Create: 'attendance.correction.create' } },
   { module: 'Property', cells: { Configure: 'property.configure' } },
   { module: 'Rooms', cells: { Configure: 'rooms.configure' } },
+  { module: 'Rates', cells: { Configure: 'rates.configure' } },
+  { module: 'Reservation policy', cells: { Configure: 'reservations.policy.configure' } },
 ]
 
 const SETUP_ROUTE: Record<string, string> = {

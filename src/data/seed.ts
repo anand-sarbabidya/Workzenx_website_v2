@@ -92,6 +92,15 @@ const empty = (): Record<CollectionName, DemoRecord[]> => ({
   occupancyCapacities: [],
   amenities: [],
   amenityAssignments: [],
+  ratePlans: [],
+  rateSchedules: [],
+  ratePackages: [],
+  sellLimits: [],
+  stayRestrictions: [],
+  reservationPolicies: [],
+  groupPolicies: [],
+  propertyPolicies: [],
+  configurationExceptions: [],
 })
 
 function dhakaDate(offsetDays = 0): string {
@@ -1447,7 +1456,7 @@ export function createSeed(): DemoDb {
 
   tagHarborlineBusiness(collections)
   collections.workspaceTemplates = seedWorkspaceTemplates()
-  return { schemaVersion: 13, scenario: 'harborline', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
+  return { schemaVersion: 14, scenario: 'harborline', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
 }
 
 export const LEGACY_BUSINESS_ID = 'bus-harborline-legacy'
@@ -1584,7 +1593,7 @@ export function createCleanSeed(): DemoDb {
   ]
 
   collections.workspaceTemplates = seedWorkspaceTemplates()
-  return { schemaVersion: 13, scenario: 'clean', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
+  return { schemaVersion: 14, scenario: 'clean', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
 }
 
 function companyPerms(): string[] {

@@ -189,6 +189,8 @@ export function HotelSetupPage() {
       <p>Buildings and floors: {listHotel(actor, 'locations').length}</p>
       <p>Accommodation types: {listHotel(actor, 'accommodationTypes').length}</p>
       <p>Room types missing capacity: {readiness.missing.join(', ') || 'None'}</p>
+      <p>Open configuration exceptions: {db.collections.configurationExceptions.filter((row) => row.businessId === context.businessId && row.status === 'OPEN').length}</p>
+      {db.collections.configurationExceptions.some((row) => row.businessId === context.businessId && row.status === 'OPEN') ? <Alert type="warning" title="An unresolved configuration exception blocks readiness." description="Correct the related sell limit, then resolve the exception." /> : null}
       <Space wrap>
         <Link to="/hotel/locations">Locations</Link>
         <Link to="/hotel/accommodation">Accommodation types</Link>

@@ -171,11 +171,20 @@ export type CollectionName =
   | 'occupancyCapacities'
   | 'amenities'
   | 'amenityAssignments'
+  | 'ratePlans'
+  | 'rateSchedules'
+  | 'ratePackages'
+  | 'sellLimits'
+  | 'stayRestrictions'
+  | 'reservationPolicies'
+  | 'groupPolicies'
+  | 'propertyPolicies'
+  | 'configurationExceptions'
 
 export type DemoScenario = 'harborline' | 'clean' | 'harbor'
 
 export type DemoDb = {
-  schemaVersion: 9 | 10 | 11 | 12 | 13
+  schemaVersion: 9 | 10 | 11 | 12 | 13 | 14
   scenario?: DemoScenario
   migrationVersion?: number
   migrationDiagnostics?: string[]

@@ -62,7 +62,7 @@ function ensureCollections(db: DemoDb): DemoDb {
   const seed = db.scenario === 'clean' ? createCleanSeed() : db.scenario === 'harbor' ? createHarborSeed() : createSeed()
   for (const name of Object.keys(seed.collections) as CollectionName[]) {
     if (!db.collections[name]) {
-      const fresh = name === 'entitlements' || name === 'invitations' || name === 'tenantAdmins' || name === 'businesses' || name === 'memberships' || name === 'workspaces' || name === 'legalEntities' || name === 'workspaceTemplates' || name === 'workspaceDrafts' || name === 'properties' || name === 'accommodationTypes' || name === 'roomTypes' || name === 'occupancyCapacities' || name === 'amenities' || name === 'amenityAssignments'
+      const fresh = name === 'entitlements' || name === 'invitations' || name === 'tenantAdmins' || name === 'businesses' || name === 'memberships' || name === 'workspaces' || name === 'legalEntities' || name === 'workspaceTemplates' || name === 'workspaceDrafts' || name === 'properties' || name === 'accommodationTypes' || name === 'roomTypes' || name === 'occupancyCapacities' || name === 'amenities' || name === 'amenityAssignments' || name === 'ratePlans' || name === 'rateSchedules' || name === 'ratePackages' || name === 'sellLimits' || name === 'stayRestrictions' || name === 'reservationPolicies' || name === 'groupPolicies' || name === 'propertyPolicies' || name === 'configurationExceptions'
       db.collections[name] = fresh ? [] : seed.collections[name]
     }
   }
@@ -110,7 +110,7 @@ function migrateFrom11(raw: string, parsed: DemoDb, preserve = true): DemoDb {
   if (preserve) preserveOriginal(raw)
   const before = collectionCounts(parsed)
   const next = clone(parsed)
-  next.schemaVersion = 13
+  next.schemaVersion = 14
   next.scenario = parsed.scenario === 'clean' ? 'clean' : 'harborline'
   ensureCollections(next)
   if (next.migrationVersion !== 1) migrateBusinessOwnership(next)
@@ -140,7 +140,7 @@ export function loadDb(): DemoDb {
   try {
     const parsed = JSON.parse(raw) as DemoDb
     if (!parsed || typeof parsed !== 'object' || !parsed.collections) throw new Error('The saved demo data is unreadable.')
-    if (parsed.schemaVersion === 13) {
+    if (parsed.schemaVersion === 14) {
       const ready = ensureCollections(parsed)
       if (ready.migrationVersion !== 1) migrateBusinessOwnership(ready)
       ensureWorkspaceCollections(ready)
@@ -150,10 +150,24 @@ export function loadDb(): DemoDb {
       memoryDb = ready
       return ready
     }
+    if (parsed.schemaVersion === 13) {
+      preserveOriginal(raw)
+      const next = clone(parsed)
+      next.schemaVersion = 14
+      const ready = ensureCollections(next)
+      if (ready.migrationVersion !== 1) migrateBusinessOwnership(ready)
+      ensureWorkspaceCollections(ready)
+      const linkError = verifyLinks(ready)
+      if (linkError) throw new Error(linkError)
+      localStorage.setItem(DB_KEY, JSON.stringify(ready))
+      storageError = null
+      memoryDb = ready
+      return ready
+    }
     if (parsed.schemaVersion === 12) {
       preserveOriginal(raw)
       const next = clone(parsed)
-      next.schemaVersion = 13
+      next.schemaVersion = 14
       const ready = ensureCollections(next)
       if (ready.migrationVersion !== 1) migrateBusinessOwnership(ready)
       ensureWorkspaceCollections(ready)
