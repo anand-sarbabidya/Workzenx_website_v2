@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
 import { useActor } from '../context/actorContext'
-import { allowedBusinesses, resolveWorkContext } from '../store/context'
+import { allowedBusinesses, resolveWorkContext, selectBusiness } from '../store/context'
 import { loadDb } from '../store/db'
 import { BUSINESS_TYPES, createBusiness, createHarborSite, moveLocation, removeSite, saveCompanyProfile, saveLocation, siteCount, TIMEZONES } from '../store/organization'
 import { message } from '../ui/message'
@@ -192,7 +192,7 @@ export function BusinessDetailPage({ setup = false }: { setup?: boolean }) {
       <Typography.Paragraph>
         {business.ref} · {String(business.businessType)} · business {String(business.status)} · workspace {String(workspace?.state ?? business.workspaceState)}
       </Typography.Paragraph>
-      {context.businessId !== business.id ? <Alert type="info" showIcon title="Switch to this business" description="Open records only after this business is the current context." /> : null}
+      {context.businessId !== business.id ? <Alert type="info" showIcon title="Switch to this business" description="Open records only after this business is the current context." action={<Button onClick={() => { selectBusiness(actor, business.id); window.location.assign(`/businesses/${business.id}`) }}>Switch</Button>} /> : null}
       {sites.length === 0 ? <Alert type="info" showIcon title={`${business.title} has no sites yet`} description="Add a site in this business. Records from another business are not shown here." /> : null}
       <p>Sites in this business: {sites.length}</p>
       <p>Active business modules: {Array.isArray(business.activatedModules) ? business.activatedModules.length : 0}</p>

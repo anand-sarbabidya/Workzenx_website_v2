@@ -83,9 +83,11 @@ const CompanyOverviewPage = lazy(() => import('./pages/OrganizationPages').then(
 const BusinessListPage = lazy(() => import('./pages/OrganizationPages').then((module) => ({ default: module.BusinessListPage })))
 const BusinessCreatePage = lazy(() => import('./pages/OrganizationPages').then((module) => ({ default: module.BusinessCreatePage })))
 const BusinessDetailPage = lazy(() => import('./pages/OrganizationPages').then((module) => ({ default: module.BusinessDetailPage })))
-const BusinessSetupPage = lazy(() => import('./pages/OrganizationPages').then((module) => ({ default: module.BusinessDetailPage })))
 const OrganizationExplorerPage = lazy(() => import('./pages/OrganizationPages').then((module) => ({ default: module.OrganizationExplorerPage })))
 const HarborSitePage = lazy(() => import('./pages/OrganizationPages').then((module) => ({ default: module.HarborSitePage })))
+const WorkspaceSetupPage = lazy(() => import('./pages/SolutionPages').then((module) => ({ default: module.WorkspaceSetupPage })))
+const SolutionBuilderPage = lazy(() => import('./pages/SolutionPages').then((module) => ({ default: module.SolutionBuilderPage })))
+const PlatformTemplatesPage = lazy(() => import('./pages/SolutionPages').then((module) => ({ default: module.PlatformTemplatesPage })))
 
 function RouteFallback() {
   return <Skeleton active paragraph={{ rows: 8 }} />
@@ -107,7 +109,10 @@ export default function App() {
             <Route path="/company/overview" element={<CompanyOverviewPage />} />
             <Route path="/businesses" element={<BusinessListPage />} />
             <Route path="/businesses/new" element={<BusinessCreatePage />} />
-            <Route path="/businesses/:id/setup" element={<BusinessSetupPage setup />} />
+            <Route path="/businesses/:id/setup" element={<WorkspaceSetupPage />} />
+            <Route path="/businesses/:id/builder" element={<SolutionBuilderPage />} />
+            <Route path="/solution" element={<SolutionBuilderPage />} />
+            <Route path="/platform/templates" element={<PlatformTemplatesPage />} />
             <Route path="/businesses/:id" element={<BusinessDetailPage />} />
             <Route path="/organization" element={<OrganizationExplorerPage />} />
             <Route path="/organization/sites/new" element={<HarborSitePage />} />

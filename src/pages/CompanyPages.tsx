@@ -9,6 +9,9 @@ import { getRecord, listAll, readDb, transitionRecord, updateRecord } from '../s
 import { StatusTag } from '../components/StatusTag'
 import { message } from '../ui/message'
 import { TenantCompanySetupPage } from './OrganizationPages'
+import { Link } from 'react-router-dom'
+import { activeComparison } from '../store/workspace'
+import { resolveCatalogId } from '../data/solutionCatalog'
 
 export function CompanySetupPage() {
   const { actor, revision } = useActor()
@@ -52,9 +55,20 @@ export function ModuleConfigPage() {
   if (rows.status === 403) return <Alert type="warning" showIcon title="Access denied" description={rows.error} />
   const modules = (rows.data ?? []).filter((row) => statuses.length === 0 || statuses.includes(row.status))
   const roles = snapshot.data?.collections.roles ?? []
+  const unresolved = (snapshot.data?.collections.moduleConfigs ?? []).flatMap((row) => {
+    const resolved = resolveCatalogId(String(row.moduleKey ?? ''))
+    return resolved.unresolved ? [`${row.title} has no reviewed catalog identifier and stays unresolved as ${resolved.id}`] : []
+  })
   return (
     <div>
       <Typography.Title level={3}>Module configuration</Typography.Title>
+      <Typography.Paragraph>
+        <Link to="/solution"><Button>Configure solution</Button></Link>
+      </Typography.Paragraph>
+      <Typography.Paragraph>
+        Active comparison: {activeComparison(actor).join(', ') || 'No active modules'}. A saved draft does not change these live switches.
+      </Typography.Paragraph>
+      {unresolved.length ? <Alert type="warning" showIcon title="Unresolved catalog entries" description={unresolved.join('. ')} style={{ marginBottom: 16 }} /> : null}
       <Typography.Paragraph>
         Entitlement comes from the subscription plan. Activation is a company switch. Membership decides who can open the module. Permission decides which actions those members can take. These four controls stay separate.
       </Typography.Paragraph>

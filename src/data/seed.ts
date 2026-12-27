@@ -1,4 +1,5 @@
 import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
+import { seedWorkspaceTemplates } from './templateSeed'
 
 const CO = 'co-harborline'
 const MGD = 'site-mgd'
@@ -83,6 +84,8 @@ const empty = (): Record<CollectionName, DemoRecord[]> => ({
   memberships: [],
   workspaces: [],
   legalEntities: [],
+  workspaceTemplates: [],
+  workspaceDrafts: [],
 })
 
 function dhakaDate(offsetDays = 0): string {
@@ -1437,7 +1440,8 @@ export function createSeed(): DemoDb {
   ]
 
   tagHarborlineBusiness(collections)
-  return { schemaVersion: 11, scenario: 'harborline', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
+  collections.workspaceTemplates = seedWorkspaceTemplates()
+  return { schemaVersion: 12, scenario: 'harborline', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
 }
 
 export const LEGACY_BUSINESS_ID = 'bus-harborline-legacy'
@@ -1573,7 +1577,8 @@ export function createCleanSeed(): DemoDb {
     }),
   ]
 
-  return { schemaVersion: 11, scenario: 'clean', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
+  collections.workspaceTemplates = seedWorkspaceTemplates()
+  return { schemaVersion: 12, scenario: 'clean', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
 }
 
 function companyPerms(): string[] {

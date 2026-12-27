@@ -87,6 +87,36 @@ body { margin: 0; }
   overflow: hidden;
 }
 
+.solution-layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+.solution-nav, .solution-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.solution-main {
+  max-height: calc(100vh - 220px);
+  overflow: auto;
+}
+.solution-summary {
+  position: sticky;
+  top: 76px;
+  border: 1px solid #d9e2e1;
+  border-radius: 8px;
+  padding: 12px;
+  background: white;
+}
+.solution-sheet-btn { display: none; }
+@media (max-width: 900px) {
+  .solution-layout { grid-template-columns: 1fr; }
+  .solution-nav, .solution-summary { display: none; }
+  .solution-sheet-btn { display: inline-flex; margin-top: 12px; }
+}
+
 .business-bar {
   padding: 8px 12px;
   background: #12302E;

@@ -14,6 +14,8 @@ const RULES: Rule[] = [
   { prefix: '/onboarding/ready' },
   { prefix: '/m/tenants/register', permission: 'platform.tenant.manage' },
   { prefix: '/modules', permission: 'core.module.configure' },
+  { prefix: '/solution', anyOf: ['core.module.configure', 'core.tenant.configure'] },
+  { prefix: '/platform/templates', permission: 'platform.catalog.manage' },
   { prefix: '/shifts', permission: 'workforce.shift.manage' },
   { prefix: '/clock', permission: 'attendance.clock.execute' },
   { prefix: '/attendance/correct', permission: 'attendance.correction.create' },

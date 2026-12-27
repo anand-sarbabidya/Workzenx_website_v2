@@ -163,11 +163,13 @@ export type CollectionName =
   | 'memberships'
   | 'workspaces'
   | 'legalEntities'
+  | 'workspaceTemplates'
+  | 'workspaceDrafts'
 
 export type DemoScenario = 'harborline' | 'clean'
 
 export type DemoDb = {
-  schemaVersion: 9 | 10 | 11
+  schemaVersion: 9 | 10 | 11 | 12
   scenario?: DemoScenario
   migrationVersion?: number
   migrationDiagnostics?: string[]
