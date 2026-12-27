@@ -32,7 +32,7 @@ export function WelcomeGuide() {
           Use the <strong>Actor</strong> switcher in the header to move among the 14 actors. The sidebar, dashboard, data scope, and action buttons follow the person you select.
         </Typography.Paragraph>
         <Typography.Paragraph>
-          <strong>Test Flows</strong> in the header walks the attendance, housekeeping, facility, meeting, and approval journeys. Turn on <strong>Mobile View</strong>, then switch to Employee, Housekeeping Staff, or Facility Technician to preview the field layout.
+          <strong>Test Flows</strong> is under Demo tools, and also in the header of the field layout. It walks the attendance, housekeeping, facility, meeting, and approval journeys. Turn on <strong>Mobile View</strong>, then switch to Employee, Housekeeping Staff, or Facility Technician to preview the field layout.
         </Typography.Paragraph>
         <Typography.Paragraph>
           <strong>Dev / QA</strong> sits in the toolbar at the bottom of the page. Use it for latency, empty, 403, 409, and offline checks.

@@ -377,6 +377,7 @@ export {
   acceptInvitation,
   activateTenant,
   expireInvitationFixture,
+  revokeInvitation,
   grantEntitlement,
   publishModule,
   readInvitation,

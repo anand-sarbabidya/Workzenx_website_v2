@@ -390,7 +390,7 @@ export function RoomBoardPage() {
     <div>
       <div className="page-head">
         <div>
-          <Typography.Title level={3} style={{ margin: 0 }}>Today’s work</Typography.Title>
+          <Typography.Title level={3} style={{ margin: 0 }}>Room board</Typography.Title>
           <Typography.Text type="secondary">Assign eligible rooms. The housekeeper sees the room immediately. Occupancy and holds stay separate from cleaning state.</Typography.Text>
         </div>
         {actorHas(actor, 'housekeeping.assignment.assign') && !blocked ? <Button type="primary" onClick={() => setOpen(true)}>Assign rooms</Button> : null}

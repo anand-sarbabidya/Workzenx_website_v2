@@ -28,7 +28,7 @@ export function DashboardPage() {
     <div>
       <Typography.Title level={3} style={{ marginBottom: 4 }}>{actor.id === 'employee' ? 'My Day' : `${actor.title} dashboard`}</Typography.Title>
       <Typography.Paragraph type="secondary">{actor.purpose}. Scope: {actor.scope} — {actor.scopeMeaning}.</Typography.Paragraph>
-      {emptyBusiness ? <Alert type="info" showIcon title="This business has no records yet" description="Configure the workspace or add a site to begin. Demo records from another business are not shown." style={{ marginBottom: 16 }} /> : null}
+      {emptyBusiness && loadSession()?.kind !== 'operational' ? <Alert type="info" showIcon title="This business has no records yet" description="Configure the workspace or add a site to begin. Demo records from another business are not shown." style={{ marginBottom: 16 }} /> : null}
       <ActorHome actorId={actor.id} userId={actor.userId} />
       {actor.id === 'employee' && loadSession()?.kind !== 'operational' ? <EmployeeDaySummary /> : null}
       {actor.id === 'integration_admin' ? <LastSyncNote /> : null}

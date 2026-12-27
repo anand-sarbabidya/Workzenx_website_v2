@@ -10,6 +10,7 @@ import { FORMS } from '../metadata/forms'
 import {
   activateTenant,
   expireInvitationFixture,
+  revokeInvitation,
   grantEntitlement,
   publishModule,
   readDb,
@@ -197,6 +198,7 @@ export function TenantPortfolioPage() {
               rowKey="id"
               dataSource={rows}
               pagination={false}
+              scroll={{ x: 860 }}
               onRow={(row) => ({ onClick: () => navigate(`/m/tenants/${row.id}`) })}
               columns={[
                 { title: 'Customer', dataIndex: 'title' },
@@ -405,6 +407,7 @@ function TenantLifecycleDetail({ tenant, db }: { tenant: DemoRecord; db: DemoDb 
           ) : null}
           {invitation && invitation.status !== 'CONSUMED' ? <Button onClick={() => run(() => resendInvitation(actor, tenant.id), 'Invitation resent')}>Resend invitation</Button> : null}
           {invitation && invitation.status === 'INVITED' ? <Button onClick={() => run(() => expireInvitationFixture(actor, tenant.id), 'Expiry fixture applied')}>Apply expiry fixture</Button> : null}
+          {invitation && (invitation.status === 'INVITED' || invitation.status === 'EXPIRED') && admin?.status !== 'ACTIVE' ? <Button danger onClick={() => run(() => revokeInvitation(actor, tenant.id), 'Invitation revoked')}>Revoke invitation</Button> : null}
           {tenant.status === 'ACTIVE' ? <Button danger onClick={() => {
             let reason = ''
             Modal.confirm({

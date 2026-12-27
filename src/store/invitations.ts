@@ -51,7 +51,7 @@ export function sendOperationalInvite(actor: Actor, userId: string, businessId: 
   const user = db.collections.users.find((row) => row.id === userId)
   if (!user) return fail(404, 'User not found.')
   if (user.status === 'INVITED') return fail(409, 'This invitation was already sent. Use resend if a new link is required.')
-  if (user.status !== 'CREATED' && user.status !== 'EXPIRED') return fail(409, 'Only a Created account can receive a first invitation.')
+  if (user.status !== 'CREATED' && user.status !== 'EXPIRED' && user.status !== 'REVOKED') return fail(409, 'Only a Created account can receive a first invitation.')
   const role = db.collections.roles.find((row) => row.id === roleId)
   if (!role || role.businessId !== businessId) return fail(422, 'Choose a role saved for this business.')
   if (scope === 'SITE') {
@@ -131,7 +131,7 @@ export function resendOperationalInvite(actor: Actor, userId: string): ApiResult
   if (!actorHas(actor, 'core.user.manage') && !actorHas(actor, 'core.user.create')) return fail(403, 'Resend needs user authority.')
   const db = loadDb()
   const user = db.collections.users.find((row) => row.id === userId)
-  if (!user || (user.status !== 'INVITED' && user.status !== 'EXPIRED')) return fail(409, 'Only an Invited or Expired account can be resent.')
+  if (!user || (user.status !== 'INVITED' && user.status !== 'EXPIRED' && user.status !== 'REVOKED')) return fail(409, 'Only an Invited, Expired, or Revoked account can be resent.')
   const businessId = String(user.businessId ?? '')
   if (!workspaceActive(businessId)) return fail(409, 'Invite a person after the workspace is Active.')
   const roleId = String(user.intendedRoleId ?? '')
@@ -150,17 +150,49 @@ export function expireOperationalInvite(actor: Actor, userId: string): ApiResult
   if (!user || user.status !== 'INVITED') return fail(409, 'Only an Invited account can expire.')
   user.status = 'EXPIRED'
   user.version = Number(user.version) + 1
+  db.collections.invitations.filter((row) => row.userId === userId && row.kind === 'OPERATIONAL' && row.status === 'INVITED').forEach((row) => {
+    row.status = 'EXPIRED'
+    row.version = Number(row.version) + 1
+    row.updatedAt = nowIso()
+  })
   saveDb(db)
   return { ok: true, data: user }
+}
+
+export function revokeOperationalInvite(actor: Actor, userId: string): ApiResult<DemoRecord> {
+  if (!actorHas(actor, 'core.user.manage') && !actorHas(actor, 'core.user.create')) return fail(403, 'Revoke needs user authority.')
+  const db = loadDb()
+  const user = db.collections.users.find((row) => row.id === userId)
+  if (!user || user.status !== 'INVITED') return fail(409, 'Only an Invited account can be revoked.')
+  user.status = 'REVOKED'
+  user.inviteToken = null
+  user.version = Number(user.version) + 1
+  db.collections.invitations.filter((row) => row.userId === userId && row.kind === 'OPERATIONAL' && row.status === 'INVITED').forEach((row) => {
+    row.status = 'REVOKED'
+    row.version = Number(row.version) + 1
+    row.updatedAt = nowIso()
+  })
+  saveDb(db)
+  return { ok: true, data: user }
+}
+
+function operationalInviteProblem(invitation: DemoRecord | undefined, user: DemoRecord | undefined): string | null {
+  if (!invitation) return 'This operational invitation cannot be accepted.'
+  if (invitation.status === 'EXPIRED' || user?.status === 'EXPIRED') return 'This invitation has expired. The administrator can resend it.'
+  if (invitation.status === 'REVOKED' || user?.status === 'REVOKED') return 'This invitation was revoked. The administrator can send a new invitation.'
+  if (invitation.status === 'CANCELLED') return 'This invitation was cancelled. The administrator can send a new invitation.'
+  if (invitation.status === 'CONSUMED') return 'This invitation link is not valid.'
+  if (invitation.status !== 'INVITED' || !user || user.status !== 'INVITED') return 'This operational invitation cannot be accepted.'
+  return null
 }
 
 export function acceptOperationalInvite(token: string, input: { displayName: string; credential: string; confirm: string }): ApiResult<DemoRecord> {
   if (!input.credential || input.credential !== input.confirm) return fail(422, 'The passwords do not match.')
   const db = loadDb()
   const invitation = db.collections.invitations.find((row) => row.token === token && row.kind === 'OPERATIONAL')
-  if (!invitation || invitation.status !== 'INVITED') return fail(409, 'This operational invitation cannot be accepted.')
-  const user = db.collections.users.find((row) => row.id === invitation.userId)
-  if (!user || user.status !== 'INVITED') return fail(409, 'This operational invitation cannot be accepted.')
+  const user = invitation ? db.collections.users.find((row) => row.id === invitation.userId) : undefined
+  const problem = operationalInviteProblem(invitation, user)
+  if (problem || !invitation || !user) return fail(409, problem ?? 'This operational invitation cannot be accepted.')
   const employee = db.collections.employees.find((row) => row.id === user.employeeId)
   if (employee && employee.status !== 'ACTIVE') return fail(409, 'An inactive employee cannot accept a new invitation.')
   user.status = 'ACTIVE'

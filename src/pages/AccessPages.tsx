@@ -13,7 +13,7 @@ import { moduleIsActive } from '../store/eligibility'
 import { assignRole, grantFirstAdminSetup, previewAccess, saveRoleGrant } from '../store/grants'
 import { previewRoleAccess } from '../store/housekeepingConfig'
 import { assignConfigurationRole } from '../store/hotel'
-import { cancelOperationalInvite, createOperationalUser, expireOperationalInvite, resendOperationalInvite, restoreOperationalUser, sendOperationalInvite, suspendOperationalUser } from '../store/invitations'
+import { cancelOperationalInvite, createOperationalUser, expireOperationalInvite, resendOperationalInvite, restoreOperationalUser, revokeOperationalInvite, sendOperationalInvite, suspendOperationalUser } from '../store/invitations'
 import { createRecord, readOfflineQueue } from '../services/api'
 import { message } from '../ui/message'
 
@@ -374,7 +374,7 @@ export function OperationalUsersPage() {
         }}>Create user</Button>
         <Select aria-label="Intended role" style={{ width: 220 }} value={roleId} onChange={(value) => { setRoleId(value); remember({ roleId: value }) }} options={db.collections.roles.filter((row) => row.businessId === businessId || row.companyId === actor.companyId).map((row) => ({ value: row.id, label: String(row.title) }))} />
         <Select aria-label="Invitation scope" style={{ width: 140 }} value={scope} onChange={(value) => { setScope(value); remember({ scope: value }) }} options={[{ value: 'OWN', label: 'OWN' }, { value: 'SITE', label: 'SITE' }, { value: 'SYSTEM', label: 'SYSTEM' }]} />
-        <Select aria-label="Scope site" style={{ width: 180 }} value={siteId} onChange={(value) => { setSiteId(value); remember({ siteId: value }) }} options={db.collections.sites.filter((row) => row.companyId === actor.companyId).map((row) => ({ value: row.id, label: `${String(row.ref)} ${String(row.title)}` }))} />
+        <Select aria-label="Scope site" style={{ width: 180 }} value={siteId} onChange={(value) => { setSiteId(value); remember({ siteId: value }) }} options={db.collections.sites.filter((row) => row.businessId === businessId).map((row) => ({ value: row.id, label: `${String(row.ref)} ${String(row.title)}` }))} />
       </Space>
       {users.length === 0 ? <Typography.Paragraph>No operational users yet.</Typography.Paragraph> : null}
       {users.map((user) => (
@@ -393,6 +393,7 @@ export function OperationalUsersPage() {
             }}>Send invitation</Button>
             <Button onClick={() => { const result = resendOperationalInvite(actor, user.id); if (!result.ok) message.error(result.error.message); else message.success('Invitation resent. The previous link no longer applies after the new token is stored.') }}>Resend</Button>
             <Button onClick={() => { const result = cancelOperationalInvite(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Cancel invitation</Button>
+            <Button onClick={() => { const result = revokeOperationalInvite(actor, user.id); if (!result.ok) message.error(result.error.message); else message.success('Invitation revoked. The previous link no longer applies.') }}>Revoke invitation</Button>
             <Button onClick={() => { const result = expireOperationalInvite(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Apply expiry fixture</Button>
             <Button onClick={() => {
               const intended = String(user.intendedRoleId ?? '')

@@ -26,9 +26,9 @@ export function AcceptInvitationPage() {
     )
   }
   if (operational && operational.status !== 'INVITED') {
-    return <main className="onboarding-page"><Alert type="warning" title="This invitation cannot be accepted" description="The invitation is expired, cancelled, or already used. Ask the administrator to resend it." /></main>
+    return <main className="onboarding-page"><Alert type="warning" title="This invitation cannot be accepted" description={operational.status === 'EXPIRED' ? 'This invitation has expired. The administrator can resend it.' : operational.status === 'REVOKED' ? 'This invitation was revoked. The administrator can send a new invitation.' : 'The invitation is cancelled or already used. Ask the administrator to resend it.'} /></main>
   }
-  if (error) return <main className="onboarding-page"><Alert type="error" title={error} description="Ask the platform administrator to resend the invitation if it expired." /></main>
+  if (error) return <main className="onboarding-page"><Alert type="error" title={error} description="Ask the platform administrator to resend the invitation when a new link is required." /></main>
   if (!invitation) return <main className="onboarding-page"><Card loading /></main>
   return (
     <main className="onboarding-page">

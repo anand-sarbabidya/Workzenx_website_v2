@@ -276,6 +276,30 @@ export function resendInvitation(actor: Actor, tenantId: string): ApiResult<Demo
   return { ok: true, data: invitation }
 }
 
+export function revokeInvitation(actor: Actor, tenantId: string): ApiResult<DemoRecord> {
+  const denied = requirePlatform(actor, 'platform.tenant.manage')
+  if (denied) return denied
+  const db = loadDb()
+  const invitation = db.collections.invitations.find((row) => row.tenantId === tenantId && row.kind === 'FIRST_ADMIN')
+  const tenant = db.collections.tenants.find((row) => row.id === tenantId)
+  const admin = db.collections.tenantAdmins.find((row) => row.tenantId === tenantId)
+  if (!invitation || !tenant || !admin) return fail(404, 'The first-administrator invitation was not found.')
+  if (admin.status === 'ACTIVE') return fail(409, 'The first administrator is already active.')
+  if (invitation.status !== 'INVITED' && invitation.status !== 'EXPIRED') return fail(409, 'Only an unused invitation can be revoked.')
+  invitation.status = 'REVOKED'
+  invitation.version = Number(invitation.version) + 1
+  invitation.updatedAt = nowIso()
+  tenant.invitationState = 'REVOKED'
+  tenant.administratorState = 'INVITATION_REVOKED'
+  tenant.lastEvent = 'First invitation revoked'
+  tenant.nextAction = 'Resend the first invitation'
+  tenant.updatedAt = nowIso()
+  tenant.version = Number(tenant.version) + 1
+  audit(db, actor, 'invitation.revoke', tenant, 'The revoked link stays unusable.')
+  saveDb(db)
+  return { ok: true, data: invitation }
+}
+
 export function expireInvitationFixture(actor: Actor, tenantId: string): ApiResult<DemoRecord> {
   const denied = requirePlatform(actor, 'platform.tenant.manage')
   if (denied) return denied
@@ -299,7 +323,7 @@ function invitationProblem(invitation: DemoRecord | undefined): string | null {
   if (!invitation) return 'This invitation link is not valid.'
   if (invitation.kind !== 'FIRST_ADMIN') return 'This invitation link is not valid.'
   if (invitation.status === 'CONSUMED') return 'This invitation link is not valid.'
-  if (invitation.status === 'REVOKED') return 'This invitation link is not valid.'
+  if (invitation.status === 'REVOKED') return 'This invitation was revoked. The platform administrator can resend it.'
   if (invitation.status === 'EXPIRED' || String(invitation.expiresAt) <= nowIso()) return 'This invitation has expired. The platform administrator can resend it.'
   if (invitation.status !== 'INVITED') return 'This invitation link is not valid.'
   return null

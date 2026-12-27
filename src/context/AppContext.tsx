@@ -66,8 +66,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => { cancelled = true }
   }, [actor, revision])
 
-  const cacheReady = cache.key === cacheKey
-  const forbidden = cacheReady ? cache.forbidden : null
+  const cacheScope = `${actor.id}:${actor.userId}:`
+  const cacheReady = cache.key === cacheKey || cache.key.startsWith(cacheScope)
+  const forbidden = cache.key.startsWith(cacheScope) ? cache.forbidden : null
   const storageError = getStorageError()
   const scenario = storageError ? 'harborline' : currentScenario()
 
