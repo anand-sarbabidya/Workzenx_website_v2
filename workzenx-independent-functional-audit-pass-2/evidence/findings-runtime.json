@@ -1,0 +1,91 @@
+{
+  "findings": [
+    {
+      "id": "F-01",
+      "classification": "Confirmed",
+      "detail": {
+        "note": "Operational landing was recorded during the clean journey sign-in.",
+        "homeExcerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Ameniti"
+      },
+      "at": "2026-12-27T21:25:25.424Z"
+    },
+    {
+      "id": "F-02",
+      "classification": "Not reproducible",
+      "detail": {
+        "dashboardMentionsHarbor": false,
+        "reservationMentionsHarbor": false,
+        "dashboardExcerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Ameniti",
+        "reservationExcerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Ameniti"
+      },
+      "at": "2026-12-27T21:25:28.085Z"
+    },
+    {
+      "id": "F-03",
+      "classification": "Confirmed",
+      "detail": {
+        "operationalCredentialFieldPresent": true,
+        "operationalCredentialLooksHashed": false,
+        "firstAdminStoredAsHash": true,
+        "credentialValueRecorded": false
+      },
+      "at": "2026-12-27T21:25:28.092Z"
+    },
+    {
+      "id": "F-08",
+      "classification": "Confirmed",
+      "detail": {
+        "signOutVisible": false,
+        "session": {
+          "kind": "first-admin",
+          "adminId": "adm-tnt-2002",
+          "userId": null,
+          "tenantId": "ten-tnt-2002",
+          "companyId": null
+        }
+      },
+      "at": "2026-12-27T21:25:28.094Z"
+    },
+    {
+      "id": "F-07",
+      "classification": "Confirmed",
+      "detail": {
+        "signInCopyMentionsFirstAdministrator": true
+      },
+      "at": "2026-12-27T21:25:29.031Z"
+    },
+    {
+      "id": "F-04",
+      "classification": "Confirmed",
+      "detail": {
+        "invalidSessionStored": true,
+        "pageShowsDemonstrationPersona": true,
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+        "session": {
+          "kind": "operational",
+          "adminId": null,
+          "userId": "user-does-not-exist",
+          "tenantId": null,
+          "companyId": null
+        }
+      },
+      "at": "2026-12-27T21:25:40.620Z"
+    },
+    {
+      "id": "F-05",
+      "classification": "Requires additional evidence",
+      "detail": {
+        "note": "Checked again on the attendance-entitled configuration scenario. Cedarline did not entitle Attendance, so the ready-page sentence matched that customer."
+      },
+      "at": "2026-12-27T21:25:40.720Z"
+    },
+    {
+      "id": "F-06",
+      "classification": "Requires additional evidence",
+      "detail": {
+        "note": "Returning first-administrator sign-in is executed in the configuration script after company setup exists."
+      },
+      "at": "2026-12-27T21:25:40.725Z"
+    }
+  ]
+}

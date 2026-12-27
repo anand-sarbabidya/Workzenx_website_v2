@@ -1,0 +1,213 @@
+{
+  "timezone": "Asia/Dhaka",
+  "results": [
+    {
+      "id": "WF-54",
+      "status": "Pass",
+      "detail": {
+        "beforeSubmit": "IN_PROGRESS",
+        "checklist": {
+          "c1": true,
+          "c2": true,
+          "c3": true
+        },
+        "whileOffline": "IN_PROGRESS",
+        "queued": [
+          {
+            "kind": "cleaning",
+            "actorId": "housekeeping_staff",
+            "userId": "user-mina",
+            "targetId": "hk-801",
+            "label": "Submit HK-801",
+            "idempotencyKey": "clean-hk-801:3f753d15-56cf-4c24-976b-07532b5dca0c",
+            "payload": {
+              "checklistResponses": {
+                "c1": true,
+                "c2": true,
+                "c3": true
+              },
+              "linenUsage": [],
+              "amenityUsage": [],
+              "minibarNotes": "",
+              "issueFound": false,
+              "issueCategory": "",
+              "issueDescription": "",
+              "evidence": [],
+              "notes": ""
+            },
+            "expectedVersion": 4,
+            "businessId": "bus-harborline-legacy",
+            "contextVersion": 0,
+            "id": "off-102b9863-c0e3-4621-b04a-4798ecb24363",
+            "createdAt": "2026-12-27T21:06:15.152Z",
+            "status": "PENDING"
+          }
+        ],
+        "queuedMessage": [
+          "HK-801 is now ACCEPTED",
+          "HK-801 is now IN PROGRESS",
+          "Cleaning progress saved",
+          "HK-801 queued. Pending Sync."
+        ],
+        "afterSync": "PENDING_INSPECTION",
+        "queueAfter": [],
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor Housekeeping Staff · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Ha"
+      },
+      "at": "2026-12-27T21:06:16.870Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-60",
+      "status": "Pass",
+      "detail": {
+        "actor": "Integration Admin / Developer · COMPANY",
+        "revokedClick": true,
+        "cli01": "REVOKED",
+        "cli02": "ACTIVE",
+        "secretRecorded": false,
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+        "messages": [
+          "CLI-01 revoked"
+        ]
+      },
+      "at": "2026-12-27T21:06:20.838Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-61",
+      "status": "Pass",
+      "detail": {
+        "actor": "Security / Audit Admin · COMPANY/SYSTEM",
+        "device": {
+          "ref": "DEV-K1",
+          "status": "WIPED"
+        },
+        "other": {
+          "ref": "DEV-M6",
+          "status": "ACTIVE"
+        },
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Audit trail Sessions Devices Denied actions Mobile sync conflicts Security events Reports Inbox Announcements Preferences Actor Security / Audit Ad",
+        "after": "WZ WorkzenX One Platform. Every Operation. Dashboard Audit trail Sessions Devices Denied actions Mobile sync conflicts Security events Reports Inbox Announcements Preferences Actor Security / Audit Ad",
+        "messages": []
+      },
+      "at": "2026-12-27T21:06:26.150Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-49",
+      "status": "Pass",
+      "detail": {
+        "actor": "Security / Audit Admin · COMPANY/SYSTEM",
+        "file": "evidence/downloads/workzenx-audit.csv",
+        "header": "ref,occurredAt,actorName,action,module,targetCollection,targetId,siteId,requestId,title,delta",
+        "lineCount": 20,
+        "containsAuditRef": true,
+        "exportEventCount": 2,
+        "pageOpened": true,
+        "sample": [
+          "ref,occurredAt,actorName,action,module,targetCollection,targetId,siteId,requestId,title,delta",
+          "AUD-5677,2026-12-27T21:06:25.543Z,Priya Sen,devices.wipe,devices,devices,dev-1,site-mgd,req-gfnz9992tj,devices.wipe · DEV-K1,ACTIVE → WIPED",
+          "AUD-7583,2026-12-27T21:06:20.218Z,Nabil Hasan,apiClients.revoke,apiClients,apiClients,cli-ops,,req-vi83818ypm,apiClients.revoke · CLI-01,\"{\"\"status\"\":\"\"REVOKED\"\"}\""
+        ]
+      },
+      "at": "2026-12-27T21:06:28.449Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-48",
+      "status": "Pass",
+      "detail": {
+        "companyFile": "evidence/downloads/workzenx-reports-company_admin.csv",
+        "employeeFile": "evidence/downloads/workzenx-reports-employee.csv",
+        "companyLines": 278,
+        "employeeLines": 73,
+        "companyEmployees": [
+          "\"HL-004 · Rafiul Islam\"",
+          "\"HL-005 · Sadia Karim\"",
+          "\"HL-006 · Mina Akter\"",
+          "\"HL-008 · Tanvir Ahmed\"",
+          "\"HL-002 · Imran Chowdhury\"",
+          "\"HL-015 · Sumaiya Akhter\"",
+          "\"HL-016 · Habib Rahman\""
+        ],
+        "employeeNames": [
+          "\"HL-004 · Rafiul Islam\""
+        ],
+        "companyHeader": "Section,Metric,Value",
+        "dates": [
+          "\"2026-12-27\"",
+          "\"2026-12-28\"",
+          "\"2026-12-22\"",
+          "\"2026-12-23\"",
+          "\"2026-12-24\"",
+          "\"2026-12-25\"",
+          "\"2026-12-26\""
+        ]
+      },
+      "at": "2026-12-27T21:06:36.062Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-69",
+      "status": "Pass",
+      "detail": {
+        "reviewClicked": true,
+        "deactivated": true,
+        "activeSubmodules": [],
+        "afterReload": [],
+        "clockExcerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 3 Demo tools Demo guide R",
+        "historyReadable": true,
+        "historyBefore": 32,
+        "historyAfter": 32,
+        "builderHasSub": true,
+        "builderExcerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module health Approval rule",
+        "messages": []
+      },
+      "at": "2026-12-27T21:06:45.839Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-27",
+      "status": "Fail",
+      "detail": {
+        "timezone": "Asia/Dhaka",
+        "submitMessages": [
+          "Please correct the highlighted fields.",
+          "Requested time is required."
+        ],
+        "attendance": {
+          "workDate": "2026-12-27",
+          "clockInAt": "2026-12-27T03:42:00.000Z",
+          "dhakaClock": "09:42",
+          "status": "LATE",
+          "shiftId": "shift-fo-day",
+          "rosterId": null,
+          "lateMinutes": 27
+        },
+        "rosterForYesterday": null,
+        "messages": [
+          "Switched to HR / Workforce Admin"
+        ]
+      },
+      "at": "2026-12-27T21:06:53.019Z",
+      "rerun": true
+    },
+    {
+      "id": "SCR-X11",
+      "status": "Fail",
+      "detail": {
+        "otherEmployee": {
+          "ref": "HL-004",
+          "status": "ACTIVE"
+        },
+        "messages": [
+          "Please correct the highlighted fields.",
+          "Employment type is required."
+        ],
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module c"
+      },
+      "at": "2026-12-27T21:06:57.533Z",
+      "rerun": true
+    }
+  ]
+}

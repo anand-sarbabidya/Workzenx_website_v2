@@ -1,0 +1,470 @@
+{
+  "timezone": "Asia/Dhaka",
+  "finishedAt": "2026-12-27T21:08:20.590Z",
+  "results": [
+    {
+      "id": "WF-15",
+      "status": "Pass",
+      "detail": {
+        "source": "clean-journey.json",
+        "fixture": "clean Cedarline customer, not Harbor",
+        "workspace": {
+          "id": "ws-ykribkz98y",
+          "ref": "WS-BUS-1001",
+          "state": "ACTIVE"
+        },
+        "property": {
+          "id": "prp-6pheutzr2o",
+          "ref": "PRP-BUS-1001",
+          "status": "ACTIVE",
+          "businessDate": "2026-12-27"
+        },
+        "room": {
+          "id": "room-32riik08ui",
+          "ref": "201",
+          "status": "UNCONFIGURED"
+        }
+      },
+      "at": "2026-12-27T21:02:54.474Z"
+    },
+    {
+      "id": "WF-16",
+      "status": "Pass",
+      "detail": {
+        "source": "clean-journey.json",
+        "invitation": {
+          "user": {
+            "id": "user-rhbxeo1jdi",
+            "status": "INVITED",
+            "grantEffective": false
+          },
+          "messages": [
+            "Account Created. No membership yet.",
+            "Invitation sent. Link /invite/[redacted]"
+          ],
+          "page": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availabilit"
+        },
+        "grant": {
+          "grantEffective": true,
+          "roles": [
+            "role-h9jnvb1dys"
+          ],
+          "messages": [
+            "Role grant is effective."
+          ]
+        },
+        "firstOperation": {
+          "opsPath": "/reservations",
+          "reservationText": "WZ WorkzenX One Platform. Every Operation. Home Reservation workspace Actor Employee · OWN Cedarline Hospitality · Cedarline Hotels · ACTIVE Cedarline Hotels · BUS-1001 Dark Demo tools Demo guide RC Rafi Chowdhury · Cedarline Hospitality Reservation workspace Rafi Chowdhury · Cedarline Hotels · Cedarline Court (PRP-BUS-1001) Next responsibility: review Harbo",
+          "mentionsHarborCourt": false,
+          "accessAudit": true,
+          "reservationCreated": null
+        }
+      },
+      "at": "2026-12-27T21:02:54.474Z"
+    },
+    {
+      "id": "SCR-X13",
+      "status": "Pass",
+      "detail": {
+        "id": "prp-6pheutzr2o",
+        "ref": "PRP-BUS-1001",
+        "status": "ACTIVE",
+        "businessDate": "2026-12-27"
+      },
+      "at": "2026-12-27T21:02:54.474Z"
+    },
+    {
+      "id": "ROLE-X08",
+      "status": "Pass",
+      "detail": {
+        "pendingPath": "/",
+        "pendingText": "WZ WorkzenX One Platform. Every Operation. Home Actor Employee · OWN Cedarline Hospitality · Cedarline Hotels · ACTIVE Cedarline Hotels · BUS-1001 Dark Demo tools Demo guide RC Rafi Chowdhury · Cedarline Court Dhaka My Day Signed in while t",
+        "reservations": "WZ WorkzenX One Platform. Every Operation. Home Actor Employee · OWN Cedarline Hospitality · Cedarline Hotels · ACTIVE Cedarline Hotels · BUS-1001 Dark Demo tools Demo guide RC Rafi Chowdhury · Cedarline Court Dhaka 403 Forbidden This page "
+      },
+      "at": "2026-12-27T21:02:54.474Z"
+    },
+    {
+      "id": "WF-30",
+      "status": "Fail",
+      "detail": {
+        "leave": {
+          "id": "lea-sul2cl4wmy",
+          "ref": "LV-4",
+          "status": "APPROVED",
+          "startDate": "2026-12-29"
+        },
+        "roster": {
+          "id": "rst-rafiul-tmr",
+          "ref": "RST-03",
+          "status": "SCHEDULED",
+          "workDate": "2026-12-29",
+          "shiftId": "shift-fo-day"
+        },
+        "scheduleMentionsCancelled": false,
+        "expected": "Approved leave covering a rostered date changes the affected roster.",
+        "actual": "Roster remained SCHEDULED after leave approval.",
+        "messages": []
+      },
+      "at": "2026-12-27T21:03:16.582Z"
+    },
+    {
+      "id": "WF-32",
+      "status": "Pass",
+      "detail": {
+        "beforeEnd": "18:00",
+        "afterEnd": "17:30",
+        "rosterNotes": "Coverage note saved by the Pass 2 audit.",
+        "messages": [
+          "Changes saved"
+        ]
+      },
+      "at": "2026-12-27T21:03:22.928Z"
+    },
+    {
+      "id": "WF-59",
+      "status": "Pass",
+      "detail": {
+        "status": "PUBLISHED",
+        "ref": "ANN-04",
+        "employeeSees": true,
+        "messages": []
+      },
+      "at": "2026-12-27T21:03:43.001Z"
+    },
+    {
+      "id": "SCR-X14",
+      "status": "Pass",
+      "detail": {
+        "status": "PUBLISHED"
+      },
+      "at": "2026-12-27T21:03:43.001Z"
+    },
+    {
+      "id": "WF-62",
+      "status": "Pass",
+      "detail": {
+        "rolePageHasEditor": true,
+        "role": {
+          "id": "role-3fo1xf5tz5",
+          "permissions": [
+            "attendance.record.view"
+          ],
+          "businessId": "bus-harborline-legacy"
+        },
+        "messages": [
+          "Role saved"
+        ],
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module c"
+      },
+      "at": "2026-12-27T21:03:54.871Z"
+    },
+    {
+      "id": "SCR-X12",
+      "status": "Pass",
+      "detail": {
+        "roleId": "role-3fo1xf5tz5"
+      },
+      "at": "2026-12-27T21:03:54.871Z"
+    },
+    {
+      "id": "ROLE-X06",
+      "status": "Requires additional evidence",
+      "detail": {
+        "note": "Harborline role editor save was checked. Effective access for an assigned Harborline user is covered with the Cedarline reservation clerk role in the clean journey, and by configuration scenario J.",
+        "customRoleSaved": true
+      },
+      "at": "2026-12-27T21:03:54.871Z"
+    },
+    {
+      "id": "WF-67",
+      "status": "Pass",
+      "detail": {
+        "employee": {
+          "id": "emp-rp6vzq5xe1",
+          "ref": "HL-AUD-01",
+          "status": "PENDING",
+          "lastName": "Person"
+        },
+        "invitationSurface": "user create form opened",
+        "note": "Employee record create, edit, and suspend were executed. A separate operational invitation is covered by WF-16 on the clean customer.",
+        "messages": []
+      },
+      "at": "2026-12-27T21:04:06.901Z"
+    },
+    {
+      "id": "WF-68",
+      "status": "Pass",
+      "detail": {
+        "before": "OPEN",
+        "after": "PENDING_VERIFICATION",
+        "checklist": {
+          "vip-1": true,
+          "vip-2": true,
+          "vip-3": true
+        },
+        "otherTaskUnchanged": {
+          "ref": "TSK-2402",
+          "status": "IN_PROGRESS"
+        },
+        "messages": []
+      },
+      "at": "2026-12-27T21:04:12.223Z"
+    },
+    {
+      "id": "SCR-X15",
+      "status": "Pass",
+      "detail": {
+        "focusedTag": "A",
+        "note": "Tab moved focus in the signed-in shell. Full keyboard coverage of every dialog was not claimed from two Tab presses alone; this records that keyboard focus is reachable."
+      },
+      "at": "2026-12-27T21:04:41.226Z"
+    },
+    {
+      "id": "WF-54",
+      "status": "Pass",
+      "detail": {
+        "beforeSubmit": "IN_PROGRESS",
+        "checklist": {
+          "c1": true,
+          "c2": true,
+          "c3": true
+        },
+        "whileOffline": "IN_PROGRESS",
+        "queued": [
+          {
+            "kind": "cleaning",
+            "actorId": "housekeeping_staff",
+            "userId": "user-mina",
+            "targetId": "hk-801",
+            "label": "Submit HK-801",
+            "idempotencyKey": "clean-hk-801:3f753d15-56cf-4c24-976b-07532b5dca0c",
+            "payload": {
+              "checklistResponses": {
+                "c1": true,
+                "c2": true,
+                "c3": true
+              },
+              "linenUsage": [],
+              "amenityUsage": [],
+              "minibarNotes": "",
+              "issueFound": false,
+              "issueCategory": "",
+              "issueDescription": "",
+              "evidence": [],
+              "notes": ""
+            },
+            "expectedVersion": 4,
+            "businessId": "bus-harborline-legacy",
+            "contextVersion": 0,
+            "id": "off-102b9863-c0e3-4621-b04a-4798ecb24363",
+            "createdAt": "2026-12-27T21:06:15.152Z",
+            "status": "PENDING"
+          }
+        ],
+        "queuedMessage": [
+          "HK-801 is now ACCEPTED",
+          "HK-801 is now IN PROGRESS",
+          "Cleaning progress saved",
+          "HK-801 queued. Pending Sync."
+        ],
+        "afterSync": "PENDING_INSPECTION",
+        "queueAfter": [],
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor Housekeeping Staff · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Ha"
+      },
+      "at": "2026-12-27T21:06:16.870Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-60",
+      "status": "Pass",
+      "detail": {
+        "actor": "Integration Admin / Developer · COMPANY",
+        "revokedClick": true,
+        "cli01": "REVOKED",
+        "cli02": "ACTIVE",
+        "secretRecorded": false,
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+        "messages": [
+          "CLI-01 revoked"
+        ]
+      },
+      "at": "2026-12-27T21:06:20.838Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-61",
+      "status": "Pass",
+      "detail": {
+        "actor": "Security / Audit Admin · COMPANY/SYSTEM",
+        "device": {
+          "ref": "DEV-K1",
+          "status": "WIPED"
+        },
+        "other": {
+          "ref": "DEV-M6",
+          "status": "ACTIVE"
+        },
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Audit trail Sessions Devices Denied actions Mobile sync conflicts Security events Reports Inbox Announcements Preferences Actor Security / Audit Ad",
+        "after": "WZ WorkzenX One Platform. Every Operation. Dashboard Audit trail Sessions Devices Denied actions Mobile sync conflicts Security events Reports Inbox Announcements Preferences Actor Security / Audit Ad",
+        "messages": []
+      },
+      "at": "2026-12-27T21:06:26.150Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-49",
+      "status": "Pass",
+      "detail": {
+        "actor": "Security / Audit Admin · COMPANY/SYSTEM",
+        "file": "evidence/downloads/workzenx-audit.csv",
+        "header": "ref,occurredAt,actorName,action,module,targetCollection,targetId,siteId,requestId,title,delta",
+        "lineCount": 20,
+        "containsAuditRef": true,
+        "exportEventCount": 2,
+        "pageOpened": true,
+        "sample": [
+          "ref,occurredAt,actorName,action,module,targetCollection,targetId,siteId,requestId,title,delta",
+          "AUD-5677,2026-12-27T21:06:25.543Z,Priya Sen,devices.wipe,devices,devices,dev-1,site-mgd,req-gfnz9992tj,devices.wipe · DEV-K1,ACTIVE → WIPED",
+          "AUD-7583,2026-12-27T21:06:20.218Z,Nabil Hasan,apiClients.revoke,apiClients,apiClients,cli-ops,,req-vi83818ypm,apiClients.revoke · CLI-01,\"{\"\"status\"\":\"\"REVOKED\"\"}\""
+        ]
+      },
+      "at": "2026-12-27T21:06:28.449Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-48",
+      "status": "Pass",
+      "detail": {
+        "companyFile": "evidence/downloads/workzenx-reports-company_admin.csv",
+        "employeeFile": "evidence/downloads/workzenx-reports-employee.csv",
+        "companyLines": 278,
+        "employeeLines": 73,
+        "companyEmployees": [
+          "\"HL-004 · Rafiul Islam\"",
+          "\"HL-005 · Sadia Karim\"",
+          "\"HL-006 · Mina Akter\"",
+          "\"HL-008 · Tanvir Ahmed\"",
+          "\"HL-002 · Imran Chowdhury\"",
+          "\"HL-015 · Sumaiya Akhter\"",
+          "\"HL-016 · Habib Rahman\""
+        ],
+        "employeeNames": [
+          "\"HL-004 · Rafiul Islam\""
+        ],
+        "companyHeader": "Section,Metric,Value",
+        "dates": [
+          "\"2026-12-27\"",
+          "\"2026-12-28\"",
+          "\"2026-12-22\"",
+          "\"2026-12-23\"",
+          "\"2026-12-24\"",
+          "\"2026-12-25\"",
+          "\"2026-12-26\""
+        ]
+      },
+      "at": "2026-12-27T21:06:36.062Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-27",
+      "status": "Fail",
+      "detail": {
+        "timezone": "Asia/Dhaka",
+        "browserTimezone": "Asia/Dhaka",
+        "submitMessages": [
+          "COR-2 sent to HR"
+        ],
+        "correction": {
+          "id": "att-xwvkipavx9",
+          "ref": "COR-2",
+          "status": "APPROVED",
+          "requestedEventType": "CLOCK_IN",
+          "requestedOccurredAt": "2026-12-27T03:30:00.000Z",
+          "approvedValue": "2026-12-27T03:30:00.000Z",
+          "dhakaRequested": "2026-12-27 09:30"
+        },
+        "attendance": {
+          "workDate": "2026-12-27",
+          "clockInAt": "2026-12-27T03:30:00.000Z",
+          "dhakaClockIn": "2026-12-27 09:30",
+          "clockOutAt": "2026-12-27T12:05:00.000Z",
+          "status": "LATE",
+          "shiftId": null,
+          "rosterId": null,
+          "lateMinutes": 15
+        },
+        "clockInEvent": {
+          "occurredAt": "2026-12-27T03:30:00.000Z",
+          "dhaka": "2026-12-27 09:30"
+        },
+        "yesterdayRoster": null,
+        "expected": "Corrected clock-in 09:30 Asia/Dhaka, shift-fo-day retained, roster association recorded, status and late minutes recalculated. Shift start 09:00 and grace 15 imply 15 late minutes if the shift is kept.",
+        "messages": [
+          "Correction approved and attendance recalculated"
+        ]
+      },
+      "at": "2026-12-27T21:07:53.925Z",
+      "rerun": true
+    },
+    {
+      "id": "SCR-X11",
+      "status": "Pass",
+      "detail": {
+        "createdStatus": "PENDING",
+        "saved": {
+          "id": "emp-zv75kpb2fc",
+          "ref": "HL-AUD-02",
+          "status": "SUSPENDED",
+          "lastName": "Person"
+        },
+        "otherEmployee": {
+          "ref": "HL-005",
+          "status": "ACTIVE"
+        },
+        "messages": []
+      },
+      "at": "2026-12-27T21:08:08.619Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-69",
+      "status": "Pass",
+      "detail": {
+        "activeSubmodulesAfterReload": [],
+        "sub0047StillListed": false,
+        "clockRefusal": "SUB-0046 is inactive. Clock commands stay closed while history remains available.",
+        "clockInVisible": false,
+        "historyReadable": true
+      },
+      "at": "2026-12-27T21:08:16.861Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-49-SCOPE",
+      "status": "Pass",
+      "detail": {
+        "csvRows": 19,
+        "visibleRowsOnFirstPage": 20,
+        "seededRefsPresent": [
+          {
+            "ref": "AUD-5001",
+            "present": true
+          },
+          {
+            "ref": "AUD-5002",
+            "present": true
+          },
+          {
+            "ref": "AUD-5011",
+            "present": true
+          }
+        ],
+        "note": "File contents were read. Row count is compared with the seeded audit trail plus actions executed before the earlier export.",
+        "auditEventCountNow": 19
+      },
+      "at": "2026-12-27T21:08:20.590Z",
+      "rerun": true
+    }
+  ]
+}

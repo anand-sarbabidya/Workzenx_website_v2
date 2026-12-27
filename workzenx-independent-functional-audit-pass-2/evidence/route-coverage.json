@@ -1,0 +1,3394 @@
+{
+  "declaredCount": 124,
+  "rows": [
+    {
+      "declaredRoute": "/invite/:token",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/invite/audit-missing-token",
+      "actor": "Company Admin",
+      "landed": "/invite/audit-missing-token",
+      "classification": "opened",
+      "excerpt": "This invitation link is not valid. Ask the platform administrator to resend the invitation when a new link is required.",
+      "buttons": []
+    },
+    {
+      "declaredRoute": "/sign-in",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/sign-in",
+      "actor": "Company Admin",
+      "landed": "/sign-in",
+      "classification": "opened",
+      "excerpt": "Sign in Use the first administrator email and the demo credential set during acceptance. A failed sign-in does not say which value was wrong. Email Demo credential Sign in Return to the demo workspace",
+      "buttons": [
+        "Sign in"
+      ]
+    },
+    {
+      "declaredRoute": "/m/tenants/register",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/m/tenants/register",
+      "actor": "System Super Admin",
+      "landed": "/m/tenants/register",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/platform/invitations",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/platform/invitations",
+      "actor": "System Super Admin",
+      "landed": "/platform/invitations",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Securit",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/onboarding/ready",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/onboarding/ready",
+      "actor": "Company Admin",
+      "landed": "/onboarding/ready",
+      "classification": "unavailable-configuration",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/",
+      "actor": "Company Admin",
+      "landed": "/",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/company",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/company",
+      "actor": "Company Admin",
+      "landed": "/company",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save company",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/company/overview",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/company/overview",
+      "actor": "Company Admin",
+      "landed": "/company/overview",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Edit company",
+        "Create business",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/businesses",
+      "actor": "Company Admin",
+      "landed": "/businesses",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create business",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/businesses/new",
+      "actor": "Company Admin",
+      "landed": "/businesses/new",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save business",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses/:id/setup",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "landed": "/businesses/bus-harborline-legacy/setup",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Start blank",
+        "Open proposed changes",
+        "Preview",
+        "Apply template",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses/:id/builder",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "landed": "/businesses/bus-harborline-legacy/builder",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "systems",
+        "modules",
+        "submodules",
+        "dependencies",
+        "review",
+        "Back",
+        "Next",
+        "Save draft",
+        "Preview",
+        "Discard changes",
+        "Resume",
+        "Reload current draft",
+        "Review changes",
+        "View selection",
+        "Back to workspace setup",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/solution",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/solution",
+      "actor": "Company Admin",
+      "landed": "/solution",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "systems",
+        "modules",
+        "submodules",
+        "dependencies",
+        "review",
+        "Back",
+        "Next",
+        "Save draft",
+        "Preview",
+        "Discard changes",
+        "Resume",
+        "Reload current draft",
+        "Review changes",
+        "View selection",
+        "Back to workspace setup",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/platform/templates",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "landed": "/platform/templates",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Securit",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Validate",
+        "Save draft",
+        "Preview",
+        "Publish",
+        "Edit as new draft",
+        "Retire",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/businesses/bus-harborline-legacy",
+      "actor": "Company Admin",
+      "landed": "/businesses/bus-harborline-legacy",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "New site",
+        "Organization",
+        "Configure workspace",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/organization",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/organization",
+      "actor": "Company Admin",
+      "landed": "/organization",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/organization/people",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/organization/people",
+      "actor": "Company Admin",
+      "landed": "/organization/people",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save person",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/properties",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/properties",
+      "actor": "Company Admin",
+      "landed": "/hotel/properties",
+      "classification": "unavailable-configuration",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Retry",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/setup",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/setup",
+      "actor": "Company Admin",
+      "landed": "/hotel/setup",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/business-date",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/business-date",
+      "actor": "Company Admin",
+      "landed": "/hotel/business-date",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/locations",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/locations",
+      "actor": "Company Admin",
+      "landed": "/hotel/locations",
+      "classification": "unavailable-configuration",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/accommodation",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/accommodation",
+      "actor": "Company Admin",
+      "landed": "/hotel/accommodation",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save accommodation",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/room-types",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/room-types",
+      "actor": "Company Admin",
+      "landed": "/hotel/room-types",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save room type",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/room-types/:id/capacity",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/room-types/missing/capacity",
+      "actor": "Company Admin",
+      "landed": "/hotel/room-types/missing/capacity",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rooms",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "landed": "/hotel/rooms",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Clear filters",
+        "Edit",
+        "Deactivate",
+        "Save room",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rooms/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/rooms/room-801",
+      "actor": "Company Admin",
+      "landed": "/hotel/rooms/room-801",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Apply restriction",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/amenities",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/amenities",
+      "actor": "Company Admin",
+      "landed": "/hotel/amenities",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save amenity",
+        "Save assignment",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rate-plans",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/rate-plans",
+      "actor": "Company Admin",
+      "landed": "/hotel/rate-plans",
+      "classification": "unavailable-configuration",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Retry",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rate-plans/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/rate-plans/missing",
+      "actor": "Company Admin",
+      "landed": "/hotel/rate-plans/missing",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/availability",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/availability",
+      "actor": "Company Admin",
+      "landed": "/hotel/availability",
+      "classification": "unavailable-configuration",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save sell limit",
+        "Save restriction",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/exceptions",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/exceptions",
+      "actor": "Company Admin",
+      "landed": "/hotel/exceptions",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/reservation-policies",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/reservation-policies",
+      "actor": "Company Admin",
+      "landed": "/hotel/reservation-policies",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/group-policy",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/group-policy",
+      "actor": "Company Admin",
+      "landed": "/hotel/group-policy",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/property-policies",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/property-policies",
+      "actor": "Company Admin",
+      "landed": "/hotel/property-policies",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rates",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/rates",
+      "actor": "Company Admin",
+      "landed": "/hotel/rates",
+      "classification": "opened",
+      "excerpt": "",
+      "buttons": []
+    },
+    {
+      "declaredRoute": "/hotel/readiness",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "landed": "/hotel/readiness",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Failed only",
+        "Recheck",
+        "Management summary",
+        "Developer evidence",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/reservations",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/reservations",
+      "actor": "Company Admin",
+      "landed": "/reservations",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/configuration",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "landed": "/hk/configuration",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save demonstration codes",
+        "Retry",
+        "Save status",
+        "Cancel",
+        "Refresh",
+        "Advanced filters",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/checklists",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "landed": "/hk/checklists",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Move up",
+        "Move down",
+        "Remove",
+        "Add item",
+        "Preview",
+        "Save checklist",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/personnel",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/personnel",
+      "actor": "Company Admin",
+      "landed": "/hk/personnel",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Make eligible",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/folio/charge-types",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/folio/charge-types",
+      "actor": "Company Admin",
+      "landed": "/folio/charge-types",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/organization/sites/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/organization/sites/new",
+      "actor": "Company Admin",
+      "landed": "/organization/sites/new",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save site",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/modules",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/modules",
+      "actor": "Company Admin",
+      "landed": "/modules",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Configure solution",
+        "Deactivate module",
+        "Activate module",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/modules/health",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/modules/health",
+      "actor": "Company Admin",
+      "landed": "/modules/health",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/roles",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "landed": "/m/roles",
+      "classification": "unavailable-configuration",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save role",
+        "Refresh",
+        "Create role",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/attendance/policies",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/attendance/policies",
+      "actor": "Company Admin",
+      "landed": "/attendance/policies",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/attendance/employees",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/attendance/employees",
+      "actor": "Company Admin",
+      "landed": "/attendance/employees",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/readiness",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "landed": "/readiness",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Failed only",
+        "Recheck",
+        "Management summary",
+        "Developer evidence",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/users/operational",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "landed": "/users/operational",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Use Laila email",
+        "Use Harbor Laila",
+        "Create user",
+        "Send invitation",
+        "Resend",
+        "Cancel invitation",
+        "Revoke invitation",
+        "Apply expiry fixture",
+        "Assign role",
+        "Suspend",
+        "Restore",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/reports",
+      "actor": "Company Admin",
+      "landed": "/reports",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/shifts",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "landed": "/shifts",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections Leave Reports Inbox Announcements Preferences Actor HR / Workforce Admin · COMP",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add shift",
+        "Advanced filters",
+        "Open",
+        "Add roster",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/clock",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/clock",
+      "actor": "Employee",
+      "landed": "/clock",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "CLOCK IN",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/attendance",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/attendance",
+      "actor": "Company Admin",
+      "landed": "/attendance",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/attendance/correct",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/attendance/correct",
+      "actor": "Employee",
+      "landed": "/attendance/correct",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Submit correction",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/corrections",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/corrections",
+      "actor": "HR / Workforce Admin",
+      "landed": "/corrections",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections Leave Reports Inbox Announcements Preferences Actor HR / Workforce Admin · COMP",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/corrections/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/corrections/cor-habib",
+      "actor": "HR / Workforce Admin",
+      "landed": "/corrections/cor-habib",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections Leave Reports Inbox Announcements Preferences Actor HR / Workforce Admin · COMP",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back",
+        "Approve",
+        "Reject",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/schedule",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/schedule",
+      "actor": "Company Admin",
+      "landed": "/schedule",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/inbox",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/inbox",
+      "actor": "Company Admin",
+      "landed": "/inbox",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/communications/announcements",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/communications/announcements",
+      "actor": "Company Admin",
+      "landed": "/communications/announcements",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save draft",
+        "Publish",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/communications/templates",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/communications/templates",
+      "actor": "Company Admin",
+      "landed": "/communications/templates",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save template",
+        "Preview with sample values",
+        "Edit",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/communications/delivery",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/communications/delivery",
+      "actor": "Company Admin",
+      "landed": "/communications/delivery",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/communications/preferences",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/communications/preferences",
+      "actor": "Company Admin",
+      "landed": "/communications/preferences",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/admin/approval-rules",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/admin/approval-rules",
+      "actor": "Company Admin",
+      "landed": "/admin/approval-rules",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save rule",
+        "Disable",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/admin/checklists",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "landed": "/admin/checklists",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Move up",
+        "Remove",
+        "Add item",
+        "Save checklist",
+        "Edit",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/admin/audit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/admin/audit",
+      "actor": "Company Admin",
+      "landed": "/admin/audit",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/profile",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/profile",
+      "actor": "Company Admin",
+      "landed": "/profile",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/me",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/me",
+      "actor": "Company Admin",
+      "landed": "/me",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/team-attendance",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/team-attendance",
+      "actor": "Company Admin",
+      "landed": "/team-attendance",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/verification",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/verification",
+      "actor": "Company Admin",
+      "landed": "/verification",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/workload",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/workload",
+      "actor": "Company Admin",
+      "landed": "/workload",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/workforce-reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/workforce-reports",
+      "actor": "Company Admin",
+      "landed": "/reports",
+      "classification": "redirect",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/team-reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/team-reports",
+      "actor": "Company Admin",
+      "landed": "/reports",
+      "classification": "redirect",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/rooms",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/rooms",
+      "actor": "Housekeeping Staff",
+      "landed": "/hk/rooms",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor Housekeeping Staff · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hos",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/rooms/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/rooms/hk-801",
+      "actor": "Housekeeping Staff",
+      "landed": "/hk/rooms/hk-801",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor Housekeeping Staff · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hos",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Accept",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/handover",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/handover",
+      "actor": "Company Admin",
+      "landed": "/hk/handover",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/board",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/board",
+      "actor": "Company Admin",
+      "landed": "/hk/board",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "List view",
+        "Physical rooms 9",
+        "Occupied 8",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 2",
+        "Clear filters",
+        "Room 804",
+        "Suite 101",
+        "Room 801",
+        "Room 802",
+        "Room 803",
+        "Room 901",
+        "Room 902",
+        "Suite 102",
+        "Room 805",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/inspect",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/inspect",
+      "actor": "Housekeeping Supervisor",
+      "landed": "/hk/inspect",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Handover Reports Inbox Announcements Preferences Actor Housekeeping Supervisor · D",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/inspect/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/inspect/hk-801",
+      "actor": "Housekeeping Supervisor",
+      "landed": "/hk/inspect/hk-801",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Handover Reports Inbox Announcements Preferences Actor Housekeeping Supervisor · D",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/workload",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/workload",
+      "actor": "Company Admin",
+      "landed": "/hk/workload",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/hk/reports",
+      "actor": "Company Admin",
+      "landed": "/reports",
+      "classification": "redirect",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/work",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/work",
+      "actor": "Facility Technician",
+      "landed": "/fac/work",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility Technician · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/work/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/work/wo-1",
+      "actor": "Facility Technician",
+      "landed": "/fac/work/wo-1",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility Technician · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/scan",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/scan",
+      "actor": "Company Admin",
+      "landed": "/fac/scan",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Simulate QR scan",
+        "Look up",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/triage",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/triage",
+      "actor": "Facility Supervisor",
+      "landed": "/fac/triage",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive maintenance Technician workload Reports Inbox Announcements Preferences Actor Facility",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/triage/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/triage/sr-1",
+      "actor": "Facility Supervisor",
+      "landed": "/fac/triage/sr-1",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive maintenance Technician workload Reports Inbox Announcements Preferences Actor Facility",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Apply decision",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/dispatch",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/dispatch",
+      "actor": "Facility Supervisor",
+      "landed": "/fac/dispatch",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive maintenance Technician workload Reports Inbox Announcements Preferences Actor Facility",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/dispatch/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/dispatch/wo-1",
+      "actor": "Facility Supervisor",
+      "landed": "/fac/dispatch/wo-1",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive maintenance Technician workload Reports Inbox Announcements Preferences Actor Facility",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign",
+        "Print",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/verify",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/verify",
+      "actor": "Company Admin",
+      "landed": "/fac/verify",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/verify/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/verify/wo-1",
+      "actor": "Company Admin",
+      "landed": "/fac/verify/wo-1",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/sla",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/sla",
+      "actor": "Company Admin",
+      "landed": "/fac/sla",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/workload",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/workload",
+      "actor": "Facility Technician",
+      "landed": "/fac/workload",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility Technician · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/fac/reports",
+      "actor": "Company Admin",
+      "landed": "/reports",
+      "classification": "redirect",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/workforce",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/site/workforce",
+      "actor": "Company Admin",
+      "landed": "/site/workforce",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/attendance",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/site/attendance",
+      "actor": "Company Admin",
+      "landed": "/site/attendance",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/tasks",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/site/tasks",
+      "actor": "Company Admin",
+      "landed": "/site/tasks",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/housekeeping",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/site/housekeeping",
+      "actor": "Company Admin",
+      "landed": "/site/housekeeping",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/facility",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/site/facility",
+      "actor": "Company Admin",
+      "landed": "/site/facility",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/site/reports",
+      "actor": "Company Admin",
+      "landed": "/reports",
+      "classification": "redirect",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/meetings",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "landed": "/meetings",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous",
+        "Today",
+        "Next",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/meetings/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/meetings/new",
+      "actor": "Company Admin",
+      "landed": "/meetings/new",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/meetings/actions",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/meetings/actions",
+      "actor": "Company Admin",
+      "landed": "/meetings/actions",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/meetings/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/meetings/mt-1",
+      "actor": "Company Admin",
+      "landed": "/meetings/mt-1",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/approvals",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/approvals",
+      "actor": "Company Admin",
+      "landed": "/approvals",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/approvals/history",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/approvals/history",
+      "actor": "Company Admin",
+      "landed": "/approvals/history",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/approvals/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/approvals/ap-1",
+      "actor": "Company Admin",
+      "landed": "/approvals/ap-1",
+      "classification": "forbidden",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/apps",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/apps",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Configure integration",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/apps/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/apps/new",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/apps/new",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/apps/:id/edit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/apps/int-pms/edit",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/apps/int-pms/edit",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back",
+        "Save and continue",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/apps/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/apps/int-pms",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Enable",
+        "Disable",
+        "Retry sync",
+        "Open wizard",
+        "Test connection",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/clients",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/clients",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/clients",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create client",
+        "Revoke",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/webhooks",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/webhooks",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add webhook",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/webhooks/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/webhooks/new",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/webhooks/new",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create webhook",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/webhooks/:id/edit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/webhooks/wh-ops/edit",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/webhooks/wh-ops/edit",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save webhook",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/webhooks/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/webhooks/wh-ops",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/webhooks/wh-ops",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Edit",
+        "Rotate signing secret",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/mappings",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/mappings",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Add mapping",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/rules",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/rules",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save rule",
+        "Disable",
+        "Enable",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/events",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/events",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/events",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/usage",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/connect/usage",
+      "actor": "Integration Admin / Developer",
+      "landed": "/connect/usage",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harb",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/security/audit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "landed": "/security/audit",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Audit trail Sessions Devices Denied actions Mobile sync conflicts Security events Reports Inbox Announcements Preferences Actor Security / Audit Admin · COMPANY/SYSTEM",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Export Audit (CSV)",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/:moduleKey",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "landed": "/m/employees",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add employee",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/:moduleKey/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/m/employees/new",
+      "actor": "Company Admin",
+      "landed": "/m/employees/new",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/:moduleKey/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "landed": "/m/employees/emp-01",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Edit",
+        "Place on leave",
+        "Suspend",
+        "Terminate",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/:moduleKey/:id/edit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/m/employees/emp-01/edit",
+      "actor": "Company Admin",
+      "landed": "/m/employees/emp-01/edit",
+      "classification": "opened",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save changes",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "*",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed",
+      "route": "/this-route-is-not-declared",
+      "actor": "Company Admin",
+      "landed": "/this-route-is-not-declared",
+      "classification": "missing",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/organization/people",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/organization/people",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/organization/people",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "People"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open",
+        "Edit",
+        "Deactivate",
+        "Save person",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/properties",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/properties",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/properties",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Property setup"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Retry",
+        "Open",
+        "Edit",
+        "Deactivate",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/solution",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/solution",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/solution",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Solution builder · Cedarline Hotels"
+      ],
+      "alerts": [
+        "Request accessAsk the platform administrator to entitle this module on the catalog and entitlement screens. This screen does not send a message or record a purchase.",
+        "Request accessAsk the platform administrator to entitle this module on the catalog and entitlement screens. This screen does not send a message or record a purchase."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "systems",
+        "modules",
+        "submodules",
+        "dependencies",
+        "review",
+        "MOD-001 · Hotel property management",
+        "MOD-002",
+        "MOD-003",
+        "MOD-006",
+        "MOD-002 · Room management",
+        "MOD-004",
+        "MOD-003 · Reservation management",
+        "MOD-004 · Front desk and night audit",
+        "MOD-005",
+        "MOD-005 · Guest folio and billing",
+        "MOD-006 · Housekeeping management",
+        "MOD-029 · Human resources",
+        "MOD-031 · Attendance",
+        "MOD-048 · Identity and access",
+        "MOD-049 · Organization structure",
+        "MOD-001",
+        "MOD-050 · Sites and locations",
+        "MOD-052 · Notifications",
+        "MOD-053 · Audit history",
+        "MOD-057 · Document storage",
+        "Back",
+        "Next"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/company/overview",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/company/overview",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/company/overview",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Company overview"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Edit company",
+        "Create business",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rate-plans",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rate-plans",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rate-plans",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Rate plans"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Retry",
+        "Open",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/business-date",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/business-date",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/business-date",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/availability",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/availability",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/availability",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Availability"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save sell limit",
+        "Save restriction",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hk/checklists",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hk/checklists",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hk/checklists",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Cleaning checklists"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Edit",
+        "Move up",
+        "Move down",
+        "Remove",
+        "Add item",
+        "Preview",
+        "Save checklist",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/exceptions",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/exceptions",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/exceptions",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Configuration exceptions"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/property-policies",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/property-policies",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/property-policies",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Property policies"
+      ],
+      "alerts": [
+        "HRS-DEC-001 remains OpenNot-ready arrival handling is a proposed choice between Queue arrival and Block check-in."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hk/configuration",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hk/configuration",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hk/configuration",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Housekeeping configuration",
+        "Housekeeping status codes"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save demonstration codes",
+        "Retry",
+        "Edit",
+        "Deactivate",
+        "Save status",
+        "Cancel",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/group-policy",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/group-policy",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/group-policy",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Group inventory policy"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rates",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rates",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rates",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Rates and availability"
+      ],
+      "alerts": [
+        "Select an active rate planPrices are read from the saved schedule for that plan. No plan is assumed."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous week",
+        "Next week",
+        "Demo stay date 2027-01-15",
+        "Show list",
+        "Pending exceptions · 0",
+        "Edit date or range",
+        "Select a plan",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/attendance/policies",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/attendance/policies",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/attendance/policies",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [],
+      "alerts": [
+        "Access deniedAttendance setup needs the attendance administrator grant. Setup authority alone is not enough."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/room-types",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/room-types",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/room-types",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Room types"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Deactivate",
+        "Save room type",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rooms",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rooms",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rooms",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Rooms"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Clear filters",
+        "Edit",
+        "Deactivate",
+        "Save room",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/reservation-policies",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/reservation-policies",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/reservation-policies",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Reservation policies"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hk/personnel",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hk/personnel",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hk/personnel",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Housekeeping personnel"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Remove eligibility",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/amenities",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/amenities",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/amenities",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Amenities"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save amenity",
+        "Save assignment",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/folio/charge-types",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/folio/charge-types",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/folio/charge-types",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Charge types",
+        "Charge types"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Deactivate",
+        "Save charge type",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/locations",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/locations",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/locations",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Locations"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save location",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/readiness",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/readiness",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/readiness",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Hotel readiness"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Failed only",
+        "Recheck",
+        "Management summary",
+        "Developer evidence",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/accommodation",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/accommodation",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/accommodation",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Accommodation types"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Deactivate",
+        "Save accommodation",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/room-types/:id/capacity",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/room-types/rtype-5r0lvs05ec/capacity",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/room-types/rtype-5r0lvs05ec/capacity",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save capacity",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rooms/:id",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rooms/room-32riik08ui",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rooms/room-32riik08ui",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Apply restriction",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rate-plans/:id",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rate-plans/com-w72b5s0lsl",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rate-plans/com-w72b5s0lsl",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "BAR · Best available"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Activate",
+        "Deactivate",
+        "Save plan",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/businesses/:id",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/businesses/bus-sy0q5hz98y",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/businesses/bus-sy0q5hz98y",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Cedarline Hotels"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "New site",
+        "Organization",
+        "Configure workspace",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/businesses/:id/builder",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/businesses/bus-sy0q5hz98y/builder",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/businesses/bus-sy0q5hz98y/builder",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Solution builder · Cedarline Hotels"
+      ],
+      "alerts": [
+        "Request accessAsk the platform administrator to entitle this module on the catalog and entitlement screens. This screen does not send a message or record a purchase.",
+        "Request accessAsk the platform administrator to entitle this module on the catalog and entitlement screens. This screen does not send a message or record a purchase."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "systems",
+        "modules",
+        "submodules",
+        "dependencies",
+        "review",
+        "MOD-001 · Hotel property management",
+        "MOD-002",
+        "MOD-003",
+        "MOD-006",
+        "MOD-002 · Room management",
+        "MOD-004",
+        "MOD-003 · Reservation management",
+        "MOD-004 · Front desk and night audit",
+        "MOD-005",
+        "MOD-005 · Guest folio and billing",
+        "MOD-006 · Housekeeping management",
+        "MOD-029 · Human resources",
+        "MOD-031 · Attendance",
+        "MOD-048 · Identity and access",
+        "MOD-049 · Organization structure",
+        "MOD-001",
+        "MOD-050 · Sites and locations",
+        "MOD-052 · Notifications",
+        "MOD-053 · Audit history",
+        "MOD-057 · Document storage",
+        "Back",
+        "Next"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/businesses/:id/setup",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/businesses/bus-sy0q5hz98y/setup",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/businesses/bus-sy0q5hz98y/setup",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Workspace setup · Cedarline Hotels"
+      ],
+      "alerts": [
+        "Active workspaceThis workspace stays active. A template or blank start cannot replace it. Open the builder to compare proposed changes with the active configuration.",
+        "A draft is savedStarting another method asks Keep editing or Replace draft. The active workspace is not replaced."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Start blank",
+        "Resume draft",
+        "Open proposed changes",
+        "Preview",
+        "Apply template",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/reservations",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/reservations",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/reservations",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "First administrator dashboard"
+      ],
+      "alerts": [
+        "Setup progressCedarline Hotels is Active. 0 readiness blockers. 0 access tasks outstanding.Open readiness"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/m/roles",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/m/roles",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/m/roles",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Roles and permissions",
+        "Roles and permissions"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save role",
+        "Assign to Nadia",
+        "Apply setup allowlist",
+        "Refresh",
+        "Create role",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/users/operational",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/users/operational",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/users/operational",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Operational users"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Use Laila email",
+        "Use Harbor Laila",
+        "Create user",
+        "Send invitation",
+        "Resend",
+        "Cancel invitation",
+        "Revoke invitation",
+        "Apply expiry fixture",
+        "Assign role",
+        "Suspend",
+        "Restore",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/company",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/company",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/company",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Company setup"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save company",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/clock",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/clock",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/clock",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/attendance",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/attendance",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/attendance",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    }
+  ],
+  "cedarAdministratorVisit": true
+}

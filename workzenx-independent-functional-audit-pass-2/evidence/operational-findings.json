@@ -1,0 +1,32 @@
+{
+  "operationalLanding": "/reservations",
+  "session": {
+    "kind": "operational",
+    "adminId": null,
+    "userId": "user-rhbxeo1jdi",
+    "tenantId": null,
+    "companyId": "co-epdktsz7ap"
+  },
+  "F01": {
+    "classification": "Confirmed",
+    "landing": "/reservations",
+    "source": "src/pages/OnboardingPages.tsx navigates an effective operational grant to /reservations"
+  },
+  "F02": {
+    "classification": "Confirmed",
+    "dashboardHarbor": true,
+    "reservationHarbor": true,
+    "dashboardExcerpt": " RC Rafi Chowdhury · Cedarline Hospitality My Day Harbor reservation workspace. Scope: COMPANY — Harbor Court reservations. Harbor reservation context Your reservation role is effective. Ope",
+    "reservationExcerpt": "P-BUS-1001) Next responsibility: review Harbor reservation context for the current business date 2026-12-27. Creating a reservation stays outside this simulation. Scope This workspace shows the author",
+    "customer": "Cedarline Hospitality",
+    "property": "Cedarline Court"
+  },
+  "F03": {
+    "classification": "Confirmed",
+    "credentialFieldPresent": true,
+    "credentialValueRecorded": false,
+    "source": "src/store/invitations.ts stores user.credential and compares it directly at sign-in"
+  },
+  "signOutVisible": false,
+  "scopeMeaning": "Harbor Court reservations is source copy on the operational actor, recorded here only as presence of Harbor wording."
+}

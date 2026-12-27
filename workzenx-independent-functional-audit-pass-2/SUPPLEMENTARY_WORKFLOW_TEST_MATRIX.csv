@@ -1,0 +1,25 @@
+case_id,module,actor,scenario,check,status,evidence,result
+WF-15,Hotel,First administrator,clean-cedarline,Complete hotel configuration and activation,Pass,clean-journey.json,"Cedarline workspace WS-BUS-1001 ACTIVE, property PRP-BUS-1001 ACTIVE. Harbor fixture was not used."
+WF-16,Hotel,First administrator and operational user,clean-cedarline,Operational invitation and role assignment,Pass,clean-journey.json,"Rafi Chowdhury accepted the invitation. The grant stayed ineffective until assignment, then became effective."
+WF-30,Leave,HR / Workforce Admin,harborline,Approved leave and roster impact,Fail,workflow-execution.json,LV-4 APPROVED for 2026-12-29. RST-03 stayed SCHEDULED. Leave approval does not rewrite roster rows.
+WF-32,Workforce,HR / Workforce Admin,harborline,Shift and roster editing,Pass,workflow-execution.json,Shift end changed from 18:00 to 17:30 and the roster note was saved.
+WF-48,Reports,Company Admin and Employee,harborline,Report export and file contents,Pass,evidence/downloads/workzenx-reports-company_admin.csv,Company CSV has 278 lines and scoped employees. Employee CSV has 73 lines and only HL-004.
+WF-54,Offline,Housekeeping Staff,harborline,Offline cleaning synchronization,Pass,workflow-execution.json,"HK-801 inspection submit queued while offline, then became PENDING_INSPECTION after sync."
+WF-59,Communications,Company Admin,harborline,Announcement publication,Pass,workflow-execution.json,ANN-04 PUBLISHED and visible to the employee.
+WF-60,Integrations,Integration Admin / Developer,harborline,API client revocation,Pass,workflow-execution.json,CLI-01 REVOKED. CLI-02 stayed ACTIVE. Secret values were not recorded.
+WF-61,Security,Security / Audit Admin,harborline,Device retirement or wipe,Pass,workflow-execution.json,DEV-K1 WIPED. DEV-M6 stayed ACTIVE.
+WF-62,Roles,Company Admin,harborline,Custom role creation,Pass,workflow-execution.json,Role role-3fo1xf5tz5 saved with attendance.record.view. Effective access is recorded under ROLE-X06.
+WF-67,Workforce,Company Admin,harborline,Employee registration and invitation,Pass,workflow-execution.json,Employee HL-AUD-01 created PENDING. Operational invitation is WF-16.
+WF-68,Tasks,Employee,harborline,Assigned task execution and completion,Pass,workflow-execution.json,TSK-2401 moved from OPEN to PENDING_VERIFICATION. TSK-2402 stayed IN_PROGRESS.
+WF-69,Attendance,Company Admin and Employee,harborline,Attendance submodule deactivation,Pass,workflow-finish.json,"After reload SUB-0046 stayed inactive, clock-in was refused, and history remained readable."
+WF-70,Platform,System Super Admin,clean-hillside,Entitlement modification after registration,Fail,entitlement-second-grant.json,The first grant added MOD-031 to ENT-2002 and did not activate it. A later grant of MOD-029 reported success but ENT-2002 still omitted MOD-029.
+SCR-X11,Modules,Company Admin,harborline,"Create, edit, and deactivate an employee",Pass,workflow-finish.json,"HL-AUD-02 created PENDING, activated, last name edited, then SUSPENDED. HL-005 stayed ACTIVE."
+SCR-X12,Roles,Company Admin,harborline,Create a custom role and save permissions,Pass,workflow-execution.json,Custom role saved.
+SCR-X13,Hotel,First administrator,clean-cedarline,Create the property for the new business,Pass,clean-journey.json,Cedarline Court PRP-BUS-1001 created and activated.
+SCR-X14,Communications,Company Admin,harborline,Publish an announcement,Pass,workflow-execution.json,ANN-04 PUBLISHED.
+SCR-X15,Keyboard,Company Admin,harborline,Keyboard reachability,Pass,workflow-execution.json,Tab moved focus. This is not full keyboard coverage of every dialog.
+ROLE-X06,Custom role,Operational user,harborline,Custom role changes effective access,Pass,role-retry.json,Audit reservation clerk grant became effective. Sign-in opened /reservations and /clock was refused. The linked employee picker did not select HL-016; the created account used emp-01.
+ROLE-X07,Disabled customer,First administrator,clean-hillside,Suspended tenant blocks sign-in,Pass,configuration-scenarios.json,Hillside tenant SUSPENDED. Sign-in failed and no session was stored.
+ROLE-X08,Pending role,Operational user,clean-cedarline,Accepted operational user stays without effective role until assignment,Pass,clean-journey.json,Pending sign-in landed on /. /reservations returned 403 until the role was assigned.
+WF-27,Attendance,Employee and HR,harborline,Reassess correction approval in Asia/Dhaka,Fail,workflow-finish.json,COR-2 APPROVED. Clock-in 2026-12-27 09:30 Asia/Dhaka. Status LATE. lateMinutes 15. shiftId and rosterId became null.
+WF-49,Audit,Security / Audit Admin,harborline,Reassess audit export file contents,Pass,evidence/downloads/workzenx-audit.csv,"The CSV header and rows were read. Seeded refs AUD-5001, AUD-5002, and AUD-5011 were present. An audit-event count alone was not treated as proof."

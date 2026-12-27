@@ -1,0 +1,3713 @@
+{
+  "declaredCount": 124,
+  "rows": [
+    {
+      "declaredRoute": "/invite/:token",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/invite/audit-missing-token",
+      "actor": "Company Admin",
+      "actorShown": "",
+      "actorSwitchMatched": false,
+      "landed": "/invite/audit-missing-token",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [],
+      "alerts": [
+        "This invitation link is not valid.Ask the platform administrator to resend the invitation when a new link is required."
+      ],
+      "excerpt": "This invitation link is not valid. Ask the platform administrator to resend the invitation when a new link is required.",
+      "buttons": []
+    },
+    {
+      "declaredRoute": "/sign-in",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/sign-in",
+      "actor": "Company Admin",
+      "actorShown": "",
+      "actorSwitchMatched": false,
+      "landed": "/sign-in",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Sign in",
+        "Use the first administrator email and the demo credential set during acceptance. A failed sign-in does not say which value was wrong.",
+        "Return to the demo workspace"
+      ],
+      "alerts": [],
+      "excerpt": "Sign in Use the first administrator email and the demo credential set during acceptance. A failed sign-in does not say which value was wrong. Email Demo credential Sign in Return to the demo workspace",
+      "buttons": [
+        "Sign in"
+      ]
+    },
+    {
+      "declaredRoute": "/m/tenants/register",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/m/tenants/register",
+      "actor": "System Super Admin",
+      "actorShown": "System Super Admin · SYSTEM",
+      "actorSwitchMatched": true,
+      "landed": "/m/tenants/register",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Register customer",
+        "Customer details",
+        "A plan never activates a module."
+      ],
+      "alerts": [],
+      "excerpt": "Actor System Super Admin · SYSTEM Dark Demo tools Demo guide PO Platform Operator · All tenants Register customer 1 Customer details 2 Entitlements 3 Review Customer details Customer name Primary contact First administrator email Plan reference Select plan reference Continue Canc",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Continue",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/platform/invitations",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/platform/invitations",
+      "actor": "System Super Admin",
+      "actorShown": "System Super Admin · SYSTEM",
+      "actorSwitchMatched": true,
+      "landed": "/platform/invitations",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "These links stay in this browser. Nothing is emailed."
+      ],
+      "alerts": [],
+      "excerpt": "Actor System Super Admin · SYSTEM Dark Demo tools Demo guide PO Platform Operator · All tenants Simulated invitation inbox These links stay in this browser. Nothing is emailed. No invitations in this scenario. Dev / QA",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/onboarding/ready",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/onboarding/ready",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/onboarding/ready",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Administrator account is Active",
+        "Company setup can open without a business. These setup tasks remain unavailable:"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Administrator account is Active Company setup can open without a business. These setup ta",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Company Admin dashboard",
+        "Customer administrator. Scope: COMPANY — Entire own tenant."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Company Admin dashboard Customer administrator. Scope: COMPANY — Entire own tenant. Needs",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/company",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/company",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/company",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Company setup",
+        "Harborline operating defaults. Site timezones are maintained on each property.",
+        "Company identity",
+        "Registered legal name of the customer company.",
+        "Name shown in the workspace header.",
+        "Company registration or trade licence number."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Company setup Harborline operating defaults. Site timezones are maintained on each proper",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save company",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/company/overview",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/company/overview",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/company/overview",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Company overview"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Company overview Company Harborline Hospitality Group Tenant TEN-1001 · Harborline Hospit",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Edit company",
+        "Create business",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/businesses",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/businesses",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Businesses",
+        "Business type is a label. It does not activate a module bundle. Incomplete hotel, restaurant, and attendance setup stays labeled as setup."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Businesses Business type is a label. It does not activate a module bundle. Incomplete hot",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create business",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/businesses/new",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/businesses/new",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Create business"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Create business Hotel, Restaurant, Software, Attendance only, and Other are labels. Choos",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save business",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses/:id/setup",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/businesses/bus-harborline-legacy/setup",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Workspace setup · Harborline Hospitality",
+        "Start from a published template, start blank, or resume a saved draft. Applying a template does not activate modules or grant roles.",
+        "No restaurant module is mapped in the reviewed catalog. Housekeeping MOD-006 is a hotel module and is not treated as a restaurant package.",
+        "No software-delivery module is mapped in the reviewed catalog. Tasks, facility, meetings, and Connect stay unresolved legacy entries."
+      ],
+      "alerts": [
+        "Active workspaceThis workspace stays active. A template or blank start cannot replace it. Open the builder to compare proposed changes with the active configuration."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Workspace setup · Harborline Hospitality Start from a published template, start blank, or",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Start blank",
+        "Open proposed changes",
+        "Preview",
+        "Apply template",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses/:id/builder",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/businesses/bus-harborline-legacy/builder",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Solution builder · Harborline Hospitality",
+        "Selections stay on this business draft. The live sidebar and active modules do not change until a later activation step.",
+        "Step 1 of 5",
+        "Read-only active modules: MOD-029, MOD-031, MOD-TASK unresolved, MOD-006, MOD-FAC unresolved, MOD-MEET unresolved, MOD-CON unresolved.",
+        "Blank start has no industry preselected. Required platform services are listed on the dependency step after a module is chosen.",
+        "Selection summary"
+      ],
+      "alerts": [
+        "Unresolved catalog entriesTasks has no reviewed catalog identifier and stays unresolved as MOD-TASK. Facility has no reviewed catalog identifier and stays unresolved as MOD-FAC. Meetings has no reviewed catalog identifier and stays unresolved as MOD-MEET. WorkzenX Connect has no reviewed catalog identifier and stays unresolved as MOD-CON"
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Solution builder · Harborline Hospitality Selections stay on this business draft. The liv",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "systems",
+        "modules",
+        "submodules",
+        "dependencies",
+        "review",
+        "Back",
+        "Next",
+        "Save draft",
+        "Preview",
+        "Discard changes",
+        "Resume",
+        "Reload current draft",
+        "Review changes",
+        "View selection",
+        "Back to workspace setup",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/solution",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/solution",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/solution",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Solution builder · Harborline Hospitality",
+        "Selections stay on this business draft. The live sidebar and active modules do not change until a later activation step.",
+        "Step 1 of 5",
+        "Read-only active modules: MOD-029, MOD-031, MOD-TASK unresolved, MOD-006, MOD-FAC unresolved, MOD-MEET unresolved, MOD-CON unresolved.",
+        "Blank start has no industry preselected. Required platform services are listed on the dependency step after a module is chosen.",
+        "Selection summary"
+      ],
+      "alerts": [
+        "Unresolved catalog entriesTasks has no reviewed catalog identifier and stays unresolved as MOD-TASK. Facility has no reviewed catalog identifier and stays unresolved as MOD-FAC. Meetings has no reviewed catalog identifier and stays unresolved as MOD-MEET. WorkzenX Connect has no reviewed catalog identifier and stays unresolved as MOD-CON"
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Solution builder · Harborline Hospitality Selections stay on this business draft. The liv",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "systems",
+        "modules",
+        "submodules",
+        "dependencies",
+        "review",
+        "Back",
+        "Next",
+        "Save draft",
+        "Preview",
+        "Discard changes",
+        "Resume",
+        "Reload current draft",
+        "Review changes",
+        "View selection",
+        "Back to workspace setup",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/platform/templates",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "actorShown": "System Super Admin · SYSTEM",
+      "actorSwitchMatched": true,
+      "landed": "/platform/templates",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Workspace templates",
+        "Template editing and version rules are demonstration proposals. A published version is immutable.",
+        "Published systems",
+        "Published modules and services",
+        "Eligible submodules"
+      ],
+      "alerts": [],
+      "excerpt": "Actor System Super Admin · SYSTEM Dark Demo tools Demo guide PO Platform Operator · All tenants Workspace templates Template editing and version rules are demonstration proposals. A published version is immutable. New template Hotel Published systems Hotel Property Management Att",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Validate",
+        "Save draft",
+        "Preview",
+        "Publish",
+        "Edit as new draft",
+        "Retire",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/businesses/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/businesses/bus-harborline-legacy",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/businesses/bus-harborline-legacy",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Harborline Hospitality",
+        "BUS-LEGACY · Hotel · business ACTIVE · workspace ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Harborline Hospitality BUS-LEGACY · Hotel · business ACTIVE · workspace ACTIVE Sites in t",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "New site",
+        "Organization",
+        "Configure workspace",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/organization",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/organization",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/organization",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Organization",
+        "Role Company administrator · Scope Tenant setup",
+        "Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Organization Company Harborline Hospitality Group · Legal entity Harborline Hospitality G",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/organization/people",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/organization/people",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/organization/people",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "People",
+        "River offers no Harbor property. A Harbor save against another business is refused. Quay records stay outside Harbor."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline People Organization → People. Minimum records use core.user.create. No login, payroll, or",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save person",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/properties",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/properties",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/properties",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Property setup",
+        "Hotel → Property setup. Business BUS-LEGACY. Save needs property.configure. MOD-001 must already be active."
+      ],
+      "alerts": [
+        "MOD-001 is not activeActivate hotel property management before saving a property.",
+        "property.configure is not grantedA save from this page is refused until the Hotel configuration administrator role is assigned."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Property setup Hotel → Property setup. Business BUS-LEGACY. Save needs property.configure",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Retry",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/setup",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hotel/setup",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/setup",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Proposed checklist. The exact activation checklist remains Open.",
+        "Business bus-harborline-legacy. Night-audit close is not available."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Property setup checklist Proposed checklist. The exact activation checklist remains Open.",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/business-date",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/business-date",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/business-date",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [
+        "Business date is missingActivate the property to initialize the date. This screen does not edit the date."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Business date is missing Activate the property to initialize the date. This screen does n",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/locations",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/locations",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/locations",
+      "classification": "unavailable-configuration",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [
+        "No building or floor exists for Harbor Court.Create the property first."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline No building or floor exists for Harbor Court. Create the property first. Dev / QA",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/accommodation",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/accommodation",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/accommodation",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Accommodation types"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Accommodation types Code Name Active Actions No accommodation type exists. Save accommoda",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save accommodation",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/room-types",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/room-types",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/room-types",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Room types"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Room types Code Name Category Accommodation Capacity State Actions No room type exists. A",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save room type",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/room-types/:id/capacity",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hotel/room-types/missing/capacity",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/room-types/missing/capacity",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [
+        "Room type not found"
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Room type not found Dev / QA",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rooms",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/rooms",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Rooms"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Rooms Floor Type State Clear filters Room Type Floor Active Housekeeping Actions 801 Delu",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Clear filters",
+        "Edit",
+        "Deactivate",
+        "Save room",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rooms/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hotel/rooms/room-801",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/rooms/room-801",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Restrictions",
+        "No maintenance restriction is active on this room.",
+        "MOD-027 is inactive. This is an authorized local hold. Work order is hidden."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Room 801 Type Deluxe king · Floor undefined · undefined Occupancy CHECKOUT · Capacity sou",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Apply restriction",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/amenities",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/amenities",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/amenities",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Amenities",
+        "Amenities do not change occupancy, availability, or inventory counts."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Amenities Amenities do not change occupancy, availability, or inventory counts. Code Name",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save amenity",
+        "Save assignment",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rate-plans",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/rate-plans",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/rate-plans",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Rate plans",
+        "Hotel → Rate plans. Property None. Currency Unknown. Business date Missing."
+      ],
+      "alerts": [
+        "MOD-003 is not activeRate plans stay blocked until reservation management is activated.",
+        "rates.configure is not grantedSaving a rate plan is refused until the role includes rates.configure."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Rate plans Hotel → Rate plans. Property None. Currency Unknown. Business date Missing. MO",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Retry",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rate-plans/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hotel/rate-plans/missing",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/rate-plans/missing",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [
+        "Rate plan not found in this businessA plan from another property is not shown here."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Rate plan not found in this business A plan from another property is not shown here. Dev ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/availability",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/availability",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/availability",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Availability",
+        "Hotel → Availability. Physical rooms are not clean or assignable rooms. Available inventory stays Unknown until a sell limit is saved.",
+        "Choose a date and room type to review availability."
+      ],
+      "alerts": [
+        "MOD-003 is not activeSell limits and restrictions stay blocked until reservations are active.",
+        "No restriction or sell limit is set. Physical rooms still do not prove the stay can be sold."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Availability Hotel → Availability. Physical rooms are not clean or assignable rooms. Avai",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save sell limit",
+        "Save restriction",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/exceptions",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/exceptions",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/exceptions",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Configuration exceptions"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Configuration exceptions State Exception Record Attempted value State Opened at Actions N",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/reservation-policies",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/reservation-policies",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/reservation-policies",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Reservation policies",
+        "No policy is saved yet. Unsaved changes: None.",
+        "No payment is processed. Guarantee and no-show switches store policy only."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Reservation policies No policy is saved yet. Unsaved changes: None. Allow reinstatement F",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/group-policy",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/group-policy",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/group-policy",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Group inventory policy",
+        "No policy is saved yet. Unsaved changes: unsaved policy.",
+        "Choose a room type and date to preview seven rooms."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Group inventory policy No policy is saved yet. Unsaved changes: unsaved policy. Group blo",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/property-policies",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/property-policies",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/property-policies",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Property policies",
+        "No policy is saved yet. Unsaved changes: None.",
+        "Next configuration is Housekeeping configuration. That screen is outside this batch."
+      ],
+      "alerts": [
+        "HRS-DEC-001 remains OpenNot-ready arrival handling is a proposed choice between Queue arrival and Block check-in."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Property policies No policy is saved yet. Unsaved changes: None. HRS-DEC-001 remains Open",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hotel/rates",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/rates",
+      "actor": "Company Admin",
+      "actorShown": "",
+      "actorSwitchMatched": false,
+      "landed": "/hotel/rates",
+      "classification": "render-error",
+      "pageError": "RangeError: Invalid time value",
+      "headings": [],
+      "alerts": [],
+      "excerpt": "",
+      "buttons": []
+    },
+    {
+      "declaredRoute": "/hotel/readiness",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hotel/readiness",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Hotel readiness",
+        "Harborline Hospitality · Workspace Active. Checks are recalculated from the selected business. A single ready flag is not reused.",
+        "Skipped 16"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Hotel readiness Harborline Hospitality · Workspace Active. Checks are recalculated from t",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Failed only",
+        "Recheck",
+        "Management summary",
+        "Developer evidence",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/reservations",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/reservations",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/reservations",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline 403 Forbidden This page is outside the current actor’s access. Back to My Dashboard Dev /",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/configuration",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hk/configuration",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Housekeeping configuration",
+        "Status code",
+        "Housekeeping status codes",
+        "Scoped to Entire own tenant",
+        "0 results"
+      ],
+      "alerts": [
+        "housekeeping.configure is not grantedSaving is refused until this grant is added. Granting authority stays separate from operational permission."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Housekeeping configuration Housekeeping → Configuration. Occupancy, cleaning condition, s",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save demonstration codes",
+        "Retry",
+        "Save status",
+        "Cancel",
+        "Refresh",
+        "Advanced filters",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/checklists",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hk/checklists",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Cleaning checklists",
+        "Required",
+        "Photo",
+        "Required",
+        "Photo",
+        "Required"
+      ],
+      "alerts": [
+        "housekeeping.configure is not grantedSaving is refused until this grant is added. Granting authority stays separate from operational permission."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Cleaning checklists Housekeeping → Checklists. Inspection results PASS, FAIL, and REWORK ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Move up",
+        "Move down",
+        "Remove",
+        "Add item",
+        "Preview",
+        "Save checklist",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/personnel",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/hk/personnel",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/hk/personnel",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Housekeeping personnel"
+      ],
+      "alerts": [
+        "housekeeping.configure is not grantedSaving is refused until this grant is added. Granting authority stays separate from operational permission."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Housekeeping personnel Housekeeping → Personnel. Only active people on this property are ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Make eligible",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/folio/charge-types",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/folio/charge-types",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/folio/charge-types",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [
+        "Charge setup is hiddenMOD-005 is inactive. Checkout stays possible without folio charge types."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Charge setup is hidden MOD-005 is inactive. Checkout stays possible without folio charge ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/organization/sites/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/organization/sites/new",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/organization/sites/new",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "New site"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline New site Site code Site name Timezone Asia/Dhaka Currency Address Save site Dev / QA",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save site",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/modules",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/modules",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/modules",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Module configuration",
+        "Configure solution"
+      ],
+      "alerts": [
+        "Unresolved catalog entriesTasks has no reviewed catalog identifier and stays unresolved as MOD-TASK. Facility has no reviewed catalog identifier and stays unresolved as MOD-FAC. Meetings has no reviewed catalog identifier and stays unresolved as MOD-MEET. WorkzenX Connect has no reviewed catalog identifier and stays unresolved as MOD-CON"
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Module configuration Configure solution Active comparison: MOD-029, MOD-031, MOD-TASK unr",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Configure solution",
+        "Deactivate module",
+        "Activate module",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/modules/health",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/modules/health",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/modules/health",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Module health"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Module health all Module Name State Unsatisfied rule Inspect MOD-001 Hotel property manag",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/roles",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/m/roles",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Roles and permissions",
+        "Preview never switches identity and never changes a grant. Intended invitation roles stay separate from effective grants.",
+        "Modified grants: attendance.clock.execute. Scope OWN. Business bus-harborline-legacy.",
+        "Roles and permissions",
+        "Scoped to Entire own tenant",
+        "8 results"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Roles and permissions Preview never switches identity and never changes a grant. Intended",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save role",
+        "Refresh",
+        "Create role",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/attendance/policies",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": true,
+      "route": "/attendance/policies",
+      "actor": "HR / Workforce Admin",
+      "actorShown": "HR / Workforce Admin · COMPANY/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/attendance/policies",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Attendance setup"
+      ],
+      "alerts": [],
+      "excerpt": "Actor HR / Workforce Admin · COMPANY/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide NJ Nusrat Jahan · Harborline Attendance setup Attendance policy Require location Allow correction Asia/D",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save policy",
+        "Save employee",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/attendance/employees",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/attendance/employees",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/attendance/employees",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [
+        "Access deniedAttendance setup needs the attendance administrator grant. Setup authority alone is not enough."
+      ],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Access denied Attendance setup needs the attendance administrator grant. Setup authority ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/readiness",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/readiness",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Workspace readiness",
+        "Harborline Hospitality · Workspace Active. Checks are recalculated from the selected business. A single ready flag is not reused.",
+        "Skipped 16"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Workspace readiness Harborline Hospitality · Workspace Active. Checks are recalculated fr",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Failed only",
+        "Recheck",
+        "Management summary",
+        "Developer evidence",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/users/operational",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/users/operational",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Operational users",
+        "Invitation creates membership. Acceptance activates the account. Assignment enables the role. The same controls apply to Mina and Laila."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Operational users Invitation creates membership. Acceptance activates the account. Assign",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Use Laila email",
+        "Use Harbor Laila",
+        "Create user",
+        "Send invitation",
+        "Resend",
+        "Cancel invitation",
+        "Revoke invitation",
+        "Apply expiry fixture",
+        "Assign role",
+        "Suspend",
+        "Restore",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/reports",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/reports",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX reports",
+        "One Platform. Every Operation. · Company Admin · 2026-12-22 to 2026-12-28",
+        "Reports",
+        "Figures follow Company Admin scope (COMPANY). Filters apply to the rows this actor is allowed to see.",
+        "Headcount by status",
+        "Daily present, late, and absent"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Reports Figures follow Company Admin scope (COMPANY). Filters apply to the rows this acto",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/shifts",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "actorShown": "HR / Workforce Admin · COMPANY/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/shifts",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Shift templates",
+        "Scoped to Assigned company and site workforce",
+        "5 results",
+        "Rosters",
+        "Scoped to Assigned company and site workforce",
+        "6 results"
+      ],
+      "alerts": [],
+      "excerpt": "Actor HR / Workforce Admin · COMPANY/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide NJ Nusrat Jahan · Harborline Shift templates Scoped to Assigned company and site workforce Refresh Add s",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add shift",
+        "Advanced filters",
+        "Open",
+        "Add roster",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/clock",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/clock",
+      "actor": "Employee",
+      "actorShown": "Employee · OWN",
+      "actorSwitchMatched": true,
+      "landed": "/clock",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Clock in / out",
+        "The next action is chosen from your current attendance state. Times are recorded from this browser with source WEB.",
+        "Mock location 23.7925, 90.4078"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 3 Demo tools Demo guide RI Rafiul Islam · Meridian Grand Dhaka Clock in / out The next action is chosen from your current attendance state. Times are",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "CLOCK IN",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/attendance",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/attendance",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/attendance",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "My attendance",
+        "Personal history. Corrections go to the HR review queue.",
+        "New corrections are stopped. History stays readable."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline My attendance Personal history. Corrections go to the HR review queue. New corrections ar",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/attendance/correct",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/attendance/correct",
+      "actor": "Employee",
+      "actorShown": "Employee · OWN",
+      "actorSwitchMatched": true,
+      "landed": "/attendance/correct",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Attendance correction request",
+        "HR compares the original punch with the time you request. Approval updates the attendance record.",
+        "Requested change",
+        "Attendance date that needs correction.",
+        "Which clock event should be corrected or added.",
+        "Recorded time, if an event already exists."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 3 Demo tools Demo guide RI Rafiul Islam · Meridian Grand Dhaka Attendance correction request HR compares the original punch with the time you request",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Submit correction",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/corrections",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/corrections",
+      "actor": "HR / Workforce Admin",
+      "actorShown": "HR / Workforce Admin · COMPANY/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/corrections",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Attendance corrections",
+        "Open a request to compare the original event with the requested time, then approve or reject."
+      ],
+      "alerts": [],
+      "excerpt": "Actor HR / Workforce Admin · COMPANY/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide NJ Nusrat Jahan · Harborline Attendance corrections Open a request to compare the original event with th",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/corrections/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/corrections/cor-habib",
+      "actor": "HR / Workforce Admin",
+      "actorShown": "HR / Workforce Admin · COMPANY/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/corrections/cor-habib",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "COR-01",
+        "Habib Rahman correction"
+      ],
+      "alerts": [],
+      "excerpt": "Actor HR / Workforce Admin · COMPANY/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide NJ Nusrat Jahan · Harborline COR-01 Habib Rahman correction PENDING Back Original Employee HL-016 · Habi",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back",
+        "Approve",
+        "Reject",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/schedule",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/schedule",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/schedule",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "My schedule"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline My schedule Upcoming roster Date Shift Status 2026-12-28 SH-FO-DAY · Front Office Day SCH",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/inbox",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/inbox",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/inbox",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Inbox",
+        "Operational events for your role. Open a row to go to the source record."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Inbox Operational events for your role. Open a row to go to the source record. No notific",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/communications/announcements",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/communications/announcements",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/communications/announcements",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Announcements",
+        "Front office and housekeeping leads meet at 16:00 in the Meridian boardroom for the holiday occupancy briefing.",
+        "Floor 8 is short two bath sheets. Collect replacements from the linen room before the afternoon turns.",
+        "Pool maintenance is planned after the morning inspection. Publish this note once the contractor confirms the window."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Announcements Create announcement Title Message Audience Everyone Save draft New Year occ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save draft",
+        "Publish",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/communications/templates",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/communications/templates",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/communications/templates",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Notification templates"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Notification templates Save template Template name Channel In-app Subject Body Placeholde",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save template",
+        "Preview with sample values",
+        "Edit",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/communications/delivery",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/communications/delivery",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/communications/delivery",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Delivery logs"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Delivery logs All channels Ref Notification Recipient Channel Template Status DLV-01 Task",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/communications/preferences",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/communications/preferences",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/communications/preferences",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Choose how WorkzenX reaches you. At least one channel stays on."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Notification preferences Choose how WorkzenX reaches you. At least one channel stays on. ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/admin/approval-rules",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/admin/approval-rules",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/admin/approval-rules",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Approval rules",
+        "Map a module action to the role that must decide it. Leave rules apply only when the request is longer than the day threshold."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Approval rules Map a module action to the role that must decide it. Leave rules apply onl",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save rule",
+        "Disable",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/admin/checklists",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/admin/checklists",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Checklist templates",
+        "Reusable checklists for tasks, housekeeping cleaning, housekeeping inspection, and facility work orders.",
+        "Required",
+        "TASK",
+        "HOUSEKEEPING CLEANING",
+        "HOUSEKEEPING INSPECTION"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Checklist templates Reusable checklists for tasks, housekeeping cleaning, housekeeping in",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Move up",
+        "Remove",
+        "Add item",
+        "Save checklist",
+        "Edit",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/admin/audit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/admin/audit",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/admin/audit",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Audit",
+        "Scoped to Entire own tenant",
+        "10 results"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Audit Scoped to Entire own tenant Refresh Search Advanced filters 10 results Ref When Act",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/profile",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/profile",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/profile",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Profile"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Profile employeeNo HL-001 firstName Farah lastName Rahman workEmail farah.rahman@harborli",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/me",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/me",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/me",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Me"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Me Name Farah Rahman Role Company Admin Scope Entire own tenant Job Company Admin Status ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/team-attendance",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/team-attendance",
+      "actor": "Team Leader / Department Manager",
+      "actorShown": "Team Leader / Department Manager · TEAM/DEPARTMENT",
+      "actorSwitchMatched": true,
+      "landed": "/team-attendance",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Team attendance",
+        "Read-only view of Assigned team and department. Corrections stay with HR."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Team Leader / Department Manager · TEAM/DEPARTMENT Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide SK Sadia Karim · Meridian Grand Dhaka Team attendance Read-only view of Assigned team and",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/verification",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/verification",
+      "actor": "Team Leader / Department Manager",
+      "actorShown": "Team Leader / Department Manager · TEAM/DEPARTMENT",
+      "actorSwitchMatched": true,
+      "landed": "/verification",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Task verification",
+        "Open a submitted task and use Verify / Pass or Rework. Rework requires a comment."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Team Leader / Department Manager · TEAM/DEPARTMENT Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide SK Sadia Karim · Meridian Grand Dhaka Task verification Open a submitted task and use Ver",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/workload",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/workload",
+      "actor": "Team Leader / Department Manager",
+      "actorShown": "Team Leader / Department Manager · TEAM/DEPARTMENT",
+      "actorSwitchMatched": true,
+      "landed": "/workload",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Team workload"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Team Leader / Department Manager · TEAM/DEPARTMENT Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide SK Sadia Karim · Meridian Grand Dhaka Team workload Employee Open tasks Overdue Awaiting ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/workforce-reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/workforce-reports",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/reports",
+      "classification": "redirect",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX reports",
+        "One Platform. Every Operation. · Company Admin · 2026-12-22 to 2026-12-28",
+        "Reports",
+        "Figures follow Company Admin scope (COMPANY). Filters apply to the rows this actor is allowed to see.",
+        "Headcount by status",
+        "Daily present, late, and absent"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Reports Figures follow Company Admin scope (COMPANY). Filters apply to the rows this acto",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/team-reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/team-reports",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/reports",
+      "classification": "redirect",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX reports",
+        "One Platform. Every Operation. · Company Admin · 2026-12-22 to 2026-12-28",
+        "Reports",
+        "Figures follow Company Admin scope (COMPANY). Filters apply to the rows this actor is allowed to see.",
+        "Headcount by status",
+        "Daily present, late, and absent"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Reports Figures follow Company Admin scope (COMPANY). Filters apply to the rows this acto",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/rooms",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hk/rooms",
+      "actor": "Housekeeping Staff",
+      "actorShown": "Housekeeping Staff · OWN/ASSIGNED",
+      "actorSwitchMatched": true,
+      "landed": "/hk/rooms",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Today’s rooms",
+        "Open a room to accept, start, and submit the clean. Status changes only through those actions.",
+        "0 rooms are on do-not-disturb at this site."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Housekeeping Staff · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 2 Demo tools Demo guide MA Mina Akter · Meridian Grand Dhaka Today’s rooms Open a room to accept, start, and submit the clean. Sta",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/rooms/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hk/rooms/hk-801",
+      "actor": "Housekeeping Staff",
+      "actorShown": "Housekeeping Staff · OWN/ASSIGNED",
+      "actorSwitchMatched": true,
+      "landed": "/hk/rooms/hk-801",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "HK-801",
+        "Room 801",
+        "CHECKOUT CLEAN",
+        "Checklist version legacy"
+      ],
+      "alerts": [
+        "Accept the room before starting the clean."
+      ],
+      "excerpt": "Actor Housekeeping Staff · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 2 Demo tools Demo guide MA Mina Akter · Meridian Grand Dhaka HK-801 Room 801 ASSIGNED CHECKOUT CLEAN Checklist version legacy Acce",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Accept",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/handover",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hk/handover",
+      "actor": "Housekeeping Supervisor",
+      "actorShown": "Housekeeping Supervisor · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/hk/handover",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Incoming shift notes",
+        "Operational date of the outgoing shift.",
+        "What the incoming shift must know.",
+        "Rooms, inspections, or exceptions still open.",
+        "1 handover records in the demo store."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Housekeeping Supervisor · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide JH Jahid Hasan · Meridian Grand Dhaka Log handover Incoming shift notes Shift date Operational date ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save handover",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/board",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "actorShown": "Housekeeping Supervisor · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/hk/board",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Room board",
+        "Assign eligible rooms. The housekeeper sees the room immediately. Occupancy and holds stay separate from cleaning state.",
+        "Room inventory",
+        "Business date Not initialized · No property date",
+        "Counts overlap and are not added together. A room with no operational value stays Unconfigured or Unknown. It is not shown as available.",
+        "801"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Housekeeping Supervisor · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide JH Jahid Hasan · Meridian Grand Dhaka Room board Assign eligible rooms. The housekeeper sees the roo",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign rooms",
+        "List view",
+        "Physical rooms 7",
+        "Occupied 6",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 1",
+        "Clear filters",
+        "Room 804",
+        "Room 801",
+        "Room 802",
+        "Room 803",
+        "Room 902",
+        "Room 805",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/inspect",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hk/inspect",
+      "actor": "Housekeeping Supervisor",
+      "actorShown": "Housekeeping Supervisor · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/hk/inspect",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "1 pending inspection · 0 returned for rework",
+        "1 result"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Housekeeping Supervisor · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide JH Jahid Hasan · Meridian Grand Dhaka Inspection queue 1 pending inspection · 0 returned for rework ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/inspect/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hk/inspect/hk-801",
+      "actor": "Housekeeping Supervisor",
+      "actorShown": "Housekeeping Supervisor · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/hk/inspect/hk-801",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Inspection queue · HK-801"
+      ],
+      "alerts": [
+        "This room is not waiting for inspection."
+      ],
+      "excerpt": "Actor Housekeeping Supervisor · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide JH Jahid Hasan · Meridian Grand Dhaka Inspect HK-801 · 801 · Room 801 Inspection queue · HK-801 ASSI",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/workload",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hk/workload",
+      "actor": "Housekeeping Supervisor",
+      "actorShown": "Housekeeping Supervisor · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/hk/workload",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Unassigned dirty rooms: 1. Open assignments: 4."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Housekeeping Supervisor · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide JH Jahid Hasan · Meridian Grand Dhaka Today’s work Property scope follows the current business. Shif",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/hk/reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/hk/reports",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/reports",
+      "classification": "redirect",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX reports",
+        "One Platform. Every Operation. · Company Admin · 2026-12-22 to 2026-12-28",
+        "Reports",
+        "Figures follow Company Admin scope (COMPANY). Filters apply to the rows this actor is allowed to see.",
+        "Headcount by status",
+        "Daily present, late, and absent"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Reports Figures follow Company Admin scope (COMPANY). Filters apply to the rows this acto",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/work",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/work",
+      "actor": "Facility Technician",
+      "actorShown": "Facility Technician · OWN/ASSIGNED",
+      "actorSwitchMatched": true,
+      "landed": "/fac/work",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Facility Technician · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide TA Tanvir Ahmed · Meridian Grand Dhaka My work orders WO-5522 · Diagnose room 803 cooling Check FCU filte",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/work/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/work/wo-1",
+      "actor": "Facility Technician",
+      "actorShown": "Facility Technician · OWN/ASSIGNED",
+      "actorSwitchMatched": true,
+      "landed": "/fac/work/wo-1",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [
+        "This record is outside your data scope."
+      ],
+      "excerpt": "Actor Facility Technician · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide TA Tanvir Ahmed · Meridian Grand Dhaka This record is outside your data scope. Dev / QA",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/scan",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/scan",
+      "actor": "Facility Technician",
+      "actorShown": "Facility Technician · OWN/ASSIGNED",
+      "actorSwitchMatched": true,
+      "landed": "/fac/scan",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Scan asset",
+        "Site context: MGD · Meridian Grand Dhaka. Try QR-CH-01, QR-LF-02, or QR-GN-01."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Facility Technician · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide TA Tanvir Ahmed · Meridian Grand Dhaka Scan asset Simulate QR scan Look up Site context: MGD · Meridian G",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Simulate QR scan",
+        "Look up",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/triage",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/triage",
+      "actor": "Facility Supervisor",
+      "actorShown": "Facility Supervisor / Manager · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/fac/triage",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Facility Supervisor / Manager · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide LB Laila Begum · Meridian Grand Dhaka Service request triage SR-1182 · Guest lift B stopped be",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/triage/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/triage/sr-1",
+      "actor": "Facility Supervisor",
+      "actorShown": "Facility Supervisor / Manager · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/fac/triage/sr-1",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Service request triage · SR-1182",
+        "Lift B stalled at floor 6 with guests inside. Security released them. Car remains out of service.",
+        "HL-004 · Rafiul Islam",
+        "Decision",
+        "Required when rejecting."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Facility Supervisor / Manager · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide LB Laila Begum · Meridian Grand Dhaka SR-1182 · Guest lift B stopped between floors Service re",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Apply decision",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/dispatch",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/dispatch",
+      "actor": "Facility Supervisor",
+      "actorShown": "Facility Supervisor / Manager · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/fac/dispatch",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Dispatch board"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Facility Supervisor / Manager · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide LB Laila Begum · Meridian Grand Dhaka Dispatch board OPEN None ASSIGNED WO-5521 Restore guest ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/dispatch/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/dispatch/wo-1",
+      "actor": "Facility Supervisor",
+      "actorShown": "Facility Supervisor / Manager · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/fac/dispatch/wo-1",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Inspect controller fault, confirm brake circuit, and return the car to service.",
+        "Assignment",
+        "Must be on or after the planned start.",
+        "WorkzenX",
+        "One Platform. Every Operation. · WO-5521 · Restore guest lift B",
+        "WO-5521"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Facility Supervisor / Manager · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide LB Laila Begum · Meridian Grand Dhaka WO-5521 · Restore guest lift B ASSIGNED Inspect controll",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign",
+        "Print",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/verify",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/verify",
+      "actor": "Facility Supervisor",
+      "actorShown": "Facility Supervisor / Manager · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/fac/verify",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Facility Supervisor / Manager · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide LB Laila Begum · Meridian Grand Dhaka Pending verification WO-5510 · Replace AHU belt plant ro",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/verify/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/verify/wo-1",
+      "actor": "Facility Supervisor",
+      "actorShown": "Facility Supervisor / Manager · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/fac/verify/wo-1",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "No resolution recorded."
+      ],
+      "alerts": [
+        "Verification does not clear a room holdA separately applied restriction stays until it is cleared with confirmation. Assignment, restriction, and maintenance verification stay independent.",
+        "Verification is available only after the technician submits completion."
+      ],
+      "excerpt": "Actor Facility Supervisor / Manager · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide LB Laila Begum · Meridian Grand Dhaka Verify WO-5521 No resolution recorded. Verification does",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/sla",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/sla",
+      "actor": "Facility Supervisor",
+      "actorShown": "Facility Supervisor / Manager · DEPARTMENT/SITE",
+      "actorSwitchMatched": true,
+      "landed": "/fac/sla",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Facility Supervisor / Manager · DEPARTMENT/SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide LB Laila Begum · Meridian Grand Dhaka SLA monitor SR-1182 · Guest lift B stopped between floor",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/workload",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/workload",
+      "actor": "Facility Technician",
+      "actorShown": "Facility Technician · OWN/ASSIGNED",
+      "actorSwitchMatched": true,
+      "landed": "/fac/workload",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Facility Technician · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 1 Demo tools Demo guide TA Tanvir Ahmed · Meridian Grand Dhaka Technician workload Technician Open work On hold Pending verificat",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/fac/reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/fac/reports",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/reports",
+      "classification": "redirect",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX reports",
+        "One Platform. Every Operation. · Company Admin · 2026-12-22 to 2026-12-28",
+        "Reports",
+        "Figures follow Company Admin scope (COMPANY). Filters apply to the rows this actor is allowed to see.",
+        "Headcount by status",
+        "Daily present, late, and absent"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Reports Figures follow Company Admin scope (COMPANY). Filters apply to the rows this acto",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/workforce",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/site/workforce",
+      "actor": "Property / Site Manager",
+      "actorShown": "Property / Site Manager · SITE",
+      "actorSwitchMatched": true,
+      "landed": "/site/workforce",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Headcount and today’s attendance for your assigned site. Open an employee or attendance record to inspect the detail.",
+        "No record",
+        "No record",
+        "No record",
+        "No record",
+        "No record"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Property / Site Manager · SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide IC Imran Chowdhury · Meridian Grand Dhaka Workforce overview Headcount and today’s attendance for your assigned",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/attendance",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/site/attendance",
+      "actor": "Property / Site Manager",
+      "actorShown": "Property / Site Manager · SITE",
+      "actorSwitchMatched": true,
+      "landed": "/site/attendance",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Property / Site Manager · SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide IC Imran Chowdhury · Meridian Grand Dhaka Headcount 14 Present 4 Late 1 Absent 10 Missing checkout 1 Pending co",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/tasks",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/site/tasks",
+      "actor": "Property / Site Manager",
+      "actorShown": "Property / Site Manager · SITE",
+      "actorSwitchMatched": true,
+      "landed": "/site/tasks",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Property / Site Manager · SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide IC Imran Chowdhury · Meridian Grand Dhaka Task oversight All tasks Task Status Assignees Due TSK-2401 · Prepare",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Inspect",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/housekeeping",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "actorShown": "Property / Site Manager · SITE",
+      "actorSwitchMatched": true,
+      "landed": "/site/housekeeping",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Room inventory",
+        "Business date Not initialized · No property date",
+        "Counts overlap and are not added together. A room with no operational value stays Unconfigured or Unknown. It is not shown as available.",
+        "801",
+        "804",
+        "802"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Property / Site Manager · SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide IC Imran Chowdhury · Meridian Grand Dhaka DIRTY 1 ASSIGNED 2 CLEANING 1 PENDING INSPECTION 1 REWORK 0 READY 1 D",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Physical rooms 7",
+        "Occupied 6",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 1",
+        "Clear filters",
+        "Show all",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/facility",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/site/facility",
+      "actor": "Property / Site Manager",
+      "actorShown": "Property / Site Manager · SITE",
+      "actorSwitchMatched": true,
+      "landed": "/site/facility",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Property / Site Manager · SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide IC Imran Chowdhury · Meridian Grand Dhaka Open service requests 2 Critical work orders 2 SLA at risk 6 Assets o",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/site/reports",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/site/reports",
+      "actor": "Property / Site Manager",
+      "actorShown": "Property / Site Manager · SITE",
+      "actorSwitchMatched": true,
+      "landed": "/reports",
+      "classification": "redirect",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX reports",
+        "One Platform. Every Operation. · Property / Site Manager · 2026-12-22 to 2026-12-28",
+        "Reports",
+        "Figures follow Property / Site Manager scope (SITE). Filters apply to the rows this actor is allowed to see.",
+        "Headcount by status",
+        "Daily present, late, and absent"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Property / Site Manager · SITE Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide IC Imran Chowdhury · Meridian Grand Dhaka Reports Figures follow Property / Site Manager scope (SITE). Filters ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/meetings",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/meetings",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "27 Dec 2026 – 02 Jan 2027",
+        "No meetings",
+        "No meetings",
+        "No meetings",
+        "No meetings",
+        "No meetings"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Calendar Day Week Month Previous Today Next 27 Dec 2026 – 02 Jan 2027 Sun 27 Dec 09:30 · ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous",
+        "Today",
+        "Next",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/meetings/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/meetings/new",
+      "actor": "Meeting Organizer",
+      "actorShown": "Meeting Organizer / Manager · OWN/TEAM",
+      "actorSwitchMatched": true,
+      "landed": "/meetings/new",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Create meeting",
+        "Meeting",
+        "Purpose or name of the meeting.",
+        "Context and agenda summary.",
+        "Meeting start. Stored in UTC and shown in the selected timezone.",
+        "Meeting end. Must be after the start."
+      ],
+      "alerts": [
+        "Room availability is checked as you choose the room and times."
+      ],
+      "excerpt": "Actor Meeting Organizer / Manager · OWN/TEAM Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide AH Arif Hossain · Owned and team meetings Create meeting Room availability is checked as you choose the",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Add row",
+        "Create meeting",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/meetings/actions",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/meetings/actions",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/meetings/actions",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Action items Item Meeting Assignee Status Task No action items on meetings in your scope.",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/meetings/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/meetings/mt-1",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/meetings/mt-1",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX",
+        "One Platform. Every Operation. · MTG-301 · Morning operations huddle",
+        "MTG-301",
+        "Morning operations huddle",
+        "Meridian Grand Dhaka",
+        "Due 27 Dec 2026 10:00"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline MTG-301 Morning operations huddle SCHEDULED Meridian Grand Dhaka Due 27 Dec 2026 10:00 Pr",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/approvals",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/approvals",
+      "actor": "Approver / Verifier",
+      "actorShown": "Approver / Verifier · CONFIGURED",
+      "actorSwitchMatched": true,
+      "landed": "/approvals",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Approver / Verifier · CONFIGURED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide SR Shabnam Roy · Configured approval scope My approvals Decision history All modules Ref Request Module Submi",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/approvals/history",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/approvals/history",
+      "actor": "Approver / Verifier",
+      "actorShown": "Approver / Verifier · CONFIGURED",
+      "actorSwitchMatched": true,
+      "landed": "/approvals/history",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Approver / Verifier · CONFIGURED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide SR Shabnam Roy · Configured approval scope Decision history All statuses All modules APR-768 · Overtime roste",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/approvals/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/approvals/ap-1",
+      "actor": "Approver / Verifier",
+      "actorShown": "Approver / Verifier · CONFIGURED",
+      "actorSwitchMatched": true,
+      "landed": "/approvals/ap-1",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [
+        "This request is not waiting for a decision.Open decision history"
+      ],
+      "excerpt": "Actor Approver / Verifier · CONFIGURED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide SR Shabnam Roy · Configured approval scope This request is not waiting for a decision. Open decision history ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/apps",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/apps",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Integrations",
+        "Scoped to Tenant integration resources",
+        "3 results"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Integrations Scoped to Tenant integration resources Refresh Configure inte",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Configure integration",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/apps/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/apps/new",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/apps/new",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "PMS",
+        "HRMS",
+        "PAYROLL",
+        "ERP",
+        "BIOMETRIC",
+        "BMS_IOT"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Configure integration 1 Choose connector 2 Configure 3 Test connection 4 M",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/apps/:id/edit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/apps/int-pms/edit",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/apps/int-pms/edit",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Configure Opera Cloud PMS Choose connector 2 Configure 3 Test connection 4",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back",
+        "Save and continue",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/apps/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/apps/int-pms",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX",
+        "One Platform. Every Operation. · INT-PMS · Opera Cloud PMS",
+        "INT-PMS",
+        "Opera Cloud PMS",
+        "Company-wide"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline INT-PMS Opera Cloud PMS HEALTHY Company-wide Print Enable Disable Retry sy",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Enable",
+        "Disable",
+        "Retry sync",
+        "Open wizard",
+        "Test connection",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/clients",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/clients",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/clients",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Create API client Least-privilege scopes Create client API clients and sco",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create client",
+        "Revoke",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/webhooks",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/webhooks",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Webhook endpoints",
+        "Scoped to Tenant integration resources",
+        "1 result"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Webhook endpoints Scoped to Tenant integration resources Refresh Add webho",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add webhook",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/webhooks/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/webhooks/new",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/webhooks/new",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Webhook endpoint",
+        "Endpoint",
+        "HTTPS callback endpoint. Private and loopback hosts are rejected.",
+        "Outbound events this endpoint receives.",
+        "Delivery is enabled only while the endpoint is active.",
+        "Backoff used after a failed delivery."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Webhook endpoint Endpoint Webhook URL HTTPS callback endpoint. Private and",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create webhook",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/webhooks/:id/edit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/webhooks/wh-ops/edit",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/webhooks/wh-ops/edit",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Edit WH-01",
+        "Signing secret whsec_••••91c2. Rotate it from the webhook record if the callback owner needs a new secret.",
+        "Endpoint",
+        "HTTPS callback endpoint. Private and loopback hosts are rejected.",
+        "Outbound events this endpoint receives.",
+        "Delivery is enabled only while the endpoint is active."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Edit WH-01 Signing secret whsec_••••91c2. Rotate it from the webhook recor",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save webhook",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/webhooks/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/webhooks/wh-ops",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/webhooks/wh-ops",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX",
+        "One Platform. Every Operation. · WH-01 · Operations callback",
+        "WH-01",
+        "Operations callback",
+        "Company-wide"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline WH-01 Operations callback ACTIVE Company-wide Print Edit Overview Activity",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Edit",
+        "Rotate signing secret",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/mappings",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/mappings",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Field mappings",
+        "Scoped to Tenant integration resources",
+        "3 results"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Mappings INT-PMS · Opera Cloud PMS Source Target Transform roomStatus room",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Add mapping",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/rules",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/rules",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Sync rules",
+        "Scoped to Tenant integration resources",
+        "3 results"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Add sync rule Opera Cloud PMS Inbound Every 15 minutes Save rule Sync rule",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save rule",
+        "Disable",
+        "Enable",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/events",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/events",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/events",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Event logs and retry queue",
+        "Scoped to Tenant integration resources",
+        "6 results"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline Event logs and retry queue Scoped to Tenant integration resources Refresh ",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/connect/usage",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/connect/usage",
+      "actor": "Integration Admin / Developer",
+      "actorShown": "Integration Admin / Developer · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/connect/usage",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Calls today are counted from API clients. Integration events today: 5."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide NH Nabil Hasan · Harborline API usage Calls today are counted from API clients. Integration events tod",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/security/audit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "actorShown": "Security / Audit Admin · COMPANY/SYSTEM",
+      "actorSwitchMatched": true,
+      "landed": "/security/audit",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Audit",
+        "Scoped to Configured audit scope",
+        "12 results"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Security / Audit Admin · COMPANY/SYSTEM Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide PS Priya Sen · Harborline Audit Scoped to Configured audit scope Refresh Export Audit (CSV) Search Adv",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Export Audit (CSV)",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/:moduleKey",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/m/employees",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Employees",
+        "Scoped to Entire own tenant",
+        "16 results"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Employees Scoped to Entire own tenant Refresh Add employee Search Advanced filters 16 res",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add employee",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/:moduleKey/new",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/m/employees/new",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/m/employees/new",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Employee",
+        "Identity and employment",
+        "Tenant-unique workforce identifier.",
+        "Employee first or given name.",
+        "Employee last or family name.",
+        "Business email address."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Employee Identity and employment Employee No. Tenant-unique workforce identifier. First n",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/:moduleKey/:id",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/m/employees/emp-01",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "WorkzenX",
+        "One Platform. Every Operation. · HL-001 · Farah Rahman",
+        "HL-001",
+        "Farah Rahman",
+        "Meridian Grand Dhaka"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline HL-001 Farah Rahman ACTIVE Meridian Grand Dhaka Print Edit Place on leave Suspend Termina",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Edit",
+        "Place on leave",
+        "Suspend",
+        "Terminate",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "/m/:moduleKey/:id/edit",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/m/employees/emp-01/edit",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/m/employees/emp-01/edit",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE",
+        "Edit HL-001",
+        "Identity and employment",
+        "Tenant-unique workforce identifier.",
+        "Employee first or given name.",
+        "Employee last or family name.",
+        "Business email address."
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Edit HL-001 Identity and employment Employee No. Tenant-unique workforce identifier. Firs",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save changes",
+        "Cancel",
+        "Dev / QA"
+      ]
+    },
+    {
+      "declaredRoute": "*",
+      "scenario": "harborline",
+      "prerequisite": "Harborline demo seed after reset. Configured Harbor fixture was not loaded.",
+      "namedPath": false,
+      "route": "/this-route-is-not-declared",
+      "actor": "Company Admin",
+      "actorShown": "Company Admin · COMPANY",
+      "actorSwitchMatched": true,
+      "landed": "/this-route-is-not-declared",
+      "classification": "missing",
+      "pageError": null,
+      "headings": [
+        "Actor",
+        "Harborline Hospitality Group · Harborline Hospitality · ACTIVE"
+      ],
+      "alerts": [],
+      "excerpt": "Actor Company Admin · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox Demo tools Demo guide FR Farah Rahman · Harborline Page not found That address is not part of this workspace. Back to My Dashboard Dev / QA",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    }
+  ]
+}

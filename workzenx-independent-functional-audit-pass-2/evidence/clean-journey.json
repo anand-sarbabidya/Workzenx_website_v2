@@ -1,0 +1,950 @@
+{
+  "startedAt": "2026-12-27T20:57:45.797Z",
+  "timezone": "Asia/Dhaka",
+  "customer": "Cedarline Hospitality",
+  "harborFixtureUsedAsProof": false,
+  "localStorageBusinessInjection": false,
+  "steps": [
+    {
+      "id": "CJ-00",
+      "title": "Start clean onboarding from Demo tools",
+      "status": "Pass",
+      "evidence": {
+        "started": true,
+        "scenario": "clean",
+        "tenants": 0,
+        "catalog": [
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT",
+          "DRAFT"
+        ]
+      },
+      "at": "2026-12-27T20:57:52.358Z"
+    },
+    {
+      "id": "CJ-01",
+      "title": "Publish hotel and shared catalog modules",
+      "status": "Pass",
+      "evidence": [
+        {
+          "ref": "MOD-001",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-002",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-003",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-004",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-005",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-006",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-048",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-049",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-050",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-052",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-053",
+          "ok": true,
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-057",
+          "ok": true,
+          "status": "PUBLISHED"
+        }
+      ],
+      "at": "2026-12-27T20:58:22.067Z"
+    },
+    {
+      "id": "CJ-02",
+      "title": "Register the new customer and record entitlement",
+      "status": "Pass",
+      "evidence": {
+        "selected": true,
+        "tenant": {
+          "id": "ten-tnt-2002",
+          "ref": "TNT-2002",
+          "status": "PROVISIONING"
+        },
+        "entitlement": {
+          "ref": "ENT-2002",
+          "status": "RECORDED",
+          "moduleRefs": [
+            "MOD-001",
+            "MOD-002",
+            "MOD-003",
+            "MOD-004",
+            "MOD-005",
+            "MOD-006",
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-052",
+            "MOD-053",
+            "MOD-057"
+          ]
+        },
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Security / audit Reports Ac"
+      },
+      "at": "2026-12-27T20:58:32.689Z"
+    },
+    {
+      "id": "CJ-03",
+      "title": "Accept the first-administrator invitation",
+      "status": "Pass",
+      "evidence": {
+        "inviteOpened": true,
+        "admin": {
+          "id": "adm-tnt-2002",
+          "status": "ACTIVE",
+          "permissions": [
+            "core.tenant.configure",
+            "core.user.create",
+            "core.role.manage"
+          ],
+          "credentialStoredAsHash": true
+        },
+        "page": "Account activated Your administrator account is Active. Company setup can open after you sign in. Property operations and attendance stay unavailable because those permissions were not granted. Continue to sign in"
+      },
+      "at": "2026-12-27T20:58:35.808Z"
+    },
+    {
+      "id": "CJ-04",
+      "title": "Activate the tenant as the platform administrator",
+      "status": "Pass",
+      "evidence": {
+        "platformSwitched": true,
+        "activateVisible": true,
+        "status": "ACTIVE",
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Securit"
+      },
+      "at": "2026-12-27T20:58:40.026Z"
+    },
+    {
+      "id": "CJ-05",
+      "title": "Sign in as the new first administrator",
+      "status": "Pass",
+      "evidence": {
+        "landing": "/onboarding/ready",
+        "signInMentionsFirstAdministrator": true,
+        "readyCopyAttendance": true,
+        "session": {
+          "kind": "first-admin",
+          "adminId": "adm-tnt-2002",
+          "userId": null,
+          "tenantId": "ten-tnt-2002",
+          "companyId": null
+        }
+      },
+      "at": "2026-12-27T20:58:42.464Z"
+    },
+    {
+      "id": "CJ-06",
+      "title": "Save the company profile with organization structure enabled",
+      "status": "Pass",
+      "evidence": {
+        "company": {
+          "id": "co-epdktsz7ap",
+          "title": "Cedarline Hospitality",
+          "timezone": "Asia/Dhaka",
+          "organizationStructureEnabled": true
+        },
+        "messages": [
+          "Company profile saved"
+        ]
+      },
+      "at": "2026-12-27T20:58:45.292Z"
+    },
+    {
+      "id": "CJ-07",
+      "title": "Create the hotel business and make it current",
+      "status": "Pass",
+      "evidence": {
+        "business": {
+          "id": "bus-sy0q5hz98y",
+          "ref": "BUS-1001"
+        },
+        "switched": false,
+        "contextBusinessId": "bus-sy0q5hz98y",
+        "path": "/businesses/bus-sy0q5hz98y"
+      },
+      "at": "2026-12-27T20:58:49.783Z"
+    },
+    {
+      "id": "CJ-08",
+      "title": "Create the site for the hotel business",
+      "status": "Pass",
+      "evidence": {
+        "site": {
+          "id": "sit-pfiv86zdxh",
+          "ref": "CDL1",
+          "title": "Cedarline Court Dhaka",
+          "businessId": "bus-sy0q5hz98y"
+        },
+        "messages": [
+          "CDL1 saved"
+        ],
+        "page": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availabilit"
+      },
+      "at": "2026-12-27T20:58:53.899Z"
+    },
+    {
+      "id": "CJ-09",
+      "title": "Apply the hotel template without activating modules",
+      "status": "Pass",
+      "evidence": {
+        "applied": true,
+        "draftModules": [
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-049",
+          "MOD-050"
+        ],
+        "activated": []
+      },
+      "at": "2026-12-27T20:58:55.869Z"
+    },
+    {
+      "id": "CJ-10",
+      "title": "Resolve required dependencies and leave optional modules unselected",
+      "status": "Pass",
+      "evidence": {
+        "addedShared": [
+          {
+            "id": "MOD-048",
+            "included": true
+          },
+          {
+            "id": "MOD-057",
+            "included": true
+          }
+        ],
+        "draftAfterShared": [
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-049",
+          "MOD-050",
+          "MOD-048",
+          "MOD-057"
+        ],
+        "dependencyExcerpt": "Required: MOD-001, MOD-002, MOD-003, MOD-004, MOD-005, MOD-006, MOD-049, MOD-050 Optional: None Missing: None Add required Back to modules Back Next Save draft Preview Discard changes Resume Reload current draft Selection summary Systems: 1 Unique modules: 8 Optional submodules: ",
+        "draftModules": [
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-049",
+          "MOD-050"
+        ],
+        "optionalHumanResourcesSelected": false
+      },
+      "at": "2026-12-27T20:58:59.465Z"
+    },
+    {
+      "id": "CJ-11",
+      "title": "Activate shared services and hotel property management",
+      "status": "Pass",
+      "evidence": [
+        {
+          "id": "MOD-048",
+          "ok": true,
+          "active": [
+            "MOD-048"
+          ],
+          "messages": [
+            "No required module is missing.",
+            "Draft saved. Live access is unchanged.",
+            "Draft saved. Live access is unchanged.",
+            "MOD-048 is Active."
+          ]
+        },
+        {
+          "id": "MOD-049",
+          "ok": true,
+          "active": [
+            "MOD-048",
+            "MOD-049"
+          ],
+          "messages": [
+            "Draft saved. Live access is unchanged.",
+            "MOD-048 is Active.",
+            "MOD-049 is Active."
+          ]
+        },
+        {
+          "id": "MOD-050",
+          "ok": true,
+          "active": [
+            "MOD-048",
+            "MOD-049",
+            "MOD-050"
+          ],
+          "messages": [
+            "MOD-048 is Active.",
+            "MOD-049 is Active.",
+            "MOD-050 is Active."
+          ]
+        },
+        {
+          "id": "MOD-057",
+          "ok": true,
+          "active": [
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-057"
+          ],
+          "messages": [
+            "MOD-049 is Active.",
+            "MOD-050 is Active.",
+            "MOD-057 is Active."
+          ]
+        },
+        {
+          "id": "MOD-001",
+          "ok": true,
+          "active": [
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-057",
+            "MOD-001"
+          ],
+          "messages": [
+            "MOD-050 is Active.",
+            "MOD-057 is Active.",
+            "MOD-001 is Active."
+          ]
+        }
+      ],
+      "at": "2026-12-27T20:59:05.592Z"
+    },
+    {
+      "id": "CJ-12",
+      "title": "Apply the setup allowlist after MOD-001 is active",
+      "status": "Pass",
+      "evidence": {
+        "permissions": [
+          "core.tenant.configure",
+          "core.user.create",
+          "core.role.manage",
+          "property.configure"
+        ],
+        "messages": [
+          "Setup allowlist saved: core.tenant.configure, core.user.create, core.role.manage, property.configure"
+        ]
+      },
+      "at": "2026-12-27T20:59:07.438Z"
+    },
+    {
+      "id": "CJ-13",
+      "title": "Create and activate the property",
+      "status": "Pass",
+      "evidence": {
+        "property": {
+          "id": "prp-6pheutzr2o",
+          "ref": "PRP-BUS-1001",
+          "status": "ACTIVE",
+          "businessDate": "2026-12-27"
+        },
+        "messages": [
+          "PRP-BUS-1001 saved as Draft",
+          "Property activated. Business date initialized once."
+        ],
+        "page": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availabilit"
+      },
+      "at": "2026-12-27T20:59:11.943Z"
+    },
+    {
+      "id": "CJ-14",
+      "title": "Activate room management after the property is Active",
+      "status": "Pass",
+      "evidence": {
+        "ok": true,
+        "active": [
+          "MOD-048",
+          "MOD-049",
+          "MOD-050",
+          "MOD-057",
+          "MOD-001",
+          "MOD-002"
+        ],
+        "messages": [
+          "MOD-002 is Active."
+        ]
+      },
+      "at": "2026-12-27T20:59:14.779Z"
+    },
+    {
+      "id": "CJ-15",
+      "title": "Create and assign the hotel configuration role for room setup",
+      "status": "Pass",
+      "evidence": {
+        "roomRole": {
+          "ok": true,
+          "role": {
+            "id": "role-xj0qxqzxir",
+            "title": "Hotel configuration administrator",
+            "permissions": [
+              "property.configure",
+              "rooms.configure"
+            ],
+            "businessId": "bus-sy0q5hz98y"
+          },
+          "messages": [
+            "Role saved"
+          ]
+        },
+        "permissions": [
+          "core.tenant.configure",
+          "core.user.create",
+          "core.role.manage",
+          "property.configure",
+          "rooms.configure"
+        ],
+        "messages": [
+          "Role assigned to Nadia. Audit stores actor and target."
+        ],
+        "assignLabel": "Assign to Nadia"
+      },
+      "at": "2026-12-27T20:59:21.212Z"
+    },
+    {
+      "id": "CJ-16",
+      "title": "Configure a building and a floor",
+      "status": "Pass",
+      "evidence": {
+        "locations": [
+          {
+            "id": "loc-chebxd020i",
+            "title": "Floor 2",
+            "locationType": "Floor"
+          },
+          {
+            "id": "loc-yzk4ue00xu",
+            "title": "Cedarline Building",
+            "locationType": "Building"
+          }
+        ],
+        "messages": [
+          "Location saved",
+          "Location saved"
+        ]
+      },
+      "at": "2026-12-27T20:59:24.950Z"
+    },
+    {
+      "id": "CJ-17",
+      "title": "Create accommodation, room type, and capacity",
+      "status": "Pass",
+      "evidence": {
+        "roomType": {
+          "id": "rtype-5r0lvs05ec",
+          "ref": "KING"
+        },
+        "capacity": {
+          "maxAdults": 2,
+          "maxOccupancy": 3
+        },
+        "messages": [
+          "Capacity saved"
+        ]
+      },
+      "at": "2026-12-27T20:59:31.192Z"
+    },
+    {
+      "id": "CJ-18",
+      "title": "Create an individual room",
+      "status": "Pass",
+      "evidence": {
+        "room": {
+          "id": "room-32riik08ui",
+          "ref": "201",
+          "status": "UNCONFIGURED"
+        },
+        "floor": "loc-chebxd020i",
+        "messages": [
+          "Room saved. It is not available for sale."
+        ],
+        "page": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rat"
+      },
+      "at": "2026-12-27T20:59:33.860Z"
+    },
+    {
+      "id": "CJ-19",
+      "title": "Configure an amenity and assign it to the room",
+      "status": "Pass",
+      "evidence": {
+        "amenities": [
+          "AM-AC"
+        ],
+        "messages": [
+          "Amenity saved",
+          "Amenities saved. Inventory counts are unchanged."
+        ]
+      },
+      "at": "2026-12-27T20:59:36.655Z"
+    },
+    {
+      "id": "CJ-20",
+      "title": "Activate reservation management after the room type exists",
+      "status": "Pass",
+      "evidence": {
+        "ok": true,
+        "active": [
+          "MOD-048",
+          "MOD-049",
+          "MOD-050",
+          "MOD-057",
+          "MOD-001",
+          "MOD-002",
+          "MOD-003"
+        ],
+        "messages": [
+          "MOD-003 is Active."
+        ]
+      },
+      "at": "2026-12-27T20:59:39.804Z"
+    },
+    {
+      "id": "CJ-21",
+      "title": "Grant rate and reservation-policy configuration",
+      "status": "Pass",
+      "evidence": {
+        "rateRole": {
+          "ok": true,
+          "role": {
+            "id": "role-wfdjie0gqq",
+            "title": "Hotel commercial administrator",
+            "permissions": [
+              "rates.configure",
+              "reservations.policy.configure",
+              "rooms.configure",
+              "property.configure"
+            ],
+            "businessId": "bus-sy0q5hz98y"
+          },
+          "messages": [
+            "Role saved"
+          ]
+        },
+        "messages": [
+          "Role assigned to Nadia. Audit stores actor and target."
+        ]
+      },
+      "at": "2026-12-27T20:59:46.647Z"
+    },
+    {
+      "id": "CJ-22",
+      "title": "Create, price, and activate a rate plan",
+      "status": "Pass",
+      "evidence": {
+        "plan": {
+          "id": "com-w72b5s0lsl",
+          "ref": "BAR",
+          "status": "ACTIVE"
+        },
+        "schedules": [
+          {
+            "amount": 8500,
+            "stayFrom": "2026-12-27"
+          }
+        ],
+        "messages": [
+          "Pricing saved",
+          "Rate plan activated"
+        ],
+        "page": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability"
+      },
+      "at": "2026-12-27T20:59:54.310Z"
+    },
+    {
+      "id": "CJ-23",
+      "title": "Save a sell limit for the property business date",
+      "status": "Pass",
+      "evidence": {
+        "businessDate": "2026-12-27",
+        "limits": [
+          {
+            "ref": "KING-2026-12-27",
+            "date": "2026-12-27",
+            "limit": 1
+          }
+        ],
+        "messages": [
+          "Sell limit saved"
+        ]
+      },
+      "at": "2026-12-27T20:59:56.694Z"
+    },
+    {
+      "id": "CJ-24",
+      "title": "Save reservation, group, and property policies",
+      "status": "Pass",
+      "evidence": {
+        "reservation": 1,
+        "group": 1,
+        "propertyPolicy": 1,
+        "messages": [
+          "HRS-DEC-001 remains OpenNot-ready arrival handling is a proposed choice between Queue arrival and Block check-in.",
+          "Property policy saved. No room or charge changed."
+        ]
+      },
+      "at": "2026-12-27T21:00:05.441Z"
+    },
+    {
+      "id": "CJ-25",
+      "title": "Activate front desk, folio, and housekeeping after their prerequisites",
+      "status": "Pass",
+      "evidence": [
+        {
+          "id": "MOD-004",
+          "ok": true,
+          "active": [
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-057",
+            "MOD-001",
+            "MOD-002",
+            "MOD-003",
+            "MOD-004"
+          ],
+          "messages": [
+            "MOD-004 is Active."
+          ]
+        },
+        {
+          "id": "MOD-005",
+          "ok": true,
+          "active": [
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-057",
+            "MOD-001",
+            "MOD-002",
+            "MOD-003",
+            "MOD-004",
+            "MOD-005"
+          ],
+          "messages": [
+            "MOD-004 is Active.",
+            "MOD-005 is Active."
+          ]
+        },
+        {
+          "id": "MOD-006",
+          "ok": true,
+          "active": [
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-057",
+            "MOD-001",
+            "MOD-002",
+            "MOD-003",
+            "MOD-004",
+            "MOD-005",
+            "MOD-006"
+          ],
+          "messages": [
+            "MOD-004 is Active.",
+            "MOD-005 is Active.",
+            "MOD-006 is Active."
+          ]
+        }
+      ],
+      "at": "2026-12-27T21:00:11.064Z"
+    },
+    {
+      "id": "CJ-26",
+      "title": "Configure housekeeping codes, departure schedule, and checklist",
+      "status": "Pass",
+      "evidence": {
+        "statuses": 6,
+        "schedules": 2,
+        "checklists": 1,
+        "messages": [
+          "Checklist saved as version 1. Running jobs keep their frozen version."
+        ]
+      },
+      "at": "2026-12-27T21:00:15.885Z"
+    },
+    {
+      "id": "CJ-27",
+      "title": "Configure a folio charge type",
+      "status": "Pass",
+      "evidence": {
+        "charges": [
+          "ROOM"
+        ],
+        "messages": [
+          "folio.configure added. Other grants were kept.",
+          "Charge type saved. No posting was created."
+        ]
+      },
+      "at": "2026-12-27T21:00:18.338Z"
+    },
+    {
+      "id": "CJ-28",
+      "title": "Create the operational employee as a minimum person record",
+      "status": "Pass",
+      "evidence": {
+        "employee": {
+          "id": "emp-h14pak199u",
+          "ref": "EMP-CL-01",
+          "title": "Rafi Chowdhury",
+          "status": "ACTIVE"
+        },
+        "messages": [
+          "Person saved. No login was created."
+        ]
+      },
+      "at": "2026-12-27T21:00:21.066Z"
+    },
+    {
+      "id": "CJ-29",
+      "title": "Mark the employee eligible for housekeeping",
+      "status": "Pass",
+      "evidence": {
+        "eligibleClicked": true,
+        "messages": [
+          "Attendant is eligible."
+        ]
+      },
+      "at": "2026-12-27T21:00:22.902Z"
+    },
+    {
+      "id": "CJ-30",
+      "title": "Create the reservation clerk role",
+      "status": "Pass",
+      "evidence": {
+        "ok": true,
+        "role": {
+          "id": "role-h9jnvb1dys",
+          "title": "Reservation clerk",
+          "permissions": [
+            "reservations.manage"
+          ],
+          "businessId": "bus-sy0q5hz98y"
+        },
+        "messages": [
+          "Role saved"
+        ]
+      },
+      "at": "2026-12-27T21:00:27.265Z"
+    },
+    {
+      "id": "CJ-31",
+      "title": "Resolve readiness, mark ready, and activate the workspace",
+      "status": "Pass",
+      "evidence": {
+        "workspace": {
+          "id": "ws-ykribkz98y",
+          "state": "ACTIVE"
+        },
+        "readinessExcerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Housekeeping checklists Housekeeping personnel Charge types Hotel readiness Room board Solution builder Module health Roles & permissions Operat",
+        "failed": [
+          [
+            "Failed 0 Not applicable 3 Skipped 3 Failed onl"
+          ]
+        ],
+        "messages": [
+          "Marked ready. Activation is a separate decision.",
+          "Workspace is Active."
+        ]
+      },
+      "at": "2026-12-27T21:00:31.116Z"
+    },
+    {
+      "id": "CJ-32",
+      "title": "Create the operational user and send the invitation",
+      "status": "Pass",
+      "evidence": {
+        "user": {
+          "id": "user-rhbxeo1jdi",
+          "status": "INVITED",
+          "grantEffective": false
+        },
+        "messages": [
+          "Account Created. No membership yet.",
+          "Invitation sent. Link /invite/[redacted]"
+        ],
+        "page": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availabilit"
+      },
+      "at": "2026-12-27T21:00:36.207Z"
+    },
+    {
+      "id": "CJ-33",
+      "title": "Accept the operational invitation",
+      "status": "Pass",
+      "evidence": {
+        "status": "ACTIVE",
+        "grantEffective": false,
+        "credentialFieldPresent": true,
+        "credentialValueRecorded": false
+      },
+      "at": "2026-12-27T21:00:38.610Z"
+    },
+    {
+      "id": "CJ-34",
+      "title": "Sign in before role assignment and confirm the reservation workspace stays closed",
+      "status": "Pass",
+      "evidence": {
+        "pendingPath": "/",
+        "pendingText": "WZ WorkzenX One Platform. Every Operation. Home Actor Employee · OWN Cedarline Hospitality · Cedarline Hotels · ACTIVE Cedarline Hotels · BUS-1001 Dark Demo tools Demo guide RC Rafi Chowdhury · Cedarline Court Dhaka My Day Signed in while t",
+        "reservations": "WZ WorkzenX One Platform. Every Operation. Home Actor Employee · OWN Cedarline Hospitality · Cedarline Hotels · ACTIVE Cedarline Hotels · BUS-1001 Dark Demo tools Demo guide RC Rafi Chowdhury · Cedarline Court Dhaka 403 Forbidden This page "
+      },
+      "at": "2026-12-27T21:00:41.787Z"
+    },
+    {
+      "id": "CJ-35",
+      "title": "Assign the intended operational role",
+      "status": "Pass",
+      "evidence": {
+        "grantEffective": true,
+        "roles": [
+          "role-h9jnvb1dys"
+        ],
+        "messages": [
+          "Role grant is effective."
+        ]
+      },
+      "at": "2026-12-27T21:00:46.368Z"
+    },
+    {
+      "id": "CJ-36",
+      "title": "Sign in as the operational user and open the reservation workspace",
+      "status": "Pass",
+      "evidence": {
+        "opsPath": "/reservations",
+        "reservationText": "WZ WorkzenX One Platform. Every Operation. Home Reservation workspace Actor Employee · OWN Cedarline Hospitality · Cedarline Hotels · ACTIVE Cedarline Hotels · BUS-1001 Dark Demo tools Demo guide RC Rafi Chowdhury · Cedarline Hospitality Reservation workspace Rafi Chowdhury · Cedarline Hotels · Cedarline Court (PRP-BUS-1001) Next responsibility: review Harbo",
+        "mentionsHarborCourt": false,
+        "accessAudit": true,
+        "reservationCreated": null
+      },
+      "at": "2026-12-27T21:00:48.888Z"
+    }
+  ],
+  "identifiers": {
+    "tenant": {
+      "id": "ten-tnt-2002",
+      "ref": "TNT-2002",
+      "status": "ACTIVE",
+      "title": "Cedarline Hospitality"
+    },
+    "company": {
+      "id": "co-epdktsz7ap",
+      "title": "Cedarline Hospitality"
+    },
+    "business": {
+      "id": "bus-sy0q5hz98y",
+      "ref": "BUS-1001",
+      "title": "Cedarline Hotels",
+      "workspaceState": "ACTIVE",
+      "activatedModules": [
+        "MOD-048",
+        "MOD-049",
+        "MOD-050",
+        "MOD-057",
+        "MOD-001",
+        "MOD-002",
+        "MOD-003",
+        "MOD-004",
+        "MOD-005",
+        "MOD-006"
+      ]
+    },
+    "workspace": {
+      "id": "ws-ykribkz98y",
+      "ref": "WS-BUS-1001",
+      "state": "ACTIVE"
+    },
+    "site": {
+      "id": "sit-pfiv86zdxh",
+      "ref": "CDL1",
+      "title": "Cedarline Court Dhaka"
+    },
+    "property": {
+      "id": "prp-6pheutzr2o",
+      "ref": "PRP-BUS-1001",
+      "status": "ACTIVE",
+      "businessDate": "2026-12-27"
+    },
+    "room": {
+      "id": "room-32riik08ui",
+      "ref": "201",
+      "status": "UNCONFIGURED"
+    },
+    "employee": {
+      "id": "emp-h14pak199u",
+      "ref": "EMP-CL-01",
+      "title": "Rafi Chowdhury",
+      "status": "ACTIVE"
+    },
+    "adminEmail": "farhana.rahman@cedarline.example",
+    "operationalEmail": "rafi.chowdhury@cedarline.example"
+  },
+  "blocker": null,
+  "prerequisiteOrder": [
+    "Hotel modules cannot all be activated before property, room type, and room records exist. MOD-002 needs an Active property. MOD-003 needs a room type. MOD-004 needs a room."
+  ],
+  "finishedAt": "2026-12-27T21:00:48.893Z",
+  "completed": true
+}

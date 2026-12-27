@@ -1,0 +1,44 @@
+{
+  "candidate": "MOD-029",
+  "messages": [
+    "Module entitled. It is not active."
+  ],
+  "entitlements": [
+    {
+      "ref": "ENT-up3b0m",
+      "status": "ENTITLED",
+      "moduleRefs": [
+        "MOD-029"
+      ]
+    },
+    {
+      "ref": "ENT-7r2lf1",
+      "status": "ENTITLED",
+      "moduleRefs": [
+        "MOD-031",
+        "MOD-029"
+      ]
+    },
+    {
+      "ref": "ENT-2002",
+      "status": "RECORDED",
+      "moduleRefs": [
+        "MOD-001",
+        "MOD-002",
+        "MOD-003",
+        "MOD-004",
+        "MOD-005",
+        "MOD-006",
+        "MOD-048",
+        "MOD-049",
+        "MOD-050",
+        "MOD-052",
+        "MOD-053",
+        "MOD-057",
+        "MOD-031"
+      ]
+    }
+  ],
+  "recordedKeptPriorModules": true,
+  "recordedIncludesCandidate": false
+}

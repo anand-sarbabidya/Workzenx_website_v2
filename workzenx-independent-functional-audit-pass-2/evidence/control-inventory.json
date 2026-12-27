@@ -1,0 +1,4434 @@
+{
+  "count": 738,
+  "distinctLabels": 143,
+  "controls": [
+    {
+      "route": "/sign-in",
+      "actor": "Company Admin",
+      "label": "Sign in",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/tenants/register",
+      "actor": "System Super Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/tenants/register",
+      "actor": "System Super Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/tenants/register",
+      "actor": "System Super Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/tenants/register",
+      "actor": "System Super Admin",
+      "label": "Continue",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/tenants/register",
+      "actor": "System Super Admin",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/tenants/register",
+      "actor": "System Super Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/invitations",
+      "actor": "System Super Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/invitations",
+      "actor": "System Super Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/invitations",
+      "actor": "System Super Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/invitations",
+      "actor": "System Super Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/onboarding/ready",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/onboarding/ready",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/onboarding/ready",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/onboarding/ready",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company",
+      "actor": "Company Admin",
+      "label": "Save company",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company/overview",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company/overview",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company/overview",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company/overview",
+      "actor": "Company Admin",
+      "label": "Edit company",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company/overview",
+      "actor": "Company Admin",
+      "label": "Create business",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/company/overview",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses",
+      "actor": "Company Admin",
+      "label": "Create business",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/new",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/new",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/new",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/new",
+      "actor": "Company Admin",
+      "label": "Save business",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/new",
+      "actor": "Company Admin",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/new",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "label": "Start blank",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "label": "Open proposed changes",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "label": "Preview",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "label": "Apply template",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/setup",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "systems",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "modules",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "submodules",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "dependencies",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "review",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Back",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Next",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Save draft",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Preview",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Discard changes",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Resume",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Reload current draft",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Review changes",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "View selection",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Back to workspace setup",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy/builder",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "systems",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "modules",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "submodules",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "dependencies",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "review",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Back",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Next",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Save draft",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Preview",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Discard changes",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Resume",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Reload current draft",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Review changes",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "View selection",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Back to workspace setup",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/solution",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Validate",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Save draft",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Preview",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Publish",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Edit as new draft",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Retire",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/platform/templates",
+      "actor": "System Super Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy",
+      "actor": "Company Admin",
+      "label": "New site",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy",
+      "actor": "Company Admin",
+      "label": "Organization",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy",
+      "actor": "Company Admin",
+      "label": "Configure workspace",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/businesses/bus-harborline-legacy",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/people",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/people",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/people",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/people",
+      "actor": "Company Admin",
+      "label": "Save person",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/people",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/properties",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/properties",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/properties",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/properties",
+      "actor": "Company Admin",
+      "label": "Create",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/properties",
+      "actor": "Company Admin",
+      "label": "Retry",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/properties",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/setup",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/setup",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/setup",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/setup",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/business-date",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/business-date",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/business-date",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/business-date",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/locations",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/locations",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/locations",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/locations",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/accommodation",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/accommodation",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/accommodation",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/accommodation",
+      "actor": "Company Admin",
+      "label": "Save accommodation",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/accommodation",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/room-types",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/room-types",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/room-types",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/room-types",
+      "actor": "Company Admin",
+      "label": "Save room type",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/room-types",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/room-types/missing/capacity",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/room-types/missing/capacity",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/room-types/missing/capacity",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/room-types/missing/capacity",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "label": "Clear filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "label": "Edit",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "label": "Deactivate",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "label": "Save room",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms/room-801",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms/room-801",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms/room-801",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms/room-801",
+      "actor": "Company Admin",
+      "label": "Apply restriction",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rooms/room-801",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/amenities",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/amenities",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/amenities",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/amenities",
+      "actor": "Company Admin",
+      "label": "Save amenity",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/amenities",
+      "actor": "Company Admin",
+      "label": "Save assignment",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/amenities",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans",
+      "actor": "Company Admin",
+      "label": "Create",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans",
+      "actor": "Company Admin",
+      "label": "Retry",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans/missing",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans/missing",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans/missing",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/rate-plans/missing",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/availability",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/availability",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/availability",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/availability",
+      "actor": "Company Admin",
+      "label": "Save sell limit",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/availability",
+      "actor": "Company Admin",
+      "label": "Save restriction",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/availability",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/exceptions",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/exceptions",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/exceptions",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/exceptions",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/reservation-policies",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/reservation-policies",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/reservation-policies",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/reservation-policies",
+      "actor": "Company Admin",
+      "label": "Save",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/reservation-policies",
+      "actor": "Company Admin",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/reservation-policies",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/group-policy",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/group-policy",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/group-policy",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/group-policy",
+      "actor": "Company Admin",
+      "label": "Save",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/group-policy",
+      "actor": "Company Admin",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/group-policy",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/property-policies",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/property-policies",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/property-policies",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/property-policies",
+      "actor": "Company Admin",
+      "label": "Save",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/property-policies",
+      "actor": "Company Admin",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/property-policies",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "label": "Failed only",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "label": "Recheck",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "label": "Management summary",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "label": "Developer evidence",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hotel/readiness",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reservations",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reservations",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reservations",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reservations",
+      "actor": "Company Admin",
+      "label": "Back to My Dashboard",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reservations",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Save demonstration codes",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Retry",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Save status",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/configuration",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Move up",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Move down",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Remove",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Add item",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Preview",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Save checklist",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/checklists",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/personnel",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/personnel",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/personnel",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/personnel",
+      "actor": "Company Admin",
+      "label": "Make eligible",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/personnel",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/folio/charge-types",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/folio/charge-types",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/folio/charge-types",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/folio/charge-types",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/sites/new",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/sites/new",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/sites/new",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/sites/new",
+      "actor": "Company Admin",
+      "label": "Save site",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/organization/sites/new",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules",
+      "actor": "Company Admin",
+      "label": "Configure solution",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules",
+      "actor": "Company Admin",
+      "label": "Deactivate module",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules",
+      "actor": "Company Admin",
+      "label": "Activate module",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules/health",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules/health",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules/health",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules/health",
+      "actor": "Company Admin",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/modules/health",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "label": "Save role",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "label": "Create role",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/roles",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/policies",
+      "actor": "HR / Workforce Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/policies",
+      "actor": "HR / Workforce Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/policies",
+      "actor": "HR / Workforce Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/policies",
+      "actor": "HR / Workforce Admin",
+      "label": "Save policy",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/policies",
+      "actor": "HR / Workforce Admin",
+      "label": "Save employee",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/policies",
+      "actor": "HR / Workforce Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/employees",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/employees",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/employees",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/employees",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "label": "Failed only",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "label": "Recheck",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "label": "Management summary",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "label": "Developer evidence",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/readiness",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Use Laila email",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Use Harbor Laila",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Create user",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Send invitation",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Resend",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Cancel invitation",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Revoke invitation",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Apply expiry fixture",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Assign role",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Suspend",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Restore",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/users/operational",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reports",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reports",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reports",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reports",
+      "actor": "Company Admin",
+      "label": "Export CSV",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reports",
+      "actor": "Company Admin",
+      "label": "Print / Save PDF",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/reports",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "label": "Add shift",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "label": "Add roster",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/shifts",
+      "actor": "HR / Workforce Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/clock",
+      "actor": "Employee",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/clock",
+      "actor": "Employee",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/clock",
+      "actor": "Employee",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/clock",
+      "actor": "Employee",
+      "label": "CLOCK IN",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/clock",
+      "actor": "Employee",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/correct",
+      "actor": "Employee",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/correct",
+      "actor": "Employee",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/correct",
+      "actor": "Employee",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/correct",
+      "actor": "Employee",
+      "label": "Submit correction",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/correct",
+      "actor": "Employee",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/attendance/correct",
+      "actor": "Employee",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections",
+      "actor": "HR / Workforce Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections",
+      "actor": "HR / Workforce Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections",
+      "actor": "HR / Workforce Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections",
+      "actor": "HR / Workforce Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections/cor-habib",
+      "actor": "HR / Workforce Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections/cor-habib",
+      "actor": "HR / Workforce Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections/cor-habib",
+      "actor": "HR / Workforce Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections/cor-habib",
+      "actor": "HR / Workforce Admin",
+      "label": "Back",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections/cor-habib",
+      "actor": "HR / Workforce Admin",
+      "label": "Approve",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections/cor-habib",
+      "actor": "HR / Workforce Admin",
+      "label": "Reject",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/corrections/cor-habib",
+      "actor": "HR / Workforce Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/schedule",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/schedule",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/schedule",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/schedule",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/inbox",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/inbox",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/inbox",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/inbox",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/announcements",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/announcements",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/announcements",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/announcements",
+      "actor": "Company Admin",
+      "label": "Save draft",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/announcements",
+      "actor": "Company Admin",
+      "label": "Publish",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/announcements",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/templates",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/templates",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/templates",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/templates",
+      "actor": "Company Admin",
+      "label": "Save template",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/templates",
+      "actor": "Company Admin",
+      "label": "Preview with sample values",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/templates",
+      "actor": "Company Admin",
+      "label": "Edit",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/templates",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/delivery",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/delivery",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/delivery",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/delivery",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/preferences",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/preferences",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/preferences",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/preferences",
+      "actor": "Company Admin",
+      "label": "Save preferences",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/communications/preferences",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/approval-rules",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/approval-rules",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/approval-rules",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/approval-rules",
+      "actor": "Company Admin",
+      "label": "Save rule",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/approval-rules",
+      "actor": "Company Admin",
+      "label": "Disable",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/approval-rules",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "label": "Move up",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "label": "Remove",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "label": "Add item",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "label": "Save checklist",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "label": "Edit",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/checklists",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/audit",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/audit",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/audit",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/audit",
+      "actor": "Company Admin",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/audit",
+      "actor": "Company Admin",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/audit",
+      "actor": "Company Admin",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/admin/audit",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/profile",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/profile",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/profile",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/profile",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/me",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/me",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/me",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/me",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-attendance",
+      "actor": "Team Leader / Department Manager",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-attendance",
+      "actor": "Team Leader / Department Manager",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-attendance",
+      "actor": "Team Leader / Department Manager",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-attendance",
+      "actor": "Team Leader / Department Manager",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/verification",
+      "actor": "Team Leader / Department Manager",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/verification",
+      "actor": "Team Leader / Department Manager",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/verification",
+      "actor": "Team Leader / Department Manager",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/verification",
+      "actor": "Team Leader / Department Manager",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workload",
+      "actor": "Team Leader / Department Manager",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workload",
+      "actor": "Team Leader / Department Manager",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workload",
+      "actor": "Team Leader / Department Manager",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workload",
+      "actor": "Team Leader / Department Manager",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workforce-reports",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workforce-reports",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workforce-reports",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workforce-reports",
+      "actor": "Company Admin",
+      "label": "Export CSV",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workforce-reports",
+      "actor": "Company Admin",
+      "label": "Print / Save PDF",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/workforce-reports",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-reports",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-reports",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-reports",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-reports",
+      "actor": "Company Admin",
+      "label": "Export CSV",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-reports",
+      "actor": "Company Admin",
+      "label": "Print / Save PDF",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/team-reports",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/rooms",
+      "actor": "Housekeeping Staff",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/rooms",
+      "actor": "Housekeeping Staff",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/rooms",
+      "actor": "Housekeeping Staff",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/rooms",
+      "actor": "Housekeeping Staff",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/rooms/hk-801",
+      "actor": "Housekeeping Staff",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/rooms/hk-801",
+      "actor": "Housekeeping Staff",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/rooms/hk-801",
+      "actor": "Housekeeping Staff",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/rooms/hk-801",
+      "actor": "Housekeeping Staff",
+      "label": "Accept",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/rooms/hk-801",
+      "actor": "Housekeeping Staff",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/handover",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/handover",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/handover",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/handover",
+      "actor": "Housekeeping Supervisor",
+      "label": "Save handover",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/handover",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Assign rooms",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "List view",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Physical rooms 7",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Occupied 6",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Cleaning 1",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Pending inspection 1",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Holds 1",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Clear filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Room 804",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Room 801",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Room 802",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Room 803",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Room 902",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Room 805",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/board",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/inspect",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/inspect",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/inspect",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/inspect",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/inspect/hk-801",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/inspect/hk-801",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/inspect/hk-801",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/inspect/hk-801",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/workload",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/workload",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/workload",
+      "actor": "Housekeeping Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/workload",
+      "actor": "Housekeeping Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/reports",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/reports",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/reports",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/reports",
+      "actor": "Company Admin",
+      "label": "Export CSV",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/reports",
+      "actor": "Company Admin",
+      "label": "Print / Save PDF",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/hk/reports",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/work",
+      "actor": "Facility Technician",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/work",
+      "actor": "Facility Technician",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/work",
+      "actor": "Facility Technician",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/work",
+      "actor": "Facility Technician",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/work/wo-1",
+      "actor": "Facility Technician",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/work/wo-1",
+      "actor": "Facility Technician",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/work/wo-1",
+      "actor": "Facility Technician",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/work/wo-1",
+      "actor": "Facility Technician",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/scan",
+      "actor": "Facility Technician",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/scan",
+      "actor": "Facility Technician",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/scan",
+      "actor": "Facility Technician",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/scan",
+      "actor": "Facility Technician",
+      "label": "Simulate QR scan",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/scan",
+      "actor": "Facility Technician",
+      "label": "Look up",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/scan",
+      "actor": "Facility Technician",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage",
+      "actor": "Facility Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage",
+      "actor": "Facility Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage",
+      "actor": "Facility Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage",
+      "actor": "Facility Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage/sr-1",
+      "actor": "Facility Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage/sr-1",
+      "actor": "Facility Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage/sr-1",
+      "actor": "Facility Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage/sr-1",
+      "actor": "Facility Supervisor",
+      "label": "Apply decision",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage/sr-1",
+      "actor": "Facility Supervisor",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/triage/sr-1",
+      "actor": "Facility Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch",
+      "actor": "Facility Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch",
+      "actor": "Facility Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch",
+      "actor": "Facility Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch",
+      "actor": "Facility Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Assign",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Print",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/dispatch/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/verify",
+      "actor": "Facility Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/verify",
+      "actor": "Facility Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/verify",
+      "actor": "Facility Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/verify",
+      "actor": "Facility Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/verify/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/verify/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/verify/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/verify/wo-1",
+      "actor": "Facility Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/sla",
+      "actor": "Facility Supervisor",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/sla",
+      "actor": "Facility Supervisor",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/sla",
+      "actor": "Facility Supervisor",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/sla",
+      "actor": "Facility Supervisor",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/workload",
+      "actor": "Facility Technician",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/workload",
+      "actor": "Facility Technician",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/workload",
+      "actor": "Facility Technician",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/workload",
+      "actor": "Facility Technician",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/reports",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/reports",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/reports",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/reports",
+      "actor": "Company Admin",
+      "label": "Export CSV",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/reports",
+      "actor": "Company Admin",
+      "label": "Print / Save PDF",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/fac/reports",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/workforce",
+      "actor": "Property / Site Manager",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/workforce",
+      "actor": "Property / Site Manager",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/workforce",
+      "actor": "Property / Site Manager",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/workforce",
+      "actor": "Property / Site Manager",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/attendance",
+      "actor": "Property / Site Manager",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/attendance",
+      "actor": "Property / Site Manager",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/attendance",
+      "actor": "Property / Site Manager",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/attendance",
+      "actor": "Property / Site Manager",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/tasks",
+      "actor": "Property / Site Manager",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/tasks",
+      "actor": "Property / Site Manager",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/tasks",
+      "actor": "Property / Site Manager",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/tasks",
+      "actor": "Property / Site Manager",
+      "label": "Inspect",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/tasks",
+      "actor": "Property / Site Manager",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Physical rooms 7",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Occupied 6",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Cleaning 1",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Pending inspection 1",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Holds 1",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Clear filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Show all",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/housekeeping",
+      "actor": "Property / Site Manager",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/facility",
+      "actor": "Property / Site Manager",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/facility",
+      "actor": "Property / Site Manager",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/facility",
+      "actor": "Property / Site Manager",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/facility",
+      "actor": "Property / Site Manager",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/reports",
+      "actor": "Property / Site Manager",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/reports",
+      "actor": "Property / Site Manager",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/reports",
+      "actor": "Property / Site Manager",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/reports",
+      "actor": "Property / Site Manager",
+      "label": "Export CSV",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/reports",
+      "actor": "Property / Site Manager",
+      "label": "Print / Save PDF",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/site/reports",
+      "actor": "Property / Site Manager",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Previous",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Today",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Next",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/new",
+      "actor": "Meeting Organizer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/new",
+      "actor": "Meeting Organizer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/new",
+      "actor": "Meeting Organizer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/new",
+      "actor": "Meeting Organizer",
+      "label": "Add row",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/new",
+      "actor": "Meeting Organizer",
+      "label": "Create meeting",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/new",
+      "actor": "Meeting Organizer",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/new",
+      "actor": "Meeting Organizer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/actions",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/actions",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/actions",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/actions",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/mt-1",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/mt-1",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/mt-1",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/mt-1",
+      "actor": "Company Admin",
+      "label": "Print",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/meetings/mt-1",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals",
+      "actor": "Approver / Verifier",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals",
+      "actor": "Approver / Verifier",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals",
+      "actor": "Approver / Verifier",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals",
+      "actor": "Approver / Verifier",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals/history",
+      "actor": "Approver / Verifier",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals/history",
+      "actor": "Approver / Verifier",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals/history",
+      "actor": "Approver / Verifier",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals/history",
+      "actor": "Approver / Verifier",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals/ap-1",
+      "actor": "Approver / Verifier",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals/ap-1",
+      "actor": "Approver / Verifier",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals/ap-1",
+      "actor": "Approver / Verifier",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/approvals/ap-1",
+      "actor": "Approver / Verifier",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "label": "Configure integration",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Back",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Save and continue",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Print",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Enable",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Disable",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Retry sync",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Open wizard",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Test connection",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/apps/int-pms",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/clients",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/clients",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/clients",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/clients",
+      "actor": "Integration Admin / Developer",
+      "label": "Create client",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/clients",
+      "actor": "Integration Admin / Developer",
+      "label": "Revoke",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/clients",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "label": "Add webhook",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Create webhook",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/new",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Save webhook",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops/edit",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops",
+      "actor": "Integration Admin / Developer",
+      "label": "Print",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops",
+      "actor": "Integration Admin / Developer",
+      "label": "Edit",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops",
+      "actor": "Integration Admin / Developer",
+      "label": "Rotate signing secret",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/webhooks/wh-ops",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "label": "Add mapping",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/mappings",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Save rule",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Disable",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Enable",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/rules",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/events",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/events",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/events",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/events",
+      "actor": "Integration Admin / Developer",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/events",
+      "actor": "Integration Admin / Developer",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/events",
+      "actor": "Integration Admin / Developer",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/events",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/usage",
+      "actor": "Integration Admin / Developer",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/usage",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/usage",
+      "actor": "Integration Admin / Developer",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/connect/usage",
+      "actor": "Integration Admin / Developer",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "label": "Export Audit (CSV)",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/security/audit",
+      "actor": "Security / Audit Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "label": "Refresh",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "label": "Add employee",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "label": "Advanced filters",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "label": "Open",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/new",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/new",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/new",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/new",
+      "actor": "Company Admin",
+      "label": "Create",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/new",
+      "actor": "Company Admin",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/new",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "label": "Print",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "label": "Edit",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "label": "Place on leave",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "label": "Suspend",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "label": "Terminate",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01/edit",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01/edit",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01/edit",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01/edit",
+      "actor": "Company Admin",
+      "label": "Save changes",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01/edit",
+      "actor": "Company Admin",
+      "label": "Cancel",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/m/employees/emp-01/edit",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/this-route-is-not-declared",
+      "actor": "Company Admin",
+      "label": "Dark",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/this-route-is-not-declared",
+      "actor": "Company Admin",
+      "label": "Demo tools",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/this-route-is-not-declared",
+      "actor": "Company Admin",
+      "label": "Demo guide",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/this-route-is-not-declared",
+      "actor": "Company Admin",
+      "label": "Back to My Dashboard",
+      "scenario": "harborline"
+    },
+    {
+      "route": "/this-route-is-not-declared",
+      "actor": "Company Admin",
+      "label": "Dev / QA",
+      "scenario": "harborline"
+    }
+  ]
+}

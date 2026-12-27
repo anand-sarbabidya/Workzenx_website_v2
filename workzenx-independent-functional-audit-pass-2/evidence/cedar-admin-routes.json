@@ -1,0 +1,1198 @@
+{
+  "rows": [
+    {
+      "declaredRoute": "/organization/people",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/organization/people",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/organization/people",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "People"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open",
+        "Edit",
+        "Deactivate",
+        "Save person",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/properties",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/properties",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/properties",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Property setup"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Retry",
+        "Open",
+        "Edit",
+        "Deactivate",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/solution",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/solution",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/solution",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Solution builder · Cedarline Hotels"
+      ],
+      "alerts": [
+        "Request accessAsk the platform administrator to entitle this module on the catalog and entitlement screens. This screen does not send a message or record a purchase.",
+        "Request accessAsk the platform administrator to entitle this module on the catalog and entitlement screens. This screen does not send a message or record a purchase."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "systems",
+        "modules",
+        "submodules",
+        "dependencies",
+        "review",
+        "MOD-001 · Hotel property management",
+        "MOD-002",
+        "MOD-003",
+        "MOD-006",
+        "MOD-002 · Room management",
+        "MOD-004",
+        "MOD-003 · Reservation management",
+        "MOD-004 · Front desk and night audit",
+        "MOD-005",
+        "MOD-005 · Guest folio and billing",
+        "MOD-006 · Housekeeping management",
+        "MOD-029 · Human resources",
+        "MOD-031 · Attendance",
+        "MOD-048 · Identity and access",
+        "MOD-049 · Organization structure",
+        "MOD-001",
+        "MOD-050 · Sites and locations",
+        "MOD-052 · Notifications",
+        "MOD-053 · Audit history",
+        "MOD-057 · Document storage",
+        "Back",
+        "Next"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/company/overview",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/company/overview",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/company/overview",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Company overview"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Edit company",
+        "Create business",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rate-plans",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rate-plans",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rate-plans",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Rate plans"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create",
+        "Retry",
+        "Open",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/business-date",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/business-date",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/business-date",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/availability",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/availability",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/availability",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Availability"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save sell limit",
+        "Save restriction",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hk/checklists",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hk/checklists",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hk/checklists",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Cleaning checklists"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Edit",
+        "Move up",
+        "Move down",
+        "Remove",
+        "Add item",
+        "Preview",
+        "Save checklist",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/exceptions",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/exceptions",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/exceptions",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Configuration exceptions"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/property-policies",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/property-policies",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/property-policies",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Property policies"
+      ],
+      "alerts": [
+        "HRS-DEC-001 remains OpenNot-ready arrival handling is a proposed choice between Queue arrival and Block check-in."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hk/configuration",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hk/configuration",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hk/configuration",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Housekeeping configuration",
+        "Housekeeping status codes"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save demonstration codes",
+        "Retry",
+        "Edit",
+        "Deactivate",
+        "Save status",
+        "Cancel",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/group-policy",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/group-policy",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/group-policy",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Group inventory policy"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rates",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rates",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rates",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Rates and availability"
+      ],
+      "alerts": [
+        "Select an active rate planPrices are read from the saved schedule for that plan. No plan is assumed."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous week",
+        "Next week",
+        "Demo stay date 2027-01-15",
+        "Show list",
+        "Pending exceptions · 0",
+        "Edit date or range",
+        "Select a plan",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/attendance/policies",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/attendance/policies",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/attendance/policies",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [],
+      "alerts": [
+        "Access deniedAttendance setup needs the attendance administrator grant. Setup authority alone is not enough."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/room-types",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/room-types",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/room-types",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Room types"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Deactivate",
+        "Save room type",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rooms",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rooms",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rooms",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Rooms"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Clear filters",
+        "Edit",
+        "Deactivate",
+        "Save room",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/reservation-policies",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/reservation-policies",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/reservation-policies",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Reservation policies"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hk/personnel",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hk/personnel",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hk/personnel",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Housekeeping personnel"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Remove eligibility",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/amenities",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/amenities",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/amenities",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Amenities"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save amenity",
+        "Save assignment",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/folio/charge-types",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/folio/charge-types",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/folio/charge-types",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Charge types",
+        "Charge types"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Deactivate",
+        "Save charge type",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/locations",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/locations",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/locations",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Locations"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save location",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/readiness",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/readiness",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/readiness",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Hotel readiness"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Failed only",
+        "Recheck",
+        "Management summary",
+        "Developer evidence",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/accommodation",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/accommodation",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/accommodation",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Accommodation types"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Deactivate",
+        "Save accommodation",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/room-types/:id/capacity",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/room-types/rtype-5r0lvs05ec/capacity",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/room-types/rtype-5r0lvs05ec/capacity",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save capacity",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rooms/:id",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rooms/room-32riik08ui",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rooms/room-32riik08ui",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Apply restriction",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/hotel/rate-plans/:id",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/hotel/rate-plans/com-w72b5s0lsl",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/hotel/rate-plans/com-w72b5s0lsl",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "BAR · Best available"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Activate",
+        "Deactivate",
+        "Save plan",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/businesses/:id",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/businesses/bus-sy0q5hz98y",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/businesses/bus-sy0q5hz98y",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Cedarline Hotels"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "New site",
+        "Organization",
+        "Configure workspace",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/businesses/:id/builder",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/businesses/bus-sy0q5hz98y/builder",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/businesses/bus-sy0q5hz98y/builder",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Solution builder · Cedarline Hotels"
+      ],
+      "alerts": [
+        "Request accessAsk the platform administrator to entitle this module on the catalog and entitlement screens. This screen does not send a message or record a purchase.",
+        "Request accessAsk the platform administrator to entitle this module on the catalog and entitlement screens. This screen does not send a message or record a purchase."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "systems",
+        "modules",
+        "submodules",
+        "dependencies",
+        "review",
+        "MOD-001 · Hotel property management",
+        "MOD-002",
+        "MOD-003",
+        "MOD-006",
+        "MOD-002 · Room management",
+        "MOD-004",
+        "MOD-003 · Reservation management",
+        "MOD-004 · Front desk and night audit",
+        "MOD-005",
+        "MOD-005 · Guest folio and billing",
+        "MOD-006 · Housekeeping management",
+        "MOD-029 · Human resources",
+        "MOD-031 · Attendance",
+        "MOD-048 · Identity and access",
+        "MOD-049 · Organization structure",
+        "MOD-001",
+        "MOD-050 · Sites and locations",
+        "MOD-052 · Notifications",
+        "MOD-053 · Audit history",
+        "MOD-057 · Document storage",
+        "Back",
+        "Next"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/businesses/:id/setup",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/businesses/bus-sy0q5hz98y/setup",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/businesses/bus-sy0q5hz98y/setup",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Workspace setup · Cedarline Hotels"
+      ],
+      "alerts": [
+        "Active workspaceThis workspace stays active. A template or blank start cannot replace it. Open the builder to compare proposed changes with the active configuration.",
+        "A draft is savedStarting another method asks Keep editing or Replace draft. The active workspace is not replaced."
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Start blank",
+        "Resume draft",
+        "Open proposed changes",
+        "Preview",
+        "Apply template",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/reservations",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/reservations",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/reservations",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "First administrator dashboard"
+      ],
+      "alerts": [
+        "Setup progressCedarline Hotels is Active. 0 readiness blockers. 0 access tasks outstanding.Open readiness"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/m/roles",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/m/roles",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/m/roles",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Roles and permissions",
+        "Roles and permissions"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save role",
+        "Assign to Nadia",
+        "Apply setup allowlist",
+        "Refresh",
+        "Create role",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/users/operational",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/users/operational",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/users/operational",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Operational users"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Use Laila email",
+        "Use Harbor Laila",
+        "Create user",
+        "Send invitation",
+        "Resend",
+        "Cancel invitation",
+        "Revoke invitation",
+        "Apply expiry fixture",
+        "Assign role",
+        "Suspend",
+        "Restore",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/company",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/company",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/company",
+      "classification": "opened",
+      "pageError": null,
+      "headings": [
+        "Company setup"
+      ],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save company",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/clock",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/clock",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/clock",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    },
+    {
+      "declaredRoute": "/attendance",
+      "scenario": "clean-cedarline",
+      "prerequisite": "Completed Cedarline customer-to-hotel journey. Signed in again as the first administrator. Harbor fixture was not used.",
+      "route": "/attendance",
+      "actor": "First administrator Farhana Rahman",
+      "actorShown": "Farhana Rahman",
+      "landed": "/attendance",
+      "classification": "forbidden",
+      "pageError": null,
+      "headings": [],
+      "alerts": [],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Hous",
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "identifiers": {
+        "businessId": "bus-sy0q5hz98y",
+        "roomTypeId": "rtype-5r0lvs05ec",
+        "roomId": "room-32riik08ui",
+        "ratePlanId": "com-w72b5s0lsl"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-06",
+      "classification": "Confirmed",
+      "detail": {
+        "returningFirstAdministratorLanding": "/onboarding/ready",
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability",
+        "session": {
+          "kind": "first-admin",
+          "adminId": "adm-tnt-2002",
+          "userId": null,
+          "tenantId": "ten-tnt-2002",
+          "companyId": null
+        },
+        "signedIn": true
+      }
+    },
+    {
+      "id": "F-08-admin",
+      "classification": "Confirmed",
+      "detail": {
+        "signOutVisible": false,
+        "actor": "first administrator"
+      }
+    }
+  ]
+}

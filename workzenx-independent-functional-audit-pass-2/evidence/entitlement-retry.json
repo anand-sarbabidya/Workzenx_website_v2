@@ -1,0 +1,20 @@
+{
+  "published": "PUBLISHED",
+  "previewOpened": true,
+  "options": [
+    "MOD-031 · Attendance"
+  ],
+  "picked": true,
+  "messages": [
+    "Module entitled. It is not active."
+  ],
+  "moduleRefs": [
+    "MOD-031"
+  ],
+  "activated": [
+    "MOD-049",
+    "MOD-050"
+  ],
+  "granted": true,
+  "activatedAfterGrant": false
+}

@@ -1,0 +1,36 @@
+{
+  "employeePicked": false,
+  "rolePicked": true,
+  "created": {
+    "id": "user-fdeluhq6ti",
+    "title": "Audit Clerk Two",
+    "employeeId": "emp-01",
+    "status": "CREATED"
+  },
+  "invited": {
+    "sent": true,
+    "status": "INVITED",
+    "intendedRoleId": "role-p55emjmbwb",
+    "tokenPresent": true
+  },
+  "messages": [
+    "Account Created. No membership yet.",
+    "Invitation sent. Link /invite/[redacted]"
+  ],
+  "assigned": {
+    "status": "ACTIVE",
+    "grantEffective": true,
+    "roles": [
+      "role-p55emjmbwb"
+    ],
+    "intendedRoleId": "role-p55emjmbwb"
+  },
+  "roleId": "role-p55emjmbwb",
+  "removalControls": [],
+  "landing": "/reservations",
+  "reservationsOpen": true,
+  "harborCopy": true,
+  "clockRefused": true,
+  "credentialFieldPresent": true,
+  "credentialValueRecorded": false
+}

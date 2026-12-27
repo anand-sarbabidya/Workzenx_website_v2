@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WorkzenX Pass 2 consolidated audit dashboard</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; color: #1b1b1b; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 28px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #f4f4f4; }
+    .note { max-width: 70rem; }
+  </style>
+</head>
+<body>
+  <h1>WorkzenX independent functional audit, Pass 2</h1>
+  <p class="note">Navigation checks and business-workflow completion are reported separately. A visited route is not a completed workflow. Fixture results are not clean-customer completion.</p>
+
+  <h2>Measurements</h2>
+  <table>
+    <thead>
+      <tr><th>Measure</th><th>Numerator</th><th>Denominator</th><th>Meaning</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Route coverage</td><td>124</td><td>124</td><td>Declared routes visited on the Harborline recheck.</td></tr>
+      <tr><td>Route outcomes on that visit</td><td>114 opened, 5 redirects, 2 forbidden, 1 unavailable configuration, 1 render error, 1 catch-all missing</td><td>124</td><td>Opening, redirect, refusal, missing configuration, and crash are different outcomes.</td></tr>
+      <tr><td>Named path reconciliation</td><td>23</td><td>23</td><td>Previously unswept menu paths visited on Harborline and again as the Cedarline first administrator.</td></tr>
+      <tr><td>Cedarline first-administrator visits</td><td>32 opened, 4 forbidden</td><td>36</td><td>Named paths plus selected dynamic and setup routes. Forbidden paths are permission results, not missing screens.</td></tr>
+      <tr><td>Screen interaction coverage</td><td>23</td><td>124</td><td>Declared routes that had at least one executed control row. The executed rows covered 25 screen labels. Visiting a route without executing a control is counted only under route coverage.</td></tr>
+      <tr><td>Distinct actionable control coverage</td><td>11</td><td>143</td><td>Inventoried distinct labels with a verified Pass or Fail outcome. The Harborline recheck captured 738 button instances and 143 distinct labels.</td></tr>
+      <tr><td>Executed control rows</td><td>22 Pass or Fail</td><td>27</td><td>Executed rows also include 2 requiring additional evidence, 1 not tested, and 1 not applicable. 130 inventoried labels were not executed.</td></tr>
+      <tr><td>Form validation coverage</td><td>1</td><td>27</td><td>Inventory forms. The employee create form showed validation on an empty save. Other forms were not given an executed validation check.</td></tr>
+      <tr><td>Operational journey completion</td><td>12</td><td>14</td><td>Previously untested workflows that reached the intended business outcome. WF-30 and WF-70 failed that outcome.</td></tr>
+      <tr><td>Complete customer lifecycle completion</td><td>1</td><td>1</td><td>Clean Cedarline customers that reached operational sign-in and the reservation workspace through the UI. Reservation creation was not part of the simulation. The pending sign-in correctly received 403 before role assignment.</td></tr>
+      <tr><td>Role and permission coverage</td><td>32 executed, 30 Pass, 2 Fail</td><td>32</td><td>Previous role matrix after ROLE-X06, ROLE-X07, and ROLE-X08 were executed. DENY-10 and ROLE-X01 remain Fail from the previous pass.</td></tr>
+      <tr><td>Cross-module handoff coverage</td><td>5</td><td>8</td><td>Handoffs listed below. A handoff counts only when the downstream record was verified.</td></tr>
+      <tr><td>Research requirement alignment</td><td>5 aligned</td><td>20</td><td>Rows in the requirement matrix. Other rows are partial, deferred, unavailable, or outside the implemented simulation.</td></tr>
+      <tr><td>Supplementary case results</td><td>21 Pass, 3 Fail</td><td>24</td><td>Supplementary workflow matrix, including WF-27 and WF-49 reassessment.</td></tr>
+      <tr><td>Confirmed defects</td><td>19</td><td>19</td><td>BUG-001 through BUG-007 retained. BUG-008 through BUG-019 added.</td></tr>
+      <tr><td>Full suite repeats</td><td>5</td><td>5</td><td>Each normal parallel run passed 79 tests with 2 todo. This does not prove the earlier intermittent timing issue is resolved.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cross-module handoffs</h2>
+  <table>
+    <thead><tr><th>Handoff</th><th>Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Invitation acceptance to operational sign-in</td><td>Verified on Cedarline</td><td>WF-16 and CJ-33 through CJ-36</td></tr>
+      <tr><td>Pending grant to closed reservation workspace</td><td>Verified. 403 before assignment.</td><td>CJ-34 and ROLE-X08</td></tr>
+      <tr><td>Attendance submodule deactivation to clock refusal</td><td>Verified on the Harborline fixture</td><td>WF-69 and SB-02</td></tr>
+      <tr><td>Offline cleaning submit to later sync</td><td>Verified. HK-801 became PENDING_INSPECTION.</td><td>WF-54</td></tr>
+      <tr><td>Assigned task execution to pending verification</td><td>Verified. TSK-2401 changed and TSK-2402 did not.</td><td>WF-68</td></tr>
+      <tr><td>Approved leave to roster status</td><td>Not completed. RST-03 stayed SCHEDULED.</td><td>WF-30</td></tr>
+      <tr><td>Correction approval to retained shift</td><td>Not completed. Shift and roster were cleared.</td><td>WF-27 and BUG-007</td></tr>
+      <tr><td>Meeting action item to another employee’s task</td><td>Not completed in the previous pass and reconfirmed as a failing control.</td><td>BUG-005</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Previous findings</h2>
+  <table>
+    <thead><tr><th>Finding</th><th>Classification</th></tr></thead>
+    <tbody>
+      <tr><td>F-01 Operational sign-in redirects to Reservations</td><td>Confirmed</td></tr>
+      <tr><td>F-02 Operational screens use Harbor reservation wording</td><td>Confirmed</td></tr>
+      <tr><td>F-03 Operational credential stored in plaintext</td><td>Confirmed</td></tr>
+      <tr><td>F-04 Invalid session falls back to a demonstration persona</td><td>Confirmed</td></tr>
+      <tr><td>F-05 Attendance described as unavailable after selection</td><td>Confirmed</td></tr>
+      <tr><td>F-06 Returning first administrator sent to onboarding completion</td><td>Confirmed</td></tr>
+      <tr><td>F-07 Sign-in instructions assume a first administrator</td><td>Confirmed</td></tr>
+      <tr><td>F-08 Sign out is missing</td><td>Confirmed. Remains BUG-006.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>WF-27 and WF-49</h2>
+  <p>WF-27 failed. In Asia/Dhaka the approved correction stored clock-in 2026-12-27 09:30, status LATE, and late minutes 15. The shift and roster associations were cleared.</p>
+  <p>WF-49 passed after the exported audit CSV was read. The file contained the audit header and seeded references AUD-5001, AUD-5002, and AUD-5011. An audit event count alone was not treated as proof.</p>
+  <p>WF-48 passed after both report CSV files were read. The company file has headcount 16. The employee file has headcount 1 and only HL-004.</p>
+
+  <h2>Deliverables</h2>
+  <ul>
+    <li>SUPPLEMENTARY_WORKFLOW_TEST_MATRIX.csv</li>
+    <li>COMPLETE_ROUTE_COVERAGE.csv</li>
+    <li>ACTIONABLE_CONTROL_TEST_REGISTER.csv</li>
+    <li>CLEAN_CUSTOMER_TO_HOTEL_JOURNEY.md</li>
+    <li>CONFIGURATION_SCENARIO_RESULTS.md</li>
+    <li>PREVIOUS_FINDINGS_RECONCILIATION.csv</li>
+    <li>REQUIREMENT_TO_IMPLEMENTATION_MATRIX.csv</li>
+    <li>UPDATED_CONSOLIDATED_BUG_REGISTER.csv</li>
+    <li>UPDATED_PRIORITIZED_CORRECTION_PLAN.md</li>
+    <li>AUDIT_EXECUTION_LIMITATIONS.md</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "timezone": "Asia/Dhaka",
+  "preservedTest": "src/test/batch19-builder.test.tsx unchanged",
+  "results": [
+    {
+      "id": "SB-01",
+      "status": "Pass",
+      "detail": {
+        "check": "Deactivation persistence after browser refresh",
+        "activeSubmodules": []
+      },
+      "at": "2026-12-27T21:19:02.082Z"
+    },
+    {
+      "id": "SB-02",
+      "status": "Pass",
+      "detail": {
+        "check": "Employee clock-in refusal after deactivation",
+        "excerpt": "SUB-0046 is inactive. Clock commands stay closed while history remains available. Reason SUBMODULE_INACTIVE. History rem",
+        "clockVisible": false
+      },
+      "at": "2026-12-27T21:19:05.659Z"
+    },
+    {
+      "id": "SB-03",
+      "status": "Pass",
+      "detail": {
+        "check": "Historical attendance record preservation",
+        "historyBefore": 32,
+        "historyAfter": 32
+      },
+      "at": "2026-12-27T21:19:07.159Z"
+    },
+    {
+      "id": "SB-04",
+      "status": "Pass",
+      "detail": {
+        "check": "Reactivation and restoration of authorized access",
+        "activeSubmodules": [
+          "SUB-0046"
+        ],
+        "clockRestored": true,
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·"
+      },
+      "at": "2026-12-27T21:19:15.563Z"
+    },
+    {
+      "id": "SB-06",
+      "status": "Pass",
+      "detail": {
+        "check": "Mandatory and optional dependency behavior",
+        "requiredExcerpt": "Required: MOD-049, MOD-050. Optional: None. Missing: None. Owner: Company administrator. Activate Deactivate Reactivate MOD-002 · Room management · blocked Requ",
+        "optionalExcerpt": "Optional: None. Missing: None. Owner: Company administrator. Activate Deactivate",
+        "note": "Harborline builder review lists required and optional connections. Clean-journey dependency review recorded Optional: None for the hotel template."
+      },
+      "at": "2026-12-27T21:19:19.000Z"
+    },
+    {
+      "id": "SB-07",
+      "status": "Pass",
+      "detail": {
+        "check": "Pending offline actions after deactivation",
+        "clockAction": "CLOCK IN",
+        "queuedBeforeDeactivation": [
+          {
+            "kind": "clock",
+            "status": "PENDING"
+          }
+        ],
+        "queueAfterSyncAttempt": [
+          {
+            "kind": "clock",
+            "status": "FAILED",
+            "error": "SUB-0046 is inactive. Clock commands stay closed while history remains available."
+          }
+        ],
+        "note": "A queued clock action was created while SUB-0046 was active. Sync was attempted after deactivation. The queue result is the observed outcome."
+      },
+      "at": "2026-12-27T21:19:32.466Z"
+    },
+    {
+      "id": "SB-08",
+      "status": "Pass",
+      "detail": {
+        "check": "Navigation and dashboard updates after activation or deactivation",
+        "attendanceMenuBefore": true,
+        "attendanceMenuAfter": false,
+        "dashboardExcerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module c"
+      },
+      "at": "2026-12-27T21:19:35.526Z"
+    },
+    {
+      "id": "SB-05",
+      "status": "Requires additional evidence",
+      "detail": {
+        "check": "Cross-business isolation",
+        "note": "Harborline has one legacy business. Cross-business isolation is recorded from the clean Cedarline customer versus Harborline records, and from configuration scenario I."
+      },
+      "at": "2026-12-27T21:19:35.526Z"
+    }
+  ]
+}

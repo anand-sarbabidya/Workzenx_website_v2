@@ -1,0 +1,21 @@
+requirement_id,source,requirement,alignment,notes
+REQ-01,Stakeholder PDF,"Actor-wise screens, permissions, and workflows",Partially aligned,Actor menus and many workflows exist. Several permission and scope defects remain.
+REQ-02,Stakeholder PDF,Laravel backend is authoritative,Not implemented,"The delivered application is a browser simulation. This is a documented implementation boundary, not a new defect."
+REQ-03,Stakeholder PDF,"List search, filter, sort, and pagination",Partially aligned,Employee search works after the search is submitted. Not every list control was executed.
+REQ-04,Stakeholder PDF,HR leave and on-leave status,Partially aligned,HR leave approval updates the leave record. Roster rewrite was not found as an explicit requirement.
+REQ-05,Stakeholder PDF,Security audit export,Aligned,WF-49 read the exported audit CSV.
+REQ-06,Stakeholder PDF,Offline queue for supported actions,Partially aligned,Offline clock and offline cleaning inspection were executed. Mobile offline behavior was not in this web audit.
+REQ-07,docs/IMPLEMENTATION_TRACKER.md,"Hotel property, rooms, rates, policies, readiness",Aligned on the clean Cedarline journey,The clean customer completed those screens through the UI.
+REQ-08,docs/IMPLEMENTATION_TRACKER.md,Operational invitation after workspace activation,Aligned,"WF-16 completed invitation, acceptance, and assignment on Cedarline."
+REQ-09,docs/IMPLEMENTATION_TRACKER.md,Reservation creation,Deferred,The reservation workspace states that creating a reservation stays outside this simulation.
+REQ-10,docs/IMPLEMENTATION_TRACKER.md,Night-audit close,Deferred,Business date is read-only. Night audit is not available.
+REQ-11,docs/qa/REVIEW.md,Batch 19 invitation and builder claims,Partially retested,Pass 2 retested builder deactivation supplements. Prior review claims were not treated as this audit's results.
+REQ-12,Batches 1-10 source reports,Original batch reports,Unavailable,Batch 1-10 report files were not present in this repository. The stakeholder PDF and current docs were used instead.
+REQ-15,Stakeholder PDF page 3,Security audit export,Aligned,The Security / Audit Admin activity list includes Export audit. WF-49 read the exported CSV.
+REQ-16,Stakeholder PDF page 10,"HR leave, shifts and rosters, and on-leave dashboard count",Partially aligned,Leave approval stored LV-4 as APPROVED. The guide does not state that approval must rewrite a roster row.
+REQ-17,Stakeholder PDF page 1,Laravel is authoritative,Not implemented,The delivered application is a browser simulation. This remains a documented boundary.
+REQ-18,docs/IMPLEMENTATION_TRACKER.md,Operational invitation after workspace activation,Aligned,"SCR-A15 and SCR-A17 are implemented. Cedarline completed invitation, acceptance, and assignment."
+REQ-19,docs/qa/REVIEW.md,Night audit is outside this simulation,Deferred,Business date is read-only. Night-audit close was not classified as a bug.
+REQ-20,src/data/templateSeed.ts,Attendance template includes required shared services,Partially aligned,"The attendance template lists MOD-031, MOD-048, MOD-049, MOD-050, MOD-057, and SUB-0046. Registration still requires MOD-052 and MOD-053."
+REQ-13,Reviewed research proposals,HRS-DEC-001 and HRS-DEC-003,Not classified as bugs,The implementation tracker records these as open decisions.
+REQ-14,Stakeholder PDF,Definition of done includes forbidden and validation states,Partially aligned,Empty employee save showed validation. Registration refusal used a generic message.

@@ -1,0 +1,648 @@
+{
+  "timezone": "Asia/Dhaka",
+  "continuedAfterHang": true,
+  "results": [
+    {
+      "id": "A",
+      "status": "Pass",
+      "detail": {
+        "published": [
+          {
+            "ref": "MOD-031",
+            "ok": true
+          },
+          {
+            "ref": "MOD-048",
+            "ok": true
+          },
+          {
+            "ref": "MOD-049",
+            "ok": true
+          },
+          {
+            "ref": "MOD-050",
+            "ok": true
+          },
+          {
+            "ref": "MOD-052",
+            "ok": true
+          },
+          {
+            "ref": "MOD-053",
+            "ok": true
+          },
+          {
+            "ref": "MOD-057",
+            "ok": true
+          }
+        ],
+        "selected": true,
+        "tenant": {
+          "id": "ten-tnt-2002",
+          "ref": "TNT-2002",
+          "status": "ACTIVE"
+        },
+        "entitlement": {
+          "moduleRefs": [
+            "MOD-031",
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-052",
+            "MOD-053",
+            "MOD-057"
+          ],
+          "status": "RECORDED"
+        },
+        "admin": {
+          "status": "ACTIVE",
+          "hashed": true
+        },
+        "business": {
+          "id": "bus-3yhx6g81vv",
+          "ref": "BUS-1001",
+          "title": "Northbank Time",
+          "type": "Attendance only"
+        },
+        "site": {
+          "ref": "NBK1"
+        },
+        "firstLanding": "/onboarding/ready",
+        "readyMentionsAttendanceUnavailable": true,
+        "signInMentionsFirstAdministrator": true,
+        "session": {
+          "kind": "first-admin",
+          "adminId": "adm-tnt-2002",
+          "userId": null,
+          "tenantId": "ten-tnt-2002",
+          "companyId": null
+        },
+        "applied": true,
+        "activations": [
+          {
+            "id": "MOD-048",
+            "ok": true,
+            "active": [
+              "MOD-048"
+            ],
+            "messages": [
+              "MOD-048 is Active."
+            ]
+          },
+          {
+            "id": "MOD-049",
+            "ok": true,
+            "active": [
+              "MOD-048",
+              "MOD-049"
+            ],
+            "messages": [
+              "MOD-048 is Active.",
+              "MOD-049 is Active."
+            ]
+          },
+          {
+            "id": "MOD-050",
+            "ok": true,
+            "active": [
+              "MOD-048",
+              "MOD-049",
+              "MOD-050"
+            ],
+            "messages": [
+              "MOD-048 is Active.",
+              "MOD-049 is Active.",
+              "MOD-050 is Active."
+            ]
+          },
+          {
+            "id": "MOD-057",
+            "ok": true,
+            "active": [
+              "MOD-048",
+              "MOD-049",
+              "MOD-050",
+              "MOD-057"
+            ],
+            "messages": [
+              "MOD-049 is Active.",
+              "MOD-050 is Active.",
+              "MOD-057 is Active."
+            ]
+          },
+          {
+            "id": "MOD-031",
+            "ok": true,
+            "active": [
+              "MOD-048",
+              "MOD-049",
+              "MOD-050",
+              "MOD-057",
+              "MOD-031"
+            ],
+            "messages": [
+              "MOD-050 is Active.",
+              "MOD-057 is Active.",
+              "MOD-031 is Active."
+            ]
+          }
+        ],
+        "sub": {
+          "ok": false,
+          "active": [
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-057",
+            "MOD-031"
+          ],
+          "messages": [
+            "MOD-057 is Active.",
+            "MOD-031 is Active.",
+            "SUB-0046 is Active."
+          ]
+        },
+        "activatedModules": [
+          "MOD-048",
+          "MOD-049",
+          "MOD-050",
+          "MOD-057",
+          "MOD-031"
+        ],
+        "activeSubmodules": [
+          "SUB-0046"
+        ],
+        "membership": [
+          {
+            "userId": "adm-tnt-2002",
+            "status": "ACTIVE"
+          }
+        ]
+      },
+      "at": "2026-12-27T21:33:54.610Z"
+    },
+    {
+      "id": "F-06",
+      "status": "Confirmed",
+      "detail": {
+        "returningLanding": "/onboarding/ready",
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Ameniti"
+      },
+      "at": "2026-12-27T21:33:56.784Z"
+    },
+    {
+      "id": "F-05",
+      "status": "Confirmed",
+      "detail": {
+        "entitledAttendance": true,
+        "readyCopy": true,
+        "activated": [
+          "MOD-048",
+          "MOD-049",
+          "MOD-050",
+          "MOD-057",
+          "MOD-031"
+        ]
+      },
+      "at": "2026-12-27T21:33:56.784Z"
+    },
+    {
+      "id": "B",
+      "status": "Pass",
+      "detail": {
+        "published": [
+          {
+            "ref": "MOD-001",
+            "ok": true
+          },
+          {
+            "ref": "MOD-002",
+            "ok": true
+          },
+          {
+            "ref": "MOD-003",
+            "ok": true
+          },
+          {
+            "ref": "MOD-004",
+            "ok": true
+          },
+          {
+            "ref": "MOD-005",
+            "ok": true
+          },
+          {
+            "ref": "MOD-006",
+            "ok": true
+          },
+          {
+            "ref": "MOD-031",
+            "ok": true
+          },
+          {
+            "ref": "MOD-048",
+            "ok": true
+          },
+          {
+            "ref": "MOD-049",
+            "ok": true
+          },
+          {
+            "ref": "MOD-050",
+            "ok": true
+          },
+          {
+            "ref": "MOD-052",
+            "ok": true
+          },
+          {
+            "ref": "MOD-053",
+            "ok": true
+          },
+          {
+            "ref": "MOD-057",
+            "ok": true
+          }
+        ],
+        "selected": true,
+        "tenant": {
+          "id": "ten-tnt-2002",
+          "ref": "TNT-2002",
+          "status": "ACTIVE"
+        },
+        "entitlement": {
+          "moduleRefs": [
+            "MOD-001",
+            "MOD-002",
+            "MOD-003",
+            "MOD-004",
+            "MOD-005",
+            "MOD-006",
+            "MOD-031",
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-052",
+            "MOD-053",
+            "MOD-057"
+          ],
+          "status": "RECORDED"
+        },
+        "admin": {
+          "status": "ACTIVE",
+          "hashed": true
+        },
+        "business": {
+          "id": "bus-6dram19qhy",
+          "ref": "BUS-1001",
+          "title": "Lakeside Hotel",
+          "type": "Hotel"
+        },
+        "site": {
+          "ref": "LAK1"
+        },
+        "firstLanding": "/onboarding/ready",
+        "readyMentionsAttendanceUnavailable": true,
+        "signInMentionsFirstAdministrator": true,
+        "session": {
+          "kind": "first-admin",
+          "adminId": "adm-tnt-2002",
+          "userId": null,
+          "tenantId": "ten-tnt-2002",
+          "companyId": null
+        },
+        "includedAttendanceInDraft": true,
+        "draft": [
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-049",
+          "MOD-050"
+        ],
+        "note": "Hotel customer entitled Attendance. Full room activation was not repeated here; Cedarline remains the completed hotel lifecycle."
+      },
+      "at": "2026-12-27T21:35:05.029Z"
+    },
+    {
+      "id": "C",
+      "status": "Pass",
+      "detail": {
+        "published": [
+          {
+            "ref": "MOD-001",
+            "ok": true
+          },
+          {
+            "ref": "MOD-002",
+            "ok": true
+          },
+          {
+            "ref": "MOD-003",
+            "ok": true
+          },
+          {
+            "ref": "MOD-004",
+            "ok": true
+          },
+          {
+            "ref": "MOD-005",
+            "ok": true
+          },
+          {
+            "ref": "MOD-006",
+            "ok": true
+          },
+          {
+            "ref": "MOD-048",
+            "ok": true
+          },
+          {
+            "ref": "MOD-049",
+            "ok": true
+          },
+          {
+            "ref": "MOD-050",
+            "ok": true
+          },
+          {
+            "ref": "MOD-052",
+            "ok": true
+          },
+          {
+            "ref": "MOD-053",
+            "ok": true
+          },
+          {
+            "ref": "MOD-057",
+            "ok": true
+          }
+        ],
+        "selected": true,
+        "tenant": {
+          "id": "ten-tnt-2002",
+          "ref": "TNT-2002",
+          "status": "ACTIVE"
+        },
+        "entitlement": {
+          "moduleRefs": [
+            "MOD-001",
+            "MOD-002",
+            "MOD-003",
+            "MOD-004",
+            "MOD-005",
+            "MOD-006",
+            "MOD-048",
+            "MOD-049",
+            "MOD-050",
+            "MOD-052",
+            "MOD-053",
+            "MOD-057"
+          ],
+          "status": "RECORDED"
+        },
+        "admin": {
+          "status": "ACTIVE",
+          "hashed": true
+        },
+        "business": {
+          "id": "bus-qmvc8tb57v",
+          "ref": "BUS-1001",
+          "title": "Hillside Hotel",
+          "type": "Hotel"
+        },
+        "site": {
+          "ref": "HIL1"
+        },
+        "firstLanding": "/onboarding/ready",
+        "readyMentionsAttendanceUnavailable": true,
+        "signInMentionsFirstAdministrator": true,
+        "session": {
+          "kind": "first-admin",
+          "adminId": "adm-tnt-2002",
+          "userId": null,
+          "tenantId": "ten-tnt-2002",
+          "companyId": null
+        },
+        "clockExcerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rat",
+        "attendanceEntitled": false
+      },
+      "at": "2026-12-27T21:36:08.376Z"
+    },
+    {
+      "id": "D",
+      "status": "Pass",
+      "detail": {
+        "manual": [
+          {
+            "id": "MOD-048",
+            "clicked": true
+          },
+          {
+            "id": "MOD-049",
+            "clicked": true
+          },
+          {
+            "id": "MOD-050",
+            "clicked": true
+          },
+          {
+            "id": "MOD-057",
+            "clicked": true
+          }
+        ],
+        "draft": [
+          "MOD-048",
+          "MOD-049",
+          "MOD-050",
+          "MOD-057"
+        ],
+        "activated": []
+      },
+      "at": "2026-12-27T21:36:12.150Z"
+    },
+    {
+      "id": "E",
+      "status": "Pass",
+      "detail": {
+        "templated": true,
+        "draftModules": [
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-049",
+          "MOD-050"
+        ],
+        "activated": [],
+        "omittedAttendance": true
+      },
+      "at": "2026-12-27T21:56:06.242Z"
+    },
+    {
+      "id": "F",
+      "status": "Fail",
+      "detail": {
+        "moduleRefs": [
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-048",
+          "MOD-049",
+          "MOD-050",
+          "MOD-052",
+          "MOD-053",
+          "MOD-057"
+        ],
+        "activated": [],
+        "entitlementStatus": "RECORDED"
+      },
+      "at": "2026-12-27T21:56:12.483Z"
+    },
+    {
+      "id": "WF-70",
+      "status": "Fail",
+      "detail": {
+        "moduleRefs": [
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-048",
+          "MOD-049",
+          "MOD-050",
+          "MOD-052",
+          "MOD-053",
+          "MOD-057"
+        ],
+        "activatedAfterGrant": [],
+        "note": "Grant records entitlement. Activation remains a separate company action."
+      },
+      "at": "2026-12-27T21:56:12.483Z"
+    },
+    {
+      "id": "G",
+      "status": "Fail",
+      "detail": {
+        "activations": [
+          {
+            "id": "MOD-048",
+            "ok": false,
+            "reason": "Activate missing"
+          },
+          {
+            "id": "MOD-049",
+            "ok": true,
+            "active": [
+              "MOD-049"
+            ]
+          },
+          {
+            "id": "MOD-050",
+            "ok": true,
+            "active": [
+              "MOD-049",
+              "MOD-050"
+            ]
+          },
+          {
+            "id": "MOD-052",
+            "ok": false,
+            "reason": "Activate missing"
+          },
+          {
+            "id": "MOD-053",
+            "ok": false,
+            "reason": "Activate missing"
+          },
+          {
+            "id": "MOD-057",
+            "ok": false,
+            "reason": "Activate missing"
+          },
+          {
+            "id": "MOD-031",
+            "ok": false,
+            "active": [
+              "MOD-049",
+              "MOD-050"
+            ]
+          }
+        ],
+        "sub": {
+          "ok": false,
+          "active": [
+            "MOD-049",
+            "MOD-050"
+          ]
+        },
+        "afterDeactivate": [],
+        "afterReactivate": []
+      },
+      "at": "2026-12-27T21:56:28.383Z"
+    },
+    {
+      "id": "H",
+      "status": "Pass",
+      "detail": {
+        "removal": {
+          "locked": true,
+          "checkedAfter": true,
+          "text": "MOD-049 · Organization structureParents: SYS-HOTELRelationships: 1Entitlement: EntitledState: Selected in draft · ActiveRequired by: MOD-001Optional connections: NoneLocked · requi"
+        },
+        "draftModules": [
+          "MOD-001",
+          "MOD-002",
+          "MOD-003",
+          "MOD-004",
+          "MOD-005",
+          "MOD-006",
+          "MOD-049",
+          "MOD-050"
+        ],
+        "note": "A mandatory shared service should stay selected or the removal should be refused."
+      },
+      "at": "2026-12-27T21:56:30.361Z"
+    },
+    {
+      "id": "I",
+      "status": "Pass",
+      "detail": {
+        "hotel": {
+          "id": "bus-qmvc8tb57v",
+          "type": "Hotel",
+          "modules": [
+            "MOD-049",
+            "MOD-050"
+          ],
+          "submodules": []
+        },
+        "attendance": {
+          "id": "bus-z8hid01ixx",
+          "type": "Attendance only",
+          "modules": []
+        }
+      },
+      "at": "2026-12-27T21:56:32.830Z"
+    },
+    {
+      "id": "ROLE-X07",
+      "status": "Pass",
+      "detail": {
+        "tenantStatus": "SUSPENDED",
+        "excerpt": "Sign in Use the first administrator email and the demo credential set during acceptance. A failed sign-in does not say which value was wrong. Sign-in failed. Check the email and credential and try again. Email Demo crede",
+        "session": null
+      },
+      "at": "2026-12-27T21:56:39.327Z"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "timezone": "Asia/Dhaka",
+  "results": [
+    {
+      "id": "WF-27",
+      "status": "Fail",
+      "detail": {
+        "timezone": "Asia/Dhaka",
+        "browserTimezone": "Asia/Dhaka",
+        "submitMessages": [
+          "COR-2 sent to HR"
+        ],
+        "correction": {
+          "id": "att-xwvkipavx9",
+          "ref": "COR-2",
+          "status": "APPROVED",
+          "requestedEventType": "CLOCK_IN",
+          "requestedOccurredAt": "2026-12-27T03:30:00.000Z",
+          "approvedValue": "2026-12-27T03:30:00.000Z",
+          "dhakaRequested": "2026-12-27 09:30"
+        },
+        "attendance": {
+          "workDate": "2026-12-27",
+          "clockInAt": "2026-12-27T03:30:00.000Z",
+          "dhakaClockIn": "2026-12-27 09:30",
+          "clockOutAt": "2026-12-27T12:05:00.000Z",
+          "status": "LATE",
+          "shiftId": null,
+          "rosterId": null,
+          "lateMinutes": 15
+        },
+        "clockInEvent": {
+          "occurredAt": "2026-12-27T03:30:00.000Z",
+          "dhaka": "2026-12-27 09:30"
+        },
+        "yesterdayRoster": null,
+        "expected": "Corrected clock-in 09:30 Asia/Dhaka, shift-fo-day retained, roster association recorded, status and late minutes recalculated. Shift start 09:00 and grace 15 imply 15 late minutes if the shift is kept.",
+        "messages": [
+          "Correction approved and attendance recalculated"
+        ]
+      },
+      "at": "2026-12-27T21:07:53.925Z",
+      "rerun": true
+    },
+    {
+      "id": "SCR-X11",
+      "status": "Pass",
+      "detail": {
+        "createdStatus": "PENDING",
+        "saved": {
+          "id": "emp-zv75kpb2fc",
+          "ref": "HL-AUD-02",
+          "status": "SUSPENDED",
+          "lastName": "Person"
+        },
+        "otherEmployee": {
+          "ref": "HL-005",
+          "status": "ACTIVE"
+        },
+        "messages": []
+      },
+      "at": "2026-12-27T21:08:08.619Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-69",
+      "status": "Pass",
+      "detail": {
+        "activeSubmodulesAfterReload": [],
+        "sub0047StillListed": false,
+        "clockRefusal": "SUB-0046 is inactive. Clock commands stay closed while history remains available.",
+        "clockInVisible": false,
+        "historyReadable": true
+      },
+      "at": "2026-12-27T21:08:16.861Z",
+      "rerun": true
+    },
+    {
+      "id": "WF-49-SCOPE",
+      "status": "Pass",
+      "detail": {
+        "csvRows": 19,
+        "visibleRowsOnFirstPage": 20,
+        "seededRefsPresent": [
+          {
+            "ref": "AUD-5001",
+            "present": true
+          },
+          {
+            "ref": "AUD-5002",
+            "present": true
+          },
+          {
+            "ref": "AUD-5011",
+            "present": true
+          }
+        ],
+        "note": "File contents were read. Row count is compared with the seeded audit trail plus actions executed before the earlier export.",
+        "auditEventCountNow": 19
+      },
+      "at": "2026-12-27T21:08:20.590Z",
+      "rerun": true
+    }
+  ]
+}

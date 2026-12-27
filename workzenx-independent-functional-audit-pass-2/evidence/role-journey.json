@@ -1,0 +1,58 @@
+{
+  "timezone": "Asia/Dhaka",
+  "results": [
+    {
+      "id": "ROLE-SAVE",
+      "status": "Pass",
+      "detail": {
+        "role": {
+          "id": "role-p55emjmbwb",
+          "permissions": [
+            "reservations.manage"
+          ],
+          "businessId": "bus-harborline-legacy"
+        }
+      },
+      "at": "2026-12-27T21:44:44.167Z"
+    },
+    {
+      "id": "ROLE-X06",
+      "status": "Fail",
+      "detail": {
+        "user": {
+          "id": "user-wxju9imf3q",
+          "status": "CREATED",
+          "grantEffective": false,
+          "roles": []
+        },
+        "roleId": "role-p55emjmbwb",
+        "invitationAccepted": false,
+        "credentialFieldPresent": false,
+        "credentialValueRecorded": false,
+        "tokenRecorded": false
+      },
+      "at": "2026-12-27T21:44:52.975Z"
+    },
+    {
+      "id": "ROLE-ACCESS",
+      "status": "Fail",
+      "detail": {
+        "landing": "/sign-in",
+        "reservationsForbidden": true,
+        "clockForbidden": true,
+        "harborCopy": true
+      },
+      "at": "2026-12-27T21:44:57.783Z"
+    },
+    {
+      "id": "J",
+      "status": "Fail",
+      "detail": {
+        "removalControls": [],
+        "grantStillEffective": false,
+        "note": "Operational users page offers Assign role, Suspend, and Restore. No control removes an effective custom-role grant."
+      },
+      "at": "2026-12-27T21:45:02.039Z"
+    }
+  ]
+}

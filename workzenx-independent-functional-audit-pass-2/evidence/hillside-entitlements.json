@@ -1,0 +1,33 @@
+{
+  "tenantId": "ten-tnt-2002",
+  "entitlements": [
+    {
+      "id": "ent-7euyzh2lf1",
+      "ref": "ENT-7r2lf1",
+      "status": "ENTITLED",
+      "moduleRefs": [
+        "MOD-031"
+      ]
+    },
+    {
+      "id": "ent-tnt-2002",
+      "ref": "ENT-2002",
+      "status": "RECORDED",
+      "moduleRefs": [
+        "MOD-001",
+        "MOD-002",
+        "MOD-003",
+        "MOD-004",
+        "MOD-005",
+        "MOD-006",
+        "MOD-048",
+        "MOD-049",
+        "MOD-050",
+        "MOD-052",
+        "MOD-053",
+        "MOD-057",
+        "MOD-031"
+      ]
+    }
+  ]
+}
