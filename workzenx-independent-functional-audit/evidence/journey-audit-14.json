@@ -1,0 +1,107 @@
+{
+  "startedAt": "2026-12-27T20:30:46.535Z",
+  "journeys": [
+    {
+      "id": "WF-MEET-ACTION-ADD",
+      "title": "Organizer adds a dated action item for the only available assignee",
+      "status": "Fail",
+      "evidence": {
+        "dateFilled": true,
+        "items": [],
+        "page": "9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 Now OK Due date is required."
+      }
+    },
+    {
+      "id": "WF-MEET-ACTION-CONVERT",
+      "title": "Organizer converts the action item into a task",
+      "status": "Fail",
+      "evidence": {
+        "converted": [],
+        "task": null,
+        "page": "16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 Now OK Due date is required."
+      }
+    },
+    {
+      "id": "WF-SITE-CREATE",
+      "title": "New business creates its first site",
+      "status": "Fail",
+      "evidence": {
+        "filled": {
+          "code": true,
+          "name": true,
+          "tz": "Asia/Dhaka",
+          "currency": "BDT"
+        },
+        "values": [
+          {
+            "label": "Site code  Tenant-unique site or property code.",
+            "value": "NL-01",
+            "text": "Site code Tenant-unique site or property code."
+          },
+          {
+            "label": "Site name  Property or site display name.",
+            "value": "Northline City",
+            "text": "Site name Property or site display name."
+          },
+          {
+            "label": "Timezone  IANA timezone used for operations at this site.",
+            "value": "",
+            "text": "Timezone IANA timezone used for operations at this site. Asia/Dhaka"
+          },
+          {
+            "label": "Currency  Default operational currency for this site.",
+            "value": "",
+            "text": "Currency Default operational currency for this site. BDT BDT"
+          },
+          {
+            "label": "Address  Site address.",
+            "text": "Address Site address."
+          },
+          {
+            "label": "Active  Inactive sites reject new transactions.",
+            "text": "Active Inactive sites reject new transactions."
+          }
+        ],
+        "page": "mezone used for operations at this site. Asia/Dhaka Currency Default operational currency for this site. BDT Address Site address. Active Inactive sites reject new transactions. Create Cancel Dev / QA"
+      }
+    },
+    {
+      "id": "WF-TEMPLATE-VISIBLE",
+      "title": "Published hotel template is offered on workspace setup",
+      "status": "Pass",
+      "evidence": "Workspace setup · Northline City Hotel Start from a published template, start blank, or resume a saved draft. Applying a template does not activate modules or grant roles. Start blank Open proposed changes Start from template Active configuration Proposed changes Hotel · version 1 Hotel Hotel Property Management with the shared services that system requires. Intended industry: Hotel Included workf"
+    },
+    {
+      "id": "WF-TEMPLATE-APPLY",
+      "title": "Hotel template copies into a draft without activating modules",
+      "status": "Pass",
+      "evidence": {
+        "applied": true,
+        "draft": {
+          "moduleIds": [
+            "MOD-001",
+            "MOD-002",
+            "MOD-003",
+            "MOD-004",
+            "MOD-005",
+            "MOD-006",
+            "MOD-049",
+            "MOD-050"
+          ],
+          "systemIds": [
+            "SYS-HOTEL"
+          ]
+        },
+        "businessModules": [],
+        "page": "k Folio Housekeeping Organization Sites Review dependencies Back to workspace setup Dev / QA Template copied into an editable draft. Modules were not activated."
+      }
+    },
+    {
+      "id": "WF-NEW-READINESS",
+      "title": "New business readiness page states remaining checks",
+      "status": "Pass",
+      "evidence": "Workspace readiness ||  Northline City Hotel · Workspace Configuring. Checks are recalculated from the selected business. A single ready flag is not reused. 7/24 passed Passed 7 Failed 17 Not applicable 3 Skipped 3 Failed only Recheck Management summary Developer evidence Check Group Result Evidence Owner Last evaluation Next action Mandatory dependencies capabilities Failed None active Company administrator 28/12/2026, 02:31:46 Open record Site operating Failed No site Company administrator 28/12/2026, 02:31:46 Open "
+    }
+  ],
+  "finishedAt": "2026-12-27T20:31:48.080Z"
+}

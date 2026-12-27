@@ -1,0 +1,4256 @@
+{
+  "startedAt": "2026-12-27T20:09:04.635Z",
+  "journeys": [
+    {
+      "id": "WF-FAC-REQUEST",
+      "title": "Employee creates a service request",
+      "status": "Fail",
+      "evidence": {
+        "siteValue": "Site \n Affected site.\nsite-mgd",
+        "category": {
+          "opened": true,
+          "picked": true,
+          "options": [
+            "Electrical",
+            "Plumbing",
+            "HVAC",
+            "Cleaning",
+            "General"
+          ]
+        },
+        "location": {
+          "opened": true,
+          "picked": false,
+          "options": []
+        },
+        "filled": {
+          "issue": "Audit lobby air handler noise",
+          "details": "The lobby unit is rattling during the evening shift.",
+          "category": "Category \n Electrical, Plumbing, HVAC, Cleaning, or General.\nHVAC",
+          "location": "Location \n Building, floor, zone, room, or space at the selected site.\nSelect parent location"
+        },
+        "createErrors": [
+          "Please correct the highlighted fields.",
+          "Location is required."
+        ],
+        "page": "instructions. Avoid unnecessary personal data. Evidence Photos or documents of the issue. Drop evidence or documents here Files stay in this browser demo. Names and sizes are saved with the record. Create Cancel Dev / QA"
+      }
+    },
+    {
+      "id": "WF-FAC-DISPATCH",
+      "title": "Supervisor converts a request and assigns Tanvir",
+      "status": "Pass",
+      "evidence": {
+        "usedSeed": true,
+        "request": "CONVERTED",
+        "workOrder": {
+          "id": "wo-50zenz7npf",
+          "ref": "WO-6940",
+          "status": "ASSIGNED",
+          "assignee": "emp-08"
+        },
+        "page": "ocation MGD-A · Tower A Checklist Template CHK-04 · Facility work order completion Time Logs Parts Assignee Employee HL-008 · Tanvir Ahmed Planned Start At — Planned End At — Dev / QA WO-6940 assigned"
+      }
+    },
+    {
+      "id": "WF-FAC-CLOSE",
+      "title": "Hold, resume, complete, and verify the work order",
+      "status": "Fail",
+      "evidence": {
+        "held": "ON_HOLD",
+        "submitted": "PENDING_VERIFICATION",
+        "closed": "PENDING_VERIFICATION",
+        "request": "CONVERTED",
+        "verifyButtons": [
+          "Dark",
+          "Demo tools",
+          "Demo guide",
+          "Save verification",
+          "Cancel",
+          "Dev / QA"
+        ],
+        "page": "ntil it is cleared with confirmation. Assignment, restriction, and maintenance verification stay independent. Verification Verification result Pass Verification notes Save verification Cancel Dev / QA"
+      }
+    },
+    {
+      "id": "WF-MEET-CREATE-ROOM",
+      "title": "Meeting saves with the Boardroom",
+      "status": "Fail",
+      "evidence": {
+        "room": {
+          "opened": true,
+          "picked": false,
+          "options": []
+        },
+        "meetingFilled": {
+          "title": "Audit board booking",
+          "start": "",
+          "end": "",
+          "room": "Meeting room \n Physical room or resource. Overlapping bookings on the same room are blocked.\nSelect meeting room"
+        },
+        "meetingErrors": [
+          "Room availability is checked as you choose the room and times.",
+          "Please correct the highlighted fields.",
+          "Start is required.",
+          "End is required."
+        ],
+        "page": "w Attachments Meeting files. Names stay in this browser demo. Drop evidence or documents here Files stay in this browser demo. Names and sizes are saved with the record. Create meeting Cancel Dev / QA"
+      }
+    },
+    {
+      "id": "WF-MEET-CONFLICT",
+      "title": "Overlapping Boardroom booking is refused",
+      "status": "Blocked",
+      "evidence": "Boardroom meeting was not created, so the conflict check was not executed."
+    },
+    {
+      "id": "WF-MEET-TASK",
+      "title": "Minutes and action item convert to a task for Rafiul",
+      "status": "Not tested",
+      "evidence": {
+        "reason": "New meeting was not created."
+      }
+    },
+    {
+      "id": "WF-LEAVE-APPROVE",
+      "title": "Approved leave updates the leave record",
+      "status": "Pass",
+      "evidence": {
+        "leave": "LV-4",
+        "status": "APPROVED",
+        "employeeStatus": "ACTIVE",
+        "schedule": " · Front Office Day SCHEDULED 2026-12-29 SH-FO-DAY · Front Office Day SCHEDULED Leave Request leave Ref Type Dates Status LV-4 ANNUAL 2026-12-29 → 2026-12-30 APPROVED LV-02 CASUAL 2027-01-01 → 2027-01-01 PENDING Dev / QA"
+      }
+    },
+    {
+      "id": "WF-EVENT-RECOVERY",
+      "title": "Payroll connector repair lets the failed event reach DELIVERED",
+      "status": "Pass",
+      "evidence": {
+        "afterSave": "acts the connector and updates the health badge. The enabled switch stays off until this succeeds. ERROR Back Test connection Dev / QA INT-PAY saved. Credentials are stored masked.",
+        "afterTest": "rce Target Transform No mappings yet. Add the first field mapping. DIRECT Add mapping Back Continue Dev / QA INT-PAY saved. Credentials are stored masked. Connection test succeeded",
+        "connector": {
+          "status": "WARNING",
+          "lastTestOk": true,
+          "message": "Connection succeeded. Credentials were accepted.",
+          "mask": "••••cret"
+        },
+        "repaired": {
+          "status": "HEALTHY",
+          "enabled": true,
+          "lastTestOk": true
+        },
+        "detailButtons": [
+          "Dark",
+          "Demo tools",
+          "Demo guide",
+          "Print",
+          "Enable",
+          "Disable",
+          "Retry sync",
+          "Open wizard",
+          "Test connection",
+          "Dev / QA"
+        ],
+        "final": "DELIVERED",
+        "detail": "Retry succeeded and the event was delivered."
+      }
+    },
+    {
+      "id": "WF-WEBHOOK-CREATE",
+      "title": "Integration admin creates a webhook",
+      "status": "Pass",
+      "evidence": {
+        "events": {
+          "opened": true,
+          "picked": true,
+          "options": [
+            "task.completed",
+            "work_order.created",
+            "work_order.closed",
+            "attendance.corrected",
+            "meeting.scheduled"
+          ]
+        },
+        "webhook": {
+          "ref": "WH-02",
+          "status": "ACTIVE"
+        },
+        "errors": [],
+        "page": "ential Create webhook Cancel Dev / QA Signing secret This signing secret is shown once. Store it now. Later views only show a mask. whsec_2ta5919aue Cancel I have copied the secret"
+      }
+    },
+    {
+      "id": "WF-CATALOG-PUBLISH",
+      "title": "Clean catalog modules required for registration are published",
+      "status": "Fail",
+      "evidence": {
+        "catalog": [
+          {
+            "ref": "MOD-001",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-002",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-003",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-004",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-005",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-006",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-029",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-031",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-048",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-049",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-050",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-052",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-053",
+            "status": "DRAFT"
+          },
+          {
+            "ref": "MOD-057",
+            "status": "DRAFT"
+          }
+        ],
+        "published": [
+          "MOD-001",
+          "MOD-029",
+          "MOD-031",
+          "MOD-052",
+          "MOD-053"
+        ],
+        "page": "UBLISHED None recorded 2026-12-27T20:11:01.557Z Preview MOD-057 Document storage DRAFT None recorded 2026-12-27T04:00:00.000Z Preview Dev / QA MOD-031 published"
+      }
+    },
+    {
+      "id": "WF-REGISTER",
+      "title": "Clean registration creates a tenant and invitation",
+      "status": "Fail",
+      "evidence": {
+        "selected": "-048, MOD-049, MOD-050, MOD-057 A plan never activates a module. Dev / QA MOD-001 MOD-029 MOD-001 · Hotel property management MOD-029 · Human resources MOD-031 · Attendance MOD-052 · Notifications MOD-053 · Audit history",
+        "invitation": null,
+        "errors": [
+          "Please correct the highlighted fields."
+        ],
+        "page": "Audit Hotels First administrator: amina.audit@northline.example Plan: None selected Modules: MOD-001, MOD-052, MOD-053 Shared services: Missing MOD-048, MOD-049, MOD-050, MOD-057 A plan never activates a module. Dev / QA"
+      }
+    }
+  ],
+  "screens": [
+    {
+      "actorId": "system_super_admin",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/tenants",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Register customer",
+        "Provisioning1",
+        "Awaiting first administrator1",
+        "Active2",
+        "Suspended1",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/plans",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create plan",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/catalogModules",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Preview",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/platform/templates",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Validate",
+        "Save draft",
+        "Preview",
+        "Publish",
+        "Edit as new draft",
+        "Retire",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/platformUsers",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add platform user",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/healthServices",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/featureFlags",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create flag",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/integrationEvents",
+      "forbidden": true,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Fail"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/auditEvents",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Export Audit (CSV)",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/subscriptions?status=ACTIVE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/catalogModules?status=PUBLISHED",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Preview",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/healthServices?status=DEGRADED,ERROR,WARNING",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/integrationEvents?status=FAILED,RETRYING",
+      "forbidden": true,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Fail"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/securityEvents?status=OPEN",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/healthServices/hs-jobs",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Acknowledge",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/healthServices/hs-sync",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Acknowledge",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/company",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save company",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/businesses",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Create business",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/organization",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/sites",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create site",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/users",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create user",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/roles",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save role",
+        "Refresh",
+        "Create role",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/employees",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add employee",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/readiness",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Failed only",
+        "Recheck",
+        "Management summary",
+        "Developer evidence",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/users/operational",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Use Laila email",
+        "Use Harbor Laila",
+        "Create user",
+        "Send invitation",
+        "Resend",
+        "Cancel invitation",
+        "Revoke invitation",
+        "Apply expiry fixture",
+        "Assign role",
+        "Suspend",
+        "Restore",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/modules",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Configure solution",
+        "Deactivate module",
+        "Activate module",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/modules/health",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/admin/approval-rules",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save rule",
+        "Disable",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/admin/checklists",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Move up",
+        "Remove",
+        "Add item",
+        "Save checklist",
+        "Edit",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save draft",
+        "Publish",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/communications/templates",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save template",
+        "Preview with sample values",
+        "Edit",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/communications/delivery",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/integrations",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/auditEvents",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/approvals?status=PENDING",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/integrations?status=WARNING,ERROR",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/users?status=INVITED,CREATED",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create user",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/securityEvents?status=OPEN",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/users?status=ACTIVE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create user",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/modules?status=ACTIVE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Configure solution",
+        "Deactivate module",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/site/workforce",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/site/attendance",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/site/tasks",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Inspect",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/site/housekeeping",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Physical rooms 7",
+        "Occupied 6",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 1",
+        "Clear filters",
+        "Show all",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/site/facility",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/m/meetings",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/m/approvals",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/site/tasks?open=1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Inspect",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/m/approvals?status=PENDING",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Fac",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/employees",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add employee",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/departments",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add department",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/teams",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add team",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/shifts",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add shift",
+        "Advanced filters",
+        "Open",
+        "Add roster",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/attendancePolicies",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add policy",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/corrections",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/leaveRequests",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add leave",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open source",
+        "Mark read",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/employees?status=ACTIVE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add employee",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/attendanceRecords?status=PRESENT,LATE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/attendanceRecords?status=ABSENT",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/attendanceRecords?status=LATE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/employees?status=ON_LEAVE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add employee",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/attendanceRecords?status=MISSING_CHECKOUT",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/corrections?status=PENDING",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/rosters?status=SCHEDULED",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add roster",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/corrections/cor-habib",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back",
+        "Approve",
+        "Reject",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/m/attendanceRecords",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/clock",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "CLOCK IN",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/attendance",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Request correction",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/schedule",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/tasks",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create task",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/meetings",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/serviceRequests",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create request",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open source",
+        "Mark read",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/profile",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/tasks?open=1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create task",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/meetings/mt-1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/serviceRequests?open=1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create request",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/inbox?status=UNREAD",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open source",
+        "Mark read",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/tasks/task-1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Edit",
+        "Start",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/tasks/task-6",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Edit",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announceme",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/team-attendance",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/m/tasks",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create task",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/verification",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/m/approvals",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/m/meetings",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/workload",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open source",
+        "Mark read",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/m/tasks?open=1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create task",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/m/tasks?status=OVERDUE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create task",
+        "Hide filters",
+        "Clear filters",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/m/tasks?status=DONE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Create task",
+        "Hide filters",
+        "Clear filters",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/m/tasks/task-1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Edit",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/m/tasks/task-6",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Edit",
+        "Verify / Pass",
+        "Rework",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/m/approvals/ap-5",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Repo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/m/lostFound",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Log found item",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/handover",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save handover",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open source",
+        "Mark read",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms?status=ASSIGNED,ACCEPTED,IN_PROGRESS",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms?overdue=1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms?status=REWORK",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms?status=READY",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms?open=1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms/hk-801",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Accept",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms/hk-802",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Start cleaning",
+        "Add row",
+        "Save progress",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms/hk-803",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Submit inspection",
+        "Add row",
+        "Save progress",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/hk/rooms/hk-901",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/board",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign rooms",
+        "List view",
+        "Physical rooms 7",
+        "Occupied 6",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 1",
+        "Clear filters",
+        "Room 804",
+        "Room 801",
+        "Room 802",
+        "Room 803",
+        "Room 902",
+        "Room 805",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/inspect",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/workload",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/m/consumables",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add stock item",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/m/lostFound",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Log found item",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/handover",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save handover",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/board?status=DIRTY",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign rooms",
+        "List view",
+        "Physical rooms 7",
+        "Occupied 6",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 1",
+        "Clear filters",
+        "Room 804",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/board?status=ASSIGNED",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign rooms",
+        "List view",
+        "Physical rooms 7",
+        "Occupied 6",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 1",
+        "Clear filters",
+        "Room 801",
+        "Room 802",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/board?status=CLEANING",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign rooms",
+        "List view",
+        "Physical rooms 7",
+        "Occupied 6",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 1",
+        "Clear filters",
+        "Room 803",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/inspect?status=PENDING_INSPECTION",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Clear filters",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/inspect?status=REWORK",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Clear filters",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/board?status=READY",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign rooms",
+        "List view",
+        "Physical rooms 7",
+        "Occupied 6",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 1",
+        "Clear filters",
+        "Room 902",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/board?status=DND,OOO",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign rooms",
+        "List view",
+        "Physical rooms 7",
+        "Occupied 6",
+        "Cleaning 1",
+        "Pending inspection 1",
+        "Holds 1",
+        "Clear filters",
+        "Room 805",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/inspect/hk-901",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save inspection",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Ha",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/work",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/scan",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Simulate QR scan",
+        "Look up",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/m/assets",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Open source",
+        "Mark read",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/work?status=ASSIGNED",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/work?status=ACCEPTED,ARRIVED,IN_PROGRESS",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/work?due=soon",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/work?status=ON_HOLD",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/work?status=CLOSED",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/work/wo-2",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Hold",
+        "Submit complete",
+        "Start timer",
+        "Add row",
+        "Save progress",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/work/wo-3",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Resume",
+        "Start timer",
+        "Remove",
+        "Add row",
+        "Save progress",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_technician",
+      "path": "/fac/work/wo-4",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/triage",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/dispatch",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/sla",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/verify",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/m/assets",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/m/pmPlans",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add PM plan",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/workload",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/triage?status=NEW",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/dispatch?open=1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/dispatch?priority=CRITICAL",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/m/pmPlans?status=DUE,OVERDUE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add PM plan",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/m/assets?status=OUT_OF_SERVICE",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/triage/sr-1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Apply decision",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/triage/sr-2",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Apply decision",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/dispatch/wo-1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Assign",
+        "Print",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/dispatch/wo-3",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/verify/wo-4",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save verification",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive mainte",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous",
+        "Today",
+        "Next",
+        "Create meeting",
+        "Refresh",
+        "Create",
+        "Advanced filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings/new",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Add row",
+        "Create meeting",
+        "Cancel",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings/actions",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings?status=SCHEDULED",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous",
+        "Today",
+        "Next",
+        "Create meeting",
+        "Refresh",
+        "Create",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings/actions?pending=1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings?overdue=1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous",
+        "Today",
+        "Next",
+        "Create meeting",
+        "Refresh",
+        "Create",
+        "Hide filters",
+        "Clear filters",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings?status=COMPLETED",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous",
+        "Today",
+        "Next",
+        "Create meeting",
+        "Refresh",
+        "Create",
+        "Hide filters",
+        "Clear filters",
+        "Open",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings/mt-1",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Print",
+        "Edit",
+        "Mark completed",
+        "Cancel meeting",
+        "Save minutes",
+        "Add action item",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meet",
+      "status": "Opened"
+    },
+    {
+      "actorId": "approver",
+      "path": "/",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "approver",
+      "path": "/approvals",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "approver",
+      "path": "/approvals/history",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "approver",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "approver",
+      "path": "/inbox",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "approver",
+      "path": "/communications/announcements",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / ",
+      "status": "Opened"
+    },
+    {
+      "actorId": "approver",
+      "path": "/communications/preferences",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Save preferences",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / ",
+      "status": "Opened"
+    }
+  ],
+  "roles": [
+    {
+      "actorId": "system_super_admin",
+      "menuCount": 18,
+      "menu": [
+        "/",
+        "/m/tenants",
+        "/m/plans",
+        "/m/catalogModules",
+        "/platform/templates",
+        "/m/platformUsers",
+        "/m/healthServices",
+        "/m/featureFlags",
+        "/m/integrationEvents",
+        "/m/auditEvents",
+        "/reports",
+        "/m/subscriptions?status=ACTIVE",
+        "/m/catalogModules?status=PUBLISHED",
+        "/m/healthServices?status=DEGRADED,ERROR,WARNING",
+        "/m/integrationEvents?status=FAILED,RETRYING",
+        "/m/securityEvents?status=OPEN",
+        "/m/healthServices/hs-jobs",
+        "/m/healthServices/hs-sync"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users Syste"
+    },
+    {
+      "actorId": "company_admin",
+      "menuCount": 28,
+      "menu": [
+        "/",
+        "/company",
+        "/businesses",
+        "/organization",
+        "/m/sites",
+        "/m/users",
+        "/m/roles",
+        "/m/employees",
+        "/readiness",
+        "/users/operational",
+        "/modules",
+        "/modules/health",
+        "/admin/approval-rules",
+        "/admin/checklists",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/templates",
+        "/communications/delivery",
+        "/communications/preferences",
+        "/m/integrations",
+        "/reports",
+        "/m/auditEvents",
+        "/m/approvals?status=PENDING",
+        "/m/integrations?status=WARNING,ERROR",
+        "/m/users?status=INVITED,CREATED",
+        "/m/securityEvents?status=OPEN",
+        "/m/users?status=ACTIVE",
+        "/modules?status=ACTIVE"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Worksp"
+    },
+    {
+      "actorId": "site_manager",
+      "menuCount": 14,
+      "menu": [
+        "/",
+        "/site/workforce",
+        "/site/attendance",
+        "/site/tasks",
+        "/site/housekeeping",
+        "/site/facility",
+        "/m/meetings",
+        "/m/approvals",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/site/tasks?open=1",
+        "/m/approvals?status=PENDING"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Facility SLA Meetings A"
+    },
+    {
+      "actorId": "hr_admin",
+      "menuCount": 22,
+      "menu": [
+        "/",
+        "/m/employees",
+        "/m/departments",
+        "/m/teams",
+        "/shifts",
+        "/m/attendancePolicies",
+        "/corrections",
+        "/m/leaveRequests",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/m/employees?status=ACTIVE",
+        "/m/attendanceRecords?status=PRESENT,LATE",
+        "/m/attendanceRecords?status=ABSENT",
+        "/m/attendanceRecords?status=LATE",
+        "/m/employees?status=ON_LEAVE",
+        "/m/attendanceRecords?status=MISSING_CHECKOUT",
+        "/corrections?status=PENDING",
+        "/m/rosters?status=SCHEDULED",
+        "/corrections/cor-habib",
+        "/m/attendanceRecords"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections Leave Reports Inbox"
+    },
+    {
+      "actorId": "employee",
+      "menuCount": 18,
+      "menu": [
+        "/",
+        "/clock",
+        "/attendance",
+        "/schedule",
+        "/m/tasks",
+        "/m/meetings",
+        "/m/serviceRequests",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/profile",
+        "/m/tasks?open=1",
+        "/m/meetings/mt-1",
+        "/m/serviceRequests?open=1",
+        "/inbox?status=UNREAD",
+        "/m/tasks/task-1",
+        "/m/tasks/task-6"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Prof"
+    },
+    {
+      "actorId": "team_leader",
+      "menuCount": 17,
+      "menu": [
+        "/",
+        "/team-attendance",
+        "/m/tasks",
+        "/verification",
+        "/m/approvals",
+        "/m/meetings",
+        "/workload",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/m/tasks?open=1",
+        "/m/tasks?status=OVERDUE",
+        "/m/tasks?status=DONE",
+        "/m/tasks/task-1",
+        "/m/tasks/task-6",
+        "/m/approvals/ap-5"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Reports Inbox Announceme"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "menuCount": 17,
+      "menu": [
+        "/",
+        "/hk/rooms",
+        "/m/lostFound",
+        "/hk/handover",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/hk/rooms?status=ASSIGNED,ACCEPTED,IN_PROGRESS",
+        "/hk/rooms?overdue=1",
+        "/hk/rooms?status=REWORK",
+        "/hk/rooms?status=READY",
+        "/hk/rooms?open=1",
+        "/hk/rooms/hk-801",
+        "/hk/rooms/hk-802",
+        "/hk/rooms/hk-803",
+        "/hk/rooms/hk-901"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor Housekeeping Staff "
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "menuCount": 19,
+      "menu": [
+        "/",
+        "/hk/board",
+        "/hk/inspect",
+        "/hk/workload",
+        "/m/consumables",
+        "/m/lostFound",
+        "/hk/handover",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/hk/board?status=DIRTY",
+        "/hk/board?status=ASSIGNED",
+        "/hk/board?status=CLEANING",
+        "/hk/inspect?status=PENDING_INSPECTION",
+        "/hk/inspect?status=REWORK",
+        "/hk/board?status=READY",
+        "/hk/board?status=DND,OOO",
+        "/hk/inspect/hk-901"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Handover Reports Inbox"
+    },
+    {
+      "actorId": "facility_technician",
+      "menuCount": 16,
+      "menu": [
+        "/",
+        "/fac/work",
+        "/fac/scan",
+        "/m/assets",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/fac/work?status=ASSIGNED",
+        "/fac/work?status=ACCEPTED,ARRIVED,IN_PROGRESS",
+        "/fac/work?due=soon",
+        "/fac/work?status=ON_HOLD",
+        "/fac/work?status=CLOSED",
+        "/fac/work/wo-2",
+        "/fac/work/wo-3",
+        "/fac/work/wo-4"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility Technician · OWN/AS"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "menuCount": 22,
+      "menu": [
+        "/",
+        "/fac/triage",
+        "/fac/dispatch",
+        "/fac/sla",
+        "/fac/verify",
+        "/m/assets",
+        "/m/pmPlans",
+        "/fac/workload",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/fac/triage?status=NEW",
+        "/fac/dispatch?open=1",
+        "/fac/dispatch?priority=CRITICAL",
+        "/m/pmPlans?status=DUE,OVERDUE",
+        "/m/assets?status=OUT_OF_SERVICE",
+        "/fac/triage/sr-1",
+        "/fac/triage/sr-2",
+        "/fac/dispatch/wo-1",
+        "/fac/dispatch/wo-3",
+        "/fac/verify/wo-4"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive maintenance Technician wor"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "menuCount": 13,
+      "menu": [
+        "/",
+        "/meetings",
+        "/meetings/new",
+        "/meetings/actions",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/meetings?status=SCHEDULED",
+        "/meetings/actions?pending=1",
+        "/meetings?overdue=1",
+        "/meetings?status=COMPLETED",
+        "/meetings/mt-1"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meeting Organizer / Mana"
+    },
+    {
+      "actorId": "approver",
+      "menuCount": 15,
+      "menu": [
+        "/",
+        "/approvals",
+        "/approvals/history",
+        "/reports",
+        "/inbox",
+        "/communications/announcements",
+        "/communications/preferences",
+        "/approvals?overdue=1",
+        "/approvals/approvals%3Aap-1",
+        "/approvals/tasks%3Atask-6",
+        "/approvals/serviceRequests%3Asr-1",
+        "/approvals/serviceRequests%3Asr-3",
+        "/approvals/approvals%3Aap-2",
+        "/approvals/approvals%3Aap-5",
+        "/approvals/attendanceCorrections%3Acor-habib"
+      ],
+      "signOut": false,
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / Verifier · CONFIGURE"
+    }
+  ],
+  "viewports": [],
+  "notes": [
+    {
+      "dispatchPick": {
+        "opened": false,
+        "picked": false,
+        "options": []
+      },
+      "dispatchPage": "r A Checklist Template CHK-04 · Facility work order completion Time Logs Parts Assignee Employee HL-008 · Tanvir Ahmed Planned Start At — Planned End At — Dev / QA WO-6940 assigned"
+    }
+  ],
+  "fatal": "Error: Attempted to use detached Frame 'EB26983ED4372C09E8ED24C8DFBB1C6B'.\n    at CdpFrame.<anonymous> (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/util/decorators.js:99:23)\n    at CdpPage.evaluate (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/api/Page.js:826:43)\n    at text (file:///agent/repos/tmp-581a7d263b7262b8/workzenx-independent-functional-audit/tests/journey-audit-6.mjs:17:25)\n    at file:///agent/repos/tmp-581a7d263b7262b8/workzenx-independent-functional-audit/tests/journey-audit-6.mjs:541:26",
+  "finishedAt": "2026-12-27T20:18:47.045Z"
+}

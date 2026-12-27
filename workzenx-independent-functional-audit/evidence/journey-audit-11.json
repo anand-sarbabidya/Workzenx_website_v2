@@ -1,0 +1,214 @@
+{
+  "startedAt": "2026-12-27T20:25:57.310Z",
+  "journeys": [
+    {
+      "id": "WF-LEAVE-EMPLOYEE-ROUTE",
+      "title": "Employee Request leave destination is usable",
+      "status": "Fail",
+      "evidence": {
+        "url": "http://127.0.0.1:4317/m/leaveRequests/new",
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEG"
+      }
+    },
+    {
+      "id": "WF-MEET-ROOM-OPTIONS",
+      "title": "Organizer meeting room list includes seeded rooms",
+      "status": "Fail",
+      "evidence": {
+        "roomDrop": [
+          "No data"
+        ],
+        "roomCount": 17
+      }
+    },
+    {
+      "id": "WF-FAC-LOCATION-OPTIONS",
+      "title": "Employee service request location list includes seeded locations",
+      "status": "Fail",
+      "evidence": {
+        "locDrop": [
+          "No data"
+        ],
+        "siteDrop": [
+          "No data"
+        ],
+        "locCount": 18,
+        "form": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Prof"
+      }
+    },
+    {
+      "id": "WF-SIGNOUT",
+      "title": "Signed-in shell offers sign out",
+      "status": "Fail",
+      "evidence": {
+        "hasSignOut": false,
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operat"
+      }
+    },
+    {
+      "id": "WF-CLEAN-START",
+      "title": "Clean onboarding starts with zero tenants",
+      "status": "Pass",
+      "evidence": {
+        "opened": true,
+        "confirmed": {
+          "ok": true,
+          "label": "Start clean onboarding"
+        },
+        "scenario": "clean",
+        "tenants": 0,
+        "drafts": 14
+      }
+    },
+    {
+      "id": "WF-CATALOG-PUBLISH",
+      "title": "Required clean modules are published",
+      "status": "Pass",
+      "evidence": [
+        {
+          "ref": "MOD-001",
+          "clicked": true,
+          "confirm": {
+            "ok": true,
+            "label": "OK"
+          },
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-048",
+          "clicked": true,
+          "confirm": {
+            "ok": true,
+            "label": "OK"
+          },
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-049",
+          "clicked": true,
+          "confirm": {
+            "ok": true,
+            "label": "OK"
+          },
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-050",
+          "clicked": true,
+          "confirm": {
+            "ok": true,
+            "label": "OK"
+          },
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-052",
+          "clicked": true,
+          "confirm": {
+            "ok": true,
+            "label": "OK"
+          },
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-053",
+          "clicked": true,
+          "confirm": {
+            "ok": true,
+            "label": "OK"
+          },
+          "status": "PUBLISHED"
+        },
+        {
+          "ref": "MOD-057",
+          "clicked": true,
+          "confirm": {
+            "ok": true,
+            "label": "OK"
+          },
+          "status": "PUBLISHED"
+        }
+      ]
+    },
+    {
+      "id": "WF-REGISTER",
+      "title": "Clean registration creates a tenant and invitation",
+      "status": "Pass",
+      "evidence": {
+        "values": [
+          "Northline Audit Hotels",
+          "Amina Audit",
+          "amina.audit@northline.example"
+        ],
+        "step": "inistrator: amina.audit@northline.example Plan: None selected Modules: None selected Shared services: Not yet selected A plan never activates a module. Dev / QA",
+        "opts": [
+          "MOD-001 · Hotel property management",
+          "MOD-048 · Identity and access",
+          "MOD-049 · Organization structure",
+          "MOD-050 · Sites and locations",
+          "MOD-052 · Notifications",
+          "MOD-053 · Audit history",
+          "MOD-057 · Document storage"
+        ],
+        "selected": " MOD-001 MOD-048 MOD-001 · Hotel property management MOD-048 · Identity and access MOD-049 · Organization structure MOD-050 · Sites and locations MOD-052 · Notifications MOD-053 · Audit history MOD-057 · Document storage",
+        "tenant": {
+          "id": "ten-tnt-2002",
+          "ref": "TNT-2002",
+          "status": "PROVISIONING",
+          "lifecycle": "SAAS"
+        },
+        "invitation": {
+          "id": "invite-tnt-2002",
+          "status": "INVITED",
+          "token": true
+        },
+        "page": "nistrator Open PENDING First administrator active First administrator Open BLOCKED Tenant active Platform administrator Open BLOCKED Company setup First administrator Open Dev / QA TNT-2002 registered"
+      }
+    },
+    {
+      "id": "WF-INVITE-ACCEPT",
+      "title": "First administrator accepts the invitation",
+      "status": "Pass",
+      "evidence": {
+        "inviteOpen": "ink activates the first administrator only. It does not activate the tenant and it does not send email. Email Display name Demo credential Confirm demo credential Accept invitation",
+        "admin": "ACTIVE",
+        "page": "tor account is Active. Company setup can open after you sign in. Property operations and attendance stay unavailable because those permissions were not granted. Continue to sign in"
+      }
+    },
+    {
+      "id": "WF-FIRST-ADMIN-SIGNIN",
+      "title": "First administrator signs in",
+      "status": "Pass",
+      "evidence": {
+        "url": "http://127.0.0.1:4317/onboarding/ready",
+        "signOut": false,
+        "page": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability"
+      }
+    },
+    {
+      "id": "WF-TENANT-ACTIVATE",
+      "title": "Platform admin activates the newly registered tenant",
+      "status": "Fail",
+      "evidence": {
+        "activatedClick": false,
+        "actConfirm": {
+          "ok": false,
+          "buttons": []
+        },
+        "status": "PROVISIONING",
+        "lifecycle": "SAAS",
+        "tenantButtons": [
+          "Dark",
+          "Demo tools",
+          "Demo guide",
+          "Back to My Dashboard",
+          "Dev / QA"
+        ],
+        "page": " Dark Demo tools Demo guide AA Amina Audit · Northline Audit Hotels 403 Forbidden This page is outside the current actor’s access. Back to My Dashboard Dev / QA",
+        "after": "o guide AA Amina Audit · Northline Audit Hotels 403 Forbidden This page is outside the current actor’s access. Back to My Dashboard Dev / QA"
+      }
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2026-12-27T20:27:00.190Z"
+}

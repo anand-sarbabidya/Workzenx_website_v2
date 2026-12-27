@@ -1,0 +1,48 @@
+{
+  "correction": {
+    "refs": [
+      [
+        "COR-2",
+        "PENDING",
+        "Audit requested time correction"
+      ]
+    ],
+    "errors": [],
+    "path": "/attendance"
+  },
+  "correctionApprove": {
+    "status": "APPROVED",
+    "recordId": "ar-rafiul-yday",
+    "recordClockOut": "2026-12-27T12:05:00.000Z",
+    "recordStatus": "LATE"
+  },
+  "correctionResult": true,
+  "attendanceExcerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 4 Dem",
+  "eventConnector": {
+    "event": "FAILED",
+    "integration": [
+      "INT-PAY",
+      "ERROR",
+      false,
+      false
+    ]
+  },
+  "river": {
+    "switchClicked": [],
+    "riverPick": false,
+    "dialogHasRiver": false,
+    "riverHas204": true,
+    "riverHasHarborCourt": false,
+    "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation p",
+    "context": [
+      "workzenx.demo.context"
+    ]
+  },
+  "hkAccept": {
+    "beforeHk": "ASSIGNED",
+    "accept": true,
+    "afterHk": "ACCEPTED",
+    "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor Housekeeping Staff · OWN/ASSIGNED Harborline Hospitality Gr"
+  },
+  "meetingValidation": []
+}

@@ -1,0 +1,144 @@
+{
+  "startedAt": "2026-12-27T20:23:30.623Z",
+  "journeys": [
+    {
+      "id": "WF-CLEAN-START",
+      "title": "Clean onboarding starts with zero tenants",
+      "status": "Pass",
+      "evidence": {
+        "scenario": "clean",
+        "tenants": 0,
+        "catalog": 14
+      }
+    },
+    {
+      "id": "WF-CATALOG-PUBLISH",
+      "title": "Required clean modules are published",
+      "status": "Fail",
+      "evidence": {
+        "published": []
+      }
+    },
+    {
+      "id": "WF-REGISTER",
+      "title": "Clean registration creates a tenant and invitation",
+      "status": "Fail",
+      "evidence": {
+        "entitle": "Northline Audit Hotels First administrator: amina.audit@northline.example Plan: None selected Modules: None selected Shared services: Not yet selected A plan never activates a module. Dev / QA No data",
+        "invitation": null,
+        "page": "dit Hotels First administrator: amina.audit@northline.example Plan: None selected Modules: None selected Shared services: Not yet selected A plan never activates a module. Dev / QA"
+      }
+    }
+  ],
+  "viewports": [
+    {
+      "actor": "employee",
+      "path": "/schedule",
+      "width": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "leave": false,
+      "overflow": false
+    },
+    {
+      "actor": "company_admin",
+      "path": "/m/employees",
+      "width": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "overflow": false
+    },
+    {
+      "actor": "meeting_organizer",
+      "path": "/meetings/new",
+      "width": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "overflow": false
+    },
+    {
+      "actor": "employee",
+      "path": "/schedule",
+      "width": 1280,
+      "scroll": 1280,
+      "client": 1280,
+      "leave": false,
+      "overflow": false
+    },
+    {
+      "actor": "company_admin",
+      "path": "/m/employees",
+      "width": 1280,
+      "scroll": 1280,
+      "client": 1280,
+      "overflow": false
+    },
+    {
+      "actor": "meeting_organizer",
+      "path": "/meetings/new",
+      "width": 1280,
+      "scroll": 1280,
+      "client": 1280,
+      "overflow": false
+    },
+    {
+      "actor": "employee",
+      "path": "/schedule",
+      "width": 768,
+      "scroll": 768,
+      "client": 768,
+      "leave": false,
+      "overflow": false
+    },
+    {
+      "actor": "company_admin",
+      "path": "/m/employees",
+      "width": 768,
+      "scroll": 768,
+      "client": 768,
+      "overflow": false
+    },
+    {
+      "actor": "meeting_organizer",
+      "path": "/meetings/new",
+      "width": 768,
+      "scroll": 768,
+      "client": 768,
+      "overflow": false
+    },
+    {
+      "actor": "employee",
+      "path": "/schedule",
+      "width": 390,
+      "scroll": 390,
+      "client": 390,
+      "leave": false,
+      "overflow": false
+    },
+    {
+      "actor": "company_admin",
+      "path": "/m/employees",
+      "width": 390,
+      "scroll": 390,
+      "client": 390,
+      "overflow": false
+    },
+    {
+      "actor": "meeting_organizer",
+      "path": "/meetings/new",
+      "width": 390,
+      "scroll": 390,
+      "client": 390,
+      "overflow": false
+    }
+  ],
+  "notes": [
+    {
+      "meetingAssignees": []
+    },
+    {
+      "employeeSites": []
+    }
+  ],
+  "finishedAt": "2026-12-27T20:24:09.491Z"
+}

@@ -1,0 +1,1252 @@
+{
+  "startedAt": "2026-12-27T19:50:52.629Z",
+  "browserTimeZone": "UTC",
+  "journeys": [
+    {
+      "id": "WF-CORR-SAME-DAY",
+      "title": "Same-day correction approval updates Rafiul attendance",
+      "status": "Pass",
+      "evidence": {
+        "formBefore": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harb",
+        "review": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections Leave Reports Inbox Announcements Preferences Actor HR / Workforce Admin · COMP",
+        "created": {
+          "ref": "COR-2",
+          "workDate": "2026-12-27",
+          "event": "CLOCK_IN",
+          "requested": "2026-12-27T09:30:00.000Z",
+          "recordId": "ar-rafiul-yday"
+        },
+        "beforeRecord": {
+          "companyId": "co-harborline",
+          "siteId": "site-mgd",
+          "departmentId": "dept-fo",
+          "teamId": "team-fo-mgd",
+          "createdAt": "2026-12-01T04:00:00.000Z",
+          "updatedAt": "2026-12-26T10:00:00.000Z",
+          "createdBy": "user-farah",
+          "version": 1,
+          "id": "ar-rafiul-yday",
+          "ref": "ATT-04-20261227",
+          "title": "Rafiul Islam · 2026-12-27",
+          "status": "LATE",
+          "employeeId": "emp-04",
+          "workDate": "2026-12-27",
+          "shiftId": "shift-fo-day",
+          "clockInAt": "2026-12-27T03:42:00.000Z",
+          "clockOutAt": "2026-12-27T12:05:00.000Z",
+          "lateMinutes": 27,
+          "occurredAt": "2026-12-27T03:42:00.000Z",
+          "businessId": "bus-harborline-legacy"
+        },
+        "decided": {
+          "status": "APPROVED",
+          "approved": "2026-12-27T09:30:00.000Z",
+          "workDate": "2026-12-27"
+        },
+        "recordAfter": {
+          "id": "ar-rafiul-yday",
+          "companyId": "co-harborline",
+          "siteId": "site-mgd",
+          "departmentId": "dept-fo",
+          "teamId": "team-fo-mgd",
+          "createdAt": "2026-12-01T04:00:00.000Z",
+          "updatedAt": "2026-12-27T19:52:28.100Z",
+          "createdBy": "user-farah",
+          "version": 2,
+          "status": "LATE",
+          "ref": "ATT-04-20261227",
+          "title": "Rafiul Islam · 2026-12-27",
+          "employeeId": "emp-04",
+          "workDate": "2026-12-27",
+          "shiftId": null,
+          "rosterId": null,
+          "clockInAt": "2026-12-27T09:30:00.000Z",
+          "clockOutAt": "2026-12-27T12:05:00.000Z",
+          "lateMinutes": 375,
+          "eventIds": [
+            "att-rafiul-yday-in",
+            "att-rafiul-yday-out"
+          ],
+          "occurredAt": "2026-12-27T09:30:00.000Z",
+          "activity": [],
+          "workflowHistory": []
+        },
+        "events": [
+          {
+            "type": "CLOCK_IN",
+            "at": "2026-12-27T09:30:00.000Z"
+          },
+          {
+            "type": "CLOCK_OUT",
+            "at": "2026-12-27T12:05:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "WF-CORR-RESULT-2",
+      "title": "Employee sees the decided same-day correction",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality ·"
+    },
+    {
+      "id": "WF-FAC-REQUEST",
+      "title": "Employee creates a service request",
+      "status": "Fail",
+      "evidence": {
+        "validation": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Prof",
+        "page": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Prof"
+      }
+    },
+    {
+      "id": "WF-HK-TRIAGE",
+      "title": "Facility triage converts the housekeeping issue request",
+      "status": "Pass",
+      "evidence": {
+        "request": "SR-1185",
+        "before": "NEW",
+        "after": "CONVERTED",
+        "workOrderId": "wo-gzpnbsmlei"
+      }
+    },
+    {
+      "id": "WF-MEET-VALIDATE",
+      "title": "Empty meeting form refuses incomplete booking",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meeting Organizer / Manager · OWN/TEAM Harborline Hospitality Gr"
+    },
+    {
+      "id": "WF-MEET-CREATE",
+      "title": "Organizer creates a meeting",
+      "status": "Pass",
+      "evidence": {
+        "meeting": {
+          "ref": "MTG-304",
+          "status": "SCHEDULED",
+          "locationId": null,
+          "startsAt": "2027-01-12T10:00:00.000Z"
+        },
+        "roomTried": "Room 801",
+        "rooms": [
+          "Room 801",
+          "Room 802",
+          "Room 803",
+          "Room 804",
+          "Room 805",
+          "Room 901",
+          "Room 902",
+          "Boardroom"
+        ],
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meeting Organizer / Manager · OWN/TEAM Harbo"
+      }
+    },
+    {
+      "id": "WF-MEET-CONFLICT",
+      "title": "Overlapping room booking is refused",
+      "status": "Blocked",
+      "evidence": "Created meeting had no room, so the conflict rule could not be exercised"
+    },
+    {
+      "id": "WF-MEET-TASK",
+      "title": "Minutes and action item convert to a task for Rafiul",
+      "status": "Fail",
+      "evidence": {
+        "minutes": "Agreed to publish the revised rate note.",
+        "convert": false,
+        "actionItems": [],
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meeting Organizer / Manager · OWN/TEAM Harbo"
+      }
+    },
+    {
+      "id": "WF-LEAVE-CREATE",
+      "title": "Employee submits leave",
+      "status": "Fail",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·"
+    },
+    {
+      "id": "WF-CONSUMABLE-OPEN",
+      "title": "Supervisor opens consumable create",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Handover Reports Inbox"
+    },
+    {
+      "id": "WF-ASSET-SCAN",
+      "title": "Scan finds an asset and reporting an issue opens a request",
+      "status": "Pass",
+      "evidence": {
+        "scan": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility Technician · OWN/ASSIGNED Harborline Ho",
+        "reported": {
+          "ref": "SR-1185",
+          "status": "NEW"
+        }
+      }
+    },
+    {
+      "id": "WF-EVENT-DEADLETTER",
+      "title": "Dead-letter event on a healthy connector retries to DELIVERED",
+      "status": "Pass",
+      "evidence": {
+        "opened": true,
+        "status": "DELIVERED",
+        "detail": "Retry succeeded and the event was delivered.",
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Pr"
+      }
+    },
+    {
+      "id": "WF-EVENT-RECOVERY",
+      "title": "Failed payroll event recovers to DELIVERED after connector repair",
+      "status": "Fail",
+      "evidence": {
+        "firstRetry": "RETRYING",
+        "repaired": true,
+        "connector": "ERROR",
+        "retryAgain": false,
+        "final": "RETRYING",
+        "connectorPage": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Pr"
+      }
+    },
+    {
+      "id": "WF-REPORTS",
+      "title": "Reports page offers export and print",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operat"
+    },
+    {
+      "id": "WF-AUDIT-EXPORT",
+      "title": "Audit export records an audit event",
+      "status": "Pass",
+      "evidence": {
+        "beforeExport": 1,
+        "afterExport": 2,
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Audit trail Sessions Devices Denied actions Mobile sync conflicts Security events Repor"
+      }
+    },
+    {
+      "id": "WF-SEARCH",
+      "title": "Search finds Rafiul",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Worksp"
+    },
+    {
+      "id": "WF-OFFLINE",
+      "title": "Offline clock queues, then sync adds one event",
+      "status": "Pass",
+      "evidence": {
+        "label": "CLOCK IN",
+        "beforeOffline": 7,
+        "during": 7,
+        "afterSync": 8,
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·"
+      }
+    },
+    {
+      "id": "WF-MODULE-OFF",
+      "title": "Inactive Attendance stops a new clock action",
+      "status": "Fail",
+      "evidence": {
+        "deactivated": false,
+        "clockBtn": true,
+        "eventsBeforeBlock": 8,
+        "eventsAfterBlock": 9,
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hosp",
+        "moduleText": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Us"
+      }
+    },
+    {
+      "id": "WF-SUSPEND-USER",
+      "title": "Suspended Rafiul cannot add a clock event",
+      "status": "Fail",
+      "evidence": {
+        "status": "ACTIVE",
+        "beforeSuspendClock": 9,
+        "afterSuspendClock": 9,
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hosp"
+      }
+    },
+    {
+      "id": "WF-TENANT-SUSPEND",
+      "title": "Platform admin suspends and restores North Pier Suites",
+      "status": "Fail",
+      "evidence": {
+        "before": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users Syste",
+        "suspended": "ACTIVE",
+        "restored": "ACTIVE",
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users Syste"
+      }
+    },
+    {
+      "id": "WF-SIGNOUT",
+      "title": "A sign-out control is available",
+      "status": "Fail",
+      "evidence": "No Sign out or Log out text on the employee shell. Demo tools contains Sign in."
+    },
+    {
+      "id": "WF-SESSION",
+      "title": "Reload restores the selected actor",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections"
+    },
+    {
+      "id": "WF-HARBOR-START",
+      "title": "Harbor starts empty of Harborline rooms",
+      "status": "Pass",
+      "evidence": {
+        "scenario": "harbor",
+        "rooms": 0,
+        "businesses": [
+          "Harbor Hotels:bus-2001",
+          "River:bus-river",
+          "Quay:bus-quay"
+        ],
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room"
+      }
+    },
+    {
+      "id": "WF-HARBOR-BLANK-ROOMS",
+      "title": "Unconfigured Harbor rooms page does not show Harborline room 801",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Ameniti"
+    },
+    {
+      "id": "WF-HARBOR-FIXTURE",
+      "title": "Configured Harbor is active with Laila grant and Harbor rooms",
+      "status": "Pass",
+      "evidence": {
+        "workspace": "ACTIVE",
+        "laila": {
+          "status": "ACTIVE",
+          "grant": true
+        },
+        "rooms": 3,
+        "has204": true,
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room"
+      }
+    },
+    {
+      "id": "WF-RIVER",
+      "title": "River rooms do not include Harbor room 204",
+      "status": "Pass",
+      "evidence": {
+        "switcher": true,
+        "context": "{\"userId\":\"admin-nadia\",\"businessId\":\"bus-river\",\"version\":3}",
+        "riverRooms": 0,
+        "has204": false,
+        "hasHarborCourt": false,
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rat"
+      }
+    },
+    {
+      "id": "WF-RIVER-READY",
+      "title": "River readiness is not already active",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rat"
+    },
+    {
+      "id": "WF-HOLD",
+      "title": "Harbor room hold stores an active restriction",
+      "status": "Pass",
+      "evidence": {
+        "room": "301",
+        "detailHasControl": true,
+        "restriction": {
+          "reason": "Audit maintenance hold",
+          "status": "ACTIVE"
+        },
+        "roomStatus": "UNCONFIGURED",
+        "page": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Ameniti"
+      }
+    },
+    {
+      "id": "WF-RESERVATION-PREVIEW",
+      "title": "Reservation workspace stays closed without operational sign-in",
+      "status": "Fail",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Ameniti"
+    },
+    {
+      "id": "WF-ATT-ONLY",
+      "title": "Attendance-only readiness treats hotel checks as not applicable",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability"
+    },
+    {
+      "id": "WF-CLEAN-START",
+      "title": "Clean onboarding has zero tenants and a draft catalog",
+      "status": "Pass",
+      "evidence": {
+        "scenario": "clean",
+        "tenants": 0,
+        "draft": 14,
+        "published": 0
+      }
+    },
+    {
+      "id": "WF-CATALOG-PUBLISH",
+      "title": "Required clean modules can be published",
+      "status": "Pass",
+      "evidence": {
+        "publishedCount": 7,
+        "needed": 7
+      }
+    }
+  ],
+  "screens": [
+    {
+      "actorId": "system_super_admin",
+      "path": "/reports",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 16,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature fla"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/integrationEvents",
+      "status": "Fail",
+      "forbidden": true,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 6,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature fla"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/auditEvents",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 23,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Export Audit (CSV)",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature fla"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/reports",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 16,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operat"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/employees",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 27,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add employee",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operat"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/modules",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 14,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Configure solution",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Activate module",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operat"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/site/tasks",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 10,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Inspect",
+        "Inspect",
+        "Inspect",
+        "Inspect",
+        "Inspect",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Facility SLA Meetings Approvals Reports Inb"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/reports",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 16,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Facility SLA Meetings Approvals Reports Inb"
+    },
+    {
+      "actorId": "approver",
+      "path": "/reports",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 16,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / Verifier · CONFIGURED Harborline Hospita"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/corrections",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 7,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections Leave Reports Inbox Announcements Prefe"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/leaveRequests/new",
+      "status": "Fail",
+      "forbidden": true,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 6,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·"
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/verification",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 7,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Team dashboard Team attendance Task assignment Task verification Approvals Meetings Workload Reports Inbox Announcements Preferences Acto"
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/inspect",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 6,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Clear",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Handover Reports Inbox Announcements Prefe"
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/triage",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 5,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Service request triage Dispatch board SLA monitor Verification Assets Preventive maintenance Technician workload Reports Inbox "
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 17,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous",
+        "Today",
+        "Next",
+        "Create meeting",
+        "Refresh",
+        "Create",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meeting Organizer / Manager · OWN/TEAM Harbo"
+    },
+    {
+      "actorId": "integration_admin",
+      "path": "/connect/events",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 16,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Inte"
+    },
+    {
+      "actorId": "security_admin",
+      "path": "/security/audit",
+      "status": "Pass",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttonCount": 23,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Export Audit (CSV)",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Audit trail Sessions Devices Denied actions Mobile sync conflicts Security events Reports Inbox Announcements Preferences Actor"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/employees search Rafiul",
+      "status": "Pass",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operat"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/employees pagination",
+      "status": "Not applicable",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissi"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/employees/new empty",
+      "status": "Pass",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module c"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/employees/new cancel",
+      "status": "Pass",
+      "excerpt": "/m/employees"
+    },
+    {
+      "actorId": "first_admin",
+      "path": "/hotel/rate-plans",
+      "status": "Pass",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room"
+    },
+    {
+      "actorId": "first_admin",
+      "path": "/hotel/availability",
+      "status": "Pass",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room"
+    },
+    {
+      "actorId": "first_admin",
+      "path": "/hotel/readiness",
+      "status": "Pass",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room"
+    },
+    {
+      "actorId": "first_admin",
+      "path": "/organization/people",
+      "status": "Pass",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room"
+    },
+    {
+      "actorId": "first_admin",
+      "path": "/hk/configuration",
+      "status": "Pass",
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room"
+    }
+  ],
+  "roles": [],
+  "viewports": [],
+  "controls": [
+    {
+      "actorId": "system_super_admin",
+      "path": "/reports",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/integrationEvents",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/auditEvents",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Export Audit (CSV)",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/reports",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/employees",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Add employee",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/modules",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Configure solution",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Deactivate module",
+        "Activate module",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/site/tasks",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Inspect",
+        "Inspect",
+        "Inspect",
+        "Inspect",
+        "Inspect",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/reports",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "approver",
+      "path": "/reports",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/corrections",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/leaveRequests/new",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "team_leader",
+      "path": "/verification",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "housekeeping_supervisor",
+      "path": "/hk/inspect",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Clear",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "facility_supervisor",
+      "path": "/fac/triage",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/meetings",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Previous",
+        "Today",
+        "Next",
+        "Create meeting",
+        "Refresh",
+        "Create",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "integration_admin",
+      "path": "/connect/events",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    },
+    {
+      "actorId": "security_admin",
+      "path": "/security/audit",
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Refresh",
+        "Export Audit (CSV)",
+        "Clear",
+        "Advanced filters",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Open",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "lailaKeys": [
+        "id",
+        "companyId",
+        "businessId",
+        "siteId",
+        "createdAt",
+        "updatedAt",
+        "createdBy",
+        "version",
+        "status",
+        "ref",
+        "title",
+        "email",
+        "employeeId",
+        "roles",
+        "grantEffective",
+        "scopeType",
+        "scopeIds",
+        "inviteToken",
+        "intendedRoleId",
+        "intendedScope",
+        "intendedScopeIds",
+        "credential",
+        "workspaceAccessedAt"
+      ],
+      "lailaStatus": "ACTIVE",
+      "grant": true
+    },
+    {
+      "fatal": "Error: No element found for selector: [aria-label=\"Published modules\"]\n    at assert (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/util/assert.js:15:15)\n    at CdpFrame.click (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/api/Frame.js:748:17)\n    at async file:///agent/repos/tmp-581a7d263b7262b8/workzenx-independent-functional-audit/tests/journey-audit-2.mjs:739:3"
+    }
+  ],
+  "finishedAt": "2026-12-27T19:55:48.412Z"
+}

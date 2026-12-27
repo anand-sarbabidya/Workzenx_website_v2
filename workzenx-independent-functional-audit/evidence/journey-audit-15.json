@@ -1,0 +1,66 @@
+{
+  "startedAt": "2026-12-27T20:32:04.338Z",
+  "journeys": [
+    {
+      "id": "WF-MEET-ACTION-ADD",
+      "title": "Organizer saves an action item after choosing a due date",
+      "status": "Pass",
+      "evidence": {
+        "day": true,
+        "ok": true,
+        "dateValue": "2026-12-30 00:00:00",
+        "items": [
+          {
+            "id": "ai-pwab3y13u3",
+            "title": "Audit follow-up for organizer",
+            "assigneeEmployeeId": "emp-10",
+            "dueAt": "2026-12-30T00:00:00.000Z",
+            "status": "OPEN",
+            "taskId": null
+          }
+        ],
+        "page": "ee Add action item Item Assignee Due Status Audit follow-up for organizer HL-010 · Arif Hossain 2026-12-30 00:00 OPEN Convert to Task Dev / QA Action item added"
+      }
+    },
+    {
+      "id": "WF-MEET-ACTION-CONVERT",
+      "title": "Action item converts to a task",
+      "status": "Pass",
+      "evidence": {
+        "task": {
+          "ref": "TSK-2407",
+          "status": "OPEN",
+          "assignees": [
+            "emp-10"
+          ]
+        },
+        "page": " Status Audit follow-up for organizer HL-010 · Arif Hossain 2026-12-30 00:00 CONVERTED Open task Dev / QA Action item added TSK-2407 created"
+      }
+    },
+    {
+      "id": "WF-SITE-CREATE",
+      "title": "Site create after organization structure is enabled",
+      "status": "Pass",
+      "evidence": {
+        "org": true,
+        "site": {
+          "id": "sit-4czxu621g5",
+          "ref": "NL-01",
+          "businessId": "bus-19tbha1yom",
+          "title": "Northline City",
+          "code": "NL-01"
+        },
+        "page": "d By adm-tnt-2002 Status ACTIVE Ref NL-01 Site Code NL-01 Name Northline City Timezone Asia/Dhaka Currency BDT Is Active Yes Location hierarchy Add location No locations yet. Add a building, floor, zone, room, or space. Dev / QA NL-01 saved",
+        "sites": [
+          {
+            "id": "sit-4czxu621g5",
+            "title": "Northline City",
+            "code": "NL-01",
+            "businessId": "bus-19tbha1yom"
+          }
+        ]
+      }
+    }
+  ],
+  "finishedAt": "2026-12-27T20:32:58.268Z"
+}

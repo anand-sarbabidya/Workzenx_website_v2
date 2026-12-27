@@ -1,0 +1,399 @@
+{
+  "startedAt": "2026-12-27T19:56:40.783Z",
+  "journeys": [
+    {
+      "id": "WF-FAC-REQUEST",
+      "title": "Employee creates a service request",
+      "status": "Fail",
+      "evidence": {
+        "open": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 3 Demo tools Demo guide RI Rafiul Islam · Meridian Grand Dhaka Service request Report an issue Category E",
+        "invalid": "ulate this later. Medium Preferred contact Optional contact instructions. Avoid unnecessary personal data. Evidence Photos or documents of the issue. Drop evidence or documents here Files stay in this browser demo. Names and sizes are saved with the record. Create Cancel Dev / QA",
+        "after": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEG"
+      }
+    },
+    {
+      "id": "WF-LEAVE-CREATE",
+      "title": "Employee submits leave",
+      "status": "Fail",
+      "evidence": {
+        "page": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 3 Dem",
+        "after": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harb"
+      }
+    },
+    {
+      "id": "WF-MEET-CREATE-ROOM",
+      "title": "Meeting saves with the Boardroom",
+      "status": "Fail",
+      "evidence": {
+        "roomPicked": false,
+        "meeting": {
+          "ref": "MTG-304",
+          "locationId": null,
+          "status": "SCHEDULED"
+        },
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meeting Organizer / Manager · OWN/TEAM Harborline Hospitality Group · Harborline Hos"
+      }
+    },
+    {
+      "id": "WF-MEET-TASK",
+      "title": "Action item converts to a Rafiul task",
+      "status": "Fail",
+      "evidence": {
+        "detail": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meeting Organizer / Manager · OWN/TEAM Harbo",
+        "converted": false,
+        "minutes": "Board decision recorded for the audit.",
+        "actions": [],
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meeting Organizer / Manager · OWN/TEAM Harborline Hospitality Gr"
+      }
+    },
+    {
+      "id": "WF-ASSET-ISSUE",
+      "title": "Asset issue report creates a new service request",
+      "status": "Pass",
+      "evidence": {
+        "scanHasCode": true,
+        "beforeReq": 4,
+        "after": 5,
+        "reported": {
+          "ref": "SR-1185",
+          "title": "Issue reported on Roof chiller 1",
+          "status": "NEW"
+        },
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard My work orders Scan asset Assets Reports Inbox Announcements Preferences Actor Facility Technician · OWN/ASSIGNED Harborline Hospitality Group · Ha"
+      }
+    },
+    {
+      "id": "WF-MODULE-OFF",
+      "title": "Deactivating Attendance stops clock actions",
+      "status": "Pass",
+      "evidence": {
+        "clicked": true,
+        "module": {
+          "title": "Attendance",
+          "status": "INACTIVE",
+          "key": "attendance"
+        },
+        "before": 7,
+        "after": 7,
+        "clockPage": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEG",
+        "modules": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operat"
+      }
+    },
+    {
+      "id": "WF-SUSPEND-USER",
+      "title": "Suspended user cannot clock",
+      "status": "Fail",
+      "evidence": {
+        "userPage": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module health Approval rule",
+        "status": "ACTIVE",
+        "eventsBefore": 7,
+        "eventsAfter": 8,
+        "clock": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality ·"
+      }
+    },
+    {
+      "id": "WF-TENANT-SUSPEND",
+      "title": "Suspend North Pier Suites",
+      "status": "Fail",
+      "evidence": {
+        "buttons": [
+          "Dark",
+          "Demo tools",
+          "Demo guide",
+          "Print",
+          "Edit",
+          "Suspend tenant",
+          "Dev / QA"
+        ],
+        "status": "ACTIVE",
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Security / audit Reports Actor System Super Admin · SYSTEM Dark Demo tools Demo guide P",
+        "after": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integratio"
+      }
+    },
+    {
+      "id": "WF-CONNECTOR-PAGE",
+      "title": "Payroll connector page exposes a repair action",
+      "status": "Pass",
+      "evidence": {
+        "buttons": [
+          "Dark",
+          "Demo tools",
+          "Demo guide",
+          "Print",
+          "Enable",
+          "Disable",
+          "Retry sync",
+          "Open wizard",
+          "Test connection",
+          "Dev / QA"
+        ],
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Developer · COMPANY Harborline Hospitality Group · Harborline Hospitality · ACTIVE H"
+      }
+    },
+    {
+      "id": "WF-EVENT-RECOVERY",
+      "title": "Payroll event recovery after connector action",
+      "status": "Fail",
+      "evidence": {
+        "connector": "ERROR",
+        "event": "RETRYING",
+        "detail": "Retry accepted. Delivery is still retrying because the connector is unhealthy.",
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Inte"
+      }
+    },
+    {
+      "id": "WF-RESERVATION-PREVIEW",
+      "title": "Nadia cannot use the reservation workspace without operational sign-in",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Housekeeping checklists Housekeeping personn"
+    },
+    {
+      "id": "WF-LAILA-ACCESS",
+      "title": "Laila signs in and opens the Harbor reservation workspace",
+      "status": "Pass",
+      "evidence": {
+        "home": "WZ WorkzenX One Platform. Every Operation. Home Reservation workspace Actor Employee · OWN Harbor Hotels · Harbor Hotels · ACTIVE Harbor Hotels · BUS-2001 Dark Demo tools Demo guide LN Laila Noor · Harbor Court Reservation workspace Laila N",
+        "reservation": "WZ WorkzenX One Platform. Every Operation. Home Reservation workspace Actor Employee · OWN Harbor Hotels · Harbor Hotels · ACTIVE Harbor Hotels · BUS-2001 Dark Demo tools Demo guide LN Laila Noor · Harbor Court Reservation workspace Laila Noor · Harbor Hotels · Harbor Court (PRP-",
+        "path": "/reservations"
+      }
+    },
+    {
+      "id": "WF-SIGNOUT-OPERATIONAL",
+      "title": "Operational session exposes sign-out",
+      "status": "Fail",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Home Reservation workspace Actor Employee · OWN Harbor Hotels · Harbor Hotels · ACTIVE Harbor Hotels · BUS-2001 Dark Demo tools Demo guide LN Laila Noor · Harbor Court Reservati"
+    },
+    {
+      "id": "WF-REGISTER",
+      "title": "Clean registration creates tenant and invitation",
+      "status": "Fail",
+      "evidence": {
+        "opened": false,
+        "registerPage": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users Syste",
+        "entitlePage": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Security / audit Reports Ac",
+        "invitation": null,
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integratio"
+      }
+    }
+  ],
+  "screens": [],
+  "roles": [
+    {
+      "actorId": "employee",
+      "path": "/fac/triage",
+      "denied": true,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·",
+      "status": "Denied"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/tenants",
+      "denied": true,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·",
+      "status": "Denied"
+    },
+    {
+      "actorId": "housekeeping_staff",
+      "path": "/corrections",
+      "denied": true,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor Housekeeping Staff · OWN/ASSIGNED Harbo",
+      "status": "Denied"
+    },
+    {
+      "actorId": "integration_admin",
+      "path": "/m/tenants",
+      "denied": true,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Inte",
+      "status": "Denied"
+    },
+    {
+      "actorId": "security_admin",
+      "path": "/clock",
+      "denied": true,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Audit trail Sessions Devices Denied actions Mobile sync conflicts Security events Reports Inbox Announcements Preferences Actor",
+      "status": "Denied"
+    },
+    {
+      "actorId": "hr_admin",
+      "path": "/connect/apps",
+      "denied": true,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections Leave Reports Inbox Announcements Prefe",
+      "status": "Denied"
+    },
+    {
+      "actorId": "meeting_organizer",
+      "path": "/m/employees",
+      "denied": false,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Calendar Create meeting Action items Reports Inbox Announcements Preferences Actor Meeting Organizer / Manager · OWN/TEAM Harbo",
+      "status": "Opened"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/clock",
+      "denied": true,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature fla",
+      "status": "Denied"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/m/tenants",
+      "denied": true,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operat",
+      "status": "Denied"
+    },
+    {
+      "actorId": "employee",
+      "path": "/m/leaveRequests/new",
+      "denied": true,
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·",
+      "status": "Denied"
+    }
+  ],
+  "viewports": [
+    {
+      "actor": "system_super_admin",
+      "path": "/",
+      "width": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "overflow": false,
+      "register": false,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/m/tenants",
+      "width": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "overflow": false,
+      "register": true,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/reports",
+      "width": 1440,
+      "scroll": 1440,
+      "client": 1440,
+      "overflow": false,
+      "register": false,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/",
+      "width": 1280,
+      "scroll": 1280,
+      "client": 1280,
+      "overflow": false,
+      "register": false,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/m/tenants",
+      "width": 1280,
+      "scroll": 1280,
+      "client": 1280,
+      "overflow": false,
+      "register": true,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/reports",
+      "width": 1280,
+      "scroll": 1280,
+      "client": 1280,
+      "overflow": false,
+      "register": false,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/",
+      "width": 768,
+      "scroll": 768,
+      "client": 768,
+      "overflow": false,
+      "register": false,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/m/tenants",
+      "width": 768,
+      "scroll": 768,
+      "client": 768,
+      "overflow": false,
+      "register": true,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/reports",
+      "width": 768,
+      "scroll": 768,
+      "client": 768,
+      "overflow": false,
+      "register": false,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/",
+      "width": 390,
+      "scroll": 390,
+      "client": 390,
+      "overflow": false,
+      "register": false,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/m/tenants",
+      "width": 390,
+      "scroll": 390,
+      "client": 390,
+      "overflow": false,
+      "register": true,
+      "status": "Pass"
+    },
+    {
+      "actor": "system_super_admin",
+      "path": "/reports",
+      "width": 390,
+      "scroll": 390,
+      "client": 390,
+      "overflow": false,
+      "register": false,
+      "status": "Pass"
+    },
+    {
+      "actor": "housekeeping_staff",
+      "path": "/hk/rooms",
+      "width": 390,
+      "scroll": 390,
+      "client": 390,
+      "overflow": false,
+      "status": "Pass"
+    },
+    {
+      "actor": "company_admin",
+      "path": "/m/employees",
+      "width": 768,
+      "scroll": 768,
+      "client": 768,
+      "overflow": false,
+      "status": "Pass"
+    }
+  ],
+  "notes": [
+    {
+      "scheduleHasLeaveLink": true,
+      "leavePage": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 3 Demo tools Demo guide RI Rafiul Islam · Meridian Grand Dhaka 403 Forbidden This page is outside the current actor’s access. Back to My Dashboard Dev / QA"
+    }
+  ],
+  "finishedAt": "2026-12-27T19:59:59.073Z"
+}

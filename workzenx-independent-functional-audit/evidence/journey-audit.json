@@ -1,0 +1,991 @@
+{
+  "startedAt": "2026-12-27T19:47:10.062Z",
+  "seed": {
+    "scenario": "harborline",
+    "tenants": [
+      {
+        "id": "ten-harbor",
+        "ref": "TEN-1001",
+        "title": "Harborline Hospitality Group",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "ten-delta",
+        "ref": "TEN-1002",
+        "title": "Delta Bay Resorts",
+        "status": "PROVISIONING"
+      },
+      {
+        "id": "ten-cedar",
+        "ref": "TEN-1003",
+        "title": "Cedar Court Hotels",
+        "status": "SUSPENDED"
+      },
+      {
+        "id": "ten-north",
+        "ref": "TEN-1004",
+        "title": "North Pier Suites",
+        "status": "ACTIVE"
+      }
+    ],
+    "hk": [
+      {
+        "id": "hk-801",
+        "ref": "HK-801",
+        "status": "ASSIGNED",
+        "assignee": "emp-06",
+        "roomId": "room-801"
+      },
+      {
+        "id": "hk-802",
+        "ref": "HK-802",
+        "status": "ACCEPTED",
+        "assignee": "emp-06",
+        "roomId": "room-802"
+      },
+      {
+        "id": "hk-803",
+        "ref": "HK-803",
+        "status": "IN_PROGRESS",
+        "assignee": "emp-06",
+        "roomId": "room-803"
+      },
+      {
+        "id": "hk-901",
+        "ref": "HK-901",
+        "status": "PENDING_INSPECTION",
+        "assignee": "emp-06",
+        "roomId": "room-901"
+      },
+      {
+        "id": "hk-101",
+        "ref": "HK-101",
+        "status": "ASSIGNED",
+        "assignee": "emp-14",
+        "roomId": "room-101"
+      },
+      {
+        "id": "hk-902",
+        "ref": "HK-902",
+        "status": "READY",
+        "assignee": "emp-06",
+        "roomId": "room-902"
+      }
+    ],
+    "requests": [
+      {
+        "id": "sr-1",
+        "ref": "SR-1182",
+        "status": "NEW"
+      },
+      {
+        "id": "sr-2",
+        "ref": "SR-1183",
+        "status": "TRIAGED"
+      },
+      {
+        "id": "sr-3",
+        "ref": "SR-1184",
+        "status": "NEW"
+      },
+      {
+        "id": "sr-4",
+        "ref": "SR-1179",
+        "status": "REJECTED"
+      }
+    ],
+    "workOrders": [
+      {
+        "id": "wo-1",
+        "ref": "WO-5521",
+        "status": "ASSIGNED",
+        "assignee": "emp-16"
+      },
+      {
+        "id": "wo-2",
+        "ref": "WO-5522",
+        "status": "IN_PROGRESS",
+        "assignee": "emp-08"
+      },
+      {
+        "id": "wo-3",
+        "ref": "WO-5518",
+        "status": "ON_HOLD",
+        "assignee": "emp-08"
+      },
+      {
+        "id": "wo-4",
+        "ref": "WO-5510",
+        "status": "PENDING_VERIFICATION",
+        "assignee": "emp-08"
+      },
+      {
+        "id": "wo-5",
+        "ref": "WO-5502",
+        "status": "CLOSED",
+        "assignee": "emp-08"
+      }
+    ],
+    "meetings": [
+      {
+        "id": "mt-1",
+        "ref": "MTG-301",
+        "status": "SCHEDULED",
+        "startsAt": "2026-12-27T03:30:00.000Z",
+        "locationId": "loc-mgd-lobby"
+      },
+      {
+        "id": "mt-2",
+        "ref": "MTG-302",
+        "status": "SCHEDULED",
+        "startsAt": "2026-12-27T09:00:00.000Z",
+        "locationId": "loc-mgd-f8"
+      },
+      {
+        "id": "mt-3",
+        "ref": "MTG-288",
+        "status": "COMPLETED",
+        "startsAt": "2026-12-24T08:00:00.000Z",
+        "locationId": "loc-hrc-lodge"
+      }
+    ],
+    "leave": [
+      {
+        "id": "lv-sumaiya",
+        "ref": "LV-01",
+        "status": "APPROVED",
+        "employeeId": "emp-15"
+      },
+      {
+        "id": "lv-rafiul",
+        "ref": "LV-02",
+        "status": "PENDING",
+        "employeeId": "emp-04"
+      },
+      {
+        "id": "lv-sumaiya-dec",
+        "ref": "LV-03",
+        "status": "PENDING",
+        "employeeId": "emp-15"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "task-1",
+        "ref": "TSK-2401",
+        "status": "OPEN",
+        "title": "Prepare VIP arrival amenities for 901"
+      },
+      {
+        "id": "task-2",
+        "ref": "TSK-2402",
+        "status": "IN_PROGRESS",
+        "title": "Recount floor 8 linen par"
+      },
+      {
+        "id": "task-3",
+        "ref": "TSK-2403",
+        "status": "OPEN",
+        "title": "Brief evening turndown coverage"
+      },
+      {
+        "id": "task-4",
+        "ref": "TSK-2404",
+        "status": "OVERDUE",
+        "title": "Log chiller alarm follow-up"
+      },
+      {
+        "id": "task-5",
+        "ref": "TSK-2405",
+        "status": "DONE",
+        "title": "Publish January duty roster note"
+      },
+      {
+        "id": "task-6",
+        "ref": "TSK-2406",
+        "status": "PENDING_VERIFICATION",
+        "title": "Confirm airport pickup board for evening arrivals"
+      }
+    ],
+    "lost": [
+      {
+        "id": "lf-1",
+        "ref": "LF-0001",
+        "status": "STORED"
+      },
+      {
+        "id": "lf-2",
+        "ref": "LF-0002",
+        "status": "FOUND"
+      }
+    ],
+    "approvals": [
+      {
+        "id": "ap-1",
+        "ref": "APR-771",
+        "status": "PENDING",
+        "source": "leaveRequests",
+        "sourceId": "lv-sumaiya-dec",
+        "approver": "user-shabnam"
+      },
+      {
+        "id": "ap-2",
+        "ref": "APR-772",
+        "status": "PENDING",
+        "source": "workOrders",
+        "sourceId": "wo-1",
+        "approver": "user-shabnam"
+      },
+      {
+        "id": "ap-3",
+        "ref": "APR-760",
+        "status": "APPROVED",
+        "source": "users",
+        "sourceId": "user-imran",
+        "approver": "user-shabnam"
+      },
+      {
+        "id": "ap-4",
+        "ref": "APR-768",
+        "status": "REJECTED",
+        "approver": "user-shabnam"
+      },
+      {
+        "id": "ap-5",
+        "ref": "APR-773",
+        "status": "PENDING",
+        "source": "leaveRequests",
+        "sourceId": "lv-rafiul",
+        "approver": "user-shabnam"
+      }
+    ],
+    "events": [
+      {
+        "id": "ie-1",
+        "ref": "EVT-901",
+        "status": "DELIVERED",
+        "integrationId": "int-pms"
+      },
+      {
+        "id": "ie-2",
+        "ref": "EVT-902",
+        "status": "RETRYING",
+        "integrationId": "int-bio"
+      },
+      {
+        "id": "ie-3",
+        "ref": "EVT-903",
+        "status": "FAILED",
+        "integrationId": "int-payroll"
+      },
+      {
+        "id": "ie-4",
+        "ref": "EVT-904",
+        "status": "RETRYING",
+        "integrationId": "int-pms"
+      },
+      {
+        "id": "ie-5",
+        "ref": "EVT-905",
+        "status": "DEAD_LETTER",
+        "integrationId": "int-pms"
+      },
+      {
+        "id": "ie-6",
+        "ref": "EVT-906",
+        "status": "DELIVERED",
+        "integrationId": "int-bio"
+      }
+    ],
+    "integrations": [
+      {
+        "id": "int-pms",
+        "ref": "INT-PMS",
+        "status": "HEALTHY"
+      },
+      {
+        "id": "int-bio",
+        "ref": "INT-BIO",
+        "status": "WARNING"
+      },
+      {
+        "id": "int-payroll",
+        "ref": "INT-PAY",
+        "status": "ERROR"
+      }
+    ],
+    "attendance": [
+      {
+        "id": "ar-rafiul-yday",
+        "status": "LATE",
+        "clockInAt": "2026-12-27T03:42:00.000Z",
+        "clockOutAt": "2026-12-27T12:05:00.000Z",
+        "workDate": "2026-12-27"
+      },
+      {
+        "id": "ar-hist-emp-04-2026-12-22",
+        "status": "PRESENT",
+        "clockInAt": "2026-12-22T02:05:00.000Z",
+        "clockOutAt": "2026-12-22T11:10:00.000Z",
+        "workDate": "2026-12-22"
+      },
+      {
+        "id": "ar-hist-emp-04-2026-12-23",
+        "status": "PRESENT",
+        "clockInAt": "2026-12-23T02:05:00.000Z",
+        "clockOutAt": "2026-12-23T11:10:00.000Z",
+        "workDate": "2026-12-23"
+      },
+      {
+        "id": "ar-hist-emp-04-2026-12-24",
+        "status": "ABSENT",
+        "clockInAt": null,
+        "clockOutAt": null,
+        "workDate": "2026-12-24"
+      },
+      {
+        "id": "ar-hist-emp-04-2026-12-25",
+        "status": "PRESENT",
+        "clockInAt": "2026-12-25T02:05:00.000Z",
+        "clockOutAt": "2026-12-25T11:10:00.000Z",
+        "workDate": "2026-12-25"
+      },
+      {
+        "id": "ar-hist-emp-04-2026-12-26",
+        "status": "PRESENT",
+        "clockInAt": "2026-12-26T02:05:00.000Z",
+        "clockOutAt": "2026-12-26T11:10:00.000Z",
+        "workDate": "2026-12-26"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-801",
+        "ref": "801",
+        "status": "ASSIGNED",
+        "businessId": "bus-harborline-legacy"
+      },
+      {
+        "id": "room-804",
+        "ref": "804",
+        "status": "DIRTY",
+        "businessId": "bus-harborline-legacy"
+      },
+      {
+        "id": "room-802",
+        "ref": "802",
+        "status": "ASSIGNED",
+        "businessId": "bus-harborline-legacy"
+      },
+      {
+        "id": "room-803",
+        "ref": "803",
+        "status": "CLEANING",
+        "businessId": "bus-harborline-legacy"
+      },
+      {
+        "id": "room-901",
+        "ref": "901",
+        "status": "PENDING_INSPECTION",
+        "businessId": "bus-harborline-legacy"
+      },
+      {
+        "id": "room-902",
+        "ref": "902",
+        "status": "READY",
+        "businessId": "bus-harborline-legacy"
+      },
+      {
+        "id": "room-101",
+        "ref": "101",
+        "status": "DIRTY",
+        "businessId": "bus-harborline-legacy"
+      },
+      {
+        "id": "room-102",
+        "ref": "102",
+        "status": "DND",
+        "businessId": "bus-harborline-legacy"
+      },
+      {
+        "id": "room-ooo",
+        "ref": "805",
+        "status": "OOO",
+        "businessId": "bus-harborline-legacy"
+      }
+    ],
+    "users": [
+      {
+        "id": "user-farah",
+        "title": "Farah Rahman",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-imran",
+        "title": "Imran Chowdhury",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-nusrat",
+        "title": "Nusrat Jahan",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-rafiul",
+        "title": "Rafiul Islam",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-sadia",
+        "title": "Sadia Karim",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-mina",
+        "title": "Mina Akter",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-jahid",
+        "title": "Jahid Hasan",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-tanvir",
+        "title": "Tanvir Ahmed",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-laila",
+        "title": "Laila Begum",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-arif",
+        "title": "Arif Hossain",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-shabnam",
+        "title": "Shabnam Roy",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-nabil",
+        "title": "Nabil Hasan",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-priya",
+        "title": "Priya Sen",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "user-karim",
+        "title": "Karim Uddin",
+        "status": "INVITED"
+      },
+      {
+        "id": "user-sumaiya",
+        "title": "Sumaiya Akhter",
+        "status": "SUSPENDED"
+      },
+      {
+        "id": "user-new",
+        "title": "Pending Starter",
+        "status": "CREATED"
+      }
+    ],
+    "catalog": [
+      {
+        "ref": "MOD-WORK",
+        "status": "PUBLISHED",
+        "title": "Workforce"
+      },
+      {
+        "ref": "MOD-ATT",
+        "status": "PUBLISHED",
+        "title": "Attendance"
+      },
+      {
+        "ref": "MOD-TASK",
+        "status": "PUBLISHED",
+        "title": "Tasks"
+      },
+      {
+        "ref": "MOD-HK",
+        "status": "PUBLISHED",
+        "title": "Housekeeping"
+      },
+      {
+        "ref": "MOD-FAC",
+        "status": "PUBLISHED",
+        "title": "Facility"
+      },
+      {
+        "ref": "MOD-MEET",
+        "status": "PUBLISHED",
+        "title": "Meetings"
+      },
+      {
+        "ref": "MOD-CON",
+        "status": "PUBLISHED",
+        "title": "WorkzenX Connect"
+      },
+      {
+        "ref": "MOD-SEC",
+        "status": "DRAFT",
+        "title": "Security and audit"
+      }
+    ],
+    "consumables": 4,
+    "assets": [
+      {
+        "id": "asset-chiller",
+        "ref": "AST-CH-01",
+        "code": "QR-CH-01"
+      },
+      {
+        "id": "asset-lift",
+        "ref": "AST-LF-02",
+        "code": "QR-LF-02"
+      },
+      {
+        "id": "asset-gen",
+        "ref": "AST-GN-01",
+        "code": "QR-GN-01"
+      },
+      {
+        "id": "asset-ahu",
+        "ref": "AST-AHU-04",
+        "code": "QR-AHU-04"
+      },
+      {
+        "id": "asset-pump",
+        "ref": "AST-PM-01",
+        "code": "QR-PM-01"
+      }
+    ]
+  },
+  "journeys": [
+    {
+      "id": "WF-EMP-DENY",
+      "title": "Employee cannot open tenant provisioning",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality ·",
+      "at": "2026-12-27T19:47:47.011Z"
+    },
+    {
+      "id": "WF-CLOCK",
+      "title": "Employee records the next clock action",
+      "status": "Pass",
+      "evidence": {
+        "clockLabel": "CLOCK IN",
+        "beforeClock": 7,
+        "after": 8
+      },
+      "at": "2026-12-27T19:47:51.473Z"
+    },
+    {
+      "id": "WF-CORR-VALIDATE",
+      "title": "Empty correction is refused",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harb",
+      "at": "2026-12-27T19:47:57.047Z"
+    },
+    {
+      "id": "WF-CORR-SUBMIT",
+      "title": "Employee submits a correction for Rafiul",
+      "status": "Pass",
+      "evidence": {
+        "created": {
+          "id": "att-oa2owng55w",
+          "companyId": "co-harborline",
+          "businessId": "bus-harborline-legacy",
+          "siteId": "site-mgd",
+          "departmentId": "dept-fo",
+          "teamId": "team-fo-mgd",
+          "createdAt": "2026-12-27T19:47:56.324Z",
+          "updatedAt": "2026-12-27T19:47:56.324Z",
+          "createdBy": "user-rafiul",
+          "version": 1,
+          "status": "PENDING",
+          "ref": "COR-2",
+          "title": "Rafiul Islam correction",
+          "workDate": "2026-12-27",
+          "requestedEventType": "CLOCK_IN",
+          "originalOccurredAt": "2026-12-27T12:05:00.000Z",
+          "requestedOccurredAt": "2026-12-27T18:05:00.000Z",
+          "reason": "Audit correction for Rafiul Islam",
+          "attendanceRecordId": "ar-rafiul-yday",
+          "employeeId": "emp-04",
+          "originalEventType": "CLOCK_IN",
+          "eventId": "att-rafiul-yday-in",
+          "occurredAt": "2026-12-27T19:47:56.325Z",
+          "activity": [
+            {
+              "id": "act-iovwpmg55x",
+              "at": "2026-12-27T19:47:56.325Z",
+              "actorId": "user-rafiul",
+              "actorName": "Rafiul Islam",
+              "action": "attendanceCorrections.create"
+            }
+          ]
+        },
+        "page": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harb",
+        "record": {
+          "id": "ar-emp-04-2026-12-28",
+          "companyId": "co-harborline",
+          "siteId": "site-mgd",
+          "departmentId": "dept-fo",
+          "teamId": "team-fo-mgd",
+          "createdAt": "2026-12-27T19:47:50.784Z",
+          "updatedAt": "2026-12-27T19:47:50.784Z",
+          "createdBy": "system",
+          "version": 1,
+          "status": "PRESENT",
+          "ref": "ATT-04-20261228",
+          "title": "Rafiul Islam · 2026-12-28",
+          "employeeId": "emp-04",
+          "workDate": "2026-12-28",
+          "shiftId": "shift-fo-day",
+          "rosterId": "rst-rafiul",
+          "clockInAt": "2026-12-27T19:47:50.784Z",
+          "clockOutAt": null,
+          "lateMinutes": 0,
+          "eventIds": [
+            "att-60xwvtg0w0"
+          ],
+          "occurredAt": "2026-12-27T19:47:50.784Z",
+          "activity": [],
+          "workflowHistory": []
+        }
+      },
+      "at": "2026-12-27T19:47:57.048Z"
+    },
+    {
+      "id": "WF-CORR-APPROVE",
+      "title": "HR approves the new correction and attendance updates",
+      "status": "Fail",
+      "evidence": {
+        "decided": {
+          "ref": "COR-2",
+          "status": "APPROVED",
+          "requested": "2026-12-27T18:05:00.000Z",
+          "approved": "2026-12-27T18:05:00.000Z",
+          "event": "CLOCK_IN"
+        },
+        "updatedRecord": {
+          "id": "ar-rafiul-yday",
+          "status": "ABSENT",
+          "clockInAt": null,
+          "clockOutAt": "2026-12-27T12:05:00.000Z"
+        },
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Employees Departments Teams Shifts & rosters Attendance policies Attendance corrections Leave Reports Inbox Announcements Preferences Actor HR / Wo"
+      },
+      "at": "2026-12-27T19:48:03.980Z"
+    },
+    {
+      "id": "WF-CORR-RESULT",
+      "title": "Employee attendance no longer shows the new correction as pending",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline H",
+      "at": "2026-12-27T19:48:08.694Z"
+    },
+    {
+      "id": "WF-APPROVAL",
+      "title": "Approver decision updates the source record",
+      "status": "Pass",
+      "evidence": {
+        "ref": "APR-771",
+        "before": "PENDING",
+        "after": "APPROVED",
+        "source": "leaveRequests",
+        "sourceId": "lv-sumaiya-dec",
+        "sourceStatus": "APPROVED",
+        "auditHit": true,
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / Verifier · CONFIGURED Harborline Hospita"
+      },
+      "at": "2026-12-27T19:48:15.503Z"
+    },
+    {
+      "id": "WF-LOST",
+      "title": "Supervisor stores then claims a found item",
+      "status": "Pass",
+      "evidence": {
+        "ref": "LF-0002",
+        "stored": "STORED",
+        "claimed": "CLAIMED"
+      },
+      "at": "2026-12-27T19:48:23.546Z"
+    },
+    {
+      "id": "WF-INBOX",
+      "title": "Employee marks one inbox item read",
+      "status": "Pass",
+      "evidence": {
+        "marked": true,
+        "unreadBefore": 12,
+        "excerpt": "WZ\nWorkzenX\nOne Platform. Every Operation.\nMy Day\nClock in/out\nMy attendance\nMy schedule\nMy tasks\nMeetings\nRequests\nReports\nInbox\nAnnouncements\nPreferences\nProf"
+      },
+      "at": "2026-12-27T19:48:28.156Z"
+    },
+    {
+      "id": "WF-HK",
+      "title": "Housekeeping issue, rework, resubmit, and pass",
+      "status": "Pass",
+      "evidence": {
+        "ref": "HK-801",
+        "submittedRequest": {
+          "ref": "SR-1185",
+          "status": "NEW"
+        },
+        "rework": "REWORK",
+        "final": {
+          "status": "READY",
+          "inspectionResult": "PASS",
+          "issueFound": true
+        },
+        "room": {
+          "ref": "801",
+          "status": "READY"
+        },
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s work Assign rooms Inspection queue Workload Consumables / linen Lost & found Handover Reports Inbox Announcements Preferences Actor Housekeeping Supervisor · D"
+      },
+      "at": "2026-12-27T19:48:59.771Z"
+    },
+    {
+      "id": "WF-FAC-REQUEST",
+      "title": "Employee creates a service request",
+      "status": "Fail",
+      "evidence": {
+        "validation": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·",
+        "beforeReq": 5,
+        "page": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·"
+      },
+      "at": "2026-12-27T19:49:08.205Z"
+    },
+    {
+      "id": "WF-FAC-DISPATCH",
+      "title": "Supervisor converts the request and assigns Tanvir",
+      "status": "Fail",
+      "evidence": {
+        "workOrder": {
+          "ref": "WO-5518",
+          "status": "ON_HOLD",
+          "assignee": "emp-08"
+        }
+      },
+      "at": "2026-12-27T19:49:12.441Z"
+    }
+  ],
+  "screens": [
+    {
+      "actorId": "system_super_admin",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": true,
+      "overflow": false,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Security / audit Reports Ac",
+      "heading": "WorkzenX reports",
+      "status": "Fail"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/integrationEvents",
+      "forbidden": true,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Security / audit Reports Ac",
+      "heading": "",
+      "status": "Fail"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/connect/events",
+      "forbidden": true,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Back to My Dashboard",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Security / audit Reports Ac",
+      "heading": "",
+      "status": "Fail"
+    },
+    {
+      "actorId": "system_super_admin",
+      "path": "/m/catalogModules",
+      "forbidden": false,
+      "missing": false,
+      "overflow": false,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Preview",
+        "Preview",
+        "Preview",
+        "Preview",
+        "Preview",
+        "Preview",
+        "Preview",
+        "Preview",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Security / audit Reports Ac",
+      "heading": "Module catalog",
+      "status": "Pass"
+    },
+    {
+      "actorId": "company_admin",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": true,
+      "overflow": false,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operational users Module configuration Module health Approval rule",
+      "heading": "WorkzenX reports",
+      "status": "recorded"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/site/tasks",
+      "forbidden": false,
+      "missing": true,
+      "overflow": false,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Inspect",
+        "Inspect",
+        "Inspect",
+        "Inspect",
+        "Inspect",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Facility SLA Meetings Approvals Reports Inbox Announcements Preferences Actor Property / Site Manager ·",
+      "heading": "",
+      "status": "recorded"
+    },
+    {
+      "actorId": "site_manager",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": true,
+      "overflow": false,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Site dashboard Workforce overview Attendance exceptions Task oversight Housekeeping readiness Facility SLA Meetings Approvals Reports Inbox Announcements Preferences Actor Property / Site Manager ·",
+      "heading": "WorkzenX reports",
+      "status": "recorded"
+    },
+    {
+      "actorId": "approver",
+      "path": "/reports",
+      "forbidden": false,
+      "missing": true,
+      "overflow": false,
+      "buttons": [
+        "Collapse sidebar",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Export CSV",
+        "Print / Save PDF",
+        "Clear",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Previous Page",
+        "Next Page",
+        "Dev / QA"
+      ],
+      "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / Verifier · CONFIGURED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hosp",
+      "heading": "WorkzenX reports",
+      "status": "recorded"
+    }
+  ],
+  "roles": [],
+  "viewports": [],
+  "notes": [
+    {
+      "hkRequestId": "sr-ahhva4h3rh",
+      "hkRoom": "READY"
+    },
+    {
+      "fatal": "TypeError: Cannot read properties of undefined (reading 'id')\n    at file:///agent/repos/tmp-581a7d263b7262b8/workzenx-independent-functional-audit/tests/journey-audit.mjs:446:102\n    at Array.find (<anonymous>)\n    at file:///agent/repos/tmp-581a7d263b7262b8/workzenx-independent-functional-audit/tests/journey-audit.mjs:446:70"
+    }
+  ],
+  "finishedAt": "2026-12-27T19:49:36.365Z"
+}

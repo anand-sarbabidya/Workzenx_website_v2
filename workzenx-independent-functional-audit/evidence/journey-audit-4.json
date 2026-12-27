@@ -1,0 +1,71 @@
+{
+  "startedAt": "2026-12-27T20:01:46.811Z",
+  "journeys": [
+    {
+      "id": "WF-FAC-REQUEST",
+      "status": "Fail",
+      "evidence": {
+        "page": "rred contact Optional contact instructions. Avoid unnecessary personal data. Evidence Photos or documents of the issue. Drop evidence or documents here Files stay in this browser demo. Names and sizes are saved with the record. Create Cancel Dev / QA"
+      }
+    },
+    {
+      "id": "WF-MEET-CREATE-ROOM",
+      "status": "Fail",
+      "evidence": {
+        "opts": [],
+        "page": "ries. Add row Attachments Meeting files. Names stay in this browser demo. Drop evidence or documents here Files stay in this browser demo. Names and sizes are saved with the record. Create meeting Cancel Dev / QA No data"
+      }
+    },
+    {
+      "id": "WF-SUSPEND-USER",
+      "status": "Fail",
+      "evidence": {
+        "suspendOk": true,
+        "status": "ACTIVE",
+        "beforeEvents": 7,
+        "afterEvents": 8,
+        "clock": "t state Status: NOT STARTED Shift: Front Office Day · 09:00–18:00 Work site MGD · Meridian Grand Dhaka Mock location 23.7925, 90.4078 CLOCK IN Today’s events No clock events yet today. Clock in to start the day. Dev / QA"
+      }
+    },
+    {
+      "id": "WF-TENANT-SUSPEND",
+      "status": "Fail",
+      "evidence": {
+        "pop": "Suspend tenant?\nThis action is recorded and cannot be undone from this screen.\nCancel\nSuspend tenant",
+        "status": "ACTIVE",
+        "page": ":00 Created By USR-01 · Farah Rahman Ref TEN-1004 Status ACTIVE Plan PLN-ENT · Enterprise Region Europe Contact Email it@northpier.example Dev / QA Suspend tenant Comment Cancel OK"
+      }
+    },
+    {
+      "id": "WF-EVENT-RECOVERY",
+      "status": "Fail",
+      "evidence": {
+        "first": "RETRYING",
+        "connector": "ERROR",
+        "enabled": false,
+        "lastTestOk": false,
+        "retryButtons": [
+          "Dark",
+          "Demo tools",
+          "Demo guide",
+          "Print",
+          "Dev / QA"
+        ],
+        "final": "RETRYING",
+        "detail": "Retry accepted. Delivery is still retrying because the connector is unhealthy.",
+        "page": " 02:02 Detail Retry accepted. Delivery is still retrying because the connector is unhealthy. Attempts 4 Business BUS-LEGACY · Harborline Hospitality Checklist Responses {} Dev / QA"
+      }
+    },
+    {
+      "id": "WF-REGISTER",
+      "status": "Fail",
+      "evidence": {
+        "entitle": "t is not published. Back Continue Order summary Customer: Northline Audit Hotels First administrator: amina.audit@northline.example Plan: None selected Modules: None selected Shared services: Not yet selected A plan never activates a module. Dev / QA",
+        "pubOpts": [],
+        "invitation": null,
+        "page": "dit Hotels First administrator: amina.audit@northline.example Plan: None selected Modules: None selected Shared services: Not yet selected A plan never activates a module. Dev / QA"
+      }
+    }
+  ],
+  "finishedAt": "2026-12-27T20:02:55.780Z"
+}

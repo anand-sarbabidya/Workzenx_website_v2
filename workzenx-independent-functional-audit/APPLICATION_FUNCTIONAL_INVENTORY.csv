@@ -1,0 +1,419 @@
+inventory_id,kind,name,route_or_key,owner,module,notes
+RTE-001,route,/invite/:token,/invite/:token,application,routing,Declared in src/App.tsx
+RTE-002,route,/sign-in,/sign-in,application,routing,Declared in src/App.tsx
+RTE-003,route,/m/tenants/register,/m/tenants/register,application,routing,Declared in src/App.tsx
+RTE-004,route,/platform/invitations,/platform/invitations,application,routing,Declared in src/App.tsx
+RTE-005,route,/onboarding/ready,/onboarding/ready,application,routing,Declared in src/App.tsx
+RTE-006,route,/,/,application,routing,Declared in src/App.tsx
+RTE-007,route,/company,/company,application,routing,Declared in src/App.tsx
+RTE-008,route,/company/overview,/company/overview,application,routing,Declared in src/App.tsx
+RTE-009,route,/businesses,/businesses,application,routing,Declared in src/App.tsx
+RTE-010,route,/businesses/new,/businesses/new,application,routing,Declared in src/App.tsx
+RTE-011,route,/businesses/:id/setup,/businesses/:id/setup,application,routing,Declared in src/App.tsx
+RTE-012,route,/businesses/:id/builder,/businesses/:id/builder,application,routing,Declared in src/App.tsx
+RTE-013,route,/solution,/solution,application,routing,Declared in src/App.tsx
+RTE-014,route,/platform/templates,/platform/templates,application,routing,Declared in src/App.tsx
+RTE-015,route,/businesses/:id,/businesses/:id,application,routing,Declared in src/App.tsx
+RTE-016,route,/organization,/organization,application,routing,Declared in src/App.tsx
+RTE-017,route,/organization/people,/organization/people,application,routing,Declared in src/App.tsx
+RTE-018,route,/hotel/properties,/hotel/properties,application,routing,Declared in src/App.tsx
+RTE-019,route,/hotel/setup,/hotel/setup,application,routing,Declared in src/App.tsx
+RTE-020,route,/hotel/business-date,/hotel/business-date,application,routing,Declared in src/App.tsx
+RTE-021,route,/hotel/locations,/hotel/locations,application,routing,Declared in src/App.tsx
+RTE-022,route,/hotel/accommodation,/hotel/accommodation,application,routing,Declared in src/App.tsx
+RTE-023,route,/hotel/room-types,/hotel/room-types,application,routing,Declared in src/App.tsx
+RTE-024,route,/hotel/room-types/:id/capacity,/hotel/room-types/:id/capacity,application,routing,Declared in src/App.tsx
+RTE-025,route,/hotel/rooms,/hotel/rooms,application,routing,Declared in src/App.tsx
+RTE-026,route,/hotel/rooms/:id,/hotel/rooms/:id,application,routing,Declared in src/App.tsx
+RTE-027,route,/hotel/amenities,/hotel/amenities,application,routing,Declared in src/App.tsx
+RTE-028,route,/hotel/rate-plans,/hotel/rate-plans,application,routing,Declared in src/App.tsx
+RTE-029,route,/hotel/rate-plans/:id,/hotel/rate-plans/:id,application,routing,Declared in src/App.tsx
+RTE-030,route,/hotel/availability,/hotel/availability,application,routing,Declared in src/App.tsx
+RTE-031,route,/hotel/exceptions,/hotel/exceptions,application,routing,Declared in src/App.tsx
+RTE-032,route,/hotel/reservation-policies,/hotel/reservation-policies,application,routing,Declared in src/App.tsx
+RTE-033,route,/hotel/group-policy,/hotel/group-policy,application,routing,Declared in src/App.tsx
+RTE-034,route,/hotel/property-policies,/hotel/property-policies,application,routing,Declared in src/App.tsx
+RTE-035,route,/hotel/rates,/hotel/rates,application,routing,Declared in src/App.tsx
+RTE-036,route,/hotel/readiness,/hotel/readiness,application,routing,Declared in src/App.tsx
+RTE-037,route,/reservations,/reservations,application,routing,Declared in src/App.tsx
+RTE-038,route,/hk/configuration,/hk/configuration,application,routing,Declared in src/App.tsx
+RTE-039,route,/hk/checklists,/hk/checklists,application,routing,Declared in src/App.tsx
+RTE-040,route,/hk/personnel,/hk/personnel,application,routing,Declared in src/App.tsx
+RTE-041,route,/folio/charge-types,/folio/charge-types,application,routing,Declared in src/App.tsx
+RTE-042,route,/organization/sites/new,/organization/sites/new,application,routing,Declared in src/App.tsx
+RTE-043,route,/modules,/modules,application,routing,Declared in src/App.tsx
+RTE-044,route,/modules/health,/modules/health,application,routing,Declared in src/App.tsx
+RTE-045,route,/m/roles,/m/roles,application,routing,Declared in src/App.tsx
+RTE-046,route,/attendance/policies,/attendance/policies,application,routing,Declared in src/App.tsx
+RTE-047,route,/attendance/employees,/attendance/employees,application,routing,Declared in src/App.tsx
+RTE-048,route,/readiness,/readiness,application,routing,Declared in src/App.tsx
+RTE-049,route,/users/operational,/users/operational,application,routing,Declared in src/App.tsx
+RTE-050,route,/reports,/reports,application,routing,Declared in src/App.tsx
+RTE-051,route,/shifts,/shifts,application,routing,Declared in src/App.tsx
+RTE-052,route,/clock,/clock,application,routing,Declared in src/App.tsx
+RTE-053,route,/attendance,/attendance,application,routing,Declared in src/App.tsx
+RTE-054,route,/attendance/correct,/attendance/correct,application,routing,Declared in src/App.tsx
+RTE-055,route,/corrections,/corrections,application,routing,Declared in src/App.tsx
+RTE-056,route,/corrections/:id,/corrections/:id,application,routing,Declared in src/App.tsx
+RTE-057,route,/schedule,/schedule,application,routing,Declared in src/App.tsx
+RTE-058,route,/inbox,/inbox,application,routing,Declared in src/App.tsx
+RTE-059,route,/communications/announcements,/communications/announcements,application,routing,Declared in src/App.tsx
+RTE-060,route,/communications/templates,/communications/templates,application,routing,Declared in src/App.tsx
+RTE-061,route,/communications/delivery,/communications/delivery,application,routing,Declared in src/App.tsx
+RTE-062,route,/communications/preferences,/communications/preferences,application,routing,Declared in src/App.tsx
+RTE-063,route,/admin/approval-rules,/admin/approval-rules,application,routing,Declared in src/App.tsx
+RTE-064,route,/admin/checklists,/admin/checklists,application,routing,Declared in src/App.tsx
+RTE-065,route,/admin/audit,/admin/audit,application,routing,Declared in src/App.tsx
+RTE-066,route,/profile,/profile,application,routing,Declared in src/App.tsx
+RTE-067,route,/me,/me,application,routing,Declared in src/App.tsx
+RTE-068,route,/team-attendance,/team-attendance,application,routing,Declared in src/App.tsx
+RTE-069,route,/verification,/verification,application,routing,Declared in src/App.tsx
+RTE-070,route,/workload,/workload,application,routing,Declared in src/App.tsx
+RTE-071,route,/workforce-reports,/workforce-reports,application,routing,Declared in src/App.tsx
+RTE-072,route,/team-reports,/team-reports,application,routing,Declared in src/App.tsx
+RTE-073,route,/hk/rooms,/hk/rooms,application,routing,Declared in src/App.tsx
+RTE-074,route,/hk/rooms/:id,/hk/rooms/:id,application,routing,Declared in src/App.tsx
+RTE-075,route,/hk/handover,/hk/handover,application,routing,Declared in src/App.tsx
+RTE-076,route,/hk/board,/hk/board,application,routing,Declared in src/App.tsx
+RTE-077,route,/hk/inspect,/hk/inspect,application,routing,Declared in src/App.tsx
+RTE-078,route,/hk/inspect/:id,/hk/inspect/:id,application,routing,Declared in src/App.tsx
+RTE-079,route,/hk/workload,/hk/workload,application,routing,Declared in src/App.tsx
+RTE-080,route,/hk/reports,/hk/reports,application,routing,Declared in src/App.tsx
+RTE-081,route,/fac/work,/fac/work,application,routing,Declared in src/App.tsx
+RTE-082,route,/fac/work/:id,/fac/work/:id,application,routing,Declared in src/App.tsx
+RTE-083,route,/fac/scan,/fac/scan,application,routing,Declared in src/App.tsx
+RTE-084,route,/fac/triage,/fac/triage,application,routing,Declared in src/App.tsx
+RTE-085,route,/fac/triage/:id,/fac/triage/:id,application,routing,Declared in src/App.tsx
+RTE-086,route,/fac/dispatch,/fac/dispatch,application,routing,Declared in src/App.tsx
+RTE-087,route,/fac/dispatch/:id,/fac/dispatch/:id,application,routing,Declared in src/App.tsx
+RTE-088,route,/fac/verify,/fac/verify,application,routing,Declared in src/App.tsx
+RTE-089,route,/fac/verify/:id,/fac/verify/:id,application,routing,Declared in src/App.tsx
+RTE-090,route,/fac/sla,/fac/sla,application,routing,Declared in src/App.tsx
+RTE-091,route,/fac/workload,/fac/workload,application,routing,Declared in src/App.tsx
+RTE-092,route,/fac/reports,/fac/reports,application,routing,Declared in src/App.tsx
+RTE-093,route,/site/workforce,/site/workforce,application,routing,Declared in src/App.tsx
+RTE-094,route,/site/attendance,/site/attendance,application,routing,Declared in src/App.tsx
+RTE-095,route,/site/tasks,/site/tasks,application,routing,Declared in src/App.tsx
+RTE-096,route,/site/housekeeping,/site/housekeeping,application,routing,Declared in src/App.tsx
+RTE-097,route,/site/facility,/site/facility,application,routing,Declared in src/App.tsx
+RTE-098,route,/site/reports,/site/reports,application,routing,Declared in src/App.tsx
+RTE-099,route,/meetings,/meetings,application,routing,Declared in src/App.tsx
+RTE-100,route,/meetings/new,/meetings/new,application,routing,Declared in src/App.tsx
+RTE-101,route,/meetings/actions,/meetings/actions,application,routing,Declared in src/App.tsx
+RTE-102,route,/meetings/:id,/meetings/:id,application,routing,Declared in src/App.tsx
+RTE-103,route,/approvals,/approvals,application,routing,Declared in src/App.tsx
+RTE-104,route,/approvals/history,/approvals/history,application,routing,Declared in src/App.tsx
+RTE-105,route,/approvals/:id,/approvals/:id,application,routing,Declared in src/App.tsx
+RTE-106,route,/connect/apps,/connect/apps,application,routing,Declared in src/App.tsx
+RTE-107,route,/connect/apps/new,/connect/apps/new,application,routing,Declared in src/App.tsx
+RTE-108,route,/connect/apps/:id/edit,/connect/apps/:id/edit,application,routing,Declared in src/App.tsx
+RTE-109,route,/connect/apps/:id,/connect/apps/:id,application,routing,Declared in src/App.tsx
+RTE-110,route,/connect/clients,/connect/clients,application,routing,Declared in src/App.tsx
+RTE-111,route,/connect/webhooks,/connect/webhooks,application,routing,Declared in src/App.tsx
+RTE-112,route,/connect/webhooks/new,/connect/webhooks/new,application,routing,Declared in src/App.tsx
+RTE-113,route,/connect/webhooks/:id/edit,/connect/webhooks/:id/edit,application,routing,Declared in src/App.tsx
+RTE-114,route,/connect/webhooks/:id,/connect/webhooks/:id,application,routing,Declared in src/App.tsx
+RTE-115,route,/connect/mappings,/connect/mappings,application,routing,Declared in src/App.tsx
+RTE-116,route,/connect/rules,/connect/rules,application,routing,Declared in src/App.tsx
+RTE-117,route,/connect/events,/connect/events,application,routing,Declared in src/App.tsx
+RTE-118,route,/connect/usage,/connect/usage,application,routing,Declared in src/App.tsx
+RTE-119,route,/security/audit,/security/audit,application,routing,Declared in src/App.tsx
+RTE-120,route,/m/:moduleKey,/m/:moduleKey,application,routing,Declared in src/App.tsx
+RTE-121,route,/m/:moduleKey/new,/m/:moduleKey/new,application,routing,Declared in src/App.tsx
+RTE-122,route,/m/:moduleKey/:id,/m/:moduleKey/:id,application,routing,Declared in src/App.tsx
+RTE-123,route,/m/:moduleKey/:id/edit,/m/:moduleKey/:id/edit,application,routing,Declared in src/App.tsx
+RTE-124,route,*,*,application,routing,Declared in src/App.tsx
+ACT-system_super_admin,persona,System Super Admin · Platform Operator,system_super_admin,Platform Operator,access,"Harborline demo persona, scope SYSTEM"
+ACT-company_admin,persona,Company Admin · Farah Rahman,company_admin,Farah Rahman,access,"Harborline demo persona, scope COMPANY"
+ACT-site_manager,persona,Property / Site Manager · Imran Chowdhury,site_manager,Imran Chowdhury,access,"Harborline demo persona, scope SITE"
+ACT-hr_admin,persona,HR / Workforce Admin · Nusrat Jahan,hr_admin,Nusrat Jahan,access,"Harborline demo persona, scope COMPANY/SITE"
+ACT-employee,persona,Employee · Rafiul Islam,employee,Rafiul Islam,access,"Harborline demo persona, scope OWN"
+ACT-team_leader,persona,Team Leader / Department Manager · Sadia Karim,team_leader,Sadia Karim,access,"Harborline demo persona, scope TEAM/DEPARTMENT"
+ACT-housekeeping_staff,persona,Housekeeping Staff · Mina Akter,housekeeping_staff,Mina Akter,access,"Harborline demo persona, scope OWN/ASSIGNED"
+ACT-housekeeping_supervisor,persona,Housekeeping Supervisor · Jahid Hasan,housekeeping_supervisor,Jahid Hasan,access,"Harborline demo persona, scope DEPARTMENT/SITE"
+ACT-facility_technician,persona,Facility Technician · Tanvir Ahmed,facility_technician,Tanvir Ahmed,access,"Harborline demo persona, scope OWN/ASSIGNED"
+ACT-facility_supervisor,persona,Facility Supervisor / Manager · Laila Begum,facility_supervisor,Laila Begum,access,"Harborline demo persona, scope DEPARTMENT/SITE"
+ACT-meeting_organizer,persona,Meeting Organizer / Manager · Arif Hossain,meeting_organizer,Arif Hossain,access,"Harborline demo persona, scope OWN/TEAM"
+ACT-approver,persona,Approver / Verifier · Shabnam Roy,approver,Shabnam Roy,access,"Harborline demo persona, scope CONFIGURED"
+ACT-integration_admin,persona,Integration Admin / Developer · Nabil Hasan,integration_admin,Nabil Hasan,access,"Harborline demo persona, scope COMPANY"
+ACT-security_admin,persona,Security / Audit Admin · Priya Sen,security_admin,Priya Sen,access,"Harborline demo persona, scope COMPANY/SYSTEM"
+ACT-first_admin,persona,First administrator session,first_admin,signed-in first administrator,onboarding,Created by invitation acceptance and sign-in. Harbor scenario uses Nadia Islam.
+ACT-operational,persona,Operational signed-in account,operational,invited operational user,onboarding,Configured Harbor fixture signs in Laila. Role stays ineffective until granted.
+ROL-ROLE-CA,seeded-role,Company Admin,role-company-admin,company or platform,roles,Seeded role record. Custom role creation was not executed in this audit.
+ROL-ROLE-SM,seeded-role,Site Manager,role-site-manager,company or platform,roles,Seeded role record. Custom role creation was not executed in this audit.
+ROL-ROLE-HR,seeded-role,HR Admin,role-hr,company or platform,roles,Seeded role record. Custom role creation was not executed in this audit.
+ROL-ROLE-EMP,seeded-role,Employee,role-employee,company or platform,roles,Seeded role record. Custom role creation was not executed in this audit.
+ROL-ROLE-HK,seeded-role,Housekeeping Staff,role-hk,company or platform,roles,Seeded role record. Custom role creation was not executed in this audit.
+ROL-ROLE-FAC,seeded-role,Facility Technician,role-fac,company or platform,roles,Seeded role record. Custom role creation was not executed in this audit.
+ROL-ROLE-APR,seeded-role,Approver,role-approver,company or platform,roles,Seeded role record. Custom role creation was not executed in this audit.
+ROL-ROLE-SYS,seeded-role,System Super Admin,role-platform,company or platform,roles,Seeded role record. Custom role creation was not executed in this audit.
+MNU-001,menu,Company setup,/company,first_admin,navigation,Menu item
+MNU-002,menu,Company overview,/company/overview,first_admin,navigation,Menu item
+MNU-003,menu,Businesses,/businesses,first_admin,navigation,Menu item
+MNU-004,menu,Organization,/organization,first_admin,navigation,Menu item
+MNU-005,menu,People,/organization/people,first_admin,navigation,Menu item
+MNU-006,menu,Property setup,/hotel/properties,first_admin,navigation,Menu item
+MNU-007,menu,Hotel locations,/hotel/locations,first_admin,navigation,Menu item
+MNU-008,menu,Accommodation types,/hotel/accommodation,first_admin,navigation,Menu item
+MNU-009,menu,Room types,/hotel/room-types,first_admin,navigation,Menu item
+MNU-010,menu,Rooms,/hotel/rooms,first_admin,navigation,Menu item
+MNU-011,menu,Amenities,/hotel/amenities,first_admin,navigation,Menu item
+MNU-012,menu,Business date,/hotel/business-date,first_admin,navigation,Menu item
+MNU-013,menu,Rate plans,/hotel/rate-plans,first_admin,navigation,Menu item
+MNU-014,menu,Availability,/hotel/availability,first_admin,navigation,Menu item
+MNU-015,menu,Rates & availability,/hotel/rates,first_admin,navigation,Menu item
+MNU-016,menu,Configuration exceptions,/hotel/exceptions,first_admin,navigation,Menu item
+MNU-017,menu,Reservation policies,/hotel/reservation-policies,first_admin,navigation,Menu item
+MNU-018,menu,Group inventory policy,/hotel/group-policy,first_admin,navigation,Menu item
+MNU-019,menu,Property policies,/hotel/property-policies,first_admin,navigation,Menu item
+MNU-020,menu,Housekeeping configuration,/hk/configuration,first_admin,navigation,Menu item
+MNU-021,menu,Housekeeping checklists,/hk/checklists,first_admin,navigation,Menu item
+MNU-022,menu,Housekeeping personnel,/hk/personnel,first_admin,navigation,Menu item
+MNU-023,menu,Charge types,/folio/charge-types,first_admin,navigation,Menu item
+MNU-024,menu,Hotel readiness,/hotel/readiness,first_admin,navigation,Menu item
+MNU-025,menu,Room board,/hk/board,first_admin,navigation,Menu item
+MNU-026,menu,Solution builder,/solution,first_admin,navigation,Menu item
+MNU-027,menu,Module health,/modules/health,first_admin,navigation,Menu item
+MNU-028,menu,Roles & permissions,/m/roles,first_admin,navigation,Menu item
+MNU-029,menu,Operational users,/users/operational,first_admin,navigation,Menu item
+MNU-030,menu,Attendance setup,/attendance/policies,first_admin,navigation,Menu item
+MNU-031,menu,Readiness,/readiness,first_admin,navigation,Menu item
+MNU-032,menu,Dashboard,/,system_super_admin,navigation,Menu item
+MNU-033,menu,Tenant / company provisioning,/m/tenants,system_super_admin,navigation,Menu item
+MNU-034,menu,Plans & subscriptions,/m/plans,system_super_admin,navigation,Menu item
+MNU-035,menu,Module catalog,/m/catalogModules,system_super_admin,navigation,Menu item
+MNU-036,menu,Workspace templates,/platform/templates,system_super_admin,navigation,Menu item
+MNU-037,menu,Platform users,/m/platformUsers,system_super_admin,navigation,Menu item
+MNU-038,menu,System health,/m/healthServices,system_super_admin,navigation,Menu item
+MNU-039,menu,Feature flags,/m/featureFlags,system_super_admin,navigation,Menu item
+MNU-040,menu,Global integration monitoring,/m/integrationEvents,system_super_admin,navigation,Menu item
+MNU-041,menu,Security / audit,/m/auditEvents,system_super_admin,navigation,Menu item
+MNU-042,menu,Reports,/reports,system_super_admin,navigation,Menu item
+MNU-043,menu,Dashboard,/,company_admin,navigation,Menu item
+MNU-044,menu,Company setup,/company,company_admin,navigation,Menu item
+MNU-045,menu,Businesses,/businesses,company_admin,navigation,Menu item
+MNU-046,menu,Organization,/organization,company_admin,navigation,Menu item
+MNU-047,menu,Sites & location hierarchy,/m/sites,company_admin,navigation,Menu item
+MNU-048,menu,Users,/m/users,company_admin,navigation,Menu item
+MNU-049,menu,Roles & permissions,/m/roles,company_admin,navigation,Menu item
+MNU-050,menu,Employees,/m/employees,company_admin,navigation,Menu item
+MNU-051,menu,Workspace readiness,/readiness,company_admin,navigation,Menu item
+MNU-052,menu,Operational users,/users/operational,company_admin,navigation,Menu item
+MNU-053,menu,Module configuration,/modules,company_admin,navigation,Menu item
+MNU-054,menu,Module health,/modules/health,company_admin,navigation,Menu item
+MNU-055,menu,Approval rules,/admin/approval-rules,company_admin,navigation,Menu item
+MNU-056,menu,Checklist templates,/admin/checklists,company_admin,navigation,Menu item
+MNU-057,menu,Inbox,/inbox,company_admin,navigation,Menu item
+MNU-058,menu,Announcements,/communications/announcements,company_admin,navigation,Menu item
+MNU-059,menu,Templates,/communications/templates,company_admin,navigation,Menu item
+MNU-060,menu,Delivery logs,/communications/delivery,company_admin,navigation,Menu item
+MNU-061,menu,Preferences,/communications/preferences,company_admin,navigation,Menu item
+MNU-062,menu,Integrations,/m/integrations,company_admin,navigation,Menu item
+MNU-063,menu,Reports,/reports,company_admin,navigation,Menu item
+MNU-064,menu,Audit,/m/auditEvents,company_admin,navigation,Menu item
+MNU-065,menu,Site dashboard,/,site_manager,navigation,Menu item
+MNU-066,menu,Workforce overview,/site/workforce,site_manager,navigation,Menu item
+MNU-067,menu,Attendance exceptions,/site/attendance,site_manager,navigation,Menu item
+MNU-068,menu,Task oversight,/site/tasks,site_manager,navigation,Menu item
+MNU-069,menu,Housekeeping readiness,/site/housekeeping,site_manager,navigation,Menu item
+MNU-070,menu,Facility SLA,/site/facility,site_manager,navigation,Menu item
+MNU-071,menu,Meetings,/m/meetings,site_manager,navigation,Menu item
+MNU-072,menu,Approvals,/m/approvals,site_manager,navigation,Menu item
+MNU-073,menu,Reports,/reports,site_manager,navigation,Menu item
+MNU-074,menu,Inbox,/inbox,site_manager,navigation,Menu item
+MNU-075,menu,Announcements,/communications/announcements,site_manager,navigation,Menu item
+MNU-076,menu,Preferences,/communications/preferences,site_manager,navigation,Menu item
+MNU-077,menu,Dashboard,/,hr_admin,navigation,Menu item
+MNU-078,menu,Employees,/m/employees,hr_admin,navigation,Menu item
+MNU-079,menu,Departments,/m/departments,hr_admin,navigation,Menu item
+MNU-080,menu,Teams,/m/teams,hr_admin,navigation,Menu item
+MNU-081,menu,Shifts & rosters,/shifts,hr_admin,navigation,Menu item
+MNU-082,menu,Attendance policies,/m/attendancePolicies,hr_admin,navigation,Menu item
+MNU-083,menu,Attendance corrections,/corrections,hr_admin,navigation,Menu item
+MNU-084,menu,Leave,/m/leaveRequests,hr_admin,navigation,Menu item
+MNU-085,menu,Reports,/reports,hr_admin,navigation,Menu item
+MNU-086,menu,Inbox,/inbox,hr_admin,navigation,Menu item
+MNU-087,menu,Announcements,/communications/announcements,hr_admin,navigation,Menu item
+MNU-088,menu,Preferences,/communications/preferences,hr_admin,navigation,Menu item
+MNU-089,menu,My Day,/,employee,navigation,Menu item
+MNU-090,menu,Clock in/out,/clock,employee,navigation,Menu item
+MNU-091,menu,My attendance,/attendance,employee,navigation,Menu item
+MNU-092,menu,My schedule,/schedule,employee,navigation,Menu item
+MNU-093,menu,My tasks,/m/tasks,employee,navigation,Menu item
+MNU-094,menu,Meetings,/m/meetings,employee,navigation,Menu item
+MNU-095,menu,Requests,/m/serviceRequests,employee,navigation,Menu item
+MNU-096,menu,Reports,/reports,employee,navigation,Menu item
+MNU-097,menu,Inbox,/inbox,employee,navigation,Menu item
+MNU-098,menu,Announcements,/communications/announcements,employee,navigation,Menu item
+MNU-099,menu,Preferences,/communications/preferences,employee,navigation,Menu item
+MNU-100,menu,Profile,/profile,employee,navigation,Menu item
+MNU-101,menu,Team dashboard,/,team_leader,navigation,Menu item
+MNU-102,menu,Team attendance,/team-attendance,team_leader,navigation,Menu item
+MNU-103,menu,Task assignment,/m/tasks,team_leader,navigation,Menu item
+MNU-104,menu,Task verification,/verification,team_leader,navigation,Menu item
+MNU-105,menu,Approvals,/m/approvals,team_leader,navigation,Menu item
+MNU-106,menu,Meetings,/m/meetings,team_leader,navigation,Menu item
+MNU-107,menu,Workload,/workload,team_leader,navigation,Menu item
+MNU-108,menu,Reports,/reports,team_leader,navigation,Menu item
+MNU-109,menu,Inbox,/inbox,team_leader,navigation,Menu item
+MNU-110,menu,Announcements,/communications/announcements,team_leader,navigation,Menu item
+MNU-111,menu,Preferences,/communications/preferences,team_leader,navigation,Menu item
+MNU-112,menu,Dashboard,/,housekeeping_staff,navigation,Menu item
+MNU-113,menu,Today’s rooms,/hk/rooms,housekeeping_staff,navigation,Menu item
+MNU-114,menu,Lost & found,/m/lostFound,housekeeping_staff,navigation,Menu item
+MNU-115,menu,Shift handover,/hk/handover,housekeeping_staff,navigation,Menu item
+MNU-116,menu,Reports,/reports,housekeeping_staff,navigation,Menu item
+MNU-117,menu,Inbox,/inbox,housekeeping_staff,navigation,Menu item
+MNU-118,menu,Announcements,/communications/announcements,housekeeping_staff,navigation,Menu item
+MNU-119,menu,Preferences,/communications/preferences,housekeeping_staff,navigation,Menu item
+MNU-120,menu,Dashboard,/,housekeeping_supervisor,navigation,Menu item
+MNU-121,menu,Today’s work,/hk/board,housekeeping_supervisor,navigation,Menu item
+MNU-122,menu,Assign rooms,/hk/board,housekeeping_supervisor,navigation,Menu item
+MNU-123,menu,Inspection queue,/hk/inspect,housekeeping_supervisor,navigation,Menu item
+MNU-124,menu,Workload,/hk/workload,housekeeping_supervisor,navigation,Menu item
+MNU-125,menu,Consumables / linen,/m/consumables,housekeeping_supervisor,navigation,Menu item
+MNU-126,menu,Lost & found,/m/lostFound,housekeeping_supervisor,navigation,Menu item
+MNU-127,menu,Handover,/hk/handover,housekeeping_supervisor,navigation,Menu item
+MNU-128,menu,Reports,/reports,housekeeping_supervisor,navigation,Menu item
+MNU-129,menu,Inbox,/inbox,housekeeping_supervisor,navigation,Menu item
+MNU-130,menu,Announcements,/communications/announcements,housekeeping_supervisor,navigation,Menu item
+MNU-131,menu,Preferences,/communications/preferences,housekeeping_supervisor,navigation,Menu item
+MNU-132,menu,Dashboard,/,facility_technician,navigation,Menu item
+MNU-133,menu,My work orders,/fac/work,facility_technician,navigation,Menu item
+MNU-134,menu,Scan asset,/fac/scan,facility_technician,navigation,Menu item
+MNU-135,menu,Assets,/m/assets,facility_technician,navigation,Menu item
+MNU-136,menu,Reports,/reports,facility_technician,navigation,Menu item
+MNU-137,menu,Inbox,/inbox,facility_technician,navigation,Menu item
+MNU-138,menu,Announcements,/communications/announcements,facility_technician,navigation,Menu item
+MNU-139,menu,Preferences,/communications/preferences,facility_technician,navigation,Menu item
+MNU-140,menu,Dashboard,/,facility_supervisor,navigation,Menu item
+MNU-141,menu,Service request triage,/fac/triage,facility_supervisor,navigation,Menu item
+MNU-142,menu,Dispatch board,/fac/dispatch,facility_supervisor,navigation,Menu item
+MNU-143,menu,SLA monitor,/fac/sla,facility_supervisor,navigation,Menu item
+MNU-144,menu,Verification,/fac/verify,facility_supervisor,navigation,Menu item
+MNU-145,menu,Assets,/m/assets,facility_supervisor,navigation,Menu item
+MNU-146,menu,Preventive maintenance,/m/pmPlans,facility_supervisor,navigation,Menu item
+MNU-147,menu,Technician workload,/fac/workload,facility_supervisor,navigation,Menu item
+MNU-148,menu,Reports,/reports,facility_supervisor,navigation,Menu item
+MNU-149,menu,Inbox,/inbox,facility_supervisor,navigation,Menu item
+MNU-150,menu,Announcements,/communications/announcements,facility_supervisor,navigation,Menu item
+MNU-151,menu,Preferences,/communications/preferences,facility_supervisor,navigation,Menu item
+MNU-152,menu,Dashboard,/,meeting_organizer,navigation,Menu item
+MNU-153,menu,Calendar,/meetings,meeting_organizer,navigation,Menu item
+MNU-154,menu,Create meeting,/meetings/new,meeting_organizer,navigation,Menu item
+MNU-155,menu,Action items,/meetings/actions,meeting_organizer,navigation,Menu item
+MNU-156,menu,Reports,/reports,meeting_organizer,navigation,Menu item
+MNU-157,menu,Inbox,/inbox,meeting_organizer,navigation,Menu item
+MNU-158,menu,Announcements,/communications/announcements,meeting_organizer,navigation,Menu item
+MNU-159,menu,Preferences,/communications/preferences,meeting_organizer,navigation,Menu item
+MNU-160,menu,Dashboard,/,approver,navigation,Menu item
+MNU-161,menu,My approvals,/approvals,approver,navigation,Menu item
+MNU-162,menu,Decision history,/approvals/history,approver,navigation,Menu item
+MNU-163,menu,Reports,/reports,approver,navigation,Menu item
+MNU-164,menu,Inbox,/inbox,approver,navigation,Menu item
+MNU-165,menu,Announcements,/communications/announcements,approver,navigation,Menu item
+MNU-166,menu,Preferences,/communications/preferences,approver,navigation,Menu item
+MNU-167,menu,Dashboard,/,integration_admin,navigation,Menu item
+MNU-168,menu,Connected apps,/connect/apps,integration_admin,navigation,Menu item
+MNU-169,menu,API clients,/connect/clients,integration_admin,navigation,Menu item
+MNU-170,menu,Webhooks,/connect/webhooks,integration_admin,navigation,Menu item
+MNU-171,menu,Mappings,/connect/mappings,integration_admin,navigation,Menu item
+MNU-172,menu,Sync rules,/connect/rules,integration_admin,navigation,Menu item
+MNU-173,menu,Event logs,/connect/events,integration_admin,navigation,Menu item
+MNU-174,menu,API usage,/connect/usage,integration_admin,navigation,Menu item
+MNU-175,menu,Reports,/reports,integration_admin,navigation,Menu item
+MNU-176,menu,Inbox,/inbox,integration_admin,navigation,Menu item
+MNU-177,menu,Announcements,/communications/announcements,integration_admin,navigation,Menu item
+MNU-178,menu,Preferences,/communications/preferences,integration_admin,navigation,Menu item
+MNU-179,menu,Dashboard,/,security_admin,navigation,Menu item
+MNU-180,menu,Audit trail,/security/audit,security_admin,navigation,Menu item
+MNU-181,menu,Sessions,/m/sessions,security_admin,navigation,Menu item
+MNU-182,menu,Devices,/m/devices,security_admin,navigation,Menu item
+MNU-183,menu,Denied actions,/m/deniedActions,security_admin,navigation,Menu item
+MNU-184,menu,Mobile sync conflicts,/m/syncConflicts,security_admin,navigation,Menu item
+MNU-185,menu,Security events,/m/securityEvents,security_admin,navigation,Menu item
+MNU-186,menu,Reports,/reports,security_admin,navigation,Menu item
+MNU-187,menu,Inbox,/inbox,security_admin,navigation,Menu item
+MNU-188,menu,Announcements,/communications/announcements,security_admin,navigation,Menu item
+MNU-189,menu,Preferences,/communications/preferences,security_admin,navigation,Menu item
+MOD-tenants,module,tenants,/m/tenants,metadata,tenants,List/detail module key
+MOD-plans,module,plans,/m/plans,metadata,plans,List/detail module key
+MOD-subscriptions,module,subscriptions,/m/subscriptions,metadata,subscriptions,List/detail module key
+MOD-catalogModules,module,catalogModules,/m/catalogModules,metadata,catalogModules,List/detail module key
+MOD-platformUsers,module,platformUsers,/m/platformUsers,metadata,platformUsers,List/detail module key
+MOD-healthServices,module,healthServices,/m/healthServices,metadata,healthServices,List/detail module key
+MOD-featureFlags,module,featureFlags,/m/featureFlags,metadata,featureFlags,List/detail module key
+MOD-integrationEvents,module,integrationEvents,/m/integrationEvents,metadata,integrationEvents,List/detail module key
+MOD-sites,module,sites,/m/sites,metadata,sites,List/detail module key
+MOD-users,module,users,/m/users,metadata,users,List/detail module key
+MOD-roles,module,roles,/m/roles,metadata,roles,List/detail module key
+MOD-employees,module,employees,/m/employees,metadata,employees,List/detail module key
+MOD-moduleConfigs,module,moduleConfigs,/m/moduleConfigs,metadata,moduleConfigs,List/detail module key
+MOD-approvalRules,module,approvalRules,/m/approvalRules,metadata,approvalRules,List/detail module key
+MOD-integrations,module,integrations,/m/integrations,metadata,integrations,List/detail module key
+MOD-auditEvents,module,auditEvents,/m/auditEvents,metadata,auditEvents,List/detail module key
+MOD-tasks,module,tasks,/m/tasks,metadata,tasks,List/detail module key
+MOD-serviceRequests,module,serviceRequests,/m/serviceRequests,metadata,serviceRequests,List/detail module key
+MOD-departments,module,departments,/m/departments,metadata,departments,List/detail module key
+MOD-teams,module,teams,/m/teams,metadata,teams,List/detail module key
+MOD-shifts,module,shifts,/m/shifts,metadata,shifts,List/detail module key
+MOD-rosters,module,rosters,/m/rosters,metadata,rosters,List/detail module key
+MOD-attendancePolicies,module,attendancePolicies,/m/attendancePolicies,metadata,attendancePolicies,List/detail module key
+MOD-attendanceRecords,module,attendanceRecords,/m/attendanceRecords,metadata,attendanceRecords,List/detail module key
+MOD-attendanceCorrections,module,attendanceCorrections,/m/attendanceCorrections,metadata,attendanceCorrections,List/detail module key
+MOD-leaveRequests,module,leaveRequests,/m/leaveRequests,metadata,leaveRequests,List/detail module key
+MOD-workOrders,module,workOrders,/m/workOrders,metadata,workOrders,List/detail module key
+MOD-rooms,module,rooms,/m/rooms,metadata,rooms,List/detail module key
+MOD-housekeepingAssignments,module,housekeepingAssignments,/m/housekeepingAssignments,metadata,housekeepingAssignments,List/detail module key
+MOD-assets,module,assets,/m/assets,metadata,assets,List/detail module key
+MOD-lostFound,module,lostFound,/m/lostFound,metadata,lostFound,List/detail module key
+MOD-consumables,module,consumables,/m/consumables,metadata,consumables,List/detail module key
+MOD-pmPlans,module,pmPlans,/m/pmPlans,metadata,pmPlans,List/detail module key
+MOD-handovers,module,handovers,/m/handovers,metadata,handovers,List/detail module key
+MOD-meetings,module,meetings,/m/meetings,metadata,meetings,List/detail module key
+MOD-approvals,module,approvals,/m/approvals,metadata,approvals,List/detail module key
+MOD-securityEvents,module,securityEvents,/m/securityEvents,metadata,securityEvents,List/detail module key
+MOD-sessions,module,sessions,/m/sessions,metadata,sessions,List/detail module key
+MOD-devices,module,devices,/m/devices,metadata,devices,List/detail module key
+MOD-deniedActions,module,deniedActions,/m/deniedActions,metadata,deniedActions,List/detail module key
+MOD-syncConflicts,module,syncConflicts,/m/syncConflicts,metadata,syncConflicts,List/detail module key
+MOD-webhooks,module,webhooks,/m/webhooks,metadata,webhooks,List/detail module key
+MOD-apiClients,module,apiClients,/m/apiClients,metadata,apiClients,List/detail module key
+MOD-fieldMappings,module,fieldMappings,/m/fieldMappings,metadata,fieldMappings,List/detail module key
+MOD-syncRules,module,syncRules,/m/syncRules,metadata,syncRules,List/detail module key
+FRM-company,form,company,company,metadata,company,Form schema key
+FRM-site,form,site,site,metadata,site,Form schema key
+FRM-location,form,location,location,metadata,location,Form schema key
+FRM-user,form,user,user,metadata,user,Form schema key
+FRM-platformUser,form,platformUser,platformUser,metadata,platformUser,Form schema key
+FRM-role,form,role,role,metadata,role,Form schema key
+FRM-employee,form,employee,employee,metadata,employee,Form schema key
+FRM-approvalRule,form,approvalRule,approvalRule,metadata,approvalRule,Form schema key
+FRM-tenant,form,tenant,tenant,metadata,tenant,Form schema key
+FRM-plan,form,plan,plan,metadata,plan,Form schema key
+FRM-catalogModule,form,catalogModule,catalogModule,metadata,catalogModule,Form schema key
+FRM-department,form,department,department,metadata,department,Form schema key
+FRM-team,form,team,team,metadata,team,Form schema key
+FRM-shift,form,shift,shift,metadata,shift,Form schema key
+FRM-roster,form,roster,roster,metadata,roster,Form schema key
+FRM-attendancePolicy,form,attendancePolicy,attendancePolicy,metadata,attendancePolicy,Form schema key
+FRM-leaveRequest,form,leaveRequest,leaveRequest,metadata,leaveRequest,Form schema key
+FRM-task,form,task,task,metadata,task,Form schema key
+FRM-serviceRequest,form,serviceRequest,serviceRequest,metadata,serviceRequest,Form schema key
+FRM-attendanceCorrection,form,attendanceCorrection,attendanceCorrection,metadata,attendanceCorrection,Form schema key
+FRM-lostFound,form,lostFound,lostFound,metadata,lostFound,Form schema key
+FRM-handover,form,handover,handover,metadata,handover,Form schema key
+FRM-consumable,form,consumable,consumable,metadata,consumable,Form schema key
+FRM-pmPlan,form,pmPlan,pmPlan,metadata,pmPlan,Form schema key
+FRM-meeting,form,meeting,meeting,metadata,meeting,Form schema key
+FRM-webhook,form,webhook,webhook,metadata,webhook,Form schema key
+FRM-featureFlag,form,featureFlag,featureFlag,metadata,featureFlag,Form schema key
+FLW-01,guided-flow,Start clean Harbor,Demo tools / Test Flows,demo,demo,Guided demonstration flow declared in src/demo/flows.ts
+FLW-02,guided-flow,Explore configured Harbor,Demo tools / Test Flows,demo,demo,Guided demonstration flow declared in src/demo/flows.ts
+FLW-03,guided-flow,Attendance only,Demo tools / Test Flows,demo,demo,Guided demonstration flow declared in src/demo/flows.ts
+FLW-04,guided-flow,River isolation,Demo tools / Test Flows,demo,demo,Guided demonstration flow declared in src/demo/flows.ts
+FLW-05,guided-flow,Attendance correction loop,Demo tools / Test Flows,demo,demo,Guided demonstration flow declared in src/demo/flows.ts
+FLW-06,guided-flow,Housekeeping inspection and issue loop,Demo tools / Test Flows,demo,demo,Guided demonstration flow declared in src/demo/flows.ts
+FLW-07,guided-flow,Facility work order loop,Demo tools / Test Flows,demo,demo,Guided demonstration flow declared in src/demo/flows.ts
+FLW-08,guided-flow,Meeting to task loop,Demo tools / Test Flows,demo,demo,Guided demonstration flow declared in src/demo/flows.ts
+FLW-09,guided-flow,Unified approval and audit loop,Demo tools / Test Flows,demo,demo,Guided demonstration flow declared in src/demo/flows.ts

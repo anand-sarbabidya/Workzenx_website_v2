@@ -1,0 +1,33 @@
+check_id,actor,actor_id,route,check,status,evidence,notes
+ROL-system_super_admin,System Super Admin,system_super_admin,/,Dashboard opens after actor selection,Pass,browser-results.json,System Super Admin dashboard
+ROL-company_admin,Company Admin,company_admin,/,Dashboard opens after actor selection,Pass,browser-results.json,Company Admin dashboard
+ROL-site_manager,Property / Site Manager,site_manager,/,Dashboard opens after actor selection,Pass,browser-results.json,Property / Site Manager dashboard
+ROL-hr_admin,HR / Workforce Admin,hr_admin,/,Dashboard opens after actor selection,Pass,browser-results.json,HR / Workforce Admin dashboard
+ROL-employee,Employee,employee,/,Dashboard opens after actor selection,Pass,browser-results.json,My Day
+ROL-team_leader,Team Leader,team_leader,/,Dashboard opens after actor selection,Pass,browser-results.json,Team Leader / Department Manager dashboard
+ROL-housekeeping_staff,Housekeeping Staff,housekeeping_staff,/,Dashboard opens after actor selection,Pass,browser-results.json,Housekeeping Staff dashboard
+ROL-housekeeping_supervisor,Housekeeping Supervisor,housekeeping_supervisor,/,Dashboard opens after actor selection,Pass,browser-results.json,Housekeeping Supervisor dashboard
+ROL-facility_technician,Facility Technician,facility_technician,/,Dashboard opens after actor selection,Pass,browser-results.json,Facility Technician dashboard
+ROL-facility_supervisor,Facility Supervisor,facility_supervisor,/,Dashboard opens after actor selection,Pass,browser-results.json,Facility Supervisor / Manager dashboard
+ROL-meeting_organizer,Meeting Organizer,meeting_organizer,/,Dashboard opens after actor selection,Pass,browser-results.json,Meeting Organizer / Manager dashboard
+ROL-approver,Approver / Verifier,approver,/,Dashboard opens after actor selection,Pass,browser-results.json,Approver / Verifier dashboard
+ROL-integration_admin,Integration Admin,integration_admin,/,Dashboard opens after actor selection,Pass,browser-results.json,Integration Admin / Developer dashboard
+ROL-security_admin,Security / Audit Admin,security_admin,/,Dashboard opens after actor selection,Pass,browser-results.json,Security / Audit Admin dashboard
+DENY-01,employee,employee,/fac/triage,Direct navigation authorization,Pass,journey-audit-3.json,Direct route was refused.
+DENY-02,employee,employee,/m/tenants,Direct navigation authorization,Pass,journey-audit-3.json,Direct route was refused.
+DENY-03,housekeeping_staff,housekeeping_staff,/corrections,Direct navigation authorization,Pass,journey-audit-3.json,Direct route was refused.
+DENY-04,integration_admin,integration_admin,/m/tenants,Direct navigation authorization,Pass,journey-audit-3.json,Direct route was refused.
+DENY-05,security_admin,security_admin,/clock,Direct navigation authorization,Pass,journey-audit-3.json,Direct route was refused.
+DENY-06,hr_admin,hr_admin,/connect/apps,Direct navigation authorization,Pass,journey-audit-3.json,Direct route was refused.
+DENY-07,meeting_organizer,meeting_organizer,/m/employees,Direct navigation authorization,Pass,journey-audit-3.json,Opened. This actor has workforce.employee.view.
+DENY-08,system_super_admin,system_super_admin,/clock,Direct navigation authorization,Pass,journey-audit-3.json,Direct route was refused.
+DENY-09,company_admin,company_admin,/m/tenants,Direct navigation authorization,Pass,journey-audit-3.json,Direct route was refused.
+DENY-10,employee,employee,/m/leaveRequests/new,Direct navigation authorization,Fail,journey-audit-3.json,"Route was refused, and the employee is supposed to request leave. Recorded as BUG-002."
+ROLE-X01,System Super Admin,system_super_admin,/m/integrationEvents,Authorized menu route opens,Fail,journey-audit-7.json,403 despite menu visibility
+ROLE-X02,Laila,operational,/reservations,Operational sign-in opens Harbor reservations,Pass,journey-audit-3.json,Harbor Court workspace opened
+ROLE-X03,Nadia Islam,first_admin,/reservations,First administrator cannot open reservations,Pass,journey-audit-3.json,Route refused
+ROLE-X04,Amina Audit,first_admin,/company,Signed-in first administrator can open company setup,Pass,journey-audit-12.json,Company form opened; save waited for tenant activation
+ROLE-X05,Rafiul Islam,employee,/clock,Suspended account cannot clock,Pass,journey-audit-5.json,ACCOUNT_INACTIVE
+ROLE-X06,Custom role,custom,/m/roles,Custom role changes effective access,Not tested,,Custom role was not created
+ROLE-X07,Disabled customer,first_admin,/sign-in,Suspended tenant blocks sign-in,Not tested,,North Pier suspend was executed; suspended-tenant sign-in was not rechecked in this audit
+ROLE-X08,Pending role,operational,/,Accepted operational user stays without effective role until assignment,Not tested,,From-scratch operational invitation was not executed

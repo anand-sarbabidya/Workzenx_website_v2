@@ -1,0 +1,275 @@
+{
+  "startedAt": "2026-12-27T20:05:46.031Z",
+  "browserTimeZone": "UTC",
+  "journeys": [
+    {
+      "id": "WF-FAC-REQUEST",
+      "title": "Employee creates a service request",
+      "status": "Fail",
+      "evidence": {
+        "requestErrors": [
+          "Category is required.",
+          "Issue is required.",
+          "Details is required.",
+          "Location is required."
+        ],
+        "category": {
+          "opened": true,
+          "picked": true,
+          "options": [
+            "Electrical",
+            "Plumbing",
+            "HVAC",
+            "Cleaning",
+            "General"
+          ]
+        },
+        "location": {
+          "opened": true,
+          "picked": false,
+          "options": [
+            "Electrical",
+            "Plumbing",
+            "HVAC",
+            "Cleaning",
+            "General"
+          ]
+        },
+        "beforeRequests": 4,
+        "afterRequests": 4,
+        "page": "is later. Medium Preferred contact Optional contact instructions. Avoid unnecessary personal data. Evidence Photos or documents of the issue. Drop evidence or documents here Files stay in this browser demo. Names and sizes are saved with the record. Create Cancel Dev / QA No data"
+      }
+    },
+    {
+      "id": "WF-FAC-DISPATCH",
+      "title": "Supervisor converts the request and assigns Tanvir",
+      "status": "Blocked",
+      "evidence": "Service request was not created."
+    },
+    {
+      "id": "WF-FAC-CLOSE",
+      "title": "Technician holds, resumes, completes, and supervisor closes the work order",
+      "status": "Blocked",
+      "evidence": "Service request was not created."
+    },
+    {
+      "id": "WF-MEET-CREATE-ROOM",
+      "title": "Meeting saves with the Boardroom",
+      "status": "Fail",
+      "evidence": {
+        "room": {
+          "opened": true,
+          "picked": false,
+          "options": []
+        },
+        "page": "ries. Add row Attachments Meeting files. Names stay in this browser demo. Drop evidence or documents here Files stay in this browser demo. Names and sizes are saved with the record. Create meeting Cancel Dev / QA No data"
+      }
+    },
+    {
+      "id": "WF-MEET-CONFLICT",
+      "title": "Overlapping Boardroom booking is refused",
+      "status": "Blocked",
+      "evidence": "First meeting was saved without a room."
+    },
+    {
+      "id": "WF-LEAVE-HR-CREATE",
+      "title": "HR creates a leave request for Rafiul",
+      "status": "Pass",
+      "evidence": {
+        "leaveCreateOpen": true,
+        "leave": {
+          "id": "lea-biho9r3qa9",
+          "ref": "LV-4",
+          "status": "PENDING",
+          "employeeId": "emp-04"
+        },
+        "page": "ed By USR-03 · Nusrat Jahan Status PENDING Ref LV-4 Employee HL-004 · Rafiul Islam Leave Type ANNUAL Start Date 2026-12-29 End Date 2026-12-30 Reason Audit leave request Occurred At 28 Dec 2026, 02:06 Dev / QA LV-4 saved"
+      }
+    },
+    {
+      "id": "WF-SUSPEND-USER",
+      "title": "Suspended Rafiul cannot add a clock event",
+      "status": "Pass",
+      "evidence": {
+        "suspend": {
+          "clicked": true,
+          "ok": true
+        },
+        "status": "SUSPENDED",
+        "beforeEvents": 7,
+        "afterEvents": 7,
+        "clock": "This account is not Active. Accept the invitation before signing in. Reason ACCOUNT_INACTIVE. History remains on My attendance. View attendance history Today’s events No new clock event can be recorded while this action is stopped. Dev / QA"
+      }
+    },
+    {
+      "id": "WF-TENANT-SUSPEND",
+      "title": "Platform admin suspends North Pier Suites",
+      "status": "Pass",
+      "evidence": {
+        "northButtons": [
+          "",
+          "Dark",
+          "Demo tools",
+          "Demo guide",
+          "Print",
+          "Edit",
+          "Suspend tenant",
+          "",
+          "Dev / QA"
+        ],
+        "northSuspend": {
+          "clicked": true,
+          "ok": true
+        },
+        "status": "SUSPENDED",
+        "page": "R-01 · Farah Rahman Ref TEN-1004 Status SUSPENDED Plan PLN-ENT · Enterprise Region Europe Contact Email it@northpier.example Last Comment Audit suspension of North Pier Checklist Responses {} Dev / QA"
+      }
+    },
+    {
+      "id": "WF-TENANT-RESTORE",
+      "title": "Platform admin restores North Pier Suites",
+      "status": "Pass",
+      "evidence": {
+        "status": "ACTIVE",
+        "page": "us ACTIVE Plan PLN-ENT · Enterprise Region Europe Contact Email it@northpier.example Last Comment Audit suspension of North Pier Checklist Responses {} Dev / QA"
+      }
+    },
+    {
+      "id": "WF-TENANT-SUSPEND-IMPACT",
+      "title": "Harborline company admin is unaffected after North Pier is restored",
+      "status": "Pass",
+      "evidence": {
+        "note": "Impact was checked after restore. Suspension-time sign-in impact for a North Pier user was not available in the Harborline seed.",
+        "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Company setup Businesses Organization Sites & location hierarchy Users Roles & permissions Employees Workspace readiness Operat"
+      }
+    },
+    {
+      "id": "WF-EVENT-RECOVERY",
+      "title": "Payroll connector repair lets the failed event reach DELIVERED",
+      "status": "Fail",
+      "evidence": {
+        "firstRetry": "RETRYING",
+        "wizard": "pe PAYROLL Connection method SFTP Base URL Authentication BASIC Credentials Saved credential ••••pay9. Leave blank to keep it. Scopes workforce.read Back Save and continue Dev / QA",
+        "afterCredential": {
+          "status": "ERROR",
+          "lastTestOk": false,
+          "mask": "••••cret"
+        },
+        "repaired": {
+          "status": "ERROR",
+          "enabled": false,
+          "lastTestOk": false
+        },
+        "final": "RETRYING",
+        "detail": "Retry accepted. Delivery is still retrying because the connector is unhealthy.",
+        "page": "rred At 28 Dec 2026, 02:06 Detail Retry accepted. Delivery is still retrying because the connector is unhealthy. Attempts 4 Business BUS-LEGACY · Harborline Hospitality Checklist Responses {} Dev / QA"
+      }
+    },
+    {
+      "id": "WF-CONSUMABLE-CREATE",
+      "title": "Housekeeping supervisor saves a consumable",
+      "status": "Pass",
+      "evidence": {
+        "consumableErrors": [
+          "Item is required.",
+          "Category is required.",
+          "Quantity is required.",
+          "Unit is required."
+        ],
+        "consumable": {
+          "ref": "CON-5",
+          "quantity": 12,
+          "status": "ACTIVE"
+        },
+        "page": "At 28 Dec 2026, 02:07 Updated At 28 Dec 2026, 02:07 Created By USR-07 · Jahid Hasan Status ACTIVE Ref CON-5 Category LINEN Quantity 12 Unit pcs Reorder Point 0 Dev / QA CON-5 saved"
+      }
+    },
+    {
+      "id": "WF-WEBHOOK-CREATE",
+      "title": "Integration admin creates a webhook",
+      "status": "Fail",
+      "evidence": {
+        "webhookOpen": "ents Active Delivery is enabled only while the endpoint is active. Retry policy Backoff used after a failed delivery. Exponential Create webhook Cancel Dev / QA",
+        "page": "ed delivery. Exponential Create webhook Cancel Dev / QA task.completed work_order.created task.completed work_order.created work_order.closed attendance.corrected meeting.scheduled"
+      }
+    },
+    {
+      "id": "WF-SESSION-REVOKE",
+      "title": "Security admin revokes an active session",
+      "status": "Pass",
+      "evidence": {
+        "revoked": {
+          "clicked": true,
+          "ok": true
+        },
+        "session": "SES-11",
+        "status": "REVOKED",
+        "page": "ome on Windows Ip Hint Office network Last Seen At 27 Dec 2026, 08:40 Business BUS-LEGACY · Harborline Hospitality Last Comment Audit session revoke Checklist Responses {} Dev / QA"
+      }
+    },
+    {
+      "id": "WF-CATALOG-PUBLISH",
+      "title": "Clean catalog modules required for registration are published",
+      "status": "Fail",
+      "evidence": {
+        "published": [
+          "MOD-001",
+          "MOD-029",
+          "MOD-031",
+          "MOD-052",
+          "MOD-053"
+        ]
+      }
+    },
+    {
+      "id": "WF-REGISTER",
+      "title": "Clean registration creates a tenant and invitation",
+      "status": "Fail",
+      "evidence": {
+        "entitle": "ublished. Back Continue Order summary Customer: Northline Audit Hotels First administrator: amina.audit@northline.example Plan: None selected Modules: None selected Shared services: Not yet selected A plan never activates a module. Dev / QA",
+        "pubOpts": [
+          "MOD-001 · Hotel property management",
+          "MOD-029 · Human resources",
+          "MOD-031 · Attendance",
+          "MOD-052 · Notifications",
+          "MOD-053 · Audit history"
+        ],
+        "invitation": null,
+        "page": "dministrator: amina.audit@northline.example Plan: None selected Modules: MOD-001, MOD-052, MOD-053 Shared services: Missing MOD-048, MOD-049, MOD-050, MOD-057 A plan never activates a module. Dev / QA"
+      }
+    }
+  ],
+  "screens": [],
+  "roles": [
+    {
+      "actorId": "system_super_admin",
+      "menuCount": 18,
+      "menu": [
+        "/",
+        "/m/tenants",
+        "/m/plans",
+        "/m/catalogModules",
+        "/platform/templates",
+        "/m/platformUsers",
+        "/m/healthServices",
+        "/m/featureFlags",
+        "/m/integrationEvents",
+        "/m/auditEvents",
+        "/reports",
+        "/m/subscriptions?status=ACTIVE",
+        "/m/catalogModules?status=PUBLISHED",
+        "/m/healthServices?status=DEGRADED,ERROR,WARNING",
+        "/m/integrationEvents?status=FAILED,RETRYING",
+        "/m/securityEvents?status=OPEN",
+        "/m/healthServices/hs-jobs",
+        "/m/healthServices/hs-sync"
+      ],
+      "home": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature fla",
+      "signOut": false
+    }
+  ],
+  "viewports": [],
+  "notes": [],
+  "fatal": "ReferenceError: actorId is not defined\n    at evaluate (evaluate at file:///agent/repos/tmp-581a7d263b7262b8/workzenx-independent-functional-audit/tests/journey-audit-5.mjs:652:18, <anonymous>:0:53)\n    at #evaluate (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/ExecutionContext.js:388:19)\n    at async ExecutionContext.evaluate (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/ExecutionContext.js:274:16)\n    at async IsolatedWorld.evaluate (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/IsolatedWorld.js:102:16)\n    at async CdpFrame.evaluate (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/api/Frame.js:359:20)\n    at async CdpPage.evaluate (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/api/Page.js:826:20)\n    at async file:///agent/repos/tmp-581a7d263b7262b8/workzenx-independent-functional-audit/tests/journey-audit-5.mjs:652:7",
+  "finishedAt": "2026-12-27T20:07:59.995Z"
+}

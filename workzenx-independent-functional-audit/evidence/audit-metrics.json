@@ -1,0 +1,35 @@
+{
+  "routes": 124,
+  "personas": 16,
+  "seeded_roles": 8,
+  "menus": 189,
+  "modules": 45,
+  "forms": 27,
+  "flows": 9,
+  "menu_screens": 157,
+  "control_instances": 1378,
+  "control_labels": 131,
+  "workflows": 70,
+  "workflow_counts": {
+    "Pass": 49,
+    "Not tested": 14,
+    "Not applicable": 1,
+    "Fail": 6
+  },
+  "workflow_completion_rate": 89.1,
+  "workflow_completion_denominator": 55,
+  "cases": 275,
+  "case_counts": {
+    "Pass": 239,
+    "Not tested": 22,
+    "Not applicable": 1,
+    "Fail": 13
+  },
+  "executed_cases": 252,
+  "coverage": 91.6,
+  "dashboard_rows": 282,
+  "defects": {
+    "High": 5,
+    "Medium": 2
+  }
+}

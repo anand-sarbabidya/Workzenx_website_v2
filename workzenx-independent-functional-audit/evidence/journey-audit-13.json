@@ -1,0 +1,130 @@
+{
+  "startedAt": "2026-12-27T20:29:19.602Z",
+  "journeys": [
+    {
+      "id": "WF-MEET-ACTION-ADD",
+      "title": "Organizer adds an action item on MTG-301",
+      "status": "Fail",
+      "evidence": {
+        "meeting": "l work Minutes Save minutes Action items Assignee Add action item Item Assignee Due Status No action items yet. Dev / QA",
+        "assignees": [
+          "HL-010 · Arif Hossain"
+        ],
+        "picked": "HL-010 · Arif Hossain",
+        "items": []
+      }
+    },
+    {
+      "id": "WF-MEET-ACTION-CONVERT",
+      "title": "Organizer converts an action item into a task",
+      "status": "Fail",
+      "evidence": {
+        "convert": false,
+        "converted": [],
+        "task": null,
+        "page": "ve minutes Action items HL-010 · Arif Hossain HL-010 · Arif Hossain Add action item Item Assignee Due Status No action items yet. Dev / QA Due date is required."
+      }
+    },
+    {
+      "id": "WF-MEET-TASK-VISIBLE",
+      "title": "Converted task is visible to the assigned employee",
+      "status": "Blocked",
+      "evidence": "Action item was not converted."
+    },
+    {
+      "id": "WF-FROM-SCRATCH-BASE",
+      "title": "From-scratch customer reaches a new hotel business",
+      "status": "Pass",
+      "evidence": {
+        "tenant": "ACTIVE",
+        "business": "bus-o3c9vmyixo"
+      }
+    },
+    {
+      "id": "WF-SITE-CREATE",
+      "title": "New business can create its first site",
+      "status": "Fail",
+      "evidence": {
+        "siteForm": "rational currency for this site. Select currency Address Site address. Active Inactive sites reject new transactions. Create Cancel Dev / QA",
+        "page": "Currency Default operational currency for this site. Select currency Address Site address. Active Inactive sites reject new transactions. Create Cancel Dev / QA"
+      }
+    },
+    {
+      "id": "WF-WORKSPACE-SETUP-OPEN",
+      "title": "Workspace setup opens for the new business",
+      "status": "Pass",
+      "evidence": {
+        "setup": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property ",
+        "templates": [
+          {
+            "id": "tpl-hotel-v1",
+            "title": "Hotel",
+            "status": "PUBLISHED",
+            "industry": "Hotel"
+          },
+          {
+            "id": "tpl-attendance-v1",
+            "title": "Attendance only",
+            "status": "PUBLISHED",
+            "industry": "Attendance only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "WF-BLANK-START",
+      "title": "Blank workspace start opens a draft for the new business",
+      "status": "Pass",
+      "evidence": {
+        "blank": true,
+        "draft": {
+          "id": "drf-gs1bqlynti",
+          "moduleIds": [],
+          "systemIds": []
+        },
+        "builder": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation p"
+      }
+    },
+    {
+      "id": "WF-MODULE-DRAFT",
+      "title": "New business can select an entitled hotel module into a draft",
+      "status": "Pass",
+      "evidence": {
+        "selectHotel": true,
+        "modulePick": {
+          "found": true,
+          "disabled": false,
+          "checked": true
+        },
+        "saved": {
+          "moduleIds": [
+            "MOD-001",
+            "MOD-002",
+            "MOD-003",
+            "MOD-004",
+            "MOD-005",
+            "MOD-006"
+          ],
+          "systemIds": [
+            "SYS-HOTEL"
+          ]
+        },
+        "modulesStep": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exce"
+      }
+    },
+    {
+      "id": "WF-NEW-READINESS",
+      "title": "New business readiness lists remaining setup",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation p"
+    },
+    {
+      "id": "WF-NEW-PROPERTY-OPEN",
+      "title": "New business property setup opens without Harborline property names",
+      "status": "Pass",
+      "evidence": "onfiguration administrator role is assigned. State Create Retry ID Property Business Site Timezone Currency State Actions No property is configured. Create the property before rooms or rates. Dev / QA"
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2026-12-27T20:30:26.206Z"
+}

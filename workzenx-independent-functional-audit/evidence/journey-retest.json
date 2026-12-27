@@ -1,0 +1,106 @@
+[
+  {
+    "id": "WF-CORR-SUBMIT",
+    "before": 1,
+    "after": 1,
+    "errors": [
+      "Please correct the highlighted fields.",
+      "Requested time is required."
+    ],
+    "refs": [
+      [
+        "COR-01",
+        "PENDING",
+        "emp-16"
+      ]
+    ],
+    "page": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee · OWN Harborline Hospitality Group · Harb"
+  },
+  {
+    "id": "WF-APPROVAL",
+    "submitted": true,
+    "status": "APPROVED",
+    "source": "leaveRequests",
+    "sourceId": "lv-sumaiya-dec",
+    "leaveStatus": "APPROVED",
+    "page": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / Verifier · CONFIGURED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Harborline Hosp",
+    "after": "WZ WorkzenX One Platform. Every Operation. Dashboard My approvals Decision history Reports Inbox Announcements Preferences Actor Approver / Verifier · CONFIGURED Harborline Hospita"
+  },
+  {
+    "id": "WF-LOST",
+    "modalButtons": [
+      "",
+      "Cancel",
+      "OK"
+    ],
+    "status": "STORED"
+  },
+  {
+    "id": "WF-HARBOR-RIVER",
+    "workspace": "ACTIVE",
+    "harborHas204": true,
+    "switcher": "Harbor Hotels · BUS-2001",
+    "options": [],
+    "riverRooms": 0,
+    "riverHas204": true,
+    "riverExcerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability"
+  },
+  {
+    "id": "WF-CLEAN-START",
+    "modalOk": true,
+    "scenario": "clean",
+    "tenants": 0,
+    "path": "/m/tenants",
+    "text": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Security / audit Reports Ac"
+  },
+  {
+    "id": "WF-CLEAN-CATALOG",
+    "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users System health Feature flags Global integration monitoring Security / audit Reports Actor System Super Adm",
+    "draft": 14,
+    "published": 0
+  },
+  {
+    "id": "WF-HK-LIST",
+    "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Today’s rooms Lost & found Shift handover Reports Inbox Announcements Preferences Actor Housekeeping Staff · OWN/ASSIGNED Harborline Hospitality Group · Harborline Hospitality · ACTIVE Ha",
+    "assignment": [
+      "HK-801",
+      "ASSIGNED",
+      "hk-801"
+    ]
+  },
+  {
+    "id": "WF-EVENTS-OPEN",
+    "failed": [
+      [
+        "ie-3",
+        "EVT-903",
+        "FAILED"
+      ],
+      [
+        "ie-5",
+        "EVT-905",
+        "DEAD_LETTER"
+      ]
+    ],
+    "excerpt": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Deve"
+  },
+  {
+    "id": "WF-EVENT-RETRY",
+    "retry": true,
+    "beforeStatus": "FAILED",
+    "after": "RETRYING",
+    "page": "WZ WorkzenX One Platform. Every Operation. Dashboard Connected apps API clients Webhooks Mappings Sync rules Event logs API usage Reports Inbox Announcements Preferences Actor Integration Admin / Deve"
+  },
+  {
+    "id": "WF-INBOX",
+    "mark": true,
+    "unreadBefore": 3,
+    "unreadAfter": 2,
+    "excerpt": "WZ WorkzenX One Platform. Every Operation. My Day Clock in/out My attendance My schedule My tasks Meetings Requests Reports Inbox Announcements Preferences Profile Actor Employee ·"
+  },
+  {
+    "id": "WF-QA-TOOLBAR",
+    "hasOffline": true,
+    "excerpt": "red list Employees 16 Open filtered list Enabled modules 7 Open filtered list Users by status ACTIVE INVITED SUSPENDED CREATED 0 4 8 12 16 Hide QA tools 500ms latency Empty state 403 Forbidden 409 Conflict Offline Mode 0"
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "startedAt": "2026-12-27T20:22:06.845Z",
+  "journeys": [
+    {
+      "id": "WF-FAC-REQUEST",
+      "title": "Employee creates a service request",
+      "status": "Fail",
+      "evidence": {
+        "category": {
+          "opened": false,
+          "options": []
+        },
+        "location": {
+          "opened": false,
+          "options": []
+        },
+        "errors": [],
+        "page": " data. Evidence Photos or documents of the issue. Drop evidence or documents here Files stay in this browser demo. Names and sizes are saved with the record. Create Cancel Dev / QA"
+      }
+    },
+    {
+      "id": "WF-FAC-EXECUTE",
+      "title": "Tanvir holds, resumes, and submits WO-5522",
+      "status": "Pass",
+      "evidence": {
+        "before": "browser demo. Names and sizes are saved with the record. Meter reading Must not be lower than the last asset reading. Save progress Dev / QA",
+        "held": "ON_HOLD",
+        "resumed": "IN_PROGRESS",
+        "submitted": "PENDING_VERIFICATION",
+        "page": "2 · Lodge AHU 4 filter change Scheduled filter replacement completed last week. CLOSED LOW Open Dev / QA Work progress saved WO-5522 is now PENDING VERIFICATION"
+      }
+    },
+    {
+      "id": "WF-FAC-CLOSE",
+      "title": "Supervisor passes WO-5522 and the source request updates",
+      "status": "Pass",
+      "evidence": {
+        "verifyPage": "ith confirmation. Assignment, restriction, and maintenance verification stay independent. Verification Verification result Pass Verification notes Save verification Cancel Dev / QA",
+        "closed": "CLOSED",
+        "request": "RESOLVED",
+        "page": "fication WO-5510 · Replace AHU belt plant room Belt replaced and tension checked. Vibration is within range. PENDING VERIFICATION Verify Dev / QA WO-5522 closed"
+      }
+    },
+    {
+      "id": "WF-FAC-VERIFY-SEEDED",
+      "title": "Supervisor verifies seeded WO-5510",
+      "status": "Pass",
+      "evidence": {
+        "status": "CLOSED",
+        "page": "s Demo guide LB Laila Begum · Meridian Grand Dhaka Pending verification No work orders are waiting for verification. Dev / QA WO-5510 closed"
+      }
+    },
+    {
+      "id": "WF-MEET-CREATE-ROOM",
+      "title": "Meeting saves with the Boardroom",
+      "status": "Fail",
+      "evidence": {
+        "titleTyped": true,
+        "room": {
+          "opened": true,
+          "options": [],
+          "shown": "Meeting room Physical room or resource. Overlapping bookings on the same room are blocked. Select meeting room"
+        },
+        "values": [
+          {
+            "label": "Meeting title  Purpose or name of the meeting.",
+            "value": "Audit board booking"
+          },
+          {
+            "label": "Description  Context and agenda summary.",
+            "value": ""
+          },
+          {
+            "label": "Start  Meeting start. Stored in UTC and shown in the selected timezone.",
+            "value": ""
+          },
+          {
+            "label": "End  Meeting end. Must be after the start.",
+            "value": ""
+          },
+          {
+            "label": "Timezone  Display and interpretation timezone.",
+            "value": ""
+          },
+          {
+            "label": "Participants  Employees invited to this meeting.",
+            "value": ""
+          },
+          {
+            "label": "Meeting room  Physical room or resource. Overlapping bookings on the same room are blocked.",
+            "value": ""
+          }
+        ],
+        "errors": [
+          "Start is required.",
+          "End is required."
+        ],
+        "page": "in this browser demo. Drop evidence or documents here Files stay in this browser demo. Names and sizes are saved with the record. Create meeting Cancel Dev / QA"
+      }
+    },
+    {
+      "id": "WF-MEET-TASK",
+      "title": "Organizer saves minutes and converts an action item on MTG-301",
+      "status": "Fail",
+      "evidence": {
+        "detail": "als and VIP rooms Open critical work Minutes Save minutes Action items Assignee Add action item Item Assignee Due Status No action items yet. Dev / QA",
+        "converted": false,
+        "minutes": "Audit minutes for the morning huddle.",
+        "actions": [],
+        "page": "ions Arrivals and VIP rooms Open critical work Minutes Save minutes Action items Assignee Add action item Item Assignee Due Status No action items yet. Dev / QA"
+      }
+    },
+    {
+      "id": "WF-MEET-CONFLICT",
+      "title": "Overlapping Boardroom booking is refused",
+      "status": "Not tested",
+      "evidence": "Boardroom meeting was not created in this run."
+    }
+  ],
+  "viewports": [],
+  "notes": [],
+  "fatal": "Error: Node is either not clickable or not an Element\n    at CdpElementHandle.clickablePoint (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/api/ElementHandle.js:692:23)\n    at async CdpElementHandle.<anonymous> (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/api/ElementHandle.js:118:20)\n    at async CdpElementHandle.click (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/api/ElementHandle.js:722:30)\n    at async CdpElementHandle.<anonymous> (file:///tmp/node_modules/puppeteer-core/lib/esm/puppeteer/api/ElementHandle.js:129:24)\n    at async file:///agent/repos/tmp-581a7d263b7262b8/workzenx-independent-functional-audit/tests/journey-audit-8.mjs:205:3",
+  "finishedAt": "2026-12-27T20:22:38.318Z"
+}

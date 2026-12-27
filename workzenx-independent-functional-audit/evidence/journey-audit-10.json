@@ -1,0 +1,151 @@
+{
+  "startedAt": "2026-12-27T20:24:26.030Z",
+  "journeys": [
+    {
+      "id": "WF-SCHEDULE-LEAVE-LINK",
+      "title": "Employee schedule shows Request leave",
+      "status": "Pass",
+      "evidence": "roster Date Shift Status 2026-12-28 SH-FO-DAY · Front Office Day SCHEDULED 2026-12-29 SH-FO-DAY · Front Office Day SCHEDULED Leave Request leave Ref Type Dates Status LV-02 CASUAL 2027-01-01 → 2027-01-01 PENDING Dev / QA"
+    },
+    {
+      "id": "WF-MEET-ASSIGNEE-OPTIONS",
+      "title": "Meeting action-item assignee list includes employees",
+      "status": "Fail",
+      "evidence": {
+        "assigneeDrop": [
+          "emp-10\nHL-010 · Arif Hossain"
+        ]
+      }
+    },
+    {
+      "id": "WF-CATALOG-PUBLISH",
+      "title": "Required clean modules are published",
+      "status": "Fail",
+      "evidence": [
+        {
+          "ref": "MOD-001",
+          "clicked": true,
+          "confirmed": false,
+          "status": "DRAFT",
+          "buttons": [
+            "Demo tools",
+            "Demo guide",
+            "Print",
+            "Edit",
+            "Publish",
+            "Dev / QA"
+          ],
+          "page": "tivate it. Last Changed At 27 Dec 2026, 10:00 Dev / QA Publish Comment Cancel OK"
+        },
+        {
+          "ref": "MOD-048",
+          "clicked": true,
+          "confirmed": false,
+          "status": "DRAFT",
+          "buttons": [
+            "Demo tools",
+            "Demo guide",
+            "Print",
+            "Edit",
+            "Publish",
+            "Dev / QA"
+          ],
+          "page": "tivate it. Last Changed At 27 Dec 2026, 10:00 Dev / QA Publish Comment Cancel OK"
+        },
+        {
+          "ref": "MOD-049",
+          "clicked": true,
+          "confirmed": false,
+          "status": "DRAFT",
+          "buttons": [
+            "Demo tools",
+            "Demo guide",
+            "Print",
+            "Edit",
+            "Publish",
+            "Dev / QA"
+          ],
+          "page": "tivate it. Last Changed At 27 Dec 2026, 10:00 Dev / QA Publish Comment Cancel OK"
+        },
+        {
+          "ref": "MOD-050",
+          "clicked": true,
+          "confirmed": false,
+          "status": "DRAFT",
+          "buttons": [
+            "Demo tools",
+            "Demo guide",
+            "Print",
+            "Edit",
+            "Publish",
+            "Dev / QA"
+          ],
+          "page": "tivate it. Last Changed At 27 Dec 2026, 10:00 Dev / QA Publish Comment Cancel OK"
+        },
+        {
+          "ref": "MOD-052",
+          "clicked": true,
+          "confirmed": false,
+          "status": "DRAFT",
+          "buttons": [
+            "Demo tools",
+            "Demo guide",
+            "Print",
+            "Edit",
+            "Publish",
+            "Dev / QA"
+          ],
+          "page": "tivate it. Last Changed At 27 Dec 2026, 10:00 Dev / QA Publish Comment Cancel OK"
+        },
+        {
+          "ref": "MOD-053",
+          "clicked": true,
+          "confirmed": false,
+          "status": "DRAFT",
+          "buttons": [
+            "Demo tools",
+            "Demo guide",
+            "Print",
+            "Edit",
+            "Publish",
+            "Dev / QA"
+          ],
+          "page": "tivate it. Last Changed At 27 Dec 2026, 10:00 Dev / QA Publish Comment Cancel OK"
+        },
+        {
+          "ref": "MOD-057",
+          "clicked": true,
+          "confirmed": false,
+          "status": "DRAFT",
+          "buttons": [
+            "Demo tools",
+            "Demo guide",
+            "Print",
+            "Edit",
+            "Publish",
+            "Dev / QA"
+          ],
+          "page": "tivate it. Last Changed At 27 Dec 2026, 10:00 Dev / QA Publish Comment Cancel OK"
+        }
+      ]
+    },
+    {
+      "id": "WF-REGISTER",
+      "title": "Clean registration creates a tenant and invitation",
+      "status": "Fail",
+      "evidence": {
+        "filled": [
+          "Northline Audit Hotels",
+          "Amina Audit",
+          "amina.audit@northline.example"
+        ],
+        "opts": [],
+        "entitle": "ls First administrator: amina.audit@northline.example Plan: None selected Modules: None selected Shared services: Not yet selected A plan never activates a module. Dev / QA No data",
+        "invitation": null,
+        "page": "dit Hotels First administrator: amina.audit@northline.example Plan: None selected Modules: None selected Shared services: Not yet selected A plan never activates a module. Dev / QA"
+      }
+    }
+  ],
+  "notes": [],
+  "finishedAt": "2026-12-27T20:25:09.650Z"
+}

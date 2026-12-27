@@ -1,0 +1,71 @@
+journey_id,module,actor,scenario,journey,status,evidence,result
+WF-01,Platform,System Super Admin,clean,Clean onboarding starts with no tenants and a draft catalog,Pass,journey-audit-12.json,"Scenario clean, 0 tenants, 14 draft modules"
+WF-02,Platform,System Super Admin,clean,Publish the modules required for registration,Pass,journey-audit-12.json,"MOD-001, MOD-048, MOD-049, MOD-050, MOD-052, MOD-053, MOD-057 published"
+WF-03,Platform,System Super Admin,clean,Register a customer and queue the first-administrator invitation,Pass,journey-audit-12.json,"TNT-2002 PROVISIONING, invitation INVITED"
+WF-04,Onboarding,First administrator,clean,Accept the first-administrator invitation,Pass,journey-audit-12.json,Tenant admin ACTIVE
+WF-05,Onboarding,First administrator,clean,Sign in after invitation acceptance,Pass,journey-audit-11.json,Landed on /onboarding/ready
+WF-06,Onboarding,First administrator,clean,Company save stays blocked while the tenant is provisioning,Pass,journey-audit-12.json,Save company disabled; tenant is not Active
+WF-07,Platform,System Super Admin,clean,Activate the newly registered tenant,Pass,journey-audit-12.json,TNT-2002 ACTIVE
+WF-08,Company,First administrator,clean,Save the company profile after tenant activation,Pass,journey-audit-12.json,"Northline Audit Hotels, Asia/Dhaka"
+WF-09,Company,First administrator,clean,Create a hotel business,Pass,journey-audit-12.json,Northline City Hotel BUS-1001 SETUP
+WF-10,Organization,First administrator,clean,Create the first site for the new business,Pass,journey-audit-15.json,NL-01 Northline City saved after organization structure was enabled
+WF-11,Workspace,First administrator,clean,Start a blank workspace draft,Pass,journey-audit-13.json,Draft created with no modules
+WF-12,Workspace,First administrator,clean,Apply the published hotel template without activating modules,Pass,journey-audit-14.json,Draft modules copied; business activatedModules stayed empty
+WF-13,Workspace,First administrator,clean,Select an entitled hotel module into a draft,Pass,journey-audit-13.json,Draft saved MOD-001 through MOD-006
+WF-14,Readiness,First administrator,clean,New business readiness lists remaining checks,Pass,journey-audit-14.json,"Workspace Configuring, 7/24 passed, site check failed with No site"
+WF-15,Hotel,First administrator,clean,"Configure property, rooms, rates, readiness, and activate the new workspace",Not tested,journey-audit-14.json,Property page opened empty. Property creation through activation was not executed
+WF-16,Hotel,First administrator,clean,Invite an operational user and complete role assignment,Not tested,,Not executed after the new business was created
+WF-17,Hotel,Nadia Islam,harbor,Harbor scenario starts without Harborline rooms,Pass,journey-audit-2.json,Harbor rooms page did not show Harborline room 801
+WF-18,Hotel,Nadia Islam,harbor,Configured Harbor fixture is active with rooms and Laila grant,Pass,journey-audit-2.json,"Workspace ACTIVE, 3 rooms, room 204 present, Laila grant true"
+WF-19,Hotel,Nadia Islam,harbor,River business does not show Harbor room 204,Pass,journey-audit-2.json,"Context bus-river, 0 river rooms, no Harbor Court"
+WF-20,Hotel,Nadia Islam,harbor,Maintenance hold stores an active room restriction,Pass,journey-audit-2.json,Room 301 restriction ACTIVE
+WF-21,Reservations,Nadia Islam,harbor,Reservation workspace stays closed without operational sign-in,Pass,journey-audit-3.json,Nadia /reservations refused
+WF-22,Reservations,Laila,harbor,Operational Laila opens the Harbor reservation workspace,Pass,journey-audit-3.json,Signed-in Laila opened /reservations for Harbor Court
+WF-23,Reservations,Laila,harbor,Create a reservation,Not applicable,docs/IMPLEMENTATION_TRACKER.md,Reservation creation is outside the current simulation
+WF-24,Readiness,Nadia Islam,harbor,Attendance-only readiness treats hotel checks as not applicable,Pass,journey-audit-2.json,Run recorded Pass after the page text matched not applicable. Stored excerpt is truncated to the shell
+WF-25,Platform,System Super Admin,harborline,Suspend and restore North Pier Suites,Pass,journey-audit-5.json,TEN-1004 SUSPENDED then ACTIVE
+WF-26,Attendance,Employee,harborline,Record the next clock action,Pass,journey-audit.json,CLOCK IN raised attendance events from 7 to 8
+WF-27,Attendance,Employee and HR,harborline,Submit and approve a same-day attendance correction,Pass,journey-audit-2.json,COR-2 APPROVED and ar-rafiul-yday clockIn changed. Shift link was cleared; see BUG-007
+WF-28,Leave,HR Admin,harborline,HR creates leave and approval updates the leave record,Pass,journey-audit-5.json and journey-audit-6.json,LV-4 PENDING then APPROVED
+WF-29,Leave,Employee,harborline,Employee requests leave from the schedule,Fail,journey-audit-12.json,Request leave is shown; /m/leaveRequests/new returns 403
+WF-30,Leave,Employee,harborline,Approved leave changes the affected roster,Not tested,journey-audit-6.json,LV-4 covered 2026-12-29 to 2026-12-30. Schedule still showed those shifts as SCHEDULED. Roster update rule was not separately verified
+WF-31,Access,Company Admin and Employee,harborline,Suspended user cannot clock,Pass,journey-audit-5.json,user-rafiul SUSPENDED; clock page ACCOUNT_INACTIVE; events stayed 7
+WF-32,Workforce,HR Admin,harborline,Edit shifts and rosters,Not tested,,Schedule opened. Shift and roster edits were not executed
+WF-33,Modules,Company Admin,harborline,Deactivating Attendance stops a new clock action,Pass,journey-audit-3.json,Attendance INACTIVE; clock events stayed 7
+WF-34,Facility,Employee,harborline,Employee creates a service request from the request form,Fail,journey-audit-12.json,Location list showed No data. Location is required
+WF-35,Facility,Facility Technician,harborline,Asset scan issue report creates a service request,Pass,journey-audit-2.json,SR-1185 NEW
+WF-36,Housekeeping,Housekeeping Staff and Supervisor,harborline,"Issue, rework, resubmit, and pass a room",Pass,journey-audit.json,"HK-801 READY, room 801 READY, SR-1185 NEW"
+WF-37,Facility,Facility Supervisor,harborline,Triage converts the housekeeping issue request,Pass,journey-audit-2.json,SR-1185 CONVERTED to work order wo-gzpnbsmlei
+WF-38,Facility,Facility Technician and Supervisor,harborline,"Hold, resume, complete, and verify WO-5522",Pass,journey-audit-8.json,WO-5522 CLOSED and source request RESOLVED
+WF-39,Facility,Facility Supervisor,harborline,Verify seeded WO-5510,Pass,journey-audit-8.json,WO-5510 CLOSED
+WF-40,Meetings,Meeting Organizer,harborline,Book a meeting room and refuse an overlap,Fail,journey-audit-11.json,Meeting room list showed No data while 17 room-like locations exist. Conflict check blocked
+WF-41,Meetings,Meeting Organizer,harborline,Save minutes on MTG-301,Pass,journey-audit-8.json,Minutes text persisted: Audit minutes for the morning huddle.
+WF-42,Meetings,Meeting Organizer,harborline,Add an action item and convert it to a task,Pass,journey-audit-15.json,Action item assigned to emp-10; TSK-2407 OPEN
+WF-43,Meetings,Meeting Organizer and Employee,harborline,Assign the meeting action item to Rafiul and open it as the employee,Fail,journey-audit-10.json,Assignee list contained only HL-010 Arif Hossain
+WF-44,Approvals,Approver,harborline,Approve a pending item and update the source record,Pass,journey-audit.json,APR-771 APPROVED; lv-sumaiya-dec APPROVED; audit hit
+WF-45,Lost and found,Housekeeping Supervisor,harborline,Store and claim a found item,Pass,journey-audit.json,LF-0002 STORED then CLAIMED
+WF-46,Inbox,Employee,harborline,Mark one inbox item read,Pass,journey-retest.json,Unread count 3 to 2
+WF-47,Search,Company Admin,harborline,Global search finds Rafiul,Pass,journey-audit-2.json,Search result opened
+WF-48,Reports,Company Admin,harborline,Export a report file,Not tested,journey-audit-2.json,Export CSV and Print controls were visible. Downloaded file contents were not checked
+WF-49,Audit,Security Admin,harborline,Export audit history,Pass,journey-audit-2.json,audit.export count 1 to 2
+WF-50,Integrations,Integration Admin,harborline,Create a webhook,Pass,journey-audit-6.json,WH-02 ACTIVE
+WF-51,Integrations,Integration Admin,harborline,Retry a dead-letter event on a healthy connector,Pass,journey-audit-2.json,EVT-905 DELIVERED
+WF-52,Integrations,Integration Admin,harborline,Repair the payroll connector and deliver the failed event,Pass,journey-audit-6.json,INT-PAY HEALTHY; event DELIVERED
+WF-53,Offline,Employee,harborline,Queue an offline clock action and sync it,Pass,journey-audit-2.json,Events stayed 7 while offline and became 8 after sync
+WF-54,Offline,Housekeeping or Facility,harborline,Queue an offline cleaning or work-order action,Not tested,,Only offline clock was executed
+WF-55,Security,Security Admin,harborline,Revoke an active session,Pass,journey-audit-5.json,SES-11 REVOKED
+WF-56,Session,HR Admin,harborline,Reload restores the selected actor,Pass,journey-audit-2.json,HR actor restored after reload
+WF-57,Session,Company Admin and first administrator,harborline and clean,Sign out of the current session,Fail,journey-audit-12.json,No Sign out or Log out control on the signed-in shell
+WF-58,Housekeeping,Housekeeping Supervisor,harborline,Create a consumable,Pass,journey-audit-5.json,CON-5 ACTIVE quantity 12
+WF-59,Communications,Company Admin,harborline,Publish an announcement,Not tested,,Announcements page was not exercised
+WF-60,Integrations,Integration Admin,harborline,Revoke an API client,Not tested,,Client list was not exercised
+WF-61,Security,Security Admin,harborline,Wipe or retire a device,Not tested,,Device actions were not exercised
+WF-62,Roles,Company Admin,harborline,Create a custom role and confirm effective access,Not tested,,Role editor was inventoried and not executed
+WF-63,Access,Multiple,harborline,Unauthorized direct routes are refused,Pass,journey-audit-3.json,Eight unauthorized routes returned denied
+WF-64,Platform,System Super Admin,harborline,Open global integration monitoring from the platform menu,Fail,journey-audit-7.json,/m/integrationEvents returned 403
+WF-65,Hotel,First administrator,clean,New business rooms page does not show Harborline room 801,Pass,journey-audit-12.json,Empty room list; no Harborline room
+WF-66,Theme,System Super Admin,harborline,Switch the shell to the dark theme,Pass,browser-results.json,data-theme=dark
+WF-67,Workforce,Company Admin,harborline,Register an employee and send an invitation,Not tested,,Employee create and invitation were not executed
+WF-68,Tasks,Employee,harborline,Start and complete an assigned task,Not tested,,Converted task TSK-2407 was created. Employee execution was not completed
+WF-69,Attendance,Company Admin,harborline,Deactivate attendance submodule SUB-0046 and confirm clock commands stop,Not tested,,Not re-clicked in this audit
+WF-70,Platform,System Super Admin,clean,Change a recorded entitlement after registration,Not tested,,Registration recorded an entitlement. A later grant change was not executed

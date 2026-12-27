@@ -1,0 +1,200 @@
+{
+  "startedAt": "2026-12-27T20:27:43.365Z",
+  "journeys": [
+    {
+      "id": "WF-LEAVE-EMPLOYEE-ROUTE",
+      "title": "Employee leave create route is authorized",
+      "status": "Fail",
+      "evidence": "pitality · ACTIVE Harborline Hospitality · BUS-LEGACY Dark Inbox 3 Demo tools Demo guide RI Rafiul Islam · Meridian Grand Dhaka 403 Forbidden This page is outside the current actor’s access. Back to My Dashboard Dev / QA"
+    },
+    {
+      "id": "WF-FAC-SITE-LOCATION",
+      "title": "Employee can choose a site and location for a service request",
+      "status": "Fail",
+      "evidence": {
+        "siteOpen": {
+          "found": true,
+          "disabled": false,
+          "shown": "Site Affected site. site-mgd"
+        },
+        "siteDrop": [
+          "No data"
+        ],
+        "sitePicked": false,
+        "locOpen": {
+          "found": true,
+          "disabled": false,
+          "shown": "Location Building, floor, zone, room, or space at the selected site. Select parent location"
+        },
+        "locDrop": [
+          "No data"
+        ]
+      }
+    },
+    {
+      "id": "WF-CATALOG-PUBLISH",
+      "title": "Required clean modules published before registration",
+      "status": "Pass",
+      "evidence": {
+        "published": 7
+      }
+    },
+    {
+      "id": "WF-REGISTER",
+      "title": "Registration creates provisioning tenant and invitation",
+      "status": "Pass",
+      "evidence": {
+        "tenant": {
+          "id": "ten-tnt-2002",
+          "ref": "TNT-2002",
+          "status": "PROVISIONING"
+        },
+        "invitation": "INVITED"
+      }
+    },
+    {
+      "id": "WF-INVITE-ACCEPT",
+      "title": "Invitation acceptance activates the first administrator",
+      "status": "Pass",
+      "evidence": {
+        "admin": "ACTIVE"
+      }
+    },
+    {
+      "id": "WF-COMPANY-BEFORE-ACTIVATE",
+      "title": "Company save stays blocked while tenant is provisioning",
+      "status": "Pass",
+      "evidence": {
+        "url": "http://127.0.0.1:4317/company",
+        "saveDisabled": true,
+        "excerpt": "arate records. Tenant is not Active Save the company profile after the tenant is Active. Company name Timezone Legal entity name Enable organization structure Save company Dev / QA",
+        "ready": "rant. Attendance stays unavailable because Attendance was not entitled and no attendance permission was granted. Open company setup Dev / QA"
+      }
+    },
+    {
+      "id": "WF-TENANT-ACTIVATE",
+      "title": "Platform admin activates the registered tenant",
+      "status": "Pass",
+      "evidence": {
+        "adminShell": "WZ WorkzenX One Platform. Every Operation. Dashboard Tenant / company provisioning Plans & subscriptions Module catalog Workspace templates Platform users Syste",
+        "clicked": true,
+        "confirmed": {
+          "ok": true,
+          "label": "Activate tenant"
+        },
+        "status": "ACTIVE",
+        "buttons": [
+          "",
+          "Dark",
+          "Demo tools",
+          "Demo guide",
+          "Activate tenant",
+          "Back to portfolio",
+          "",
+          "Dev / QA"
+        ],
+        "page": "inistrator Open ACTIVE First administrator active First administrator Open PENDING Tenant active Platform administrator Open BLOCKED Company setup First administrator Open Dev / QA",
+        "after": "administrator Open ACTIVE Tenant active Platform administrator Open PENDING Company setup First administrator Open Dev / QA Tenant activated"
+      }
+    },
+    {
+      "id": "WF-COMPANY-CREATE",
+      "title": "Activated tenant first administrator saves the company",
+      "status": "Pass",
+      "evidence": {
+        "tz": {
+          "found": true,
+          "disabled": false,
+          "shown": "Timezone"
+        },
+        "tzPick": true,
+        "company": {
+          "id": "co-ff4yhgwjyh",
+          "title": "Northline Audit Hotels",
+          "timezone": "Asia/Dhaka"
+        },
+        "page": " Audit Hotels Legal entity Northline Audit Hotels Ltd Timezone Asia/Dhaka Organization structure Off Edit company Create business Dev / QA Company profile saved"
+      }
+    },
+    {
+      "id": "WF-BUSINESS-CREATE",
+      "title": "New customer creates a hotel business",
+      "status": "Pass",
+      "evidence": {
+        "bizPage": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room",
+        "business": {
+          "id": "bus-bl21s4wm77",
+          "ref": "BUS-1001",
+          "status": "SETUP",
+          "workspace": "NOT_STARTED"
+        },
+        "page": "es in this business: 0 Active business modules: 0 Readiness: INCOMPLETE New site Organization Configure workspace Dev / QA Northline City Hotel created in Setup"
+      }
+    },
+    {
+      "id": "WF-BUILDER-OPEN",
+      "title": "New business solution builder is reachable",
+      "status": "Pass",
+      "evidence": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation p"
+    },
+    {
+      "id": "WF-NEW-BUSINESS-ISOLATION",
+      "title": "New business screens do not show Harborline operating records",
+      "status": "Pass",
+      "evidence": {
+        "leak": false,
+        "excerpt": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Ameniti"
+      }
+    },
+    {
+      "id": "WF-NEW-HOTEL-ROOMS",
+      "title": "New hotel rooms page does not show Harborline room 801",
+      "status": "Pass",
+      "evidence": "rs Room Type Floor Active Housekeeping Actions No physical room exists. Assignment cannot use a room number that has not been created. Create room Room number Room type Floor Active Save room Dev / QA"
+    }
+  ],
+  "notes": [
+    {
+      "builderButtons": [
+        "Company setup",
+        "Company overview",
+        "Businesses",
+        "Organization",
+        "People",
+        "Property setup",
+        "Hotel locations",
+        "Accommodation types",
+        "Room types",
+        "Rooms",
+        "Amenities",
+        "Business date",
+        "Rate plans",
+        "Availability",
+        "Rates & availability",
+        "Configuration exceptions",
+        "Reservation policies",
+        "Group inventory policy",
+        "Property policies",
+        "Housekeeping configuration",
+        "Housekeeping checklists",
+        "Housekeeping personnel",
+        "Hotel readiness",
+        "Room board",
+        "Solution builder",
+        "Module health",
+        "Roles & permissions",
+        "Operational users",
+        "Attendance setup",
+        "Readiness",
+        "Dark",
+        "Demo tools",
+        "Demo guide",
+        "Clear filters",
+        "Save room",
+        "Dev / QA"
+      ],
+      "builder": "WZ WorkzenX One Platform. Every Operation. Company setup Company overview Businesses Organization People Property setup Hotel locations Accommodation types Room types Rooms Amenities Business date Rate plans Availability Rates & availability Configuration exceptions Reservation policies Group inventory policy Property policies Housekeeping configuration Housekeeping checklists Housekeeping personn"
+    }
+  ],
+  "finishedAt": "2026-12-27T20:28:48.657Z"
+}
