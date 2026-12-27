@@ -5,6 +5,7 @@ import { firstAdminActor } from '../store/onboarding'
 import { refreshCache } from '../services/api/cache'
 import { clearOfflineQueue } from '../store/offline'
 import { subscribeQaMode } from '../services/api/modes'
+import { clearBusinessSelection, subscribeContext } from '../store/context'
 import type { Actor, ActorId, DemoScenario } from '../types/domain'
 import { AppContext, type AppContextValue } from './actorContext'
 
@@ -39,9 +40,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const bump = () => setRevision((value) => value + 1)
     const stopDb = subscribeDb(bump)
     const stopQa = subscribeQaMode(bump)
+    const stopContext = subscribeContext(bump)
     return () => {
       stopDb()
       stopQa()
+      stopContext()
     }
   }, [])
 
@@ -74,11 +77,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       resetDemo: () => {
         clearOfflineQueue()
+        clearBusinessSelection()
         saveSession(null)
         resetDb()
       },
       startScenario: (next: DemoScenario) => {
         clearOfflineQueue()
+        clearBusinessSelection()
         saveSession(null)
         resetDb(next)
         if (next === 'clean') {

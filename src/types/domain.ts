@@ -159,14 +159,32 @@ export type CollectionName =
   | 'entitlements'
   | 'invitations'
   | 'tenantAdmins'
+  | 'businesses'
+  | 'memberships'
+  | 'workspaces'
+  | 'legalEntities'
 
 export type DemoScenario = 'harborline' | 'clean'
 
 export type DemoDb = {
-  schemaVersion: 9 | 10
+  schemaVersion: 9 | 10 | 11
   scenario?: DemoScenario
+  migrationVersion?: number
+  migrationDiagnostics?: string[]
   idempotency: Record<string, { fingerprint: string; result: unknown; createdAt: string }>
   collections: Record<CollectionName, DemoRecord[]>
+}
+
+export type WorkContext = {
+  tenantId: string | null
+  companyId: string | null
+  legalEntityId: string | null
+  businessId: string | null
+  workspaceId: string | null
+  userId: string
+  membershipId: string | null
+  allowedScopes: string[]
+  contextVersion: number
 }
 
 export type ListQuery = {

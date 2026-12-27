@@ -2,11 +2,14 @@ import type { Actor, ApiResult, CollectionName, DemoDb, DemoRecord } from '../..
 import * as api from '../../store/api'
 import * as governance from '../../store/governance'
 import { getStorageError, loadDb } from '../../store/db'
+import { resolveWorkContext } from '../../store/context'
 import { callApi } from './client'
 import { getQaMode } from './modes'
 
 export type WorkspaceCache = {
   actorId: string
+  businessId: string | null
+  contextVersion: number
   db: DemoDb
   lists: Partial<Record<CollectionName, DemoRecord[]>>
   forbidden: string | null
@@ -26,6 +29,7 @@ export function getCache(): WorkspaceCache | null {
 
 export async function refreshCache(actor: Actor): Promise<ApiResult<WorkspaceCache>> {
   const mode = getQaMode()
+  const started = resolveWorkContext(actor)
   const loaded = await callApi(() => {
     const data = loadDb()
     const error = getStorageError()
@@ -42,13 +46,18 @@ export async function refreshCache(actor: Actor): Promise<ApiResult<WorkspaceCac
     const rows = api.listAll(actor, name)
     lists[name] = mode === 'empty' ? [] : rows
   }
-  cache = { actorId: actor.id, db: loaded.data, lists, forbidden: null }
+  const finished = resolveWorkContext(actor)
+  if (finished.contextVersion !== started.contextVersion || finished.businessId !== started.businessId) {
+    return refreshCache(actor)
+  }
+  cache = { actorId: actor.id, businessId: started.businessId, contextVersion: started.contextVersion, db: loaded.data, lists, forbidden: null }
   listeners.forEach((listener) => listener())
   return { ok: true, data: cache }
 }
 
 export function cachedList(actor: Actor, collection: CollectionName): DemoRecord[] {
-  if (cache && cache.actorId === actor.id) return cache.lists[collection] ?? []
+  const context = resolveWorkContext(actor)
+  if (cache && cache.actorId === actor.id && cache.businessId === context.businessId && cache.contextVersion === context.contextVersion) return cache.lists[collection] ?? []
   return api.listAll(actor, collection)
 }
 

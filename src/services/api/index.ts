@@ -11,6 +11,15 @@ import * as operations from '../../store/operations'
 import { scopeLabel } from '../../store/scope'
 import * as security from '../../store/security'
 import { cachedClock, cachedDb, cachedHistory, cachedList, cachedQueue, cachedRecord } from './cache'
+import { contextVersion } from '../../store/context'
+
+let editorVersion = 0
+export function rememberEditorContext(): void {
+  editorVersion = contextVersion()
+}
+function openedEditorVersion(): number {
+  return editorVersion || contextVersion()
+}
 import { isOfflineMode, queueCleaning, queueClock, queueWorkAction } from '../../store/offline'
 import { callApi } from './client'
 import { laravelRequest } from './http'
@@ -120,7 +129,7 @@ export function createRecord(actor: Actor, collection: CollectionName, permissio
 }
 
 export function updateRecord(actor: Actor, collection: CollectionName, id: string, permission: string, payload: Record<string, unknown>, expectedVersion: number) {
-  return mockOrHttp(() => api.updateRecord(actor, collection, id, permission, payload, expectedVersion), () => laravelRequest<DemoRecord>(`/${collection}/${id}`, { method: 'PUT', body: { ...payload, expectedVersion } }), { write: true })
+  return mockOrHttp(() => api.updateRecord(actor, collection, id, permission, { ...payload, contextVersion: payload.contextVersion ?? openedEditorVersion() }, expectedVersion), () => laravelRequest<DemoRecord>(`/${collection}/${id}`, { method: 'PUT', body: { ...payload, expectedVersion } }), { write: true })
 }
 
 export function transitionRecord(actor: Actor, collection: CollectionName, id: string, action: string, input: { comment?: string; checklist?: Record<string, boolean>; expectedVersion: number; approvedValue?: string }) {

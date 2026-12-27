@@ -1,4 +1,5 @@
 import { createCleanSeed, createSeed } from '../data/seed'
+import { migrateBusinessOwnership } from './migration'
 import type { ApiResult, CollectionName, DemoDb, DemoRecord, DemoScenario } from '../types/domain'
 
 const DB_KEY = 'workzenx.demo.db.v1'
@@ -58,7 +59,10 @@ function verifyLinks(db: DemoDb): string | null {
 function ensureCollections(db: DemoDb): DemoDb {
   const seed = db.scenario === 'clean' ? createCleanSeed() : createSeed()
   for (const name of Object.keys(seed.collections) as CollectionName[]) {
-    if (!db.collections[name]) db.collections[name] = name === 'entitlements' || name === 'invitations' || name === 'tenantAdmins' ? [] : seed.collections[name]
+    if (!db.collections[name]) {
+      const fresh = name === 'entitlements' || name === 'invitations' || name === 'tenantAdmins' || name === 'businesses' || name === 'memberships' || name === 'workspaces' || name === 'legalEntities'
+      db.collections[name] = fresh ? [] : seed.collections[name]
+    }
   }
   if (!db.idempotency) db.idempotency = {}
   if (!db.scenario) db.scenario = 'harborline'
@@ -74,6 +78,22 @@ function migrateFrom9(raw: string, parsed: DemoDb): DemoDb {
   ensureCollections(next)
   const after = collectionCounts(next)
   for (const [name, count] of Object.entries(before)) {
+    if (after[name] !== count) throw new Error(`Migration changed the ${name} count.`)
+  }
+  return migrateFrom10(raw, next, false)
+}
+
+function migrateFrom10(raw: string, parsed: DemoDb, preserve = true): DemoDb {
+  if (preserve) preserveOriginal(raw)
+  const before = collectionCounts(parsed)
+  const next = clone(parsed)
+  next.schemaVersion = 11
+  next.scenario = parsed.scenario === 'clean' ? 'clean' : 'harborline'
+  ensureCollections(next)
+  migrateBusinessOwnership(next)
+  const after = collectionCounts(next)
+  for (const [name, count] of Object.entries(before)) {
+    if (name === 'businesses' || name === 'memberships' || name === 'workspaces' || name === 'legalEntities') continue
     if (after[name] !== count) throw new Error(`Migration changed the ${name} count.`)
   }
   const linkError = verifyLinks(next)
@@ -96,14 +116,16 @@ export function loadDb(): DemoDb {
   try {
     const parsed = JSON.parse(raw) as DemoDb
     if (!parsed || typeof parsed !== 'object' || !parsed.collections) throw new Error('The saved demo data is unreadable.')
-    if (parsed.schemaVersion === 10) {
+    if (parsed.schemaVersion === 11) {
       const ready = ensureCollections(parsed)
+      if (ready.migrationVersion !== 1) migrateBusinessOwnership(ready)
       const linkError = verifyLinks(ready)
       if (linkError) throw new Error(linkError)
       storageError = null
       memoryDb = ready
       return ready
     }
+    if (parsed.schemaVersion === 10) return migrateFrom10(raw, parsed)
     if (parsed.schemaVersion === 9) return migrateFrom9(raw, parsed)
     throw new Error('The saved demo data uses an unsupported schema.')
   } catch (error) {

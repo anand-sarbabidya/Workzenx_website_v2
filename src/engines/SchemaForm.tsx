@@ -21,6 +21,7 @@ import { useActor } from '../context/actorContext'
 import { optionsFor } from '../services/api'
 import type { FormField, FormSchema, OptionItem } from '../types/schema'
 import { matchesCondition } from './conditions'
+import { setEditorDirty } from '../store/context'
 
 type Props = {
   schema: FormSchema
@@ -69,6 +70,7 @@ export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOn
         const next = all as Record<string, unknown>
         setValues(next)
         setDirty(true)
+        setEditorDirty(true)
         onValuesChange?.(serialize(schema, next))
       }}
       onFinishFailed={(info) => {
@@ -90,6 +92,7 @@ export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOn
           return
         }
         setDirty(false)
+        setEditorDirty(false)
       }}
     >
       {summary ? <Alert type="error" showIcon title={summary} style={{ marginBottom: 16 }} /> : null}

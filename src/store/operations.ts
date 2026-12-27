@@ -81,6 +81,7 @@ export function assignRooms(
     const assignment: DemoRecord = {
       id: newId('hk'),
       companyId: actor.companyId,
+      businessId: room.businessId ?? null,
       siteId: room.siteId,
       departmentId: actor.departmentId,
       teamId: input.teamId || employee?.teamId || actor.teamId,
@@ -176,6 +177,7 @@ export function submitCleaning(actor: Actor, id: string, payload: Record<string,
       const request: DemoRecord = {
         id: newId('sr'),
         companyId: actor.companyId,
+        businessId: current.businessId ?? room?.businessId ?? null,
         siteId: current.siteId,
         departmentId: current.siteId === 'site-hrc' ? 'dept-fac-hrc' : 'dept-fac',
         teamId: null,
@@ -461,6 +463,7 @@ export function reportAssetIssue(actor: Actor, assetId: string, description: str
   const request: DemoRecord = {
     id: newId('sr'),
     companyId: actor.companyId,
+    businessId: asset.businessId ?? null,
     siteId: asset.siteId,
     departmentId: asset.siteId === 'site-hrc' ? 'dept-fac-hrc' : 'dept-fac',
     createdAt: nowIso(),

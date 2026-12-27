@@ -8,22 +8,13 @@ import { FORMS } from '../metadata/forms'
 import { getRecord, listAll, readDb, transitionRecord, updateRecord } from '../services/api'
 import { StatusTag } from '../components/StatusTag'
 import { message } from '../ui/message'
+import { TenantCompanySetupPage } from './OrganizationPages'
 
 export function CompanySetupPage() {
   const { actor, revision } = useActor()
   const current = useApiResult(() => actor.companyId ? getRecord(actor, 'companies', actor.companyId) : Promise.resolve({ ok: false as const, error: { status: 403 as const, message: 'No company is linked to this actor.' } }), [actor.id, revision])
   if (actor.id === 'first_admin' && actorHas(actor, 'core.tenant.configure')) {
-    return (
-      <Card>
-        <Typography.Title level={3}>Company setup</Typography.Title>
-        <Alert
-          type="info"
-          showIcon
-          title="Setup access is open. Operational work is not."
-          description="This account can open company setup without a business. Saving a company profile, creating a business, and activating modules stay unavailable in this batch. Property and attendance permissions were not granted."
-        />
-      </Card>
-    )
+    return <TenantCompanySetupPage />
   }
   if (!actorHas(actor, 'core.tenant.configure') || !actor.companyId) {
     return <Alert type="warning" showIcon title="Access denied" description="Company setup is available to the Company Admin." />
@@ -34,7 +25,7 @@ export function CompanySetupPage() {
   return (
     <Card>
       <Typography.Title level={3}>Company setup</Typography.Title>
-      <Typography.Paragraph type="secondary">Harborline Hospitality Group operating defaults. Site timezones are maintained on each property.</Typography.Paragraph>
+      <Typography.Paragraph type="secondary">{String(company.tradeName ?? company.title)} operating defaults. Site timezones are maintained on each property.</Typography.Paragraph>
       <SchemaForm
         schema={FORMS.company}
         initialValues={company}

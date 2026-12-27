@@ -3,6 +3,7 @@ import { actorHas, getActor } from '../auth/actors'
 import { allowedClockActions, clockState, eventsFor, todayWorkDate, type ClockAction } from './attendance'
 import { executeClock } from './api'
 import { loadDb, nowIso } from './db'
+import { resolveWorkContext } from './context'
 import { runWorkAction, submitCleaning } from './operations'
 
 export type OfflineKind = 'clock' | 'cleaning' | 'work'
@@ -12,6 +13,8 @@ export type OfflineItem = {
   kind: OfflineKind
   actorId: string
   userId: string
+  businessId: string | null
+  contextVersion: number
   targetId: string
   label: string
   idempotencyKey: string
@@ -77,13 +80,17 @@ function fail<T>(status: 403 | 409 | 422, message: string): ApiResult<T> {
   return { ok: false, error: { status, message } }
 }
 
-function enqueue(item: Omit<OfflineItem, 'id' | 'createdAt' | 'status'>): ApiResult<DemoRecord> {
+function enqueue(item: Omit<OfflineItem, 'id' | 'createdAt' | 'status' | 'businessId' | 'contextVersion'> & Partial<Pick<OfflineItem, 'businessId' | 'contextVersion'>>): ApiResult<DemoRecord> {
   const queue = readOfflineQueue()
   if (queue.some((row) => row.targetId === item.targetId && row.kind === item.kind && row.status !== 'FAILED')) {
     return fail(409, 'This action is already waiting to sync.')
   }
+  const queuedActor = getActor(item.actorId as Actor['id'])
+  const queuedContext = resolveWorkContext(queuedActor)
   const next: OfflineItem = {
     ...item,
+    businessId: item.businessId ?? queuedContext.businessId,
+    contextVersion: item.contextVersion || queuedContext.contextVersion,
     id: `off-${crypto.randomUUID()}`,
     createdAt: nowIso(),
     status: 'PENDING',
@@ -188,6 +195,12 @@ export function syncOfflineQueue(): { synced: number; conflicts: number; failed:
   const remaining: OfflineItem[] = []
   for (const item of [...queue].reverse()) {
     const actor = getActor(item.actorId as Actor['id'])
+    const current = resolveWorkContext(actor)
+    if (item.businessId && current.businessId && item.businessId !== current.businessId) {
+      failed += 1
+      remaining.unshift({ ...item, status: 'FAILED', error: 'This queued action belongs to another business and was not moved.' })
+      continue
+    }
     let result: ApiResult<DemoRecord>
     if (item.kind === 'clock') {
       result = executeClock(actor, item.payload.action as ClockAction, {

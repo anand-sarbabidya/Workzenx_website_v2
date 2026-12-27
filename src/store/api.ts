@@ -13,6 +13,7 @@ import {
 import { publishNotification } from './communications'
 import { loadDb, newId, nowIso, rememberIdempotency, replayIdempotency, saveDb } from './db'
 import { inScope } from './scope'
+import { contextVersion, resolveWorkContext, TENANT_WIDE_COLLECTIONS } from './context'
 
 const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   tenants: ['platform.tenant.manage'],
@@ -26,6 +27,10 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   healthServices: ['platform.health.view'],
   featureFlags: ['platform.flag.manage'],
   companies: ['core.tenant.configure'],
+  businesses: ['core.tenant.configure'],
+  memberships: ['core.tenant.configure', 'core.user.manage'],
+  workspaces: ['core.tenant.configure'],
+  legalEntities: ['core.tenant.configure'],
   sites: ['core.tenant.configure', 'site.dashboard.view', 'workforce.employee.view', 'facility.request.create', 'tasks.task.create', 'attendance.clock.execute'],
   locations: ['core.tenant.configure', 'site.dashboard.view', 'facility.request.create', 'meetings.meeting.view', 'meetings.meeting.create'],
   departments: ['core.tenant.configure', 'workforce.employee.view', 'workforce.department.manage', 'tasks.task.create'],
@@ -257,6 +262,7 @@ export function optionsFor(actor: Actor, source: string, dependsOnValue?: string
   if (actor.companyId && collection !== 'plans' && collection !== 'tenants') {
     rows = rows.filter((row) => !row.companyId || row.companyId === actor.companyId)
   }
+  rows = rows.filter((row) => inScope(actor, collection, row))
   if (actor.siteIds.length && ['sites', 'departments', 'teams', 'locations', 'assets', 'rooms', 'employees', 'shifts'].includes(collection)) {
     if (actor.scope !== 'COMPANY' && actor.scope !== 'COMPANY/SITE' && actor.scope !== 'SYSTEM') {
       rows = rows.filter((row) => !row.siteId || actor.siteIds.includes(String(row.siteId)) || row.id === actor.siteIds[0])
@@ -302,6 +308,7 @@ function appendAudit(db: DemoDb, actor: Actor, action: string, collection: Colle
   const event: DemoRecord = {
     id: newId('aud'),
     companyId: record.companyId,
+    businessId: record.businessId ?? resolveWorkContext(actor).businessId,
     siteId: record.siteId ?? null,
     createdAt: nowIso(),
     updatedAt: nowIso(),
@@ -372,6 +379,9 @@ export function createRecord(
   const validation = validatePayload(actor, db, collection, payload, null)
   if (validation) return fail(422, 'Please correct the highlighted fields.', validation)
 
+  if (!TENANT_WIDE_COLLECTIONS.has(collection) && actor.companyId && actor.companyId !== 'co-harborline' && !resolveWorkContext(actor, db).businessId) {
+    return fail(409, 'Select a business before saving this record.')
+  }
   const record = buildRecord(actor, db, collection, payload)
   db.collections[collection].unshift(record)
   appendAudit(db, actor, `${collection}.create`, collection, record)
@@ -415,6 +425,9 @@ export function updateRecord(
   if (index < 0) return fail(404, 'Record not found.')
   const current = db.collections[collection][index]
   if (!inScope(actor, collection, current)) return fail(403, 'This record is outside your data scope.')
+  const opened = Number(payload.contextVersion ?? contextVersion())
+  if (opened !== contextVersion()) return fail(409, 'This edit belongs to a previous business context. Refresh and try again.')
+  delete payload.contextVersion
   if (current.version !== expectedVersion) return fail(409, 'This record changed since you opened it. Refresh and try again.')
   if ('status' in payload && payload.status !== current.status) {
     return fail(422, 'Status changes must use a workflow action.', { status: 'Use a workflow action instead of editing status.' })
@@ -598,6 +611,7 @@ export function transitionRecord(
     const wo: DemoRecord = {
       id: newId('wo'),
       companyId: current.companyId,
+      businessId: current.businessId ?? null,
       siteId: current.siteId,
       departmentId: current.departmentId,
       teamId: current.teamId ?? 'team-fac-hvac',
@@ -839,8 +853,11 @@ function validatePayload(
   if (collection === 'sites') {
     const code = String(payload.siteCode ?? '').trim().toUpperCase()
     if (!code) fields.siteCode = 'Site code is required.'
-    const duplicate = db.collections.sites.find((row) => String(row.siteCode).toUpperCase() === code && row.id !== current?.id)
-    if (duplicate) fields.siteCode = 'Site code must be unique in this company.'
+    const businessId = resolveWorkContext(actor, db).businessId
+    const duplicate = db.collections.sites.find((row) => String(row.siteCode).toUpperCase() === code && row.id !== current?.id && (!businessId || row.businessId === businessId))
+    if (duplicate) fields.siteCode = 'Site code must be unique in this business.'
+    const company = db.collections.companies.find((row) => row.id === actor.companyId)
+    if (!current && company?.organizationStructureEnabled === false) fields.siteCode = 'Turn on organization structure before creating a site.'
     if (!String(payload.name ?? '').trim()) fields.name = 'Site name is required.'
     if (!String(payload.timezone ?? '').trim()) fields.timezone = 'Select an IANA timezone.'
   }
@@ -851,6 +868,9 @@ function validatePayload(
       const parent = db.collections.locations.find((row) => row.id === payload.parentId)
       if (!parent) fields.parentId = 'Parent location was not found.'
       if (parent && current && isDescendant(db, current.id, String(payload.parentId))) fields.parentId = 'This parent would create a cycle.'
+      const siteId = payload.siteId ?? current?.siteId
+      if (parent && siteId && parent.siteId !== siteId) fields.parentId = `Parent ${String(payload.parentId)} is not on this site.`
+      if (parent && parent.businessId && parent.businessId !== resolveWorkContext(actor, db).businessId) fields.parentId = 'Parent location belongs to another business.'
     }
   }
   if (collection === 'employees') {
@@ -1043,6 +1063,7 @@ function buildRecord(actor: Actor, db: DemoDb, collection: CollectionName, paylo
   const base: DemoRecord = {
     id,
     companyId: collection === 'tenants' || collection === 'plans' || collection === 'catalogModules' || collection === 'platformUsers' || collection === 'featureFlags' || collection === 'healthServices' ? null : actor.companyId,
+    businessId: TENANT_WIDE_COLLECTIONS.has(collection) || collection === 'tenants' || collection === 'plans' ? null : resolveWorkContext(actor, db).businessId,
     siteId: (payload.siteId as string) ?? (payload.primarySiteId as string) ?? null,
     departmentId: (payload.departmentId as string) ?? null,
     teamId: (payload.teamId as string) ?? null,

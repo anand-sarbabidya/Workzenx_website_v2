@@ -8,6 +8,8 @@ const REPORT_REDIRECTS = new Set(['/workforce-reports', '/team-reports', '/hk/re
 
 const RULES: Rule[] = [
   { prefix: '/company', permission: 'core.tenant.configure' },
+  { prefix: '/businesses', permission: 'core.tenant.configure' },
+  { prefix: '/organization', permission: 'core.tenant.configure' },
   { prefix: '/platform/invitations', permission: 'platform.tenant.manage' },
   { prefix: '/onboarding/ready' },
   { prefix: '/m/tenants/register', permission: 'platform.tenant.manage' },

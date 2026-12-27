@@ -6,12 +6,12 @@ import { useActor } from '../context/actorContext'
 import { globalSearch, type SearchHit } from '../services/api'
 
 export function GlobalSearch({ compact }: { compact: boolean }) {
-  const { actor } = useActor()
+  const { actor, revision } = useActor()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [result, setResult] = useState<{ key: string; hits: SearchHit[] }>({ key: '', hits: [] })
-  const searchKey = open ? `${actor.id}|${query}` : ''
+  const searchKey = open ? `${actor.id}|${revision}|${query}` : ''
   const hits = result.key === searchKey ? result.hits : []
   const loading = open && result.key !== searchKey
 
@@ -34,7 +34,7 @@ export function GlobalSearch({ compact }: { compact: boolean }) {
       setResult({ key: searchKey, hits: found.ok ? found.data : [] })
     })
     return () => { cancelled = true }
-  }, [actor, open, query, searchKey])
+  }, [actor, open, query, revision, searchKey])
 
   const go = (hit: SearchHit) => {
     setOpen(false)

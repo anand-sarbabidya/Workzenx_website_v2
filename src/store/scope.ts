@@ -1,4 +1,5 @@
 import { loadDb } from './db'
+import { resolveWorkContext, TENANT_WIDE_COLLECTIONS } from './context'
 import type { Actor, CollectionName, DemoRecord } from '../types/domain'
 
 const PLATFORM_COLLECTIONS: CollectionName[] = [
@@ -31,7 +32,8 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
   }
 
   if (collection === 'notifications') {
-    return record.recipientUserId === actor.userId || record.recipientEmployeeId === actor.employeeId
+    const owned = record.recipientUserId === actor.userId || record.recipientEmployeeId === actor.employeeId
+    return owned && businessVisible(actor, collection, record)
   }
 
   if (collection === 'notificationPreferences') {
@@ -60,6 +62,7 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
   if (!record.companyId && actor.companyId && !PLATFORM_COLLECTIONS.includes(collection)) {
     return collection === 'companies' ? record.id === actor.companyId : false
   }
+  if (!businessVisible(actor, collection, record)) return false
 
   switch (actor.scope) {
     case 'COMPANY':
@@ -96,6 +99,33 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
   }
 }
 
+function businessVisible(actor: Actor, collection: CollectionName, record: DemoRecord): boolean {
+  if (TENANT_WIDE_COLLECTIONS.has(collection)) {
+    if (collection === 'businesses' || collection === 'memberships') {
+      if (actor.id === 'company_admin' || actor.id === 'first_admin' || actor.scope === 'COMPANY' || actor.scope === 'COMPANY/SITE') {
+        return !actor.companyId || record.companyId === actor.companyId
+      }
+      const context = resolveWorkContext(actor)
+      if (collection === 'businesses') return context.allowedScopes.includes(record.id)
+      return record.userId === actor.userId
+    }
+    return true
+  }
+  if (collection === 'auditEvents' || collection === 'sessions' || collection === 'devices' || collection === 'securityEvents' || collection === 'deniedActions' || collection === 'syncConflicts') {
+    return true
+  }
+  if (record.unavailable) return false
+  const context = resolveWorkContext(actor)
+  if (!context.businessId) {
+    if (actor.companyId === 'co-harborline') return !record.businessId || record.businessId === 'bus-harborline-legacy'
+    return false
+  }
+  if (!record.businessId) {
+    return actor.companyId === 'co-harborline' && context.businessId === 'bus-harborline-legacy' && record.companyId === 'co-harborline'
+  }
+  return record.businessId === context.businessId
+}
+
 function ownsRecord(actor: Actor, record: DemoRecord): boolean {
   const employeeId = actor.employeeId
   if (!employeeId) return record.createdBy === actor.userId
@@ -122,7 +152,11 @@ export function scopeLabel(actor: Actor, sites: DemoRecord[]): string {
     const tenant = db.collections.tenants.find((row) => row.id === admin?.tenantId)
     return tenant ? String(tenant.title) : 'Tenant setup'
   }
-  if (actor.scope === 'COMPANY' || actor.scope === 'COMPANY/SITE' || actor.scope === 'COMPANY/SYSTEM') return 'Harborline Hospitality Group'
+  if (actor.scope === 'COMPANY' || actor.scope === 'COMPANY/SITE' || actor.scope === 'COMPANY/SYSTEM') {
+    const db = loadDb()
+    const company = db.collections.companies.find((row) => row.id === actor.companyId)
+    return company ? String(company.tradeName ?? company.title) : 'Company'
+  }
   if (actor.siteIds.length === 1) {
     const site = sites.find((item) => item.id === actor.siteIds[0])
     return site ? String(site.title) : actor.scope

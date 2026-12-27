@@ -82,6 +82,18 @@ body { margin: 0; }
   white-space: nowrap;
 }
 
+.business-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 280px;
+}
+.business-slot .ant-select-selector {
+  background: rgba(255,255,255,0.12) !important;
+  color: white !important;
+}
+
 .topbar .scope-chip {
   max-width: 260px;
   overflow: hidden;

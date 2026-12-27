@@ -10,6 +10,9 @@ export type NavItem = {
 export const MENUS: Record<ActorId, NavItem[]> = {
   first_admin: [
     { key: 'setup', label: 'Company setup', path: '/company', permission: 'core.tenant.configure' },
+    { key: 'overview', label: 'Company overview', path: '/company/overview', permission: 'core.tenant.configure' },
+    { key: 'businesses', label: 'Businesses', path: '/businesses', permission: 'core.tenant.configure' },
+    { key: 'organization', label: 'Organization', path: '/organization', permission: 'core.tenant.configure' },
   ],
   system_super_admin: [
     { key: 'dashboard', label: 'Dashboard', path: '/' },
@@ -26,6 +29,8 @@ export const MENUS: Record<ActorId, NavItem[]> = {
   company_admin: [
     { key: 'dashboard', label: 'Dashboard', path: '/' },
     { key: 'company', label: 'Company setup', path: '/company', permission: 'core.tenant.configure' },
+    { key: 'businesses', label: 'Businesses', path: '/businesses', permission: 'core.tenant.configure' },
+    { key: 'organization', label: 'Organization', path: '/organization', permission: 'core.tenant.configure' },
     { key: 'sites', label: 'Sites & location hierarchy', path: '/m/sites', permission: 'core.tenant.configure' },
     { key: 'users', label: 'Users', path: '/m/users', permission: 'core.user.manage' },
     { key: 'roles', label: 'Roles & permissions', path: '/m/roles', permission: 'core.role.manage' },

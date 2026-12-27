@@ -6,7 +6,7 @@ import { SchemaForm } from '../engines/SchemaForm'
 import { SchemaList } from '../engines/SchemaList'
 import { StandardDetailPage } from '../engines/StandardDetailPage'
 import { MODULES } from '../metadata/modules'
-import { createRecord, getRecord, updateRecord } from '../services/api'
+import { createRecord, getRecord, rememberEditorContext, updateRecord } from '../services/api'
 import { FORMS } from '../metadata/forms'
 import { SchemaForm as LocationForm } from '../engines/SchemaForm'
 import { createRecord as createLocation } from '../services/api'
@@ -135,7 +135,10 @@ export function ModuleEditPage() {
   const [current, setCurrent] = useState<Awaited<ReturnType<typeof getRecord>> | null>(null)
   useEffect(() => {
     if (!config) return
-    getRecord(actor, config.collection, id).then(setCurrent)
+    getRecord(actor, config.collection, id).then((result) => {
+      rememberEditorContext()
+      setCurrent(result)
+    })
   }, [actor, config, id, revision])
   if (moduleKey === 'webhooks') return <Navigate to={`/connect/webhooks/${id}/edit`} replace />
   if (moduleKey === 'integrations') return <Navigate to={`/connect/apps/${id}/edit`} replace />

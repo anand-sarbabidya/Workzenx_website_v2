@@ -4,6 +4,8 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { useActor } from '../context/actorContext'
 import { useNowIso } from '../hooks/useNow'
 import { clockCached, listCached } from '../services/api'
+import { resolveWorkContext } from '../store/context'
+import { Alert } from 'antd'
 import { queueCached, historyCached } from '../services/api'
 import { todayWorkDate } from '../services/api'
 import type { Actor } from '../types/domain'
@@ -16,10 +18,14 @@ export function DashboardPage() {
   void revision
   const now = useNowIso()
   const widgets = widgetsFor(actor, now)
+  const context = resolveWorkContext(actor)
+  const sites = listCached(actor, 'sites')
+  const emptyBusiness = Boolean(context.businessId) && sites.length === 0 && actor.companyId !== 'co-harborline'
   return (
     <div>
       <Typography.Title level={3} style={{ marginBottom: 4 }}>{actor.id === 'employee' ? 'My Day' : `${actor.title} dashboard`}</Typography.Title>
       <Typography.Paragraph type="secondary">{actor.purpose}. Scope: {actor.scope} — {actor.scopeMeaning}.</Typography.Paragraph>
+      {emptyBusiness ? <Alert type="info" showIcon title="This business has no records yet" description="Configure the workspace or add a site to begin. Demo records from another business are not shown." style={{ marginBottom: 16 }} /> : null}
       {actor.id === 'employee' ? <EmployeeDaySummary /> : null}
       {actor.id === 'integration_admin' ? <LastSyncNote /> : null}
       {actor.id === 'company_admin' ? <AttentionList actor={actor} /> : null}

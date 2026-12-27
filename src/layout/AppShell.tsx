@@ -28,6 +28,7 @@ import { routeAccess } from '../auth/access'
 import { ForbiddenView, MissingView } from '../components/ForbiddenView'
 import type { ActorId, DemoDb } from '../types/domain'
 import { message } from '../ui/message'
+import { BusinessSwitcher } from '../components/BusinessSwitcher'
 
 const { Header, Sider, Content } = Layout
 
@@ -278,6 +279,7 @@ export function AppShell() {
           <header className="phone-header">
             <strong>WorkzenX</strong>
             <GlobalSearch compact />
+            <BusinessSwitcher mobile />
             <span className="actor-chip"><PersonMark name={actor.name} size={24} />{actor.name}</span>
           </header>
           <div className="phone-body">{page}</div>
@@ -334,6 +336,7 @@ export function AppShell() {
               <Typography.Text className="topbar-label">Actor</Typography.Text>
               {actorSelect}
             </div>
+            <BusinessSwitcher mobile={narrow} />
           </Space>
           <div className="topbar-trail">
             {compactHeader ? demoTools : preferenceControls}

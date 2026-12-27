@@ -79,6 +79,10 @@ const empty = (): Record<CollectionName, DemoRecord[]> => ({
   entitlements: [],
   invitations: [],
   tenantAdmins: [],
+  businesses: [],
+  memberships: [],
+  workspaces: [],
+  legalEntities: [],
 })
 
 function dhakaDate(offsetDays = 0): string {
@@ -1432,7 +1436,79 @@ export function createSeed(): DemoDb {
     rec({ id: 'chk-wo', ref: 'CHK-04', title: 'Facility work order completion', status: 'ACTIVE', appliesTo: 'WORK_ORDER', items: [{ id: 'wo-1', label: 'Make the area safe', required: true }, { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true }, { id: 'wo-3', label: 'Record the meter or test reading', required: false }] }),
   ]
 
-  return { schemaVersion: 10, scenario: 'harborline', collections, idempotency: {} }
+  tagHarborlineBusiness(collections)
+  return { schemaVersion: 11, scenario: 'harborline', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
+}
+
+export const LEGACY_BUSINESS_ID = 'bus-harborline-legacy'
+
+const TENANT_WIDE = new Set([
+  'tenants', 'plans', 'subscriptions', 'catalogModules', 'platformUsers', 'healthServices', 'featureFlags',
+  'companies', 'entitlements', 'invitations', 'tenantAdmins', 'businesses', 'memberships', 'legalEntities',
+])
+
+function tagHarborlineBusiness(collections: Record<CollectionName, DemoRecord[]>): void {
+  const stamp = '2026-12-01T04:00:00.000Z'
+  collections.businesses = [{
+    id: LEGACY_BUSINESS_ID,
+    companyId: CO,
+    tenantId: 'ten-harbor',
+    businessId: LEGACY_BUSINESS_ID,
+    siteId: null,
+    departmentId: null,
+    teamId: null,
+    createdAt: stamp,
+    updatedAt: stamp,
+    createdBy: 'user-farah',
+    version: 1,
+    status: 'ACTIVE',
+    ref: 'BUS-LEGACY',
+    title: 'Harborline Hospitality',
+    name: 'Harborline Hospitality',
+    businessType: 'Hotel',
+    localCode: 'HTL',
+    workspaceState: 'ACTIVE',
+    legacyDemo: true,
+  }]
+  collections.workspaces = [{
+    id: 'ws-harborline-legacy',
+    companyId: CO,
+    tenantId: 'ten-harbor',
+    businessId: LEGACY_BUSINESS_ID,
+    siteId: null,
+    departmentId: null,
+    teamId: null,
+    createdAt: stamp,
+    updatedAt: stamp,
+    createdBy: 'user-farah',
+    version: 1,
+    status: 'ACTIVE',
+    ref: 'WS-LEGACY',
+    title: 'Harborline workspace',
+    state: 'ACTIVE',
+  }]
+  collections.legalEntities = [{
+    id: 'le-harborline',
+    companyId: CO,
+    tenantId: 'ten-harbor',
+    siteId: null,
+    departmentId: null,
+    teamId: null,
+    createdAt: stamp,
+    updatedAt: stamp,
+    createdBy: 'user-farah',
+    version: 1,
+    status: 'ACTIVE',
+    ref: 'LE-HL',
+    title: 'Harborline Hospitality Group Ltd.',
+    name: 'Harborline Hospitality Group Ltd.',
+  }]
+  for (const [name, rows] of Object.entries(collections) as Array<[CollectionName, DemoRecord[]]>) {
+    if (TENANT_WIDE.has(name)) continue
+    for (const row of rows) {
+      if (row.companyId === CO && !row.businessId) row.businessId = LEGACY_BUSINESS_ID
+    }
+  }
 }
 
 export function createCleanSeed(): DemoDb {
@@ -1497,7 +1573,7 @@ export function createCleanSeed(): DemoDb {
     }),
   ]
 
-  return { schemaVersion: 10, scenario: 'clean', collections, idempotency: {} }
+  return { schemaVersion: 11, scenario: 'clean', migrationVersion: 1, migrationDiagnostics: [], collections, idempotency: {} }
 }
 
 function companyPerms(): string[] {

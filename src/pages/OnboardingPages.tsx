@@ -17,7 +17,7 @@ export function AcceptInvitationPage() {
       <main className="onboarding-page">
         <Card>
           <Typography.Title level={3}>Account activated</Typography.Title>
-          <Typography.Paragraph>Your administrator account is Active. Company setup can open after you sign in. Business creation, property configuration, and attendance stay unavailable because those permissions were not granted.</Typography.Paragraph>
+          <Typography.Paragraph>Your administrator account is Active. Company setup can open after you sign in. Property operations and attendance stay unavailable because those permissions were not granted.</Typography.Paragraph>
           <Button type="primary" onClick={() => navigate('/sign-in')}>Continue to sign in</Button>
         </Card>
       </main>
