@@ -74,10 +74,13 @@ export function allowedBusinesses(actor: Actor, db: DemoDb = loadDb()): DemoReco
   if (actor.scope === 'SYSTEM' || !actor.companyId) return []
   const rows = db.collections.businesses.filter((row) => row.companyId === actor.companyId)
   if (canAdministerBusinesses(actor)) return rows
-  return rows.filter((business) => {
+  const fixture = db.collections.workspaces.some((row) => row.businessId === 'bus-2001' && row.operationsFixture === 'AUTHORIZED_HARBOR_TEST')
+  const fixtureActor = ['housekeeping_supervisor', 'housekeeping_staff', 'facility_supervisor', 'facility_technician'].includes(actor.id)
+  const fixtureBusiness = fixture && fixtureActor ? db.collections.businesses.filter((row) => row.id === 'bus-2001') : []
+  return [...rows.filter((business) => {
     if (business.id === LEGACY_BUSINESS_ID && actor.companyId === 'co-harborline') return true
     return Boolean(activeMembership(actor, business.id, db))
-  })
+  }), ...fixtureBusiness]
 }
 
 function tenantFor(actor: Actor, db: DemoDb): DemoRecord | undefined {

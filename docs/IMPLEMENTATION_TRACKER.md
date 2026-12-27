@@ -20,5 +20,12 @@ This tracker records assessed implementation coverage for the current project. H
 | SCR-B21 | Group inventory policy | Implemented. FEAT-00283. A seven-room preview can refuse without creating a block. | `/hotel/group-policy` |
 | SCR-B22 | Minimum person records | Implemented. People are saved without login, payroll, or attendance. EMP-290 stays on the Quay isolation fixture. | `/organization/people` |
 | — | Rates and availability calendar | Implemented for this batch. A day inside a longer schedule is not split; the source schedule is the edit path. | `/hotel/rates` |
+| SCR-B12 | Housekeeping status codes, schedules, and priorities | Implemented. Saving a label does not clean or release a room, and saving a schedule creates no job. | `/hk/configuration` |
+| SCR-B13 | Cleaning checklists | Implemented. Required blank items and duplicate order are refused. A running job keeps its frozen version. | `/hk/checklists`, `/admin/checklists` |
+| SCR-B14 | Maintenance restrictions | Implemented. MOD-027 off uses a local hold and hides the work order. Clearing is separate. | `/hotel/rooms/:id` |
+| SCR-B15 | Housekeeping personnel | Implemented. EMP-290 is refused and is not listed in Harbor. | `/hk/personnel` |
+| SCR-B16 | Hotel roles | Implemented on the shared role editor. A role preview before invitation does not claim Laila has access. | `/m/roles` |
+| SCR-B17 | Hotel readiness | Implemented. Mark ready does not activate the workspace. | `/hotel/readiness` |
+| SCR-B20 | Charge types | Implemented when MOD-005 is active. Blank default amount stays distinct from zero. | `/folio/charge-types` |
 
-Open decisions carried forward: the exact property-activation checklist remains Open. Amenity fields and person department are Proposed in V3.5.
+Open decisions carried forward: the exact property-activation checklist remains Open. Amenity fields and person department are Proposed in V3.5. HRS-DEC-003 stays Open: Harbor inspection pass does not release the room. MBD department versus property stays Open.

@@ -14,6 +14,11 @@ const ModuleEditPage = lazy(() => import('./pages/ModulePages').then((module) =>
 const ModuleListPage = lazy(() => import('./pages/ModulePages').then((module) => ({ default: module.ModuleListPage })))
 const ApprovalRulesBuilderPage = lazy(() => import('./pages/AdminBuilderPages').then((module) => ({ default: module.ApprovalRulesBuilderPage })))
 const ChecklistTemplateBuilderPage = lazy(() => import('./pages/AdminBuilderPages').then((module) => ({ default: module.ChecklistTemplateBuilderPage })))
+const HousekeepingConfigurationPage = lazy(() => import('./pages/HousekeepingPages').then((module) => ({ default: module.HousekeepingConfigurationPage })))
+const HotelChecklistPage = lazy(() => import('./pages/HousekeepingPages').then((module) => ({ default: module.HotelChecklistPage })))
+const HousekeepingPersonnelPage = lazy(() => import('./pages/HousekeepingPages').then((module) => ({ default: module.HousekeepingPersonnelPage })))
+const ChargeTypesPage = lazy(() => import('./pages/HousekeepingPages').then((module) => ({ default: module.ChargeTypesPage })))
+const HotelReadinessPage = lazy(() => import('./pages/HousekeepingPages').then((module) => ({ default: module.HotelReadinessPage })))
 const AnnouncementsPage = lazy(() => import('./pages/CommunicationsPages').then((module) => ({ default: module.AnnouncementsPage })))
 const DeliveryLogsPage = lazy(() => import('./pages/CommunicationsPages').then((module) => ({ default: module.DeliveryLogsPage })))
 const InboxPage = lazy(() => import('./pages/CommunicationsPages').then((module) => ({ default: module.InboxPage })))
@@ -158,6 +163,11 @@ export default function App() {
             <Route path="/hotel/group-policy" element={<GroupPolicyPage />} />
             <Route path="/hotel/property-policies" element={<PropertyPolicyPage />} />
             <Route path="/hotel/rates" element={<RatesCalendarPage />} />
+            <Route path="/hotel/readiness" element={<HotelReadinessPage />} />
+            <Route path="/hk/configuration" element={<HousekeepingConfigurationPage />} />
+            <Route path="/hk/checklists" element={<HotelChecklistPage />} />
+            <Route path="/hk/personnel" element={<HousekeepingPersonnelPage />} />
+            <Route path="/folio/charge-types" element={<ChargeTypesPage />} />
             <Route path="/organization/sites/new" element={<HarborSitePage />} />
             <Route path="/modules" element={<ModuleConfigPage />} />
             <Route path="/modules/health" element={<ModuleHealthPage />} />

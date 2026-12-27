@@ -85,10 +85,10 @@ export function ApprovalRulesBuilderPage() {
 export function ChecklistTemplateBuilderPage() {
   const { actor, revision } = useActor()
   const query = useLiveQuery(() => listAll(actor, 'checklistTemplates'), [actor.id, revision])
-  const [items, setItems] = useState([{ id: 'i1', label: '', required: true }])
+  const [items, setItems] = useState([{ id: 'i1', label: '', required: true, order: 1, photoRequired: false }])
   const [editing, setEditing] = useState<string | undefined>()
   const [form] = Form.useForm()
-  if (!actorHas(actor, 'checklist.template.manage')) return <Alert type="warning" showIcon title="Access denied" description="Checklist templates are managed by the Company Admin." />
+  if (!actorHas(actor, 'checklist.template.manage') && !actorHas(actor, 'housekeeping.configure')) return <Alert type="warning" showIcon title="Access denied" description="Checklist templates are managed by the Company Admin." />
   if (query.loading) return <Card loading />
   if (query.data && !query.data.ok) return <Alert type="warning" title="Access denied" description={query.data.error.message} />
   const rows = query.data?.ok ? query.data.data : []
@@ -108,7 +108,7 @@ export function ChecklistTemplateBuilderPage() {
               message.success(`${result.data.ref} saved`)
               setEditing(undefined)
               form.resetFields()
-              setItems([{ id: 'i1', label: '', required: true }])
+              setItems([{ id: 'i1', label: '', required: true, order: 1, photoRequired: false }])
             }
           }}
         >
@@ -126,10 +126,21 @@ export function ChecklistTemplateBuilderPage() {
               <Input placeholder="Item label" value={item.label} onChange={(event) => setItems((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, label: event.target.value } : row))} />
               <Switch checked={item.required} onChange={(checked) => setItems((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, required: checked } : row))} />
               <Typography.Text>Required</Typography.Text>
+              <InputNumber aria-label={`Checklist order ${index + 1}`} value={item.order} onChange={(value) => setItems((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, order: Number(value ?? index + 1) } : row))} />
+              <Switch aria-label={`Photo required ${index + 1}`} checked={item.photoRequired} onChange={(checked) => setItems((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, photoRequired: checked } : row))} />
+              <Button onClick={() => setItems((current) => {
+                const next = [...current]
+                if (index === 0) return current
+                const swap = next[index - 1]
+                next[index - 1] = next[index]
+                next[index] = swap
+                return next.map((row, order) => ({ ...row, order: order + 1 }))
+              })}>Move up</Button>
+              <Button onClick={() => setItems((current) => current.filter((_, rowIndex) => rowIndex !== index).map((row, order) => ({ ...row, order: order + 1 })))}>Remove</Button>
             </Space>
           ))}
           <Space>
-            <Button onClick={() => setItems((current) => [...current, { id: `i${current.length + 1}`, label: '', required: true }])}>Add item</Button>
+            <Button onClick={() => setItems((current) => [...current, { id: `i${current.length + 1}`, label: '', required: true, order: current.length + 1, photoRequired: false }])}>Add item</Button>
             <Button type="primary" htmlType="submit">Save checklist</Button>
           </Space>
         </Form>
@@ -138,7 +149,7 @@ export function ChecklistTemplateBuilderPage() {
         <Card key={row.id} title={`${row.ref} · ${row.title}`} extra={<Space><StatusTag value={row.status} /><Button size="small" onClick={() => {
           setEditing(row.id)
           form.setFieldsValue({ title: row.title, appliesTo: row.appliesTo })
-          setItems(Array.isArray(row.items) ? (row.items as Array<{ id: string; label: string; required: boolean }>).map((item) => ({ ...item })) : [{ id: 'i1', label: '', required: true }])
+          setItems(Array.isArray(row.items) ? (row.items as Array<{ id: string; label: string; required: boolean; order?: number; photoRequired?: boolean }>).map((item, index) => ({ id: item.id, label: item.label, required: item.required, order: item.order ?? index + 1, photoRequired: item.photoRequired === true })) : [{ id: 'i1', label: '', required: true, order: 1, photoRequired: false }])
         }}>Edit</Button></Space>}>
           <Typography.Text type="secondary">{String(row.appliesTo).replaceAll('_', ' ')}</Typography.Text>
           <ul>

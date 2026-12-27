@@ -151,6 +151,9 @@ export function queueCleaning(actor: Actor, id: string, payload: Record<string, 
   const responses = (payload.checklistResponses ?? assignment.checklistResponses ?? {}) as Record<string, boolean>
   const items = Array.isArray(assignment.checklist) ? assignment.checklist as Array<{ id: string; required: boolean }> : []
   if (items.some((item) => item.required && !responses[item.id])) return fail(422, 'Complete every required checklist item before this action.')
+  const photoItems = Array.isArray(assignment.checklist) ? assignment.checklist as Array<{ photoRequired?: boolean }> : []
+  const photos = Array.isArray(payload.evidence) ? payload.evidence : Array.isArray(assignment.attachments) ? assignment.attachments : []
+  if (photoItems.some((item) => item.photoRequired) && photos.length === 0) return fail(422, 'A photo is required by the frozen checklist before submission.')
   return enqueue({
     kind: 'cleaning',
     actorId: actor.id,

@@ -8,6 +8,8 @@ const KNOWN = new Set([
   'attendance.clock.execute', 'attendance.record.view', 'attendance.correction.create', 'attendance.correction.approve',
   'attendance.policy.manage', 'attendance.employee.manage', 'property.configure', 'rooms.configure', 'rates.configure', 'reservations.policy.configure',
   'workforce.employee.view', 'workforce.employee.create', 'workforce.employee.update',
+  'housekeeping.configure', 'folio.configure', 'reservations.manage', 'frontdesk.checkin',
+  'housekeeping.assignment.assign', 'housekeeping.assignment.view', 'housekeeping.inspection.verify', 'housekeeping.cleaning.execute',
 ])
 
 const SCOPES = new Set(['OWN', 'ASSIGNED', 'TEAM', 'DEPARTMENT', 'SITE', 'COMPANY'])
@@ -51,6 +53,14 @@ export function saveRoleGrant(actor: Actor, input: {
   if (input.permissions.includes('rates.configure') || input.permissions.includes('reservations.policy.configure')) {
     const db = loadDb()
     if (!moduleIsActive(db, actor, 'MOD-003', input.businessId)) return fail(422, 'rates.configure and reservations.policy.configure cannot be saved while MOD-003 is inactive.')
+  }
+  if (input.permissions.includes('housekeeping.configure')) {
+    const db = loadDb()
+    if (!moduleIsActive(db, actor, 'MOD-006', input.businessId)) return fail(422, 'housekeeping.configure cannot be saved while MOD-006 is inactive.')
+  }
+  if (input.permissions.includes('folio.configure')) {
+    const db = loadDb()
+    if (!moduleIsActive(db, actor, 'MOD-005', input.businessId)) return fail(422, 'folio.configure cannot be saved while MOD-005 is inactive.')
   }
   if ((input.scope === 'TEAM' || input.scope === 'DEPARTMENT' || input.scope === 'SITE') && input.scopeIds.length === 0) {
     return fail(422, 'Select a named target for this scope.')

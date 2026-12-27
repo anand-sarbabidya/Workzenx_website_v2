@@ -63,6 +63,12 @@ const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   groupPolicies: ['reservations.policy.configure', 'property.configure'],
   propertyPolicies: ['property.configure'],
   configurationExceptions: ['rooms.configure', 'property.configure'],
+  housekeepingStatuses: ['housekeeping.configure', 'core.tenant.configure', 'housekeeping.assignment.view'],
+  cleaningSchedules: ['housekeeping.configure', 'core.tenant.configure'],
+  housekeepingPriorities: ['housekeeping.configure', 'core.tenant.configure', 'housekeeping.assignment.view'],
+  roomRestrictions: ['rooms.configure', 'property.configure', 'housekeeping.configure', 'housekeeping.assignment.view'],
+  housekeepingEligibility: ['housekeeping.configure', 'core.tenant.configure', 'housekeeping.assignment.assign'],
+  chargeTypes: ['folio.configure', 'core.tenant.configure'],
   housekeepingAssignments: ['housekeeping.assignment.view', 'housekeeping.cleaning.execute', 'housekeeping.inspection.verify'],
   assets: ['assets.asset.view', 'facility.request.create'],
   meetings: ['meetings.meeting.view', 'meetings.meeting.create'],
@@ -1381,7 +1387,21 @@ function syncRoomFromAssignment(db: DemoDb, assignment: DemoRecord, actionKey: s
   if (!room) return
   if (actionKey === 'accept' || actionKey === 'start') room.status = 'CLEANING'
   if (actionKey === 'submit_inspection') room.status = 'PENDING_INSPECTION'
-  if (actionKey === 'pass') room.status = 'READY'
+  if (actionKey === 'pass') {
+    const hold = db.collections.roomRestrictions?.find((row) => row.roomId === room.id && row.status === 'ACTIVE')
+    const harborProposal = room.businessId && room.businessId !== 'bus-harborline-legacy'
+    if (hold) {
+      room.status = room.status === 'PENDING_INSPECTION' ? 'PENDING_INSPECTION' : String(room.status)
+      room.releaseBlocked = true
+      assignment.releaseNote = 'Inspection passed. The maintenance hold still blocks release. HRS-DEC-003 stays open.'
+    } else if (harborProposal) {
+      room.status = 'INSPECTED'
+      room.releaseBlocked = true
+      assignment.releaseNote = 'Labeled Harbor proposal: inspection passed. Room release is separate and is not performed here. HRS-DEC-003 stays open.'
+    } else {
+      room.status = 'READY'
+    }
+  }
   if (actionKey === 'rework' || actionKey === 'fail') room.status = 'REWORK'
   room.updatedAt = nowIso()
   room.version += 1

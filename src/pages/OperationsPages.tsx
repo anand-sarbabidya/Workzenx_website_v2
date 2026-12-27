@@ -1,7 +1,8 @@
-import { Alert, App, Button, Card, Col, Drawer, Empty, Input, Row, Space, Statistic, Table, Typography } from 'antd'
+import { Alert, App, Button, Card, Col, Drawer, Empty, Input, Row, Select, Space, Statistic, Table, Typography } from 'antd'
 import dayjs from 'dayjs'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { routeAccess } from '../auth/access'
 import { actorHas } from '../auth/actors'
 import { HandoffNote } from '../components/HandoffNote'
 import { PendingSyncTag } from '../components/PendingSyncTag'
@@ -43,6 +44,7 @@ import { MobileActionSheet } from '../components/MobileActionSheet'
 import { message } from '../ui/message'
 import { RoomInventoryBoard } from './RoomInventory'
 import { resolveWorkContext } from '../store/context'
+import { activeRestriction, eligibilityReason, fixtureActive, roomBlocks, workspaceBlocksOperations } from '../store/housekeepingConfig'
 
 const PRIORITY_OPTIONS = [
   { label: 'Low', value: 'LOW' },
@@ -136,8 +138,8 @@ export function ExecuteCleaningPage() {
   const assignment = result.data
   const room = db.collections.rooms.find((item) => item.id === assignment.roomId)
   const checklist = Array.isArray(assignment.checklist) && assignment.checklist.length
-    ? assignment.checklist as Array<{ id: string; label: string; required: boolean }>
-    : defaultCleanChecklist()
+    ? assignment.checklist as Array<{ id: string; label: string; required: boolean; photoRequired?: boolean }>
+    : defaultCleanChecklist().map((item) => ({ ...item, photoRequired: false }))
   const schema = cleaningSchema(checklist)
   const canEdit = ['ACCEPTED', 'IN_PROGRESS', 'REWORK'].includes(assignment.status)
 
@@ -161,12 +163,13 @@ export function ExecuteCleaningPage() {
             <StatusTag value={assignment.status} />
             <PendingSyncTag targetId={assignment.id} />
             <Typography.Text>{String(assignment.serviceType ?? '').replaceAll('_', ' ')}</Typography.Text>
+            <Typography.Text>Checklist version {String(assignment.checklistVersion ?? 'legacy')}</Typography.Text>
           </Space>
         </div>
         <MobileActionSheet
           actions={[
             ...(assignment.status === 'ASSIGNED' ? [{ key: 'accept', label: 'Accept', primary: true, onClick: () => { void run('accept') } }] : []),
-            ...(assignment.status === 'ACCEPTED' || assignment.status === 'REWORK' ? [{ key: 'start', label: 'Start', primary: true, onClick: () => { void run('start') } }] : []),
+            ...(assignment.status === 'ACCEPTED' || assignment.status === 'REWORK' ? [{ key: 'start', label: 'Start cleaning', primary: true, onClick: () => { void run('start') } }] : []),
             ...(assignment.status === 'IN_PROGRESS' ? [{
               key: 'submit',
               label: 'Submit inspection',
@@ -191,7 +194,7 @@ export function ExecuteCleaningPage() {
           fallback={(
             <Space wrap>
               {assignment.status === 'ASSIGNED' ? <Button type="primary" onClick={() => run('accept')}>Accept</Button> : null}
-              {assignment.status === 'ACCEPTED' || assignment.status === 'REWORK' ? <Button type="primary" onClick={() => run('start')}>Start</Button> : null}
+              {assignment.status === 'ACCEPTED' || assignment.status === 'REWORK' ? <Button type="primary" onClick={() => run('start')}>Start cleaning</Button> : null}
               {assignment.status === 'IN_PROGRESS' ? (
                 <Button
                   type="primary"
@@ -220,6 +223,8 @@ export function ExecuteCleaningPage() {
       {assignment.status === 'REWORK' ? <Alert type="warning" showIcon title="Rework requested" description={String(assignment.inspectionNotes || assignment.lastComment || 'The supervisor returned this room.')} /> : null}
       <HandoffNote assignment={assignment} />
       {assignment.status === 'ASSIGNED' ? <Alert type="info" showIcon title="Accept the room before starting the clean." /> : null}
+      {checklist.some((item) => item.photoRequired) ? <Alert type="info" showIcon title="Photo required" description="The frozen checklist requires a photo before submission." /> : null}
+      {assignment.releaseNote ? <Alert type="warning" showIcon title="Release is separate" description={String(assignment.releaseNote)} /> : null}
       {canEdit ? (
         <Card title="Cleaning record">
           <SchemaForm
@@ -334,14 +339,26 @@ export function RoomBoardPage() {
   const { actor } = useActor()
   const db = useDb()
   const [open, setOpen] = useState(false)
+  const [floor, setFloor] = useState<string>()
+  const [view, setView] = useState<'board' | 'list'>('board')
+  const [selectedRoom, setSelectedRoom] = useState<string>()
+  const [staffQuery, setStaffQuery] = useState('')
+  const [params] = useSearchParams()
   const statusFilter = useQueryFilter('status')
+  const roomParam = params.get('room')
+  const chosenId = selectedRoom ?? roomParam ?? undefined
   const businessId = resolveWorkContext(actor).businessId
   const scopedRooms = listCached(actor, 'rooms')
-  const rooms = actor.siteIds.length && actor.id !== 'first_admin' ? scopedRooms.filter((room) => room.siteId === actor.siteIds[0]) : scopedRooms.filter((room) => !businessId || room.businessId === businessId)
+  const rooms = (actor.siteIds.length && actor.id !== 'first_admin' ? scopedRooms.filter((room) => actor.siteIds.includes(String(room.siteId))) : scopedRooms.filter((room) => !businessId || room.businessId === businessId)).filter((room) => !floor || String(room.floorId) === floor)
   const assignments = listCached(actor, 'housekeepingAssignments')
   const today = todayWorkDate()
-  const eligible = rooms.filter((room) => room.status === 'DIRTY' && !assignments.some((item) => item.roomId === room.id && item.serviceDate === today && !['READY', 'CANCELLED'].includes(item.status)))
-  const columns = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'DND', 'OOO'].filter((status) => statusFilter.length === 0 || statusFilter.includes(status))
+  const blocked = workspaceBlocksOperations(db, businessId)
+  const eligible = rooms.filter((room) => room.status === 'DIRTY' && roomBlocks(db, room).length === 0 && !assignments.some((item) => item.roomId === room.id && item.serviceDate === today && !['READY', 'CANCELLED'].includes(item.status)))
+  const columns = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'INSPECTED', 'HELD', 'DND', 'OOO'].filter((status) => statusFilter.length === 0 || statusFilter.includes(status))
+  const floors = [...new Set(rooms.map((room) => String(room.floorId ?? '')).filter(Boolean))]
+  const staff = listCached(actor, 'employees').filter((row) => row.status === 'ACTIVE' && `${row.ref} ${row.title}`.toLowerCase().includes(staffQuery.toLowerCase()))
+  const chosen = rooms.find((room) => room.id === chosenId)
+  const chosenAssignment = chosen ? assignments.find((item) => item.roomId === chosen.id && !['CANCELLED'].includes(item.status)) : undefined
   const canAssignBoard = actorHas(actor, 'housekeeping.assignment.view')
   if (!canAssignBoard && !actorHas(actor, 'rooms.configure') && !actorHas(actor, 'property.configure')) return <Alert type="warning" title="Access denied" />
   const assignSchema: FormSchema = {
@@ -373,13 +390,27 @@ export function RoomBoardPage() {
     <div>
       <div className="page-head">
         <div>
-          <Typography.Title level={3} style={{ margin: 0 }}>Room board</Typography.Title>
-          <Typography.Text type="secondary">Assign eligible rooms. The housekeeper sees the room immediately.</Typography.Text>
+          <Typography.Title level={3} style={{ margin: 0 }}>Today’s work</Typography.Title>
+          <Typography.Text type="secondary">Assign eligible rooms. The housekeeper sees the room immediately. Occupancy and holds stay separate from cleaning state.</Typography.Text>
         </div>
-        {actorHas(actor, 'housekeeping.assignment.assign') ? <Button type="primary" onClick={() => setOpen(true)}>Assign rooms</Button> : null}
+        {actorHas(actor, 'housekeeping.assignment.assign') && !blocked ? <Button type="primary" onClick={() => setOpen(true)}>Assign rooms</Button> : null}
       </div>
+      {blocked ? <Alert type="warning" showIcon title="Operations are blocked" description={blocked} style={{ marginBottom: 12 }} /> : null}
+      {fixtureActive(db) ? <Alert type="info" showIcon title="Authorized Harbor operations fixture" description="This labeled fixture does not mark hotel readiness and does not complete Batch 18 activation." style={{ marginBottom: 12 }} /> : null}
+      <Space wrap style={{ marginBottom: 12 }}>
+        <Select aria-label="Floor filter" allowClear placeholder="Floor" style={{ width: 180 }} value={floor} onChange={setFloor} options={floors.map((value) => ({ value, label: value }))} />
+        <Button onClick={() => setView(view === 'board' ? 'list' : 'board')}>{view === 'board' ? 'List view' : 'Board view'}</Button>
+      </Space>
       <RoomInventoryBoard rooms={scopedRooms} />
-      {canAssignBoard ? <Row gutter={[12, 12]}>
+      {view === 'list' ? (
+        <Table rowKey="id" pagination={false} dataSource={rooms} onRow={(room) => ({ onClick: () => setSelectedRoom(room.id) })} columns={[
+          { title: 'Room', dataIndex: 'title' },
+          { title: 'Cleaning', dataIndex: 'status' },
+          { title: 'Occupancy', render: (_, room) => String(room.occupancy ?? 'Unknown') },
+          { title: 'Hold', render: (_, room) => activeRestriction(db, room.id) ? String(activeRestriction(db, room.id)?.reason) : 'None' },
+        ]} />
+      ) : null}
+      {canAssignBoard && view === 'board' ? <Row gutter={[12, 12]}>
         {columns.map((status) => (
           <Col xs={24} md={12} xl={6} key={status}>
             <Card title={<Space>{status.replaceAll('_', ' ')} <StatusTag value={status} /></Space>} size="small">
@@ -391,8 +422,8 @@ export function RoomBoardPage() {
                   return (
                     <RecordList.Item>
                       <RecordList.Item.Meta
-                        title={assignment?.status === 'PENDING_INSPECTION' && actorHas(actor, 'housekeeping.inspection.verify') ? <Link to={`/hk/inspect/${assignment.id}`}>{room.title}</Link> : room.title}
-                        description={assignment ? `${assignment.ref} · ${labelsFor(db, 'employees', assignment.assigneeEmployeeId)}` : String(room.occupancy ?? '')}
+                        title={assignment?.status === 'PENDING_INSPECTION' && actorHas(actor, 'housekeeping.inspection.verify') ? <Link to={`/hk/inspect/${assignment.id}`}>{room.title}</Link> : <Button type="link" onClick={() => setSelectedRoom(room.id)}>{room.title}</Button>}
+                        description={<span>{assignment ? `${assignment.ref} · ${labelsFor(db, 'employees', assignment.assigneeEmployeeId)}` : 'Unassigned'} · Occupancy {String(room.occupancy ?? 'Unknown')}{activeRestriction(db, room.id) ? ` · Hold: ${String(activeRestriction(db, room.id)?.reason)}` : ''}</span>}
                       />
                     </RecordList.Item>
                   )
@@ -402,8 +433,22 @@ export function RoomBoardPage() {
           </Col>
         ))}
       </Row> : null}
+      {chosen ? (
+        <Card title={`Room ${chosen.ref}`} style={{ marginTop: 16 }}>
+          <p>Job {chosenAssignment?.ref ?? 'None'} · Checklist version {String(chosenAssignment?.checklistVersion ?? 'None')} · Owner {chosenAssignment ? labelsFor(db, 'employees', chosenAssignment.assigneeEmployeeId) : 'Unassigned'}</p>
+          <p>Linked issue {String(chosenAssignment?.serviceRequestId ?? 'None')} · Maintenance {activeRestriction(db, chosen.id) ? String(activeRestriction(db, chosen.id)?.reason) : 'No hold'}</p>
+          <p>Next handoff: {chosenAssignment?.status === 'PENDING_INSPECTION' ? 'Housekeeping supervisor' : chosenAssignment?.serviceRequestId ? 'Facility' : chosenAssignment ? 'Housekeeping staff' : 'Housekeeping supervisor'}</p>
+          {roomBlocks(db, chosen).map((reason) => <Alert key={reason} type="warning" title={reason} />)}
+        </Card>
+      ) : null}
       <Drawer title="Assign rooms" open={open} onClose={() => setOpen(false)} size={420} destroyOnHidden keyboard focusable={{ trap: true }}>
         {eligible.length === 0 ? <Empty description="No eligible dirty rooms remain for today." /> : (
+          <>
+          <Input.Search aria-label="Search eligible staff" placeholder="Search staff" value={staffQuery} onChange={(event) => setStaffQuery(event.target.value)} style={{ marginBottom: 8 }} />
+          {staff.map((person) => {
+            const reason = eligibilityReason(db, businessId, person.id)
+            return <Typography.Paragraph key={person.id}>{person.title}: {reason ?? 'Eligible. Clock-in status unknown.'}</Typography.Paragraph>
+          })}
           <SchemaForm
             schema={assignSchema}
             initialValues={{ serviceDate: today, serviceType: 'CHECKOUT_CLEAN', priority: 'HIGH', employeeId: 'emp-06' }}
@@ -425,6 +470,7 @@ export function RoomBoardPage() {
               setOpen(false)
             }}
           />
+          </>
         )}
       </Drawer>
     </div>
@@ -529,6 +575,8 @@ export function InspectRoomPage() {
       <Space style={{ marginBottom: 12 }}><StatusTag value={assignment.status} /><Typography.Text>{String(assignment.notes ?? '')}</Typography.Text></Space>
       {conflict ? <Alert type="warning" showIcon title="This assignment changed" description={conflict} action={<Button size="small" onClick={() => window.location.reload()}>Reload</Button>} /> : null}
       {assignment.status === 'REWORK' ? <Alert type="warning" showIcon title="Returned to housekeeping staff" description={String(assignment.inspectionNotes || 'The housekeeper must start the room again and resubmit inspection.')} /> : null}
+      {assignment.releaseNote ? <Alert type="warning" showIcon title="Inspection is separate from release" description={String(assignment.releaseNote)} /> : null}
+      {assignment.status === 'READY' ? <Alert type="info" showIcon title="Inspection passed" description="PASS, FAIL, and REWORK remain the inspection actions. A hold, if present, is cleared separately." /> : null}
       {assignment.status !== 'PENDING_INSPECTION' && assignment.status !== 'REWORK' ? <Alert type="info" title="This room is not waiting for inspection." /> : null}
       <HandoffNote assignment={assignment} />
       {assignment.status !== 'PENDING_INSPECTION' ? null : (
@@ -550,7 +598,7 @@ export function InspectRoomPage() {
               if (saved.error.status === 409) setConflict(saved.error.message)
               return saved.error.fields ?? { form: saved.error.message }
             }
-            message.success(saved.data.status === 'READY' ? `${saved.data.ref} is ready` : `${saved.data.ref} returned to the housekeeper`)
+            message.success(saved.data.inspectionResult === 'PASS' ? (readCachedDb().collections.rooms.find((room) => room.id === saved.data.roomId)?.status === 'READY' ? `${saved.data.ref} is ready` : `${saved.data.ref} inspection passed. Release stays separate.`) : `${saved.data.ref} returned to the housekeeper`)
             navigate(`/hk/inspect/${saved.data.id}`)
           }}
         />
@@ -572,23 +620,35 @@ export function InspectRoomPage() {
 export function HkWorkloadPage() {
   const { actor } = useActor()
   const db = useDb()
-  const staff = listCached(actor, 'employees').filter((item) => item.departmentId === actor.departmentId)
+  const businessId = resolveWorkContext(actor, db).businessId
+  const eligibleIds = new Set(db.collections.housekeepingEligibility.filter((row) => row.businessId === businessId && row.eligible === true).map((row) => String(row.employeeId)))
+  const staff = listCached(actor, 'employees').filter((item) => item.departmentId === actor.departmentId || eligibleIds.has(item.id) || item.businessId === businessId)
   const assignments = listCached(actor, 'housekeepingAssignments')
+  const rooms = listCached(actor, 'rooms')
   return (
-    <Card title="Staff workload">
-      <Table
-        rowKey="id"
-        pagination={false}
-        dataSource={staff}
-        columns={[
-          { title: 'Housekeeper', dataIndex: 'title' },
-          { title: 'Open rooms', render: (_, row) => assignments.filter((item) => item.assigneeEmployeeId === row.id && !['READY', 'CANCELLED'].includes(item.status)).length },
-          { title: 'In progress', render: (_, row) => assignments.filter((item) => item.assigneeEmployeeId === row.id && item.status === 'IN_PROGRESS').length },
-          { title: 'Rework', render: (_, row) => assignments.filter((item) => item.assigneeEmployeeId === row.id && item.status === 'REWORK').length },
-          { title: 'Team', render: (_, row) => labelsFor(db, 'teams', row.teamId) },
-        ]}
-      />
-    </Card>
+    <Space orientation="vertical" style={{ width: '100%' }}>
+      <Card title="Today’s work">
+        <Typography.Paragraph>Property scope follows the current business. Shift and clock-in status are unknown for a standalone hotel, so only applicable rules are enforced. Configuration stays on Housekeeping configuration.</Typography.Paragraph>
+        <Typography.Paragraph>Unassigned dirty rooms: {rooms.filter((room) => room.status === 'DIRTY').length}. Open assignments: {assignments.filter((item) => !['READY', 'CANCELLED'].includes(item.status)).length}.</Typography.Paragraph>
+        <Link to="/hk/board">Open the room board</Link>
+      </Card>
+      <Card title="Staff workload">
+        <Table
+          rowKey="id"
+          pagination={false}
+          dataSource={staff}
+          columns={[
+            { title: 'Housekeeper', dataIndex: 'title' },
+            { title: 'Eligible', render: (_, row) => eligibleIds.size === 0 || eligibleIds.has(row.id) ? 'Yes' : 'No' },
+            { title: 'Open rooms', render: (_, row) => assignments.filter((item) => item.assigneeEmployeeId === row.id && !['READY', 'CANCELLED'].includes(item.status)).length },
+            { title: 'In progress', render: (_, row) => assignments.filter((item) => item.assigneeEmployeeId === row.id && item.status === 'IN_PROGRESS').length },
+            { title: 'Rework', render: (_, row) => assignments.filter((item) => item.assigneeEmployeeId === row.id && item.status === 'REWORK').length },
+            { title: 'Clock-in', render: () => 'Unknown' },
+            { title: 'Team', render: (_, row) => labelsFor(db, 'teams', row.teamId) },
+          ]}
+        />
+      </Card>
+    </Space>
   )
 }
 
@@ -883,7 +943,18 @@ export function TriageRequestPage() {
       <Typography.Paragraph type="secondary"><Link to="/fac/triage">Service request triage</Link> · {request.ref}</Typography.Paragraph>
       <Typography.Paragraph>{String(request.description ?? '')}</Typography.Paragraph>
       <Space style={{ marginBottom: 12 }}><StatusTag value={request.status} /><Typography.Text>{labelsFor(db, 'employees', request.requesterEmployeeId)}</Typography.Text></Space>
-      {request.assignmentId ? <Typography.Paragraph>Source assignment: {labelsFor(db, 'housekeepingAssignments', request.assignmentId)}</Typography.Paragraph> : null}
+      {request.assignmentId ? <Typography.Paragraph>Source assignment: {labelsFor(db, 'housekeepingAssignments', request.assignmentId)}. Next team: Facility. Record {request.ref}.</Typography.Paragraph> : null}
+      {request.roomId ? (() => {
+        const room = db.collections.rooms.find((row) => row.id === request.roomId)
+        const hold = db.collections.roomRestrictions.find((row) => row.roomId === request.roomId && row.status === 'ACTIVE')
+        const assignment = db.collections.housekeepingAssignments.find((row) => row.id === request.assignmentId)
+        return (
+          <Typography.Paragraph>
+            Room {labelsFor(db, 'rooms', request.roomId)} · Cleaning {String(room?.status ?? 'Unknown')} · Occupancy {String(room?.occupancy ?? 'Unknown')} · Hold {hold ? String(hold.reason) : 'None'} · Assignment {assignment ? `${assignment.ref} ${assignment.status}` : 'None'}.
+            {routeAccess(actor, '/hk/board') === 'ok' ? <> <Link to="/hk/board">Return to room board</Link></> : ' The room board stays with housekeeping. This request keeps the room reference.'}
+          </Typography.Paragraph>
+        )
+      })() : null}
       {request.status === 'NEW' || request.status === 'TRIAGED' || request.status === 'APPROVED' ? (
         <SchemaForm
           schema={schema}
@@ -1049,6 +1120,7 @@ export function VerifyWorkOrderPage() {
   return (
     <Card title={`Verify ${wo.ref}`}>
       <Typography.Paragraph>{String(wo.resolution ?? 'No resolution recorded.')}</Typography.Paragraph>
+      <Alert type="info" showIcon title="Verification does not clear a room hold" description="A separately applied restriction stays until it is cleared with confirmation. Assignment, restriction, and maintenance verification stay independent." />
       {wo.status !== 'PENDING_VERIFICATION' ? <Alert type="info" title="Verification is available only after the technician submits completion." /> : (
         <SchemaForm
           schema={schema}

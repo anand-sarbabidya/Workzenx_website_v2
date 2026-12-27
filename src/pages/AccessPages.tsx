@@ -10,6 +10,7 @@ import { loadDb } from '../store/db'
 import { activateWorkspace, attendanceReadiness, changeModuleState, changeSubmoduleState, dependencyOrder, moduleHealth } from '../store/activation'
 import { moduleIsActive } from '../store/eligibility'
 import { assignRole, grantFirstAdminSetup, previewAccess, saveRoleGrant } from '../store/grants'
+import { previewRoleAccess } from '../store/housekeepingConfig'
 import { assignConfigurationRole } from '../store/hotel'
 import { cancelOperationalInvite, createOperationalUser, expireOperationalInvite, resendOperationalInvite, restoreOperationalUser, sendOperationalInvite, suspendOperationalUser } from '../store/invitations'
 import { createRecord, readOfflineQueue } from '../services/api'
@@ -24,6 +25,12 @@ const MATRIX: Array<{ module: string; cells: Partial<Record<(typeof COLUMNS)[num
   { module: 'Rooms', cells: { Configure: 'rooms.configure' } },
   { module: 'Rates', cells: { Configure: 'rates.configure' } },
   { module: 'Reservation policy', cells: { Configure: 'reservations.policy.configure' } },
+  { module: 'Housekeeping configuration', cells: { Configure: 'housekeeping.configure' } },
+  { module: 'Folio', cells: { Configure: 'folio.configure' } },
+  { module: 'Reservations', cells: { Create: 'reservations.manage' } },
+  { module: 'Front desk', cells: { Create: 'frontdesk.checkin' } },
+  { module: 'Housekeeping assignment', cells: { Change: 'housekeeping.assignment.assign', Approve: 'housekeeping.inspection.verify' } },
+  { module: 'Housekeeping cleaning', cells: { Create: 'housekeeping.cleaning.execute' } },
 ]
 
 const SETUP_ROUTE: Record<string, string> = {
@@ -93,6 +100,8 @@ export function RolesAccessPage() {
   const [permissions, setPermissions] = useState<string[]>(['attendance.clock.execute'])
   const [scope, setScope] = useState('OWN')
   const [siteTarget, setSiteTarget] = useState<string>()
+  const [departmentTarget, setDepartmentTarget] = useState<string>()
+  const [previewRole, setPreviewRole] = useState<string>()
   const [editingRole, setEditingRole] = useState<string>()
   const [query, setQuery] = useState('')
   const [previewUser, setPreviewUser] = useState<string | null>(null)
@@ -118,8 +127,11 @@ export function RolesAccessPage() {
             setPermissions(Array.isArray(role.permissions) ? role.permissions.map(String) : [])
             setScope(String(role.scopeType ?? 'OWN'))
             setSiteTarget(Array.isArray(role.scopeIds) ? String(role.scopeIds[0] ?? '') : undefined)
+            setDepartmentTarget(Array.isArray(role.scopeIds) ? String(role.scopeIds[0] ?? '') : undefined)
           }} options={db.collections.roles.filter((row) => row.businessId === businessId).map((row) => ({ value: row.id, label: String(row.title) }))} style={{ width: '100%' }} />
           {scope === 'SITE' ? <Select aria-label="Site target" value={siteTarget} onChange={setSiteTarget} options={db.collections.sites.filter((row) => row.businessId === businessId).map((row) => ({ value: row.id, label: `${row.ref} · ${row.title}` }))} style={{ width: '100%' }} /> : null}
+          {scope === 'DEPARTMENT' ? <Select aria-label="Department target" value={departmentTarget} onChange={setDepartmentTarget} options={db.collections.departments.filter((row) => row.businessId === businessId).map((row) => ({ value: row.id, label: String(row.title) }))} style={{ width: '100%' }} /> : null}
+          {scope === 'DEPARTMENT' && !db.collections.departments.some((row) => row.businessId === businessId) ? <Typography.Text>No department record exists yet. MBD department versus property stays Open.</Typography.Text> : null}
           <Input aria-label="Search module or action" placeholder="Search module or action" value={query} onChange={(event) => setQuery(event.target.value)} />
           <div className="permission-matrix">
             <Table
@@ -177,7 +189,7 @@ export function RolesAccessPage() {
         onCancel={() => setConfirmSave(false)}
         onOk={() => {
           const current = db.collections.roles.find((row) => row.id === editingRole)
-          const result = saveRoleGrant(actor, { id: editingRole, name, businessId, permissions, scope, scopeIds: scope === 'SITE' && siteTarget ? [siteTarget] : [], expectedVersion: current?.version })
+          const result = saveRoleGrant(actor, { id: editingRole, name, businessId, permissions, scope, scopeIds: scope === 'SITE' && siteTarget ? [siteTarget] : scope === 'DEPARTMENT' && departmentTarget ? [departmentTarget] : [], expectedVersion: current?.version })
           setConfirmSave(false)
           if (!result.ok) message.error(result.error.message)
           else {
@@ -189,8 +201,12 @@ export function RolesAccessPage() {
         Modified grants: {permissions.join(', ') || 'None'}. Target scope {scope}.
       </Modal>
       <SchemaList schema={LISTS.roles} collection="roles" createPath="/m/roles/new" createPermission="core.role.manage" />
+      <Typography.Title level={5}>Preview saved role</Typography.Title>
+      <Select aria-label="Preview role" allowClear style={{ width: 280 }} onChange={setPreviewRole} options={db.collections.roles.filter((row) => row.businessId === businessId).map((row) => ({ value: row.id, label: String(row.title) }))} />
+      {previewRole ? previewRoleAccess(actor, previewRole, businessId).map((row) => <p key={row.permission}>{row.permission}: {row.result}. {row.reason}</p>) : null}
       <Typography.Title level={5}>Preview as user</Typography.Title>
       <Select aria-label="Preview user" style={{ width: 280 }} onChange={setPreviewUser} options={db.collections.users.filter((row) => row.companyId === actor.companyId).map((row) => ({ value: row.id, label: String(row.title) }))} />
+      <Typography.Paragraph type="secondary">Laila Noor cannot be previewed as a user before invitation. A saved role preview does not claim she has access.</Typography.Paragraph>
       <Drawer title="Effective access" open={Boolean(previewUser)} onClose={() => setPreviewUser(null)}>
         {preview.map((row) => <p key={row.permission}>{row.permission}: {row.result}. {row.reason}</p>)}
         <p>A refused action names the missing grant. Company Admin can configure modules and still lack attendance.clock.execute.</p>

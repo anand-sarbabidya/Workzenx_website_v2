@@ -29,6 +29,8 @@ import { ForbiddenView, MissingView } from '../components/ForbiddenView'
 import type { ActorId, DemoDb } from '../types/domain'
 import { message } from '../ui/message'
 import { BusinessSwitcher } from '../components/BusinessSwitcher'
+import { loadHarborOperationsFixture } from '../store/housekeepingConfig'
+import { resolveWorkContext } from '../store/context'
 
 const { Header, Sider, Content } = Layout
 
@@ -115,7 +117,10 @@ export function AppShell() {
     })
   }, [revision, actor.id])
   if (actorSwitching && location.pathname === '/') setActorSwitching(false)
-  const items = MENUS[actor.id]
+  const businessId = resolveWorkContext(actor, db ?? undefined).businessId
+  const activeModules = db?.collections.businesses.find((row) => row.id === businessId)?.activatedModules
+  const folioOn = Boolean(db && (actor.companyId === 'co-harborline' || (Array.isArray(activeModules) && activeModules.map(String).includes('MOD-005'))))
+  const items = MENUS[actor.id].filter((item) => item.path !== '/folio/charge-types' || folioOn)
   const selected = items.find((item) => item.path !== '/' && location.pathname.startsWith(item.path))?.key ?? (location.pathname === '/' ? 'dashboard' : '')
   const narrow = !screens.lg
   const compactHeader = narrow || !screens.xxl
@@ -256,6 +261,11 @@ export function AppShell() {
           { key: 'clean', label: 'Start clean onboarding', onClick: () => confirmScenario('clean') },
           { key: 'harbor', label: 'Start Harbor hotel configuration', onClick: () => confirmScenario('harbor') },
           { key: 'harborline', label: 'Return to Harborline demo', onClick: () => confirmScenario('harborline') },
+          { key: 'fixture', label: 'Load authorized Harbor operations fixture', onClick: () => {
+            const result = loadHarborOperationsFixture(actor)
+            if (!result.ok) message.error(result.error.message)
+            else message.success(String(result.data.fixtureNote))
+          } },
           { key: 'inbox', label: 'Simulated invitation inbox', onClick: () => navigate('/platform/invitations') },
           { key: 'signin', label: 'First administrator sign in', onClick: () => navigate('/sign-in') },
           { key: 'reset', label: 'Reset Demo Data', danger: true, onClick: confirmReset },

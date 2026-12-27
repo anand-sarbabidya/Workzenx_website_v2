@@ -6,6 +6,7 @@ import { useActor } from '../context/actorContext'
 import { useUi } from '../context/uiState'
 import { resolveWorkContext } from '../store/context'
 import { loadDb } from '../store/db'
+import { activeRestriction } from '../store/housekeepingConfig'
 import { roomAmenities } from '../store/hotel'
 import type { DemoRecord } from '../types/domain'
 
@@ -39,7 +40,13 @@ export function RoomInventoryBoard({ rooms }: { rooms: DemoRecord[] }) {
   const types = db.collections.roomTypes.filter((row) => row.businessId === context.businessId)
   const scoped = rooms.filter((room) => !context.businessId || room.businessId === context.businessId || (!room.businessId && actor.companyId === 'co-harborline'))
   const occupiedMatch = (room: DemoRecord) => Boolean(room.occupancy && room.occupancy !== 'Unknown' && room.occupancy !== 'VACANT')
-  const holdMatch = (room: DemoRecord) => room.status === 'OOO' || room.status === 'DND' || Boolean(room.restriction)
+  const holdText = (room: DemoRecord) => {
+    const hold = activeRestriction(db, room.id)
+    if (hold) return String(hold.reason)
+    if (room.restriction) return String(room.restriction)
+    return ''
+  }
+  const holdMatch = (room: DemoRecord) => room.status === 'OOO' || room.status === 'DND' || Boolean(holdText(room))
   const visible = scoped.filter((room) => {
     if (floor && room.floorId !== floor && room.locationId !== floor) return false
     if (type && room.roomTypeId !== type && room.roomType !== type) return false
@@ -107,7 +114,7 @@ export function RoomInventoryBoard({ rooms }: { rooms: DemoRecord[] }) {
       {visible.length === 0 ? <Empty description="No rooms match these filters." /> : null}
       {view === 'list' ? (
         <div>
-          {visible.map((room) => <RoomTile key={room.id} room={room} floors={floors} onOpen={openRoom} list />)}
+          {visible.map((room) => <RoomTile key={room.id} room={room} floors={floors} hold={holdText(room)} onOpen={openRoom} list />)}
         </div>
       ) : (
         <Collapse
@@ -115,7 +122,7 @@ export function RoomInventoryBoard({ rooms }: { rooms: DemoRecord[] }) {
           items={groups.map(([key, rows]) => ({
             key,
             label: floors.find((floorRow) => floorRow.id === key)?.title ?? 'Unplaced',
-            children: <div style={{ display: 'grid', gridTemplateColumns: mobilePreview ? '1fr' : 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12 }}>{rows.map((room) => <RoomTile key={room.id} room={room} floors={floors} onOpen={openRoom} />)}</div>,
+            children: <div style={{ display: 'grid', gridTemplateColumns: mobilePreview ? '1fr' : 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12 }}>{rows.map((room) => <RoomTile key={room.id} room={room} floors={floors} hold={holdText(room)} onOpen={openRoom} />)}</div>,
           }))}
         />
       )}
@@ -124,7 +131,7 @@ export function RoomInventoryBoard({ rooms }: { rooms: DemoRecord[] }) {
   )
 }
 
-function RoomTile({ room, floors, onOpen, list }: { room: DemoRecord; floors: DemoRecord[]; onOpen: (room: DemoRecord) => void; list?: boolean }) {
+function RoomTile({ room, floors, hold, onOpen, list }: { room: DemoRecord; floors: DemoRecord[]; hold: string; onOpen: (room: DemoRecord) => void; list?: boolean }) {
   const condition = conditionOf(room)
   const occupancy = occupancyOf(room)
   const floor = floors.find((row) => row.id === room.floorId)?.title ?? 'No floor'
@@ -144,7 +151,7 @@ function RoomTile({ room, floors, onOpen, list }: { room: DemoRecord; floors: De
       <div>{String(room.roomType ?? 'Unknown type')}</div>
       <div>{condition}</div>
       <div>Occupancy {occupancy}</div>
-      <div>{room.restriction ? `Restriction ${String(room.restriction)}` : 'No restriction'}</div>
+      <div>{hold ? `Hold: ${hold}` : 'No restriction'}</div>
       <div>{next}</div>
     </Card>
   )
@@ -161,7 +168,7 @@ function RoomDrawer({ room, onClose, boardQuery }: { room: DemoRecord | null; on
   const missingCapacity = room.capacitySource === 'Missing capacity reference'
   return (
     <Drawer title={`Room ${room.ref}`} open onClose={onClose} size={420}>
-      <TabsLike room={room} amenities={amenities} assignments={assignments} requests={requests} />
+      <TabsLike room={room} amenities={amenities} assignments={assignments} requests={requests} hold={(() => { const row = activeRestriction(db, room.id); return row ? String(row.reason) : room.restriction ? String(room.restriction) : '' })()} />
       {missingCapacity ? <Button onClick={() => navigate(`/hotel/room-types/${String(room.roomTypeId)}/capacity?focus=maxOccupancy`)}>Capacity warning</Button> : null}
       <Space wrap style={{ marginTop: 12 }}>
         {actorHas(actor, 'housekeeping.assignment.view') && assignments[0] ? <Link to={`/hk/inspect/${assignments[0].id}`}>Open assignment</Link> : null}
@@ -174,7 +181,7 @@ function RoomDrawer({ room, onClose, boardQuery }: { room: DemoRecord | null; on
   )
 }
 
-function TabsLike({ room, amenities, assignments, requests }: { room: DemoRecord; amenities: DemoRecord[]; assignments: DemoRecord[]; requests: DemoRecord[] }) {
+function TabsLike({ room, amenities, assignments, requests, hold }: { room: DemoRecord; amenities: DemoRecord[]; assignments: DemoRecord[]; requests: DemoRecord[]; hold: string }) {
   const [tab, setTab] = useState('Overview')
   const history = Array.isArray(room.history) ? room.history as Array<{ at: string; action: string; detail: string }> : []
   return (
@@ -187,7 +194,8 @@ function TabsLike({ room, amenities, assignments, requests }: { room: DemoRecord
           <p>Capacity source: {String(room.capacitySource ?? 'Not configured')}</p>
           <Tag>{conditionSafe(room)}</Tag>
           <Tag>{occupancySafe(room)}</Tag>
-          <p>Next permitted action: {room.status === 'DIRTY' ? 'Assign this room' : 'Review configuration'}</p>
+          <Tag>{hold ? `Hold: ${hold}` : 'No hold'}</Tag>
+          <p>Next permitted action: {hold ? 'Clear the hold before assignment' : room.status === 'DIRTY' ? 'Assign this room' : 'Review configuration'}</p>
         </div>
       ) : null}
       {tab === 'Amenities' ? <p style={{ marginTop: 12 }}>{amenities.length ? amenities.map((row) => <Tag key={row.id}>{row.title}</Tag>) : 'No amenities are linked to this room.'}</p> : null}

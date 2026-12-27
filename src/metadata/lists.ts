@@ -689,6 +689,36 @@ export const LISTS: Record<string, ListSchema> = {
     ],
     filters: [statusFilter],
   },
+  housekeepingStatuses: {
+    key: 'housekeepingStatuses',
+    title: 'Housekeeping status codes',
+    endpoint: '/hk/configuration',
+    permission: 'housekeeping.configure',
+    quickSearch: ['ref', 'title', 'meaning'],
+    defaultSort: 'newest',
+    columns: [
+      { dataIndex: 'ref', title: 'Code', type: 'text', width: 110 },
+      { dataIndex: 'title', title: 'Label', type: 'text' },
+      { dataIndex: 'meaning', title: 'Meaning', type: 'text' },
+      { dataIndex: 'status', title: 'Status', type: 'status', width: 120 },
+    ],
+    filters: [statusFilter],
+  },
+  chargeTypes: {
+    key: 'chargeTypes',
+    title: 'Charge types',
+    endpoint: '/folio/charge-types',
+    permission: 'folio.configure',
+    quickSearch: ['ref', 'title'],
+    defaultSort: 'newest',
+    columns: [
+      { dataIndex: 'ref', title: 'Code', type: 'text', width: 110 },
+      { dataIndex: 'title', title: 'Name', type: 'text' },
+      { dataIndex: 'currency', title: 'Currency', type: 'text', width: 110 },
+      { dataIndex: 'status', title: 'Status', type: 'status', width: 120 },
+    ],
+    filters: [statusFilter],
+  },
 }
 
 function sharedOps(key: string, title: string, permission: string, quickSearch: string[]): ListSchema {

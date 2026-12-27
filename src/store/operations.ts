@@ -3,6 +3,7 @@ import type { Actor, ApiResult, DemoDb, DemoRecord } from '../types/domain'
 import { transitionRecord } from './api'
 import { checklistFor, publishNotification } from './communications'
 import { loadDb, newId, nowIso, rememberIdempotency, replayIdempotency, saveDb } from './db'
+import { checklistForRoom, eligibilityReason, roomBlocks, workspaceBlocksOperations } from './housekeepingConfig'
 
 function replayOperation<T>(key: string | undefined, fingerprint: string) {
   return replayIdempotency<T>(key, fingerprint)
@@ -73,11 +74,18 @@ export function assignRooms(
   for (const roomId of input.roomIds) {
     const room = db.collections.rooms.find((row) => row.id === roomId)
     if (!room || !inScope(actor, 'rooms', room)) return fail(403, 'A selected room is outside your site.')
-    if (['DND', 'OOO'].includes(room.status)) return fail(422, `${room.title} is ${room.status} and cannot be assigned.`)
+    const blockedWorkspace = workspaceBlocksOperations(db, room.businessId ? String(room.businessId) : null)
+    if (blockedWorkspace) return fail(409, blockedWorkspace)
+    const blocks = roomBlocks(db, room)
+    if (blocks.length) return fail(422, blocks[0])
     const open = db.collections.housekeepingAssignments.find((row) => row.roomId === roomId && !['READY', 'CANCELLED'].includes(row.status) && row.serviceDate === input.serviceDate)
     if (open) return fail(409, `${room.title} already has an open assignment for this date.`)
     const employee = input.employeeId ? db.collections.employees.find((row) => row.id === input.employeeId) : undefined
     if (input.employeeId && (!employee || employee.status !== 'ACTIVE')) return fail(422, 'Select an active housekeeper.', { employeeId: 'Housekeeper must be active.' })
+    if (input.employeeId) {
+      const reason = eligibilityReason(db, room.businessId ? String(room.businessId) : null, input.employeeId)
+      if (reason) return fail(422, reason, { employeeId: reason })
+    }
     const assignment: DemoRecord = {
       id: newId('hk'),
       companyId: actor.companyId,
@@ -100,9 +108,13 @@ export function assignRooms(
       expectedStartAt: input.expectedStartAt ?? null,
       notes: input.notes ?? '',
       slaDueAt: input.expectedStartAt ?? `${input.serviceDate}T10:00:00.000Z`,
-      checklist: checklistFor('HOUSEKEEPING_CLEANING').length ? checklistFor('HOUSEKEEPING_CLEANING') : defaultCleanChecklist(),
+      checklist: (() => {
+        const frozen = checklistForRoom(db, room)
+        return frozen.items.length ? frozen.items : (checklistFor('HOUSEKEEPING_CLEANING').length ? checklistFor('HOUSEKEEPING_CLEANING') : defaultCleanChecklist())
+      })(),
       inspectionChecklist: checklistFor('HOUSEKEEPING_INSPECTION'),
-      checklistTemplateId: loadDb().collections.checklistTemplates.find((row) => row.appliesTo === 'HOUSEKEEPING_CLEANING' && row.status === 'ACTIVE')?.id ?? null,
+      checklistTemplateId: checklistForRoom(db, room).templateId ?? loadDb().collections.checklistTemplates.find((row) => row.appliesTo === 'HOUSEKEEPING_CLEANING' && row.status === 'ACTIVE' && !row.roomTypeId)?.id ?? null,
+      checklistVersion: checklistForRoom(db, room).version || null,
     }
     db.collections.housekeepingAssignments.unshift(assignment)
     room.status = 'ASSIGNED'
@@ -162,6 +174,11 @@ export function submitCleaning(actor: Actor, id: string, payload: Record<string,
     if (!String(assignment.issueDescription ?? '').trim()) return fail(422, 'Describe the issue.', { issueDescription: 'Required when an issue is found.' })
   }
   const checklist = (assignment.checklistResponses as Record<string, boolean>) ?? {}
+  const frozenItems = Array.isArray(assignment.checklist) ? assignment.checklist as Array<{ id: string; photoRequired?: boolean }> : []
+  const photos = Array.isArray(assignment.attachments) ? assignment.attachments : []
+  if (frozenItems.some((item) => item.photoRequired) && photos.length === 0) {
+    return fail(422, 'A photo is required by the frozen checklist before submission.', { evidence: 'Add the required photo.' })
+  }
   const transitioned = transitionRecord(actor, 'housekeepingAssignments', id, 'submit_inspection', {
     checklist,
     comment: String(assignment.notes ?? ''),
@@ -173,6 +190,14 @@ export function submitCleaning(actor: Actor, id: string, payload: Record<string,
     const db = loadDb()
     const current = db.collections.housekeepingAssignments.find((row) => row.id === id)
     const room = db.collections.rooms.find((row) => row.id === current?.roomId)
+    const existing = current ? db.collections.serviceRequests.find((row) => row.assignmentId === current.id) : undefined
+    if (current && existing) {
+      current.serviceRequestId = existing.id
+      saveDb(db)
+      const reused = { ok: true as const, data: current }
+      rememberIdempotency(idempotencyKey, `${actor.userId}:clean:${id}:${expectedVersion}`, reused)
+      return reused
+    }
     if (current) {
       const request: DemoRecord = {
         id: newId('sr'),
@@ -259,9 +284,10 @@ export function inspectRoom(
   if (result.ok) {
     const next = loadDb()
     const room = next.collections.rooms.find((row) => row.id === result.data.roomId)
-    notify(next, String(result.data.assigneeEmployeeId ?? ''), input.result === 'PASS' ? `Room ready: ${result.data.ref}` : `Rework: ${result.data.ref}`, input.notes || String(result.data.title), `/hk/rooms/${result.data.id}`, 'tpl-room', {
+    const released = room?.status === 'READY'
+    notify(next, String(result.data.assigneeEmployeeId ?? ''), input.result === 'PASS' ? `${released ? 'Room ready' : 'Inspection passed'}: ${result.data.ref}` : `Rework: ${result.data.ref}`, input.notes || String(result.data.title), `/hk/rooms/${result.data.id}`, 'tpl-room', {
       room_no: String(room?.ref ?? result.data.title),
-      result: input.result === 'PASS' ? 'ready' : 'returned for rework',
+      result: input.result === 'PASS' ? (released ? 'ready' : 'inspection passed') : 'returned for rework',
     })
     saveDb(next)
   }

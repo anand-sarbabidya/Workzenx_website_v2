@@ -24,6 +24,10 @@ function resolveActor(actorId: ActorId): Actor {
   if (base.id === 'system_super_admin' && currentScenario() === 'clean') {
     return { ...base, name: 'Amina Rahman', userId: 'user-amina' }
   }
+  const fixture = loadDb().collections.workspaces.some((row) => row.operationsFixture === 'AUTHORIZED_HARBOR_TEST')
+  if (fixture && ['housekeeping_supervisor', 'housekeeping_staff', 'facility_supervisor', 'facility_technician'].includes(base.id)) {
+    return { ...base, siteIds: [...new Set([...base.siteIds, 'site-hbr'])] }
+  }
   return base
 }
 

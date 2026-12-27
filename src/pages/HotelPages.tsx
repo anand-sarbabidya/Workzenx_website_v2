@@ -24,6 +24,8 @@ import {
   setRoomActive,
 } from '../store/hotel'
 import { saveLocation } from '../store/organization'
+import { moduleIsActive } from '../store/eligibility'
+import { applyRestriction, clearRestriction, roomBlocks } from '../store/housekeepingConfig'
 import type { FormSchema } from '../types/schema'
 import { message } from '../ui/message'
 
@@ -461,14 +463,53 @@ function RoomForm({ editing, floors, types, onDone, onStale }: { editing?: { id:
 export function HotelRoomDetailPage() {
   const { actor, db } = useHotel()
   const { id } = useParams()
+  const [reason, setReason] = useState('Air conditioning not cooling')
+  const [workOrderId, setWorkOrderId] = useState<string>()
   const room = db.collections.rooms.find((row) => row.id === id)
   if (!room || room.businessId !== resolveWorkContext(actor, db).businessId) return <Alert type="warning" title="Room not found in this business" />
   const amenities = roomAmenities(actor, room.id)
+  const restrictions = db.collections.roomRestrictions.filter((row) => row.roomId === room.id).sort((a, b) => String(b.appliedAt).localeCompare(String(a.appliedAt)))
+  const maintenance = moduleIsActive(db, actor, 'MOD-027', String(room.businessId))
+  const workOrders = db.collections.workOrders.filter((row) => row.businessId === room.businessId || row.siteId === room.siteId)
   return (
     <Card title={`Room ${room.ref}`}>
       <p>Type {String(room.roomType)} · Floor {String(room.floorId)} · {String(room.housekeepingCondition)}</p>
-      <p>Capacity source: {String(room.capacitySource)}</p>
+      <p>Occupancy {String(room.occupancy ?? 'Unconfigured')} · Capacity source: {String(room.capacitySource)}</p>
       <p>Amenities: {amenities.map((row) => row.title).join(', ') || 'None'}</p>
+      <Typography.Title level={5}>Restrictions</Typography.Title>
+      {restrictions.filter((row) => row.status === 'ACTIVE').length === 0 ? <Typography.Paragraph>No maintenance restriction is active on this room.</Typography.Paragraph> : null}
+      {restrictions.map((row) => (
+        <Card key={row.id} size="small" style={{ marginBottom: 8 }}>
+          <p>{String(row.reason)} · {row.status} · Owner {String(row.ownerName)} · {String(row.workOrderId ?? 'Local hold')}</p>
+          {row.status === 'ACTIVE' ? <Button onClick={() => {
+            Modal.confirm({
+              title: 'Clear this restriction?',
+              content: 'Clearing re-evaluates other blocks before assignment eligibility returns.',
+              onOk: () => {
+                const result = clearRestriction(actor, row.id, row.version)
+                if (!result.ok) message.error(result.error.message)
+                else message.success(roomBlocks(loadDb(), room).length ? 'Restriction cleared. Another block still applies.' : 'Restriction cleared. No other block remains.')
+              },
+            })
+          }}>Clear restriction</Button> : <Typography.Text type="secondary">Cleared {String(row.clearedAt ?? '')}</Typography.Text>}
+        </Card>
+      ))}
+      <Form layout="vertical" onFinish={() => {
+        Modal.confirm({
+          title: 'Apply restriction?',
+          content: `${reason}. Assignment stays blocked until this hold is cleared separately.`,
+          onOk: () => {
+            const result = applyRestriction(actor, { roomId: room.id, reason, workOrderId })
+            if (!result.ok) message.error(result.error.message)
+            else message.success('Restriction applied. Completing a work order will not clear it.')
+          },
+        })
+      }}>
+        <Form.Item label="Room"><Input readOnly value={String(room.ref)} /></Form.Item>
+        <Form.Item label="Reason" required><Input aria-label="Restriction reason" value={reason} onChange={(event) => setReason(event.target.value)} /></Form.Item>
+        {maintenance ? <Form.Item label="Work order" required><Select aria-label="Restriction work order" value={workOrderId} onChange={setWorkOrderId} options={workOrders.map((row) => ({ value: row.id, label: `${row.ref} · ${row.title}` }))} /></Form.Item> : <Typography.Paragraph>MOD-027 is inactive. This is an authorized local hold. Work order is hidden.</Typography.Paragraph>}
+        <Button type="primary" htmlType="submit">Apply restriction</Button>
+      </Form>
       <Link to="/hotel/rooms">Back to rooms</Link>
     </Card>
   )

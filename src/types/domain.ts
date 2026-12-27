@@ -180,11 +180,17 @@ export type CollectionName =
   | 'groupPolicies'
   | 'propertyPolicies'
   | 'configurationExceptions'
+  | 'housekeepingStatuses'
+  | 'cleaningSchedules'
+  | 'housekeepingPriorities'
+  | 'roomRestrictions'
+  | 'housekeepingEligibility'
+  | 'chargeTypes'
 
 export type DemoScenario = 'harborline' | 'clean' | 'harbor'
 
 export type DemoDb = {
-  schemaVersion: 9 | 10 | 11 | 12 | 13 | 14
+  schemaVersion: 9 | 10 | 11 | 12 | 13 | 14 | 15
   scenario?: DemoScenario
   migrationVersion?: number
   migrationDiagnostics?: string[]

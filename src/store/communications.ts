@@ -275,11 +275,17 @@ export function savePreferences(actor: Actor, input: { inApp: boolean; email: bo
   return { ok: true, data: record }
 }
 
-export function saveChecklistTemplate(actor: Actor, input: { id?: string; title: string; appliesTo: string; items: Array<{ id: string; label: string; required: boolean }> }): ApiResult<DemoRecord> {
+export function saveChecklistTemplate(actor: Actor, input: { id?: string; title: string; appliesTo: string; roomTypeId?: string; items: Array<{ id: string; label: string; required: boolean; order?: number; photoRequired?: boolean }> }): ApiResult<DemoRecord> {
   if (!actorHas(actor, 'checklist.template.manage')) return fail(403, 'You cannot manage checklist templates.')
   if (!input.title.trim()) return fail(422, 'Checklist name is required.', { title: 'Enter a checklist name.' })
   if (!['TASK', 'HOUSEKEEPING_CLEANING', 'HOUSEKEEPING_INSPECTION', 'WORK_ORDER'].includes(input.appliesTo)) return fail(422, 'Choose where this checklist is used.', { appliesTo: 'Select a module.' })
-  const items = input.items.filter((item) => item.label.trim())
+  if (input.items.some((item) => item.required && !item.label.trim() && 'order' in item)) {
+    return fail(422, 'A required item cannot be blank.', { items: 'A required item cannot be blank.' })
+  }
+  const ordered = input.items.filter((item) => item.label.trim())
+  const orders = ordered.map((item, index) => Number((item as { order?: number }).order ?? index + 1))
+  if (new Set(orders).size !== orders.length) return fail(422, 'Item order must be unique.', { items: 'Item order must be unique.' })
+  const items = ordered
   if (!items.length) return fail(422, 'Add at least one checklist item.', { items: 'Add an item.' })
   const db = loadDb()
   const existing = input.id ? db.collections.checklistTemplates.find((row) => row.id === input.id) : undefined
@@ -297,7 +303,9 @@ export function saveChecklistTemplate(actor: Actor, input: { id?: string; title:
   }
   record.title = input.title.trim()
   record.appliesTo = input.appliesTo
-  record.items = items.map((item, index) => ({ id: item.id || `i${index + 1}`, label: item.label.trim(), required: item.required !== false }))
+  record.items = items.map((item, index) => ({ id: item.id || `i${index + 1}`, label: item.label.trim(), required: item.required !== false, order: item.order ?? index + 1, photoRequired: item.photoRequired === true }))
+  if (input.roomTypeId) record.roomTypeId = input.roomTypeId
+  record.checklistVersion = existing ? Number(record.checklistVersion ?? record.version ?? 1) + 1 : 1
   record.updatedAt = nowIso()
   record.version = existing ? record.version + 1 : 1
   if (!existing) db.collections.checklistTemplates.unshift(record)

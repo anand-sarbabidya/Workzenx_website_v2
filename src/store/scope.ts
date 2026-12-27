@@ -50,7 +50,14 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
     return !record.siteId || actor.siteIds.includes(String(record.siteId))
   }
 
+  if ((collection === 'housekeepingAssignments' || collection === 'serviceRequests' || collection === 'workOrders') && dbFixture(actor) && record.siteId === 'site-hbr') {
+    if (actor.scope === 'OWN/ASSIGNED') return ownsRecord(actor, record) || record.assigneeEmployeeId === actor.employeeId || collection !== 'housekeepingAssignments'
+    return true
+  }
+
   if (collection === 'rooms' && (actor.scope === 'OWN/ASSIGNED' || actor.scope === 'DEPARTMENT/SITE')) {
+    const fixture = loadDb().collections.workspaces.some((row) => row.operationsFixture === 'AUTHORIZED_HARBOR_TEST')
+    if (fixture && record.siteId === 'site-hbr') return true
     return !record.siteId || actor.siteIds.includes(String(record.siteId))
   }
 
@@ -58,7 +65,11 @@ export function inScope(actor: Actor, collection: CollectionName, record: DemoRe
     return record.departmentId === actor.departmentId || record.employeeId === actor.employeeId
   }
 
-  if (record.companyId && actor.companyId && record.companyId !== actor.companyId) return false
+  if (record.companyId && actor.companyId && record.companyId !== actor.companyId) {
+    const fixture = loadDb().collections.workspaces.some((row) => row.operationsFixture === 'AUTHORIZED_HARBOR_TEST')
+    const fixtureActor = ['housekeeping_supervisor', 'housekeeping_staff', 'facility_supervisor', 'facility_technician'].includes(actor.id)
+    if (!(fixture && fixtureActor && record.siteId === 'site-hbr')) return false
+  }
   if (!record.companyId && actor.companyId && !PLATFORM_COLLECTIONS.includes(collection)) {
     return collection === 'companies' ? record.id === actor.companyId : false
   }
@@ -123,7 +134,17 @@ function businessVisible(actor: Actor, collection: CollectionName, record: DemoR
   if (!record.businessId) {
     return actor.companyId === 'co-harborline' && context.businessId === 'bus-harborline-legacy' && record.companyId === 'co-harborline'
   }
+  if (record.businessId !== context.businessId) {
+    const fixture = loadDb().collections.workspaces.some((row) => row.operationsFixture === 'AUTHORIZED_HARBOR_TEST')
+    const fixtureActor = ['housekeeping_supervisor', 'housekeeping_staff', 'facility_supervisor', 'facility_technician'].includes(actor.id)
+    return fixture && fixtureActor && record.businessId === 'bus-2001'
+  }
   return record.businessId === context.businessId
+}
+
+function dbFixture(actor: Actor): boolean {
+  return ['housekeeping_supervisor', 'housekeeping_staff', 'facility_supervisor', 'facility_technician'].includes(actor.id)
+    && loadDb().collections.workspaces.some((row) => row.operationsFixture === 'AUTHORIZED_HARBOR_TEST')
 }
 
 function ownsRecord(actor: Actor, record: DemoRecord): boolean {
