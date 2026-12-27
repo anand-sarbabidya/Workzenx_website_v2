@@ -26,6 +26,8 @@ The Laravel mapping is in [docs/API_CONTRACT.md](docs/API_CONTRACT.md). A five-m
 
 Deep links fall back to `index.html` through `vercel.json` and `public/_redirects`, so a refresh on a nested route does not 404 after deploy.
 
+The compiled app zip is served at `/workzenx_compiled_app.zip`. Open `/download.html` to save it. Demo tools and the Demo guide also offer Download zip. After a new `npm run build`, recreate that zip from `dist` and leave the zip itself out of the archive.
+
 ## How to use the demo
 
 - The first visit opens a Demo guide. It explains the Actor switcher, Test Flows, Mobile View, the Dev / QA toolbar, and Reset Demo Data. Dismiss it once and the browser remembers that choice. Demo guide in the header opens it again.

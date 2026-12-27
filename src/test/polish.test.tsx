@@ -36,6 +36,7 @@ describe('demo guide and dashboard drill-downs', () => {
     expect(within(dialog).getByText(/Mobile View/)).toBeInTheDocument()
     expect(within(dialog).getByText(/Dev \/ QA/)).toBeInTheDocument()
     expect(within(dialog).getByText(/Reset Demo Data/)).toBeInTheDocument()
+    expect(within(dialog).getByText('Download zip').closest('a')).toHaveAttribute('href', '/workzenx_compiled_app.zip')
     await user.click(within(dialog).getByText('Start exploring'))
     expect(localStorage.getItem('workzenx.ui.welcome')).toBe('seen')
     cleanup()

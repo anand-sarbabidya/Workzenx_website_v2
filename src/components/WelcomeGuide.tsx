@@ -22,6 +22,7 @@ export function WelcomeGuide() {
         focusable={{ trap: true }}
         destroyOnHidden
         footer={[
+          <Button key="download" href="/workzenx_compiled_app.zip" download="workzenx_compiled_app.zip">Download zip</Button>,
           <Button key="start" type="primary" onClick={dismiss}>Start exploring</Button>,
         ]}
       >

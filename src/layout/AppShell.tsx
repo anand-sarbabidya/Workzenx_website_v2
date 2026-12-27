@@ -306,6 +306,12 @@ export function AppShell() {
           { key: 'flows', label: 'Test Flows', onClick: () => setFlowsOpen(true) },
           { key: 'inbox', label: 'Simulated invitation inbox', onClick: () => navigate('/platform/invitations') },
           { key: 'signin', label: 'Sign in', onClick: () => navigate('/sign-in') },
+          { key: 'download', label: 'Download compiled zip', onClick: () => {
+            const link = document.createElement('a')
+            link.href = '/workzenx_compiled_app.zip'
+            link.download = 'workzenx_compiled_app.zip'
+            link.click()
+          } },
           { key: 'reset', label: 'Reset Demo Data', danger: true, onClick: confirmReset },
         ],
       }}
