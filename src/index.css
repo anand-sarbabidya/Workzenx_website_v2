@@ -1,9 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
 
 :root {
+  --wz-nav: #12302e;
+  --wz-primary: #0f6e6b;
+  --wz-canvas: #f3f0e8;
+  --wz-surface: #fffdf8;
+  --wz-border: #e4ddd0;
+  --wz-text: #1c2423;
+  --wz-muted: #5c6766;
+  --wz-radius: 10px;
+  --wz-space-1: 4px;
+  --wz-space-2: 8px;
+  --wz-space-3: 12px;
+  --wz-space-4: 16px;
+  --wz-space-5: 24px;
+  --wz-title: 24px;
+  --wz-section: 18px;
+  --wz-body: 14px;
+  --wz-label: 12px;
   color: #1c2423;
   background: #f3f0e8;
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+  font-size: var(--wz-body);
 }
 
 * { box-sizing: border-box; }
@@ -39,16 +57,78 @@ body { margin: 0; }
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 8px 16px;
-  height: auto;
-  min-height: 64px;
+  padding: 0 16px;
+  height: 60px;
+  min-height: 60px;
   line-height: 1.2;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .topbar > .ant-space {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   max-width: 100%;
+  min-width: 0;
+}
+
+.topbar-trail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.inbox-count {
+  color: white;
+  white-space: nowrap;
+}
+
+.topbar .scope-chip {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar .ant-space {
+  flex-wrap: nowrap;
+}
+
+.page-title {
+  margin: 0 0 4px;
+  font-size: var(--wz-title);
+  line-height: 1.25;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: var(--wz-section);
+}
+
+.handoff-note {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--wz-border);
+  border-radius: var(--wz-radius);
+  background: var(--wz-surface);
+}
+
+.list-toolbar label {
+  display: block;
+  font-size: var(--wz-label);
+  color: var(--wz-muted);
+  margin-bottom: 4px;
+}
+
+.row-selected > td {
+  background: #e7f3f1 !important;
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  background: var(--wz-surface);
 }
 
 .topbar-label, .icon-btn { color: white !important; }
@@ -213,14 +293,72 @@ html[data-theme='dark'] .kpi-down { color: #f0b2a4; }
 @media (max-width: 992px) {
   .schema-grid { grid-template-columns: 1fr; }
   .content { margin: 8px; padding: 12px; }
-  .topbar { padding: 8px 12px; flex-wrap: wrap; }
+  .topbar { padding: 0 12px; flex-wrap: nowrap; }
   .scope-chip { display: none; }
   .actor-switch { min-width: 0; }
 }
 
+@media (max-width: 768px) {
+  .content .ant-btn,
+  .topbar .ant-btn,
+  .topbar .ant-select-selector {
+    min-height: 44px;
+  }
+  .sticky-actions {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .ant-layout-header.topbar { padding: 0 8px; gap: 6px; }
+  .actor-switch .topbar-label,
+  .topbar .scope-chip,
+  .topbar .guide-btn { display: none; }
+  .schema-grid { grid-template-columns: 1fr; }
+  .content { margin: 8px; padding: 12px 12px 72px; }
+  form.ant-form > .ant-space:last-child {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    width: 100%;
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+    background: var(--wz-surface);
+  }
+  .topbar .ant-btn { padding-inline: 8px; }
+  .topbar .ant-select { min-width: 108px !important; max-width: 108px !important; }
+  .topbar .global-search { width: 44px !important; }
+  .topbar .global-search input { width: 0; padding: 0; }
+  .topbar .inbox-count { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 html[data-theme='dark'] {
+  --wz-nav: #0b2422;
+  --wz-canvas: #0e1615;
+  --wz-surface: #162422;
+  --wz-border: #2a403d;
+  --wz-text: #e7f3f1;
+  --wz-muted: #b7c7c4;
   color: #e7f3f1;
   background: #0e1615;
+}
+
+html[data-theme='dark'] .handoff-note,
+html[data-theme='dark'] .sticky-actions {
+  background: #162422;
+  border-color: #2a403d;
+}
+
+html[data-theme='dark'] .row-selected > td {
+  background: #1e4a46 !important;
 }
 
 html[data-theme='dark'] body { background: #0e1615; color: #e7f3f1; }

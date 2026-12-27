@@ -167,6 +167,8 @@ export type ListQuery = {
   filters?: Record<string, unknown>
   page?: number
   pageSize?: number
+  sortField?: string
+  sortDir?: 'asc' | 'desc'
 }
 
 export type ApiError = {

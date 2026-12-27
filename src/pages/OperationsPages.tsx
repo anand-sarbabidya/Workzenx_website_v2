@@ -1,8 +1,9 @@
 import { Alert, App, Button, Card, Col, Drawer, Empty, Input, Row, Space, Statistic, Table, Typography } from 'antd'
 import dayjs from 'dayjs'
 import { useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { actorHas } from '../auth/actors'
+import { HandoffNote } from '../components/HandoffNote'
 import { PendingSyncTag } from '../components/PendingSyncTag'
 import { PriorityTag, StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/actorContext'
@@ -126,6 +127,7 @@ export function ExecuteCleaningPage() {
   const navigate = useNavigate()
   const db = useDb()
   const [draft, setDraft] = useState<Record<string, unknown>>({})
+  const [conflict, setConflict] = useState<string | null>(null)
   const result = getCachedRecord(actor, 'housekeepingAssignments', id)
   if (!actorHas(actor, 'housekeeping.cleaning.execute')) return <Alert type="warning" title="Access denied" description="You cannot execute room cleaning." />
   if (!result.ok) return <Alert type={result.error.status === 403 ? 'warning' : 'error'} title={result.error.message} />
@@ -140,6 +142,7 @@ export function ExecuteCleaningPage() {
   const run = async (action: 'accept' | 'start') => {
     const next = await transitionRecord(actor, 'housekeepingAssignments', assignment.id, action, { expectedVersion: assignment.version })
     if (!next.ok) {
+      if (next.error.status === 409) setConflict(next.error.message)
       message.error(next.error.message)
       return
     }
@@ -148,7 +151,7 @@ export function ExecuteCleaningPage() {
 
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>
-      <div className="detail-hero">
+      <div className="detail-hero sticky-actions">
         <div>
           <Typography.Text type="secondary">{assignment.ref}</Typography.Text>
           <Typography.Title level={3} style={{ margin: '4px 0' }}>{room?.title ?? assignment.title}</Typography.Title>
@@ -172,6 +175,7 @@ export function ExecuteCleaningPage() {
                   const actionKey = `clean-${assignment.id}`
                   const submitted = await submitCleaning(actor, assignment.id, payload, assignment.version, retryKey(actionKey))
                   if (!submitted.ok) {
+                    if (submitted.error.status === 409) setConflict(submitted.error.message)
                     message.error(submitted.error.message)
                     return
                   }
@@ -194,6 +198,7 @@ export function ExecuteCleaningPage() {
                     const actionKey = `clean-${assignment.id}`
                     const submitted = await submitCleaning(actor, assignment.id, payload, assignment.version, retryKey(actionKey))
                     if (!submitted.ok) {
+                      if (submitted.error.status === 409) setConflict(submitted.error.message)
                       message.error(submitted.error.message)
                       return
                     }
@@ -209,7 +214,9 @@ export function ExecuteCleaningPage() {
           )}
         />
       </div>
+      {conflict ? <Alert type="warning" showIcon title="This assignment changed" description={conflict} action={<Button size="small" onClick={() => window.location.reload()}>Reload</Button>} /> : null}
       {assignment.status === 'REWORK' ? <Alert type="warning" showIcon title="Rework requested" description={String(assignment.inspectionNotes || assignment.lastComment || 'The supervisor returned this room.')} /> : null}
+      <HandoffNote assignment={assignment} />
       {assignment.status === 'ASSIGNED' ? <Alert type="info" showIcon title="Accept the room before starting the clean." /> : null}
       {canEdit ? (
         <Card title="Cleaning record">
@@ -222,7 +229,10 @@ export function ExecuteCleaningPage() {
             onSubmit={async (values) => {
               setDraft(values)
               const saved = await saveCleaningDraft(actor, assignment.id, values, assignment.version)
-              if (!saved.ok) return saved.error.fields ?? { form: saved.error.message }
+              if (!saved.ok) {
+                if (saved.error.status === 409) setConflict(saved.error.message)
+                return saved.error.fields ?? { form: saved.error.message }
+              }
               message.success('Cleaning progress saved')
             }}
           />
@@ -374,7 +384,10 @@ export function RoomBoardPage() {
                   const assignment = assignments.find((item) => item.roomId === room.id && !['READY', 'CANCELLED'].includes(item.status))
                   return (
                     <RecordList.Item>
-                      <RecordList.Item.Meta title={room.title} description={assignment ? `${assignment.ref} · ${labelsFor(db, 'employees', assignment.assigneeEmployeeId)}` : String(room.occupancy ?? '')} />
+                      <RecordList.Item.Meta
+                        title={assignment?.status === 'PENDING_INSPECTION' && actorHas(actor, 'housekeeping.inspection.verify') ? <Link to={`/hk/inspect/${assignment.id}`}>{room.title}</Link> : room.title}
+                        description={assignment ? `${assignment.ref} · ${labelsFor(db, 'employees', assignment.assigneeEmployeeId)}` : String(room.occupancy ?? '')}
+                      />
                     </RecordList.Item>
                   )
                 }}
@@ -415,17 +428,56 @@ export function RoomBoardPage() {
 export function InspectionQueuePage() {
   const { actor } = useActor()
   const statuses = useQueryFilter('status')
-  const rows = listCached(actor, 'housekeepingAssignments').filter((item) => (item.status === 'PENDING_INSPECTION' || item.status === 'REWORK') && matchesQuery(item.status, statuses))
+  const [params, setParams] = useSearchParams()
+  const search = params.get('q') ?? ''
+  const [draft, setDraft] = useState(search)
+  if (draft !== search && typeof document !== 'undefined' && document.activeElement?.id !== 'inspect-search') setDraft(search)
+  const scoped = listCached(actor, 'housekeepingAssignments').filter((item) => item.status === 'PENDING_INSPECTION' || item.status === 'REWORK')
+  const rows = scoped.filter((item) => matchesQuery(item.status, statuses) && `${item.ref} ${item.title} ${roomName(item.roomId)}`.toLowerCase().includes(draft.trim().toLowerCase()))
+  const statusHref = (status: string) => {
+    const next = new URLSearchParams()
+    next.set('status', status)
+    if (search) next.set('q', search)
+    return `/hk/inspect?${next.toString()}`
+  }
   if (!actorHas(actor, 'housekeeping.inspection.verify')) return <Alert type="warning" title="Access denied" description="You cannot inspect rooms." />
   return (
     <Card title="Inspection queue">
+      <Typography.Paragraph type="secondary">{scoped.filter((item) => item.status === 'PENDING_INSPECTION').length} pending inspection · {scoped.filter((item) => item.status === 'REWORK').length} returned for rework</Typography.Paragraph>
+      <div className="list-toolbar">
+        <label htmlFor="inspect-search">Search</label>
+        <Space wrap>
+          <Input
+            id="inspect-search"
+            allowClear
+            value={draft}
+            placeholder="Assignment or room"
+            onChange={(event) => {
+              const value = event.target.value
+              setDraft(value)
+              const next = new URLSearchParams(params)
+              if (value) next.set('q', value)
+              else next.delete('q')
+              setParams(next, { replace: true })
+            }}
+            style={{ width: 240, maxWidth: '100%' }}
+          />
+          <Link to={statusHref('PENDING_INSPECTION')}>Pending inspection</Link>
+          <Link to={statusHref('REWORK')}>Rework</Link>
+          {statuses.length || search ? <Button onClick={() => setParams(new URLSearchParams(), { replace: true })}>Clear filters</Button> : null}
+        </Space>
+      </div>
+      <Typography.Text type="secondary">{rows.length} {rows.length === 1 ? 'result' : 'results'}</Typography.Text>
       <RecordList
         dataSource={rows}
-        emptyText={'No rooms are waiting for inspection.'}
+        emptyText={search || statuses.length ? 'No rooms match these filters.' : 'No rooms are waiting for inspection.'}
         renderItem={(item) => (
-          <RecordList.Item actions={[item.status === 'PENDING_INSPECTION' ? <Link key="inspect" to={`/hk/inspect/${item.id}`}>Inspect</Link> : <Typography.Text key="wait" type="secondary">Returned to staff</Typography.Text>]}>
-            <RecordList.Item.Meta title={`${item.ref} · ${roomName(item.roomId)}`} description={String(item.notes || item.inspectionNotes || 'Submitted clean')} />
-            <StatusTag value={item.status} />
+          <RecordList.Item actions={[<Link key="inspect" to={`/hk/inspect/${item.id}`}>{item.status === 'PENDING_INSPECTION' ? 'Inspect' : 'Open assignment'}</Link>]}>
+            <RecordList.Item.Meta title={`${item.ref} · ${roomName(item.roomId)}`} description={String(item.inspectionNotes || item.notes || 'Submitted clean')} />
+            <Space wrap>
+              <StatusTag value={item.status} />
+              {item.status === 'REWORK' ? <Typography.Text type="secondary">Next: housekeeping staff</Typography.Text> : null}
+            </Space>
           </RecordList.Item>
         )}
       />
@@ -437,6 +489,7 @@ export function InspectRoomPage() {
   const { id = '' } = useParams()
   const { actor } = useActor()
   const navigate = useNavigate()
+  const [conflict, setConflict] = useState<string | null>(null)
   const result = getCachedRecord(actor, 'housekeepingAssignments', id)
   if (!result.ok) return <Alert type="error" title={result.error.message} />
   const assignment = result.data
@@ -463,10 +516,16 @@ export function InspectRoomPage() {
       ],
     }],
   }
+  const history = Array.isArray(assignment.workflowHistory) ? assignment.workflowHistory as Array<{ id: string; at: string; actorName: string; action: string; from?: string; to?: string; comment?: string }> : []
   return (
     <Card title={`Inspect ${assignment.ref} · ${roomName(assignment.roomId)}`}>
+      <Typography.Paragraph type="secondary"><Link to="/hk/inspect">Inspection queue</Link> · {assignment.ref}</Typography.Paragraph>
       <Space style={{ marginBottom: 12 }}><StatusTag value={assignment.status} /><Typography.Text>{String(assignment.notes ?? '')}</Typography.Text></Space>
-      {assignment.status !== 'PENDING_INSPECTION' ? <Alert type="info" title="This room is not waiting for inspection." /> : (
+      {conflict ? <Alert type="warning" showIcon title="This assignment changed" description={conflict} action={<Button size="small" onClick={() => window.location.reload()}>Reload</Button>} /> : null}
+      {assignment.status === 'REWORK' ? <Alert type="warning" showIcon title="Returned to housekeeping staff" description={String(assignment.inspectionNotes || 'The housekeeper must start the room again and resubmit inspection.')} /> : null}
+      {assignment.status !== 'PENDING_INSPECTION' && assignment.status !== 'REWORK' ? <Alert type="info" title="This room is not waiting for inspection." /> : null}
+      <HandoffNote assignment={assignment} />
+      {assignment.status !== 'PENDING_INSPECTION' ? null : (
         <SchemaForm
           schema={schema}
           initialValues={{ result: 'PASS', checklistResults: {} }}
@@ -481,12 +540,25 @@ export function InspectRoomPage() {
               evidence: values.evidence,
               expectedVersion: assignment.version,
             })
-            if (!saved.ok) return saved.error.fields ?? { form: saved.error.message }
-            message.success(saved.data.status === 'READY' ? 'Room is ready' : 'Room returned to the housekeeper')
-            navigate('/hk/inspect')
+            if (!saved.ok) {
+              if (saved.error.status === 409) setConflict(saved.error.message)
+              return saved.error.fields ?? { form: saved.error.message }
+            }
+            message.success(saved.data.status === 'READY' ? `${saved.data.ref} is ready` : `${saved.data.ref} returned to the housekeeper`)
+            navigate(`/hk/inspect/${saved.data.id}`)
           }}
         />
       )}
+      {history.length ? (
+        <div style={{ marginTop: 16 }}>
+          <Typography.Title level={5}>Timeline</Typography.Title>
+          {history.map((entry) => (
+            <Typography.Paragraph key={entry.id} type="secondary">
+              {entry.actorName} · {entry.action}{entry.from && entry.to ? ` · ${entry.from.replaceAll('_', ' ')} to ${entry.to.replaceAll('_', ' ')}` : ''} · {new Date(entry.at).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} Asia/Dhaka{entry.comment ? ` · ${entry.comment}` : ''}
+            </Typography.Paragraph>
+          ))}
+        </div>
+      ) : null}
     </Card>
   )
 }
@@ -760,7 +832,7 @@ export function TriageQueuePage() {
         emptyText={'No requests are waiting for triage.'}
         renderItem={(item) => (
           <RecordList.Item actions={[<Link key="open" to={`/fac/triage/${item.id}`}>Triage</Link>]}>
-            <RecordList.Item.Meta title={`${item.ref} · ${item.title}`} description={`${String(item.category ?? '')} · ${labelsFor(readCachedDb(), 'employees', item.requesterEmployeeId)}`} />
+            <RecordList.Item.Meta title={`${item.ref} · ${item.title}`} description={`${String(item.category ?? '')} · ${labelsFor(readCachedDb(), 'employees', item.requesterEmployeeId)}${item.assignmentId ? ` · ${labelsFor(readCachedDb(), 'housekeepingAssignments', item.assignmentId)}` : ''}`} />
             <StatusTag value={item.status} />
           </RecordList.Item>
         )}
@@ -802,8 +874,10 @@ export function TriageRequestPage() {
   }
   return (
     <Card title={`${request.ref} · ${request.title}`}>
+      <Typography.Paragraph type="secondary"><Link to="/fac/triage">Service request triage</Link> · {request.ref}</Typography.Paragraph>
       <Typography.Paragraph>{String(request.description ?? '')}</Typography.Paragraph>
       <Space style={{ marginBottom: 12 }}><StatusTag value={request.status} /><Typography.Text>{labelsFor(db, 'employees', request.requesterEmployeeId)}</Typography.Text></Space>
+      {request.assignmentId ? <Typography.Paragraph>Source assignment: {labelsFor(db, 'housekeepingAssignments', request.assignmentId)}</Typography.Paragraph> : null}
       {request.status === 'NEW' || request.status === 'TRIAGED' || request.status === 'APPROVED' ? (
         <SchemaForm
           schema={schema}

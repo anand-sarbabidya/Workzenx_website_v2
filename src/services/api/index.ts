@@ -41,6 +41,8 @@ export function listRecords(actor: Actor, collection: CollectionName, query: Lis
   if (query.pageSize) params.set('pageSize', String(query.pageSize))
   if (query.search) params.set('search', query.search)
   if (query.filters) params.set('filters', JSON.stringify(query.filters))
+  if (query.sortField) params.set('sortField', query.sortField)
+  if (query.sortDir) params.set('sortDir', query.sortDir)
   params.set('sort', sort)
   const suffix = params.toString() ? `?${params.toString()}` : ''
   return mockOrHttp(() => api.listRecords(actor, collection, query, sort, searchFields), () => laravelRequest<{ rows: DemoRecord[]; total: number }>(`/${collection}${suffix}`), { list: true })

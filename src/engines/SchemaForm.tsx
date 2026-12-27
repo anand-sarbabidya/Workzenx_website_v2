@@ -1,21 +1,22 @@
 import { InboxOutlined, QuestionCircleOutlined } from '@ant-design/icons'
 import {
+  Alert,
   Button,
   Checkbox,
   DatePicker,
   Form,
   Input,
   InputNumber,
+  Modal,
   Select,
   Space,
   Switch,
   TreeSelect,
   Upload,
   Typography,
-  Alert,
 } from 'antd'
 import dayjs, { type Dayjs } from 'dayjs'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useActor } from '../context/actorContext'
 import { optionsFor } from '../services/api'
 import type { FormField, FormSchema, OptionItem } from '../types/schema'
@@ -36,21 +37,28 @@ export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOn
   const [form] = Form.useForm()
   const [summary, setSummary] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const [dirty, setDirty] = useState(false)
 
   const initialKey = JSON.stringify(initialValues ?? {})
   const schemaKey = JSON.stringify(schema)
   const formKey = `${schemaKey}:${initialKey}`
-  const prepared = useMemo(() => prepareInitial(schema, initialValues ?? {}), [schema, initialValues])
+  const schemaRef = useRef(schema)
+  const initialRef = useRef(initialValues)
+  useEffect(() => {
+    schemaRef.current = schema
+    initialRef.current = initialValues
+  })
   const [seenKey, setSeenKey] = useState(formKey)
-  const [values, setValues] = useState<Record<string, unknown>>(prepared)
+  const [values, setValues] = useState<Record<string, unknown>>(() => prepareInitial(schema, initialValues ?? {}))
   if (seenKey !== formKey) {
     setSeenKey(formKey)
-    setValues(prepared)
+    setValues(prepareInitial(schema, initialValues ?? {}))
+    setDirty(false)
   }
 
   useEffect(() => {
-    form.setFieldsValue(prepared)
-  }, [form, formKey, prepared])
+    form.setFieldsValue(prepareInitial(schemaRef.current, initialRef.current ?? {}))
+  }, [form, formKey])
 
   return (
     <Form
@@ -60,7 +68,13 @@ export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOn
       onValuesChange={(_, all) => {
         const next = all as Record<string, unknown>
         setValues(next)
+        setDirty(true)
         onValuesChange?.(serialize(schema, next))
+      }}
+      onFinishFailed={(info) => {
+        const first = info.errorFields[0]?.name
+        if (first) form.scrollToField(first, { focus: true })
+        setSummary('Please correct the highlighted fields.')
       }}
       onFinish={async (raw) => {
         setSaving(true)
@@ -70,8 +84,12 @@ export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOn
         setSaving(false)
         if (fieldErrors && Object.keys(fieldErrors).length) {
           form.setFields(Object.entries(fieldErrors).map(([name, error]) => ({ name, errors: [error] })))
-          setSummary('Please correct the highlighted fields.')
+          const first = Object.keys(fieldErrors)[0]
+          setSummary(first === 'form' && Object.keys(fieldErrors).length === 1 ? fieldErrors.form : 'Please correct the highlighted fields.')
+          if (first && first !== 'form') form.scrollToField(first, { focus: true })
+          return
         }
+        setDirty(false)
       }}
     >
       {summary ? <Alert type="error" showIcon title={summary} style={{ marginBottom: 16 }} /> : null}
@@ -98,7 +116,25 @@ export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOn
               {submitLabel}
             </Button>
           )}
-          {onCancel ? <Button onClick={onCancel}>Cancel</Button> : null}
+          {onCancel ? (
+            <Button
+              onClick={() => {
+                if (!dirty) {
+                  onCancel()
+                  return
+                }
+                Modal.confirm({
+                  title: 'Discard unsaved changes?',
+                  content: 'The values on this form have not been saved.',
+                  okText: 'Discard',
+                  cancelText: 'Keep editing',
+                  onOk: onCancel,
+                })
+              }}
+            >
+              Cancel
+            </Button>
+          ) : null}
         </Space>
       )}
     </Form>
@@ -163,7 +199,8 @@ function Control({ field, values, readOnly, value, checked, onChange, id, onBlur
   }, [actor, dependsValue, field.apiOptions])
 
   const options = field.options ?? remote
-  const disabled = readOnly
+  const waitingForParent = Boolean(field.apiOptions?.dependsOn && !dependsValue)
+  const disabled = readOnly || waitingForParent
   const a11y = { id, onBlur, 'aria-describedby': describedBy, 'aria-invalid': invalid, 'aria-required': required }
 
   if (field.type === 'textarea') return <Input.TextArea rows={3} disabled={disabled} value={value as string} onChange={(event) => onChange?.(event.target.value)} placeholder={field.placeholder} {...a11y} />

@@ -46,7 +46,7 @@ export function GlobalSearch({ compact }: { compact: boolean }) {
     <>
       <Input
         readOnly
-        className="no-print"
+        className="no-print global-search"
         aria-label="Search records"
         prefix={<SearchOutlined />}
         placeholder={compact ? 'Search' : 'Search records  Ctrl+K'}

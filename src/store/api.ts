@@ -200,6 +200,11 @@ export function listRecords(
   if (query.search) rows = rows.filter((record) => matchesSearch(record, query.search ?? '', searchFields))
   rows = rows.filter((record) => matchesFilters(record, query.filters) && inDateRange(record, query.filters))
   rows = sortRecords(rows, sort)
+  if (query.sortField) {
+    const field = query.sortField
+    const direction = query.sortDir === 'desc' ? -1 : 1
+    rows = [...rows].sort((left, right) => String(left[field] ?? '').localeCompare(String(right[field] ?? ''), undefined, { numeric: true }) * direction)
+  }
   const total = rows.length
   const page = query.page ?? 1
   const pageSize = query.pageSize ?? 10

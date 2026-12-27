@@ -10,10 +10,10 @@ import {
   ThunderboltOutlined,
   UserOutlined,
 } from '@ant-design/icons'
-import { Alert, App, Button, Drawer, Grid, Layout, Menu, Select, Skeleton, Space, Switch, Typography } from 'antd'
+import { Alert, App, Button, Drawer, Dropdown, Grid, Layout, Menu, Select, Skeleton, Space, Switch, Typography } from 'antd'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { ACTORS } from '../auth/actors'
+import { ACTORS, actorHas } from '../auth/actors'
 import { GlobalSearch } from '../components/GlobalSearch'
 import { PersonMark } from '../components/PersonMark'
 import { QaToolbar } from '../components/QaToolbar'
@@ -23,7 +23,7 @@ import { useActor } from '../context/actorContext'
 import { isMobileActor, useUi } from '../context/uiState'
 import { clearFlowSession, ensureBaseline } from '../demo/flows'
 import { MENUS } from '../nav/menus'
-import { actorScopeLabel, isOfflineMode, readDb, readOfflineQueue, subscribeOffline } from '../services/api'
+import { actorScopeLabel, isOfflineMode, listCached, readDb, readOfflineQueue, subscribeOffline } from '../services/api'
 import { routeAccess } from '../auth/access'
 import { ForbiddenView, MissingView } from '../components/ForbiddenView'
 import type { ActorId, DemoDb } from '../types/domain'
@@ -95,6 +95,7 @@ export function AppShell() {
   const navigate = useNavigate()
   const screens = Grid.useBreakpoint()
   const [collapsed, setCollapsed] = useState(false)
+  const [actorSwitching, setActorSwitching] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [flowsOpen, setFlowsOpen] = useState(false)
   const [quickOpen, setQuickOpen] = useState(false)
@@ -112,9 +113,11 @@ export function AppShell() {
       ensureBaseline(result.data)
     })
   }, [revision, actor.id])
+  if (actorSwitching && location.pathname === '/') setActorSwitching(false)
   const items = MENUS[actor.id]
   const selected = items.find((item) => item.path !== '/' && location.pathname.startsWith(item.path))?.key ?? (location.pathname === '/' ? 'dashboard' : '')
   const narrow = !screens.lg
+  const compactHeader = narrow || !screens.xxl
   const fieldMobile = mobilePreview && isMobileActor(actor.id)
 
   const menu = useMemo(
@@ -150,11 +153,12 @@ export function AppShell() {
   const actorSelect = (
     <Select
       value={actor.id}
-      style={{ minWidth: fieldMobile || narrow ? 160 : 240 }}
+      style={{ minWidth: fieldMobile || narrow ? 132 : 220, maxWidth: narrow ? 148 : undefined }}
       aria-label="Actor"
       onChange={(value) => {
-        setActorId(value as ActorId)
+        setActorSwitching(true)
         navigate('/')
+        setActorId(value as ActorId)
         message.success(`Switched to ${ACTORS.find((item) => item.id === value)?.title}`)
       }}
       options={ACTORS.map((item) => ({
@@ -207,8 +211,28 @@ export function AppShell() {
   )
 
   const access = routeAccess(actor, location.pathname)
-  const page = !cacheReady ? <CardLoading /> : access === 'missing' ? <MissingView /> : access === 'forbidden' ? <ForbiddenView /> : forbidden ? <ForbiddenView detail={forbidden} /> : <Outlet />
+  const page = (actorSwitching && location.pathname !== '/') || !cacheReady ? <CardLoading /> : access === 'missing' ? <MissingView /> : access === 'forbidden' ? <ForbiddenView /> : forbidden ? <ForbiddenView detail={forbidden} /> : <Outlet />
   const syncChip = queued || offline ? <Typography.Text className="sync-chip">{offline ? 'Offline' : 'Online'} · {queued} pending</Typography.Text> : null
+  const unread = actorHas(actor, 'inbox.view') ? listCached(actor, 'notifications').filter((item) => item.status === 'UNREAD').length : 0
+  const inboxLink = actorHas(actor, 'inbox.view') ? (
+    <Link to="/inbox" className="inbox-count" aria-label={`Inbox, ${unread} unread`}>
+      <span>Inbox{unread ? ` ${unread}` : ''}</span>
+    </Link>
+  ) : null
+  const demoTools = (
+    <Dropdown
+      trigger={['click']}
+      menu={{
+        items: [
+          { key: 'theme', label: themeMode === 'dark' ? 'Light' : 'Dark', onClick: () => setThemeMode(themeMode === 'dark' ? 'light' : 'dark') },
+          { key: 'mobile', label: mobilePreview ? 'Turn off Mobile View' : 'Mobile View', onClick: () => setMobilePreview(!mobilePreview) },
+          { key: 'reset', label: 'Reset Demo Data', danger: true, onClick: confirmReset },
+        ],
+      }}
+    >
+      <Button>Demo tools</Button>
+    </Dropdown>
+  )
 
   if (fieldMobile) {
     const tabs = FIELD_TABS[actor.id] ?? []
@@ -257,7 +281,7 @@ export function AppShell() {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       {!narrow ? (
-        <Sider collapsible collapsed={collapsed} trigger={null} width={268}>
+        <Sider collapsible collapsed={collapsed} trigger={null} width={232}>
           <div className="brand">
             <span className="brand-mark">WZ</span>
             {!collapsed ? (
@@ -285,15 +309,16 @@ export function AppShell() {
               {actorSelect}
             </div>
           </Space>
-          <Space wrap>
-            {preferenceControls}
+          <div className="topbar-trail">
+            {compactHeader ? demoTools : preferenceControls}
             <GlobalSearch compact={narrow} />
+            {inboxLink}
             {syncChip}
             <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
             <WelcomeGuide />
             <div className="scope-chip"><PersonMark name={actor.name} size={22} />{actor.name} · {db ? actorScopeLabel(actor, db.collections.sites) : actor.scopeMeaning}</div>
-            <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>
-          </Space>
+            {compactHeader ? null : <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>}
+          </div>
         </Header>
         <Content className="content">
           {mobilePreview && !isMobileActor(actor.id) ? (

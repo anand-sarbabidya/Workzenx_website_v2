@@ -6,7 +6,7 @@ import { useNowIso } from '../hooks/useNow'
 import { clockCached, listCached } from '../services/api'
 import { queueCached, historyCached } from '../services/api'
 import { todayWorkDate } from '../services/api'
-import type { Actor, CollectionName, DemoRecord } from '../types/domain'
+import type { Actor } from '../types/domain'
 import { RecordList } from '../components/RecordList'
 
 const NUMBER = new Intl.NumberFormat('en-GB')
@@ -22,10 +22,9 @@ export function DashboardPage() {
       <Typography.Paragraph type="secondary">{actor.purpose}. Scope: {actor.scope} — {actor.scopeMeaning}.</Typography.Paragraph>
       {actor.id === 'employee' ? <EmployeeDaySummary /> : null}
       {actor.id === 'integration_admin' ? <LastSyncNote /> : null}
-      <Row gutter={[16, 16]}>
-        {widgets.map((widget) => {
-          const trend = trendFor(actor, widget, now)
-          return (
+      {actor.id === 'company_admin' ? <AttentionList actor={actor} /> : null}
+      <Row gutter={[16, 16]} style={{ marginTop: actor.id === 'company_admin' ? 16 : 0 }}>
+        {widgets.map((widget) => (
             <Col xs={12} md={8} xl={6} key={widget.label}>
               <Link to={widget.path} className="kpi-link">
                 <Card hoverable className="kpi-card">
@@ -35,16 +34,14 @@ export function DashboardPage() {
                     suffix={widget.suffix}
                     formatter={(value) => typeof value === 'number' ? NUMBER.format(value) : String(value)}
                   />
-                  <div className={`kpi-trend kpi-${trend.tone}`}>{trend.text}</div>
                   <div className="kpi-drill">Open filtered list</div>
                 </Card>
               </Link>
             </Col>
-          )
-        })}
+        ))}
       </Row>
       <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
-        <Col xs={24} lg={14}>
+        <Col xs={24} lg={actor.id === 'company_admin' ? 24 : 14}>
           <Card title={chartTitle(actor)}>
             <div style={{ height: 280 }}>
               <ResponsiveContainer>
@@ -59,19 +56,11 @@ export function DashboardPage() {
             </div>
           </Card>
         </Col>
+        {actor.id === 'company_admin' ? null : (
         <Col xs={24} lg={10}>
-          <Card title="Needs attention">
-            <RecordList
-              dataSource={attention(actor)}
-              emptyText={'No exceptions in your current scope.'}
-              renderItem={(item) => (
-                <RecordList.Item>
-                  <Link to={item.path}>{item.label}</Link>
-                </RecordList.Item>
-              )}
-            />
-          </Card>
+          <AttentionList actor={actor} />
         </Col>
+        )}
       </Row>
     </div>
   )
@@ -130,13 +119,13 @@ function widgetsFor(actor: Actor, now: string): Widget[] {
   }
   if (actor.id === 'company_admin') {
     return [
+      { label: 'Pending approvals', value: listCached(actor, 'approvals').filter((item) => item.status === 'PENDING').length, path: '/m/approvals?status=PENDING' },
+      { label: 'Integration exceptions', value: listCached(actor, 'integrations').filter((item) => item.status !== 'HEALTHY').length, path: '/m/integrations?status=WARNING,ERROR' },
+      { label: 'Audit exceptions', value: listCached(actor, 'securityEvents').filter((item) => item.status === 'OPEN').length, path: '/m/securityEvents?status=OPEN' },
       { label: 'Sites / properties', value: listCached(actor, 'sites').length, path: '/m/sites' },
       { label: 'Active users', value: listCached(actor, 'users').filter((item) => item.status === 'ACTIVE').length, path: '/m/users?status=ACTIVE' },
       { label: 'Employees', value: listCached(actor, 'employees').length, path: '/m/employees' },
       { label: 'Enabled modules', value: listCached(actor, 'moduleConfigs').filter((item) => item.status === 'ACTIVE').length, path: '/modules?status=ACTIVE' },
-      { label: 'Pending approvals', value: listCached(actor, 'approvals').filter((item) => item.status === 'PENDING').length, path: '/m/approvals?status=PENDING' },
-      { label: 'Integration exceptions', value: listCached(actor, 'integrations').filter((item) => item.status !== 'HEALTHY').length, path: '/m/integrations?status=WARNING,ERROR' },
-      { label: 'Audit exceptions', value: listCached(actor, 'securityEvents').filter((item) => item.status === 'OPEN').length, path: '/m/securityEvents?status=OPEN' },
     ]
   }
   const tasks = safe(actor, 'tasks')
@@ -317,62 +306,20 @@ function widgetsFor(actor: Actor, now: string): Widget[] {
   ]
 }
 
-function trendFor(actor: Actor, widget: Widget, now: string): { text: string; tone: 'up' | 'down' | 'flat' } {
-  if (typeof widget.value === 'string') return { text: 'Live attendance state', tone: 'flat' }
-  const rows = rowsForPath(actor, widget.path)
-  const today = todayWorkDate(new Date(now))
-  const yesterday = todayWorkDate(new Date(Date.parse(now) - 86400000))
-  const updatedToday = rows.filter((row) => stampDay(row) === today).length
-  const updatedYesterday = rows.filter((row) => stampDay(row) === yesterday).length
-  const delta = updatedToday - updatedYesterday
-  if (delta > 0) return { text: `↑ ${NUMBER.format(delta)} vs yesterday`, tone: 'up' }
-  if (delta < 0) return { text: `↓ ${NUMBER.format(Math.abs(delta))} vs yesterday`, tone: 'down' }
-  if (updatedToday > 0) return { text: `${NUMBER.format(updatedToday)} updated today`, tone: 'flat' }
-  return { text: '→ Steady vs yesterday', tone: 'flat' }
-}
-
-function stampDay(row: DemoRecord): string {
-  const stamp = String(row.updatedAt ?? row.occurredAt ?? row.createdAt ?? '')
-  if (!stamp) return ''
-  return todayWorkDate(new Date(stamp))
-}
-
-function rowsForPath(actor: Actor, path: string): DemoRecord[] {
-  const url = new URL(path, 'https://workzenx.local')
-  const collection = collectionFor(url.pathname)
-  if (!collection) return []
-  let rows: DemoRecord[] = []
-  try {
-    rows = listCached(actor, collection)
-  } catch {
-    return []
-  }
-  const statuses = url.searchParams.get('status')?.split(',').filter(Boolean) ?? []
-  const priority = url.searchParams.get('priority')
-  if (statuses.length) rows = rows.filter((row) => statuses.includes(row.status))
-  if (priority) rows = rows.filter((row) => String(row.priority ?? '') === priority)
-  if (url.searchParams.get('open') === '1') rows = rows.filter((row) => !['DONE', 'CLOSED', 'CANCELLED', 'READY'].includes(row.status))
-  return rows
-}
-
-function collectionFor(pathname: string): CollectionName | null {
-  if (pathname.startsWith('/m/')) return pathname.split('/')[2] as CollectionName
-  if (pathname.startsWith('/hk/rooms') || pathname.startsWith('/hk/inspect') || pathname.startsWith('/hk/workload')) return 'housekeepingAssignments'
-  if (pathname.startsWith('/hk/board')) return 'rooms'
-  if (pathname.startsWith('/fac/work') || pathname.startsWith('/fac/dispatch') || pathname.startsWith('/fac/verify') || pathname.startsWith('/fac/workload')) return 'workOrders'
-  if (pathname.startsWith('/fac/triage')) return 'serviceRequests'
-  if (pathname.startsWith('/connect/apps')) return 'integrations'
-  if (pathname.startsWith('/connect/events')) return 'integrationEvents'
-  if (pathname.startsWith('/modules')) return 'moduleConfigs'
-  if (pathname.startsWith('/corrections')) return 'attendanceCorrections'
-  if (pathname.startsWith('/inbox')) return 'notifications'
-  if (pathname.startsWith('/meetings')) return 'meetings'
-  if (pathname.startsWith('/approvals')) return 'approvals'
-  if (pathname.startsWith('/site/tasks')) return 'tasks'
-  if (pathname.startsWith('/site/attendance')) return 'attendanceRecords'
-  if (pathname.startsWith('/site/workforce')) return 'employees'
-  if (pathname.startsWith('/clock')) return 'attendanceRecords'
-  return null
+function AttentionList({ actor }: { actor: Actor }) {
+  return (
+    <Card title="Needs attention">
+      <RecordList
+        dataSource={attention(actor)}
+        emptyText={'No exceptions in your current scope.'}
+        renderItem={(item) => (
+          <RecordList.Item>
+            <Link to={item.path}>{item.label}</Link>
+          </RecordList.Item>
+        )}
+      />
+    </Card>
+  )
 }
 
 function chartTitle(actor: Actor): string {
@@ -433,9 +380,13 @@ function attention(actor: Actor): Array<{ label: string; path: string }> {
     return listCached(actor, 'healthServices').filter((item) => item.status !== 'HEALTHY').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/healthServices/${item.id}` }))
   }
   if (actor.id === 'company_admin') {
+    const approvals = listCached(actor, 'approvals').filter((item) => item.status === 'PENDING')
+    const invitations = listCached(actor, 'users').filter((item) => item.status === 'INVITED' || item.status === 'CREATED')
+    const failed = listCached(actor, 'integrations').filter((item) => item.status !== 'HEALTHY')
     return [
-      ...listCached(actor, 'users').filter((item) => item.status === 'INVITED' || item.status === 'CREATED').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/users/${item.id}` })),
-      ...listCached(actor, 'integrations').filter((item) => item.status !== 'HEALTHY').map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/integrations/${item.id}` })),
+      ...(approvals.length ? [{ label: `${approvals.length} pending approval${approvals.length === 1 ? '' : 's'}`, path: '/m/approvals?status=PENDING' }] : []),
+      ...failed.map((item) => ({ label: `${item.title} is ${item.status}`, path: `/m/integrations?status=WARNING,ERROR` })),
+      ...(invitations.length ? [{ label: `${invitations.length} outstanding invitation${invitations.length === 1 ? '' : 's'}`, path: '/m/users?status=INVITED,CREATED' }] : []),
     ]
   }
   if (actor.id === 'hr_admin') {
@@ -465,7 +416,7 @@ function attention(actor: Actor): Array<{ label: string; path: string }> {
   }
   if (actor.id === 'housekeeping_supervisor') {
     return [
-      ...safe(actor, 'housekeepingAssignments').filter((item) => item.status === 'PENDING_INSPECTION' || item.status === 'REWORK').map((item) => ({ label: `${item.ref} · ${item.title}`, path: item.status === 'PENDING_INSPECTION' ? `/hk/inspect/${item.id}` : '/hk/inspect' })),
+      ...safe(actor, 'housekeepingAssignments').filter((item) => item.status === 'PENDING_INSPECTION' || item.status === 'REWORK').map((item) => ({ label: `${item.ref} · ${item.title}`, path: `/hk/inspect/${item.id}` })),
       ...safe(actor, 'rooms').filter((item) => item.status === 'DIRTY' || item.status === 'OOO').map((item) => ({ label: `${item.title} is ${item.status}`, path: '/hk/board' })),
     ].slice(0, 8)
   }
