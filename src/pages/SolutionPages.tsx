@@ -28,6 +28,7 @@ import {
   type DraftSelection,
 } from '../store/workspace'
 import { message } from '../ui/message'
+import { BuilderActivationPanel } from './AccessPages'
 
 const STEPS = ['systems', 'modules', 'submodules', 'dependencies', 'review'] as const
 
@@ -401,9 +402,9 @@ export function SolutionBuilderPage() {
               <p>Blocked: {review.blockers.join(' ') || 'None'}</p>
               <p>Sidebar preview: {preview.nav.join(', ') || 'No operational menu yet'}</p>
               <p>Roles needed: setup stays with the current administrator. A draft does not grant a disabled module permission.</p>
-              <p>Outstanding setup: activation remains unavailable until Batch 14.</p>
-              <Button disabled>Activate modules</Button>
-              <Typography.Paragraph type="secondary">Activation stays unavailable until Batch 14 provides the activation service. {review.blockers.length ? 'Next action: resolve the dependency blockers, then review changes.' : 'Next action: review the proposed changes. Activation stays in Batch 14.'}</Typography.Paragraph>
+              <p>Outstanding setup: confirm each activation. A failed change keeps the previous set.</p>
+              <BuilderActivationPanel businessId={business.id} selectedIds={[...selection.moduleIds, ...selection.submoduleIds]} />
+              <Typography.Paragraph type="secondary">{review.blockers.length ? 'Next action: resolve the dependency blockers, then activate eligible modules.' : 'Next action: confirm activation for each eligible module. A failed activation keeps the previous set.'}</Typography.Paragraph>
               <Button type="link" onClick={() => go(3)}>Edit dependencies</Button>
               <Button type="link" onClick={() => go(1)}>Edit modules</Button>
             </div>

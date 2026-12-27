@@ -1,11 +1,13 @@
-import { Alert, Button, Card, Col, Popconfirm, Row, Skeleton, Statistic, Typography } from 'antd'
+import { Alert, Button, Card, Col, Modal, Row, Skeleton, Statistic, Typography } from 'antd'
 import { actorHas } from '../auth/actors'
 import { useActor } from '../context/actorContext'
 import { useQueryFilter } from '../hooks/useQueryFilter'
+import { useState } from 'react'
+import type { DemoRecord } from '../types/domain'
 import { SchemaForm } from '../engines/SchemaForm'
 import { useApiResult } from '../hooks/useApi'
 import { FORMS } from '../metadata/forms'
-import { getRecord, listAll, readDb, transitionRecord, updateRecord } from '../services/api'
+import { getRecord, listAll, readDb, readOfflineQueue, transitionRecord, updateRecord } from '../services/api'
 import { StatusTag } from '../components/StatusTag'
 import { message } from '../ui/message'
 import { TenantCompanySetupPage } from './OrganizationPages'
@@ -45,6 +47,7 @@ export function CompanySetupPage() {
 
 export function ModuleConfigPage() {
   const { actor, revision } = useActor()
+  const [pending, setPending] = useState<DemoRecord | null>(null)
   const statuses = useQueryFilter('status')
   const rows = useApiResult(() => listAll(actor, 'moduleConfigs'), [actor.id, revision])
   const snapshot = useApiResult(() => readDb(), [revision])
@@ -85,19 +88,7 @@ export function ModuleConfigPage() {
               }).join(', ') : '—'}</p>
               <p><strong>Permission:</strong> Role permissions remain on the Roles page. This switch does not grant actions.</p>
               {row.status === 'ACTIVE' ? (
-                <Popconfirm
-                  title="Deactivate this module?"
-                  description="Users lose access to this module until it is activated again."
-                  okText="Deactivate module"
-                  okButtonProps={{ danger: true }}
-                  onConfirm={async () => {
-                    const result = await transitionRecord(actor, 'moduleConfigs', row.id, 'deactivate', { comment: 'Deactivated from module configuration.', expectedVersion: row.version })
-                    if (!result.ok) message.error(result.error.message)
-                    else message.success(`${row.title} is now ${result.data.status}`)
-                  }}
-                >
-                  <Button danger>Deactivate module</Button>
-                </Popconfirm>
+                <Button danger onClick={() => setPending(row)}>Deactivate module</Button>
               ) : (
                 <Button
                   type="primary"
@@ -114,6 +105,31 @@ export function ModuleConfigPage() {
           </Col>
         ))}
       </Row>
+      <Modal
+        open={Boolean(pending)}
+        title="Deactivate this module?"
+        okText="Confirm deactivation"
+        cancelText="Cancel"
+        okButtonProps={{ danger: true }}
+        onCancel={() => setPending(null)}
+        onOk={async () => {
+          if (!pending) return
+          const result = await transitionRecord(actor, 'moduleConfigs', pending.id, 'deactivate', { comment: 'Deactivated from module configuration.', expectedVersion: pending.version })
+          setPending(null)
+          if (!result.ok) message.error(result.error.message)
+          else message.success(`${pending.title} is now ${result.data.status}`)
+        }}
+      >
+        {pending?.moduleKey === 'attendance' ? (
+          <div>
+            <p>Business: Harborline</p>
+            <p>Affected submodules: Clock events stops. Corrections stop with the module.</p>
+            <p>Actions that stop: clock in, clock out, and new corrections.</p>
+            <p>Outstanding sync items: {readOfflineQueue().filter((item) => item.kind === 'clock' && item.status === 'PENDING').length}</p>
+            <p>Authorized attendance history stays readable.</p>
+          </div>
+        ) : <p>Users lose access to this module until it is activated again.</p>}
+      </Modal>
     </div>
   )
 }

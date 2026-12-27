@@ -55,6 +55,7 @@ Deep links fall back to `index.html` through `vercel.json` and `public/_redirect
 - Status is never edited from a dropdown. Open a record and use the workflow buttons. Required comments are enforced, and each action writes an audit entry.
 - Revoke Session, Wipe Device, Reject Request, and Reset Demo Data ask for confirmation before they run.
 - Reset Demo Data restores the seeded Harborline Hospitality workspace.
+- Company Admin opens Module configuration, confirms deactivation, and an inactive Attendance module stops new clock actions while My attendance stays readable. Module health lists blockers as text. Roles and permissions preview effective access without switching identity.
 - Demo tools can start a separate clean onboarding scenario. That scenario contains Amina Rahman, the seeded plans, and a draft catalog. Publish the hotel modules and shared services, register Harbor Hotels, open the simulated invitation, and sign in as the first administrator. Reset stays scoped to the selected scenario. Harborline remains the default demo and does not require sign-in.
 
 ## Data

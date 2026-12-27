@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ACTORS, getActor } from '../auth/actors'
 import { currentScenario, getStorageError, loadActorId, loadDb, loadSession, resetDb, saveActorId, saveSession, subscribeDb } from '../store/db'
 import { firstAdminActor } from '../store/onboarding'
+import { operationalActor } from '../store/invitations'
 import { refreshCache } from '../services/api/cache'
 import { clearOfflineQueue } from '../store/offline'
 import { subscribeQaMode } from '../services/api/modes'
@@ -11,9 +12,13 @@ import { AppContext, type AppContextValue } from './actorContext'
 
 function resolveActor(actorId: ActorId): Actor {
   const session = loadSession()
-  if (session) {
+  if (session?.kind === 'first-admin') {
     const admin = firstAdminActor(loadDb(), session.adminId)
     if (admin) return admin
+  }
+  if (session?.kind === 'operational') {
+    const operational = operationalActor(session.userId)
+    if (operational) return operational
   }
   const base = getActor(actorId)
   if (base.id === 'system_super_admin' && currentScenario() === 'clean') {

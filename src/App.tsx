@@ -88,6 +88,11 @@ const HarborSitePage = lazy(() => import('./pages/OrganizationPages').then((modu
 const WorkspaceSetupPage = lazy(() => import('./pages/SolutionPages').then((module) => ({ default: module.WorkspaceSetupPage })))
 const SolutionBuilderPage = lazy(() => import('./pages/SolutionPages').then((module) => ({ default: module.SolutionBuilderPage })))
 const PlatformTemplatesPage = lazy(() => import('./pages/SolutionPages').then((module) => ({ default: module.PlatformTemplatesPage })))
+const ModuleHealthPage = lazy(() => import('./pages/AccessPages').then((module) => ({ default: module.ModuleHealthPage })))
+const RolesAccessPage = lazy(() => import('./pages/AccessPages').then((module) => ({ default: module.RolesAccessPage })))
+const AttendanceSetupPage = lazy(() => import('./pages/AccessPages').then((module) => ({ default: module.AttendanceSetupPage })))
+const ReadinessPage = lazy(() => import('./pages/AccessPages').then((module) => ({ default: module.ReadinessPage })))
+const OperationalUsersPage = lazy(() => import('./pages/AccessPages').then((module) => ({ default: module.OperationalUsersPage })))
 
 function RouteFallback() {
   return <Skeleton active paragraph={{ rows: 8 }} />
@@ -117,6 +122,12 @@ export default function App() {
             <Route path="/organization" element={<OrganizationExplorerPage />} />
             <Route path="/organization/sites/new" element={<HarborSitePage />} />
             <Route path="/modules" element={<ModuleConfigPage />} />
+            <Route path="/modules/health" element={<ModuleHealthPage />} />
+            <Route path="/m/roles" element={<RolesAccessPage />} />
+            <Route path="/attendance/policies" element={<AttendanceSetupPage />} />
+            <Route path="/attendance/employees" element={<AttendanceSetupPage />} />
+            <Route path="/readiness" element={<ReadinessPage />} />
+            <Route path="/users/operational" element={<OperationalUsersPage />} />
             <Route path="/reports" element={<ReportsSuitePage />} />
             <Route path="/shifts" element={<ShiftsRostersPage />} />
             <Route path="/clock" element={<ClockPage />} />

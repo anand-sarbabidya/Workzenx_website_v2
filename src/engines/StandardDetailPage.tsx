@@ -9,6 +9,7 @@ import { StatusTag } from '../components/StatusTag'
 import { useActor } from '../context/actorContext'
 import { WORKFLOWS } from '../metadata/workflows'
 import { displayRecordValue, getRecord, readDb, siteLabel, transitionRecord } from '../services/api'
+import { commandFor, evaluateAccess } from '../store/eligibility'
 import type { CollectionName, DemoDb, DemoRecord } from '../types/domain'
 
 type Props = {
@@ -45,7 +46,12 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
   const record = result?.ok ? result.data : null
   const actions = useMemo(() => {
     if (!record) return []
-    return (WORKFLOWS[collection] ?? []).filter((action) => action.from.includes(record.status) && actorHas(actor, action.permission))
+    return (WORKFLOWS[collection] ?? []).filter((action) => {
+      if (!action.from.includes(record.status) || !actorHas(actor, action.permission)) return false
+      const request = commandFor(action.permission)
+      if (request.kind !== 'command' || collection === 'moduleConfigs') return true
+      return evaluateAccess(actor, request).allowed
+    })
   }, [actor, collection, record])
 
   if (!result) return <Skeleton active />

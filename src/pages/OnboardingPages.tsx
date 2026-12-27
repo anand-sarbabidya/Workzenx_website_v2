@@ -3,21 +3,27 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useActor } from '../context/actorContext'
 import { acceptInvitation, readInvitation, signInFirstAdmin } from '../services/api'
+import { acceptOperationalInvite, signInOperational } from '../store/invitations'
+import { loadDb } from '../store/db'
 
 export function AcceptInvitationPage() {
   const { token = '' } = useParams()
   const navigate = useNavigate()
   const loaded = readInvitation(token)
-  const [error, setError] = useState<string | null>(loaded.ok ? null : loaded.error.message)
+  const operational = loadDb().collections.invitations.find((row) => row.token === token && row.kind === 'OPERATIONAL')
+  const [error, setError] = useState<string | null>(loaded.ok || operational ? null : loaded.ok ? null : loaded.error.message)
   const [done, setDone] = useState(false)
-  const invitation = loaded.ok ? loaded.data : null
+  const invitation = loaded.ok ? loaded.data : operational ?? null
+  if (operational && operational.status !== 'INVITED') {
+    return <main className="onboarding-page"><Alert type="warning" title="This invitation cannot be accepted" description="The invitation is expired, cancelled, or already used. Ask the administrator to resend it." /></main>
+  }
   if (error) return <main className="onboarding-page"><Alert type="error" title={error} description="Ask the platform administrator to resend the invitation if it expired." /></main>
   if (done) {
     return (
       <main className="onboarding-page">
         <Card>
           <Typography.Title level={3}>Account activated</Typography.Title>
-          <Typography.Paragraph>Your administrator account is Active. Company setup can open after you sign in. Property operations and attendance stay unavailable because those permissions were not granted.</Typography.Paragraph>
+          <Typography.Paragraph>{operational ? 'Your account is Active. The intended role stays ineffective until an administrator assigns it.' : 'Your administrator account is Active. Company setup can open after you sign in. Property operations and attendance stay unavailable because those permissions were not granted.'}</Typography.Paragraph>
           <Button type="primary" onClick={() => navigate('/sign-in')}>Continue to sign in</Button>
         </Card>
       </main>
@@ -27,22 +33,26 @@ export function AcceptInvitationPage() {
   return (
     <main className="onboarding-page">
       <Card>
-        <Typography.Title level={3}>Accept first-administrator invitation</Typography.Title>
-        <Typography.Paragraph>This link activates the first administrator only. It does not activate the tenant and it does not send email.</Typography.Paragraph>
+        <Typography.Title level={3}>{operational ? 'Accept operational invitation' : 'Accept first-administrator invitation'}</Typography.Title>
+        <Typography.Paragraph>{operational ? 'Acceptance activates the account. The intended role stays ineffective until an administrator assigns it.' : 'This link activates the first administrator only. It does not activate the tenant and it does not send email.'}</Typography.Paragraph>
         <Form layout="vertical" onFinish={async (values) => {
-          const result = await acceptInvitation(token, {
-            email: String(invitation.email),
-            displayName: String(values.displayName ?? ''),
-            credential: String(values.credential ?? ''),
-            confirm: String(values.confirm ?? ''),
-          })
+          const result = operational
+            ? acceptOperationalInvite(token, { displayName: String(values.displayName ?? ''), credential: String(values.credential ?? ''), confirm: String(values.confirm ?? '') })
+            : await acceptInvitation(token, {
+              email: String(invitation.email),
+              displayName: String(values.displayName ?? ''),
+              credential: String(values.credential ?? ''),
+              confirm: String(values.confirm ?? ''),
+            })
           if (!result.ok) setError(result.error.message)
           else setDone(true)
         }}>
           <Form.Item label="Email">
             <Input value={String(invitation.email)} readOnly aria-label="Email" />
           </Form.Item>
-          <Form.Item name="displayName" label="Display name" initialValue={String(invitation.displayName ?? '')} rules={[{ required: true, message: 'Enter a display name.' }]}>
+          {operational ? <Form.Item label="Business"><Input value={String(loadDb().collections.businesses.find((row) => row.id === operational.businessId)?.title ?? operational.businessId)} readOnly aria-label="Business" /></Form.Item> : null}
+          {operational ? <Form.Item label="Intended role"><Input value={String(loadDb().collections.roles.find((row) => row.id === operational.intendedRoleId)?.title ?? operational.intendedRoleId ?? 'Attendance clerk')} readOnly aria-label="Intended role" /></Form.Item> : null}
+          <Form.Item name="displayName" label="Display name" initialValue={String(invitation.displayName ?? invitation.title ?? '')} rules={[{ required: true, message: 'Enter a display name.' }]}>
             <Input />
           </Form.Item>
           <Form.Item name="credential" label="Demo credential" rules={[{ required: true, message: 'Enter the demo credential.' }]}>
@@ -71,7 +81,13 @@ export function SignInPage() {
         <Form layout="vertical" onFinish={async (values) => {
           const result = await signInFirstAdmin(String(values.email ?? ''), String(values.credential ?? ''))
           if (!result.ok) {
-            setError('Sign-in failed. Check the email and credential and try again.')
+            const operational = signInOperational(String(values.email ?? ''), String(values.credential ?? ''))
+            if (!operational.ok) {
+              setError('Sign-in failed. Check the email and credential and try again.')
+              return
+            }
+            enterFirstAdmin()
+            navigate('/')
             return
           }
           enterFirstAdmin()

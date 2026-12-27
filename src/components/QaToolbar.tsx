@@ -39,7 +39,8 @@ export function QaToolbar() {
   const sync = () => {
     const result = syncOfflineQueue()
     if (result.conflicts || result.failed) {
-      message.warning(`Synced ${result.synced}. ${result.conflicts} conflict${result.conflicts === 1 ? '' : 's'} and ${result.failed} failed action${result.failed === 1 ? '' : 's'} stayed in the queue.`)
+      const reason = readOfflineQueue().find((item) => item.status === 'FAILED' || item.status === 'CONFLICT')?.error
+      message.warning(`Synced ${result.synced}. ${result.conflicts} conflict${result.conflicts === 1 ? '' : 's'} and ${result.failed} failed action${result.failed === 1 ? '' : 's'} stayed in the queue.${reason ? ` ${reason}` : ''}`)
       return
     }
     message.success(result.synced ? `Synced ${result.synced} queued action${result.synced === 1 ? '' : 's'}.` : 'Nothing is waiting to sync.')

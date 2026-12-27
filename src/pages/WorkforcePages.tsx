@@ -17,6 +17,7 @@ import { clearRetryKey, clockCached, executeClock, getCachedRecord, isOfflineMod
 import { readCachedDb } from '../services/api'
 import { displayRecordValue, labelsFor } from '../services/api'
 import { todayWorkDate } from '../services/api'
+import { clockDecision, evaluateAccess } from '../store/eligibility'
 import type { DemoRecord } from '../types/domain'
 import { message } from '../ui/message'
 
@@ -41,6 +42,8 @@ export function ShiftsRostersPage() {
 export function ClockPage() {
   const { actor, revision } = useActor()
   const [siteId, setSiteId] = useState(actor.siteIds[0] ?? '')
+  const [latitude, setLatitude] = useState<string>('')
+  const [longitude, setLongitude] = useState<string>('')
   const [, setOfflineTick] = useState(0)
   useEffect(() => subscribeOffline(() => setOfflineTick((value) => value + 1)), [])
   void revision
@@ -48,7 +51,12 @@ export function ClockPage() {
     return <Alert type="warning" showIcon title="Access denied" description="Clock actions are available to employees who record attendance." />
   }
   const snapshot = clockCached(actor)
-  const coords = SITE_COORDS[siteId]
+  const access = clockDecision(actor)
+  const policy = readCachedDb().collections.attendancePolicies.find((row) => row.status === 'ACTIVE' && row.siteId === siteId)
+  const locationRequired = policy?.requireLocation === true
+  const coords = locationRequired
+    ? (latitude.trim() && longitude.trim() ? { latitude: Number(latitude), longitude: Number(longitude) } : undefined)
+    : policy?.requireLocation !== false ? SITE_COORDS[siteId] : undefined
   return (
     <div>
       <Typography.Title level={3}>Clock in / out</Typography.Title>
@@ -70,12 +78,20 @@ export function ClockPage() {
                   options={actor.siteIds.map((id) => ({ value: id, label: labelsFor(readCachedDb(), 'sites', id) }))}
                 />
               </div>
-              <Typography.Text type="secondary">
-                Mock location {coords ? `${coords.latitude}, ${coords.longitude}` : 'unavailable'}
-              </Typography.Text>
+              {locationRequired ? (
+                <Space orientation="vertical" style={{ width: '100%' }}>
+                  <Input aria-label="Latitude" placeholder="Latitude" value={latitude} onChange={(event) => setLatitude(event.target.value)} />
+                  <Input aria-label="Longitude" placeholder="Longitude" value={longitude} onChange={(event) => setLongitude(event.target.value)} />
+                </Space>
+              ) : policy?.geofenceRequired ? (
+                <Typography.Text type="secondary">
+                  Mock location {SITE_COORDS[siteId] ? `${SITE_COORDS[siteId].latitude}, ${SITE_COORDS[siteId].longitude}` : 'unavailable'}
+                </Typography.Text>
+              ) : <Typography.Text type="secondary">Location is not required. Coordinates stay hidden.</Typography.Text>}
+              {!access.allowed ? <Alert type="warning" showIcon title={access.message} description={`Reason ${access.reasonCode}. History remains on My attendance.`} action={<Link to={access.recovery}>View attendance history</Link>} /> : null}
               <Space wrap>
                 {snapshot.actions.length === 0 ? <Typography.Text>Today’s attendance is closed.</Typography.Text> : null}
-                {snapshot.actions.map((action) => (
+                {access.allowed ? snapshot.actions.map((action) => (
                   <Button
                     key={action}
                     type="primary"
@@ -91,14 +107,14 @@ export function ClockPage() {
                   >
                     {action.replaceAll('_', ' ')}
                   </Button>
-                ))}
+                )) : null}
               </Space>
             </Space>
           </Card>
         </Col>
         <Col xs={24} lg={14}>
           <Card title="Today’s events">
-            {snapshot.events.length === 0 ? <Empty description="No clock events yet today. Clock in to start the day." /> : (
+            {snapshot.events.length === 0 ? <Empty description={access.allowed ? 'No clock events yet today. Clock in to start the day.' : 'No new clock event can be recorded while this action is stopped.'} /> : (
               <Table
                 rowKey="id"
                 pagination={false}
@@ -133,7 +149,7 @@ export function MyAttendancePage() {
           <Typography.Title level={3} style={{ margin: 0 }}>My attendance</Typography.Title>
           <Typography.Text type="secondary">Personal history. Corrections go to the HR review queue.</Typography.Text>
         </div>
-        <Button type="primary" onClick={() => navigate('/attendance/correct')}>Request correction</Button>
+        {evaluateAccess(actor, { kind: 'command', permission: 'attendance.correction.create' }).allowed ? <Button type="primary" onClick={() => navigate('/attendance/correct')}>Request correction</Button> : <Typography.Text type="secondary">New corrections are stopped. History stays readable.</Typography.Text>}
       </div>
       <Table
         rowKey="id"
@@ -145,7 +161,7 @@ export function MyAttendancePage() {
           { title: 'Clock out', dataIndex: 'clockOutAt', render: (value: string) => value ? dayjs(value).format('DD MMM HH:mm') : '—' },
           { title: 'Late min', dataIndex: 'lateMinutes' },
           { title: 'Status', dataIndex: 'status', render: (value: string, record: DemoRecord) => <Space wrap><StatusTag value={value} /><PendingSyncTag targetId={record.id} /></Space> },
-          { title: 'Action', render: (_: unknown, record: DemoRecord) => <Link to={`/attendance/correct?record=${record.id}`}>Correct</Link> },
+          { title: 'Action', render: (_: unknown, record: DemoRecord) => evaluateAccess(actor, { kind: 'command', permission: 'attendance.correction.create' }).allowed ? <Link to={`/attendance/correct?record=${record.id}`}>Correct</Link> : '—' },
         ]}
       />
       <Card title="My correction requests" style={{ marginTop: 16 }}>
@@ -183,6 +199,10 @@ export function CorrectionRequestPage() {
   const fallback = records.find((row) => row.status === 'LATE' || row.status === 'MISSING_CHECKOUT') ?? records[0]
   if (!actorHas(actor, 'attendance.correction.create')) {
     return <Alert type="warning" showIcon title="Access denied" description="Only the employee can submit a correction for their own attendance." />
+  }
+  const correctionAccess = evaluateAccess(actor, { kind: 'command', permission: 'attendance.correction.create' })
+  if (!correctionAccess.allowed) {
+    return <Alert type="warning" showIcon title={correctionAccess.message} description="New corrections stay closed. Existing attendance history remains readable." action={<Link to="/attendance">View attendance history</Link>} />
   }
   const source = record?.ok ? record.data : fallback
   const initial = source ? {

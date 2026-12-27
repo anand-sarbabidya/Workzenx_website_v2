@@ -38,4 +38,6 @@ Harborline Hospitality is already seeded. Company Admin is the starting actor. T
 20. Open Dev / QA. Turn on 500ms latency, then Empty state, then 403 Forbidden, then 409 Conflict. Save any operational form while 409 is on to see the conflict dialog. Turn the simulation off before continuing.
 21. Reset Demo Data and confirm the actor menus, queues, and reports return to the seed.
 
+Attendance enforcement: as Company Admin, open Module configuration, deactivate Attendance, and confirm the dialog. Switch to Employee Rafiul Islam, open My Day and Clock in/out, and confirm clock-in is refused with no new event. Reactivate Attendance and submit one valid clock-in. Authorized history remains on My attendance throughout.
+
 Each of the 14 actors has a Reports item. Numbers follow that actor's data scope, so an employee sees their own attendance and tasks, a site manager sees Meridian Grand Dhaka, and a company admin sees Harborline.

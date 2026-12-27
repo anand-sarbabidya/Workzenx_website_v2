@@ -1,7 +1,9 @@
 import type { Actor, ApiResult, DemoRecord } from '../types/domain'
 import { actorHas, getActor } from '../auth/actors'
+import { operationalActor } from './invitations'
 import { allowedClockActions, clockState, eventsFor, todayWorkDate, type ClockAction } from './attendance'
 import { executeClock } from './api'
+import { clockDecision } from './eligibility'
 import { loadDb, nowIso } from './db'
 import { resolveWorkContext } from './context'
 import { runWorkAction, submitCleaning } from './operations'
@@ -80,12 +82,16 @@ function fail<T>(status: 403 | 409 | 422, message: string): ApiResult<T> {
   return { ok: false, error: { status, message } }
 }
 
+function actorForQueue(userId: string, actorId: string): Actor {
+  return operationalActor(userId) ?? getActor(actorId as Actor['id'])
+}
+
 function enqueue(item: Omit<OfflineItem, 'id' | 'createdAt' | 'status' | 'businessId' | 'contextVersion'> & Partial<Pick<OfflineItem, 'businessId' | 'contextVersion'>>): ApiResult<DemoRecord> {
   const queue = readOfflineQueue()
   if (queue.some((row) => row.targetId === item.targetId && row.kind === item.kind && row.status !== 'FAILED')) {
     return fail(409, 'This action is already waiting to sync.')
   }
-  const queuedActor = getActor(item.actorId as Actor['id'])
+  const queuedActor = actorForQueue(item.userId, item.actorId)
   const queuedContext = resolveWorkContext(queuedActor)
   const next: OfflineItem = {
     ...item,
@@ -108,6 +114,8 @@ function enqueue(item: Omit<OfflineItem, 'id' | 'createdAt' | 'status' | 'busine
 
 export function queueClock(actor: Actor, action: ClockAction, input: { siteId?: string; latitude?: number; longitude?: number; idempotencyKey?: string }): ApiResult<DemoRecord> {
   if (!actorHas(actor, 'attendance.clock.execute')) return fail(403, 'You do not have permission to clock attendance.')
+  const access = clockDecision(actor)
+  if (!access.allowed) return fail(403, access.message)
   if (!actor.employeeId) return fail(403, 'Clock actions need a linked employee.')
   const db = loadDb()
   const employee = db.collections.employees.find((row) => row.id === actor.employeeId)
@@ -194,7 +202,7 @@ export function syncOfflineQueue(): { synced: number; conflicts: number; failed:
   let failed = 0
   const remaining: OfflineItem[] = []
   for (const item of [...queue].reverse()) {
-    const actor = getActor(item.actorId as Actor['id'])
+    const actor = actorForQueue(item.userId, item.actorId)
     const current = resolveWorkContext(actor)
     if (item.businessId && current.businessId && item.businessId !== current.businessId) {
       failed += 1

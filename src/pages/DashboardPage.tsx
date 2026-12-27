@@ -4,6 +4,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { useActor } from '../context/actorContext'
 import { useNowIso } from '../hooks/useNow'
 import { clockCached, listCached } from '../services/api'
+import { clockDecision } from '../store/eligibility'
 import { resolveWorkContext } from '../store/context'
 import { Alert } from 'antd'
 import { queueCached, historyCached } from '../services/api'
@@ -91,6 +92,7 @@ function EmployeeDaySummary() {
   const { actor, revision } = useActor()
   void revision
   const snapshot = clockCached(actor)
+  const access = clockDecision(actor)
   const meetings = listCached(actor, 'meetings').filter((item) => item.status === 'SCHEDULED').sort((a, b) => String(a.startsAt).localeCompare(String(b.startsAt)))
   return (
     <Card style={{ marginBottom: 16 }}>
@@ -98,7 +100,7 @@ function EmployeeDaySummary() {
         <span>Clock: <strong>{snapshot.state === 'OUT' ? 'Not clocked in' : snapshot.state === 'IN' ? 'Clocked in' : snapshot.state === 'BREAK' ? 'On break' : 'Clocked out'}</strong></span>
         <span>Shift: <strong>{snapshot.shift ? `${snapshot.shift.title} ${String(snapshot.shift.startTime)}–${String(snapshot.shift.endTime)}` : 'No shift rostered'}</strong></span>
         <span>Next meeting: <strong>{meetings[0] ? String(meetings[0].title) : 'None scheduled'}</strong></span>
-        <Link to="/clock">Open clock</Link>
+        {access.allowed ? <Link to="/clock">Open clock</Link> : <span>{access.message} <Link to={access.recovery}>View attendance history</Link></span>}
       </Space>
     </Card>
   )

@@ -500,6 +500,6 @@ export function firstAdminActor(db: DemoDb, adminId: string): Actor | null {
     siteIds: [],
     departmentId: null,
     teamId: null,
-    permissions: [...SETUP_PERMISSIONS],
+    permissions: Array.isArray(admin.permissions) ? admin.permissions.map(String) : [...SETUP_PERMISSIONS],
   }
 }

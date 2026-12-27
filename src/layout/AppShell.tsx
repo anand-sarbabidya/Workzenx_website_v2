@@ -180,7 +180,7 @@ export function AppShell() {
         message.success(`Switched to ${ACTORS.find((item) => item.id === value)?.title}`)
       }}
       options={[
-        ...(actor.id === 'first_admin' ? [{ value: actor.id, label: `${actor.name} · signed in` }] : []),
+        ...(actor.id === 'first_admin' || actor.purpose === 'Operational account' ? [{ value: actor.id, label: `${actor.name} · signed in` }] : []),
         ...ACTORS.map((item) => ({
           value: item.id,
           label: `${item.title} · ${item.scope}`,

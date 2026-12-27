@@ -14,6 +14,7 @@ import { publishNotification } from './communications'
 import { loadDb, newId, nowIso, rememberIdempotency, replayIdempotency, saveDb } from './db'
 import { inScope } from './scope'
 import { contextVersion, resolveWorkContext, TENANT_WIDE_COLLECTIONS } from './context'
+import { clockDecision, commandFor, evaluateAccess, moduleIsActive } from './eligibility'
 
 const VIEW_PERMISSION: Partial<Record<CollectionName, string[]>> = {
   tenants: ['platform.tenant.manage'],
@@ -375,6 +376,13 @@ export function createRecord(
     recordDenied(actor, permission, `Denied create on ${collection}`)
     return fail(403, 'You do not have permission to create this record.')
   }
+  if ((collection === 'attendancePolicies' && permission === 'attendance.policy.manage') || (collection === 'employees' && permission === 'attendance.employee.manage')) {
+    const dbForModule = loadDb()
+    const businessId = resolveWorkContext(actor, dbForModule).businessId
+    if (!moduleIsActive(dbForModule, actor, 'MOD-031', businessId)) {
+      return fail(403, 'MOD-031 is inactive. Attendance setup stays closed.')
+    }
+  }
   const db = loadDb()
   const validation = validatePayload(actor, db, collection, payload, null)
   if (validation) return fail(422, 'Please correct the highlighted fields.', validation)
@@ -478,6 +486,14 @@ export function transitionRecord(
   if (!actorHas(actor, action.permission)) {
     recordDenied(actor, action.permission, `Denied ${collection}.${actionKey}`)
     return fail(403, 'You do not have permission for this action.')
+  }
+  const operational = commandFor(action.permission)
+  if (operational.kind === 'command' && collection !== 'moduleConfigs') {
+    const access = evaluateAccess(actor, operational)
+    if (!access.allowed) {
+      recordDenied(actor, action.permission, access.message)
+      return fail(403, access.message)
+    }
   }
   const db = loadDb()
   const index = db.collections[collection].findIndex((item) => item.id === id)
@@ -717,6 +733,8 @@ export function executeClock(
   if (!actorHas(actor, 'attendance.clock.execute')) return fail(403, 'You do not have permission to clock attendance.')
   const replay = replayIdempotency<DemoRecord>(input.idempotencyKey, `${actor.userId}:${action}:${input.siteId ?? ''}`)
   if (replay) return replay
+  const access = clockDecision(actor)
+  if (!access.allowed) return fail(403, access.message)
   if (!actor.employeeId) return fail(403, 'This actor is not linked to an employee record.')
   const db = loadDb()
   const employee = db.collections.employees.find((row) => row.id === actor.employeeId)
@@ -724,6 +742,12 @@ export function executeClock(
   if (employee.attendanceRequired === false) return fail(422, 'Attendance is not required for this employee.')
   const siteId = input.siteId || String(employee.siteId || actor.siteIds[0] || '')
   if (!siteId || !actor.siteIds.includes(siteId)) return fail(422, 'Select a permitted work site.', { siteId: 'Site is not permitted.' })
+  const policy = db.collections.attendancePolicies.find((row) => row.status === 'ACTIVE' && row.siteId === siteId)
+  if (policy?.requireLocation === true && (input.latitude == null || input.longitude == null)) {
+    return fail(422, 'Location is required for this site.', { latitude: 'Enter a latitude.', longitude: 'Enter a longitude.' })
+  }
+  if (input.latitude != null && (input.latitude < -90 || input.latitude > 90)) return fail(422, 'Latitude must be between -90 and 90.', { latitude: 'Latitude is out of range.' })
+  if (input.longitude != null && (input.longitude < -180 || input.longitude > 180)) return fail(422, 'Longitude must be between -180 and 180.', { longitude: 'Longitude is out of range.' })
   const workDate = todayWorkDate()
   const state = clockState(eventsFor(db, actor.employeeId, workDate))
   if (!allowedClockActions(state).includes(action)) {
@@ -764,6 +788,8 @@ export function submitCorrection(
   payload: Record<string, unknown>,
 ): ApiResult<DemoRecord> {
   if (!actorHas(actor, 'attendance.correction.create')) return fail(403, 'You cannot submit an attendance correction.')
+  const correctionAccess = evaluateAccess(actor, { kind: 'command', permission: 'attendance.correction.create' })
+  if (!correctionAccess.allowed) return fail(403, correctionAccess.message)
   const db = loadDb()
   const record = payload.attendanceRecordId
     ? db.collections.attendanceRecords.find((row) => row.id === payload.attendanceRecordId)

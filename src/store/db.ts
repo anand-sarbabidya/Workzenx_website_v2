@@ -230,7 +230,7 @@ export function saveActorId(id: string): void {
   localStorage.setItem(ACTOR_KEY, id)
 }
 
-export type DemoSession = { kind: 'first-admin'; adminId: string; tenantId: string }
+export type DemoSession = { kind: 'first-admin'; adminId: string; tenantId: string } | { kind: 'operational'; userId: string; companyId: string }
 
 export function loadSession(): DemoSession | null {
   const raw = localStorage.getItem(SESSION_KEY)
@@ -238,6 +238,7 @@ export function loadSession(): DemoSession | null {
   try {
     const parsed = JSON.parse(raw) as DemoSession
     if (parsed?.kind === 'first-admin' && parsed.adminId && parsed.tenantId) return parsed
+    if (parsed?.kind === 'operational' && parsed.userId && parsed.companyId) return parsed
     return null
   } catch {
     return null

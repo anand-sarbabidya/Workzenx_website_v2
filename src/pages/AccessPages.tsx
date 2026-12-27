@@ -1,0 +1,423 @@
+import { Alert, Button, Card, Checkbox, Collapse, Drawer, Input, Modal, Select, Space, Switch, Table, Tag, Typography } from 'antd'
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { actorHas } from '../auth/actors'
+import { SchemaList } from '../engines/SchemaList'
+import { useActor } from '../context/actorContext'
+import { LISTS } from '../metadata/lists'
+import { resolveWorkContext } from '../store/context'
+import { loadDb } from '../store/db'
+import { activateWorkspace, attendanceReadiness, changeModuleState, changeSubmoduleState, dependencyOrder, moduleHealth } from '../store/activation'
+import { moduleIsActive } from '../store/eligibility'
+import { assignRole, grantFirstAdminSetup, previewAccess, saveRoleGrant } from '../store/grants'
+import { cancelOperationalInvite, createOperationalUser, expireOperationalInvite, resendOperationalInvite, restoreOperationalUser, sendOperationalInvite, suspendOperationalUser } from '../store/invitations'
+import { createRecord, readOfflineQueue } from '../services/api'
+import { message } from '../ui/message'
+
+const COLUMNS = ['View', 'Create', 'Change', 'Approve', 'Configure'] as const
+
+const MATRIX: Array<{ module: string; cells: Partial<Record<(typeof COLUMNS)[number], string>> }> = [
+  { module: 'Attendance', cells: { View: 'attendance.record.view', Create: 'attendance.clock.execute', Change: 'attendance.employee.manage', Approve: 'attendance.correction.approve', Configure: 'attendance.policy.manage' } },
+  { module: 'Attendance corrections', cells: { Create: 'attendance.correction.create' } },
+  { module: 'Property', cells: { Configure: 'property.configure' } },
+  { module: 'Rooms', cells: { Configure: 'rooms.configure' } },
+]
+
+const SETUP_ROUTE: Record<string, string> = {
+  'MOD-048': '/m/users',
+  'MOD-049': '/organization',
+  'MOD-050': '/organization',
+  'MOD-057': '/modules/health',
+  'MOD-031': '/solution',
+  'MOD-001': '/solution',
+  'MOD-029': '/m/employees',
+}
+
+function blockerRoute(blocker: string): string {
+  const id = Object.keys(SETUP_ROUTE).find((key) => blocker.includes(key))
+  return id ? SETUP_ROUTE[id] : '/solution'
+}
+
+export function ModuleHealthPage() {
+  const { actor, revision } = useActor()
+  void revision
+  const [filter, setFilter] = useState('all')
+  const [selected, setSelected] = useState<string | null>(null)
+  const all = moduleHealth(actor)
+  const rows = all.filter((row) => filter === 'all' || row.state === filter)
+  const current = all.find((row) => row.id === selected)
+  const canConfigure = actorHas(actor, 'core.module.configure') || actorHas(actor, 'core.tenant.configure')
+  return (
+    <div>
+      <Typography.Title level={3}>Module health</Typography.Title>
+      {!canConfigure ? <Alert type="info" showIcon title="Current state only" description="This account can see module state. The company administrator or platform administrator owns activation." style={{ marginBottom: 16 }} /> : null}
+      <Select aria-label="Health filter" value={filter} onChange={setFilter} style={{ width: 220, marginBottom: 16 }} options={['all', 'active', 'inactive', 'blocked', 'pending-change'].map((value) => ({ value, label: value }))} />
+      {rows.length === 0 ? <Typography.Paragraph>No modules match this filter.</Typography.Paragraph> : null}
+      <Table rowKey="id" dataSource={rows} pagination={false} columns={[
+        { title: 'Module', dataIndex: 'id' },
+        { title: 'Name', dataIndex: 'name' },
+        { title: 'State', dataIndex: 'state', render: (value: string) => <Tag>{value}</Tag> },
+        { title: 'Unsatisfied rule', render: (_, row) => row.blockers[0] ?? 'None' },
+        { title: 'Inspect', render: (_, row) => <Button onClick={() => setSelected(row.id)}>Open</Button> },
+      ]} />
+      <Drawer title={current ? `${current.id} dependencies` : 'Dependencies'} open={Boolean(current)} onClose={() => setSelected(null)}>
+        {current ? (
+          <div>
+            <p>Mandatory: {current.required.join(', ') || 'None'}</p>
+            <p>Optional: {current.optional.join(', ') || 'None'}</p>
+            <p>Conditional: {current.id === 'MOD-031' ? 'SUB-0046 is required for clock-in. SUB-0047 is not required for clock-in.' : current.id === 'MOD-006' ? 'Housekeeping can follow MOD-001 without waiting for front desk.' : 'None'}</p>
+            <p>Prerequisite chain: {[...current.required, current.id].join(' → ')}</p>
+            <p>Text list:</p>
+            <ul>
+              {(current.blockers.length ? current.blockers : ['No unsatisfied rule.']).map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            {current.blockers[0] ? (
+              <p>{canConfigure ? <Link to={blockerRoute(current.blockers[0])}>Open setup</Link> : `Owner: ${current.owner}`}</p>
+            ) : null}
+          </div>
+        ) : null}
+      </Drawer>
+    </div>
+  )
+}
+
+export function RolesAccessPage() {
+  const { actor, revision } = useActor()
+  void revision
+  const db = loadDb()
+  const businessId = resolveWorkContext(actor, db).businessId ?? ''
+  const [name, setName] = useState('Attendance clerk')
+  const [permissions, setPermissions] = useState<string[]>(['attendance.clock.execute'])
+  const [scope, setScope] = useState('OWN')
+  const [query, setQuery] = useState('')
+  const [previewUser, setPreviewUser] = useState<string | null>(null)
+  const [confirmSave, setConfirmSave] = useState(false)
+  if (!actorHas(actor, 'core.role.manage')) return <Alert type="warning" showIcon title="Access denied" description="Roles are managed with role authority." />
+  const preview = previewUser ? previewAccess(actor, previewUser, businessId) : []
+  const rows = MATRIX.filter((row) => row.module.toLowerCase().includes(query.trim().toLowerCase()) || Object.values(row.cells).some((code) => code?.includes(query.trim())))
+  const toggle = (code: string, checked: boolean) => setPermissions(checked ? [...permissions, code] : permissions.filter((item) => item !== code))
+  return (
+    <div>
+      <Typography.Title level={3}>Roles and permissions</Typography.Title>
+      <Typography.Paragraph>Preview never switches identity and never changes a grant. Intended invitation roles stay separate from effective grants.</Typography.Paragraph>
+      <Card title="Role editor" style={{ marginBottom: 16 }}>
+        <Space orientation="vertical" style={{ width: '100%' }}>
+          <Input aria-label="Role name" value={name} onChange={(event) => setName(event.target.value)} />
+          <Select aria-label="Role business" value={businessId || undefined} options={db.collections.businesses.filter((row) => row.companyId === actor.companyId).map((row) => ({ value: row.id, label: String(row.title) }))} style={{ width: '100%' }} />
+          <Select aria-label="Role scope" value={scope} onChange={setScope} options={['OWN', 'ASSIGNED', 'TEAM', 'DEPARTMENT', 'SITE', 'COMPANY'].map((value) => ({ value, label: value }))} />
+          <Input aria-label="Search module or action" placeholder="Search module or action" value={query} onChange={(event) => setQuery(event.target.value)} />
+          <div className="permission-matrix">
+            <Table
+              rowKey="module"
+              pagination={false}
+              dataSource={rows}
+              columns={[
+                { title: 'Module', dataIndex: 'module' },
+                ...COLUMNS.map((column) => ({
+                  title: column,
+                  render: (_: unknown, row: (typeof MATRIX)[number]) => {
+                    const code = row.cells[column]
+                    if (!code) return <span>Unavailable</span>
+                    return <Checkbox checked={permissions.includes(code)} onChange={(event) => toggle(code, event.target.checked)}>{code}</Checkbox>
+                  },
+                })),
+              ]}
+            />
+          </div>
+          <div className="permission-accordions">
+            <Collapse items={rows.map((row) => ({
+              key: row.module,
+              label: row.module,
+              children: COLUMNS.map((column) => {
+                const code = row.cells[column]
+                if (!code) return <p key={column}>{column}: Unavailable</p>
+                return <Checkbox key={code} checked={permissions.includes(code)} onChange={(event) => toggle(code, event.target.checked)}>{column}: {code}</Checkbox>
+              }),
+            }))} />
+          </div>
+          <Typography.Text>Modified grants: {permissions.join(', ') || 'None'}. Scope {scope}. Business {businessId || 'None'}.</Typography.Text>
+          <Button type="primary" onClick={() => setConfirmSave(true)}>Save role</Button>
+          {actor.id === 'first_admin' ? <Button onClick={() => {
+            const result = grantFirstAdminSetup(actor, businessId)
+            if (!result.ok) message.error(result.error.message)
+            else message.success(`Setup allowlist saved: ${result.data.join(', ')}`)
+          }}>Apply setup allowlist</Button> : null}
+        </Space>
+      </Card>
+      <Modal
+        open={confirmSave}
+        title="Save this role?"
+        okText="Save"
+        cancelText="Cancel"
+        onCancel={() => setConfirmSave(false)}
+        onOk={() => {
+          const result = saveRoleGrant(actor, { name, businessId, permissions, scope, scopeIds: [] })
+          setConfirmSave(false)
+          if (!result.ok) message.error(result.error.message)
+          else message.success('Role saved')
+        }}
+      >
+        Modified grants: {permissions.join(', ') || 'None'}. Target scope {scope}.
+      </Modal>
+      <SchemaList schema={LISTS.roles} collection="roles" createPath="/m/roles/new" createPermission="core.role.manage" />
+      <Typography.Title level={5}>Preview as user</Typography.Title>
+      <Select aria-label="Preview user" style={{ width: 280 }} onChange={setPreviewUser} options={db.collections.users.filter((row) => row.companyId === actor.companyId).map((row) => ({ value: row.id, label: String(row.title) }))} />
+      <Drawer title="Effective access" open={Boolean(previewUser)} onClose={() => setPreviewUser(null)}>
+        {preview.map((row) => <p key={row.permission}>{row.permission}: {row.result}. {row.reason}</p>)}
+        <p>A refused action names the missing grant. Company Admin can configure modules and still lack attendance.clock.execute.</p>
+        {previewUser ? <p>Invitation intent is not shown as an effective grant.</p> : null}
+      </Drawer>
+    </div>
+  )
+}
+
+export function AttendanceSetupPage() {
+  const { actor, revision } = useActor()
+  void revision
+  const db = loadDb()
+  const businessId = resolveWorkContext(actor, db).businessId
+  const hrActive = Boolean(businessId && moduleIsActive(db, actor, 'MOD-029', businessId))
+  const existing = db.collections.employees.filter((row) => row.businessId === businessId && row.status === 'ACTIVE')
+  const [requireLocation, setRequireLocation] = useState(false)
+  const [allowCorrection, setAllowCorrection] = useState(true)
+  const [sequence, setSequence] = useState('CLOCK_IN then CLOCK_OUT')
+  const [timezone, setTimezone] = useState('Asia/Dhaka')
+  const [identifier, setIdentifier] = useState('EMP-104')
+  const [displayName, setDisplayName] = useState('Mina Akter')
+  const [selectedEmployee, setSelectedEmployee] = useState<string | undefined>(existing[0]?.id)
+  if (!actorHas(actor, 'attendance.policy.manage') && !actorHas(actor, 'attendance.employee.manage')) {
+    return <Alert type="warning" showIcon title="Access denied" description="Attendance setup needs the attendance administrator grant. Setup authority alone is not enough." />
+  }
+  return (
+    <div>
+      <Typography.Title level={3}>Attendance setup</Typography.Title>
+      <Card title="Attendance policy" style={{ marginBottom: 16 }}>
+        <Space orientation="vertical">
+          <span>Require location <Switch aria-label="Require location" checked={requireLocation} onChange={setRequireLocation} /></span>
+          <span>Allow correction <Switch aria-label="Allow correction" checked={allowCorrection} onChange={setAllowCorrection} /></span>
+          <Input aria-label="Expected sequence rules" value={sequence} onChange={(event) => setSequence(event.target.value)} />
+          <Select aria-label="Site timezone" value={timezone} onChange={setTimezone} options={[{ value: 'Asia/Dhaka', label: 'Asia/Dhaka' }]} />
+          <Button type="primary" disabled={!actorHas(actor, 'attendance.policy.manage')} onClick={async () => {
+            const site = db.collections.sites.find((row) => row.businessId === businessId)
+            if (site?.timezone && String(site.timezone) !== timezone) {
+              message.error('Site timezone must match the site.')
+              return
+            }
+            const result = await createRecord(actor, 'attendancePolicies', 'attendance.policy.manage', {
+              title: 'Attendance policy',
+              requireLocation,
+              allowCorrection,
+              sequenceRules: sequence,
+              timezone,
+              siteId: site?.id ?? null,
+              businessId,
+              status: 'ACTIVE',
+            })
+            if (!result.ok) message.error(result.error.message)
+            else message.success('Attendance policy saved. Later clock events use the new policy.')
+          }}>Save policy</Button>
+        </Space>
+      </Card>
+      <Card title="Minimum employee">
+        {hrActive ? (
+          <Select aria-label="Existing employee" style={{ width: '100%', marginBottom: 8 }} value={selectedEmployee} onChange={setSelectedEmployee} options={existing.map((row) => ({ value: row.id, label: `${row.employeeNo ?? row.ref} · ${row.title}` }))} />
+        ) : null}
+        <Input aria-label="Employee identifier" value={identifier} onChange={(event) => setIdentifier(event.target.value)} />
+        <Input aria-label="Employee display name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} style={{ marginTop: 8 }} />
+        <Button style={{ marginTop: 8 }} disabled={!actorHas(actor, 'attendance.employee.manage')} onClick={async () => {
+          if (hrActive && selectedEmployee) {
+            const chosen = db.collections.employees.find((row) => row.id === selectedEmployee)
+            message.success(`${chosen?.title ?? 'Employee'} is already active in this business.`)
+            return
+          }
+          if (existing.length && !hrActive) {
+            message.success(`${existing[0].title} is already active in this business.`)
+            return
+          }
+          const duplicate = db.collections.employees.some((row) => String(row.employeeNo).toUpperCase() === identifier.trim().toUpperCase())
+          if (duplicate) {
+            message.error('Employee identifier must be unique in this business.')
+            return
+          }
+          const result = await createRecord(actor, 'employees', 'attendance.employee.manage', {
+            employeeNo: identifier,
+            title: displayName,
+            firstName: displayName.split(' ')[0],
+            lastName: displayName.split(' ').slice(1).join(' ') || displayName,
+            businessId,
+            status: 'ACTIVE',
+          })
+          if (!result.ok) message.error(result.error.message)
+          else message.success('Employee saved. No login was created.')
+        }}>Save employee</Button>
+        <Table
+          style={{ marginTop: 16 }}
+          rowKey="id"
+          pagination={false}
+          dataSource={db.collections.employees.filter((row) => row.businessId === businessId)}
+          locale={{ emptyText: 'No attendance employee is saved for this business.' }}
+          columns={[
+            { title: 'Identifier', render: (_, row) => String(row.employeeNo ?? row.ref) },
+            { title: 'Display name', dataIndex: 'title' },
+            { title: 'Business', render: () => businessId },
+            { title: 'Active', render: (_, row) => row.status },
+          ]}
+        />
+      </Card>
+    </div>
+  )
+}
+
+export function ReadinessPage() {
+  const { actor, revision } = useActor()
+  void revision
+  const businessId = resolveWorkContext(actor).businessId ?? undefined
+  const [failedOnly, setFailedOnly] = useState(false)
+  const [tick, setTick] = useState(0)
+  void tick
+  const readiness = attendanceReadiness(actor, businessId)
+  const checks = readiness.checks.filter((check) => !failedOnly || !check.ok).sort((left, right) => Number(left.ok) - Number(right.ok))
+  return (
+    <div>
+      <Typography.Title level={3}>Attendance readiness</Typography.Title>
+      <Typography.Paragraph>Hotel master data is not a check on an attendance-only business.</Typography.Paragraph>
+      <Space style={{ marginBottom: 12 }}>
+        <Button onClick={() => setFailedOnly((value) => !value)}>{failedOnly ? 'Show all' : 'Failed only'}</Button>
+        <Button onClick={() => setTick((value) => value + 1)}>Recheck</Button>
+      </Space>
+      {checks.map((check) => (
+        <Alert key={check.id} type={check.ok ? 'success' : 'warning'} showIcon title={check.label} description={check.ok ? 'Passed' : 'Failed'} action={<Link to={check.route}>Open screen</Link>} style={{ marginBottom: 8 }} />
+      ))}
+      {readiness.ready ? (
+        <Button type="primary" onClick={() => {
+          Modal.confirm({
+            title: 'Activate workspace?',
+            content: 'Every readiness check passed. Operational navigation opens after activation.',
+            okText: 'Activate workspace',
+            cancelText: 'Cancel',
+            onOk: () => {
+              const result = activateWorkspace(actor, businessId)
+              if (!result.ok) message.error(result.error.message)
+              else message.success('Workspace is Active.')
+            },
+          })
+        }}>Activate workspace</Button>
+      ) : <Typography.Paragraph>Activate workspace stays hidden until every check passes.</Typography.Paragraph>}
+    </div>
+  )
+}
+
+export function OperationalUsersPage() {
+  const { actor, revision } = useActor()
+  void revision
+  const db = loadDb()
+  const businessId = resolveWorkContext(actor, db).businessId ?? ''
+  const [email, setEmail] = useState('mina.akter@northline.example')
+  const [employeeId, setEmployeeId] = useState<string | undefined>()
+  if (!actorHas(actor, 'core.user.create') && !actorHas(actor, 'core.user.manage')) return <Alert type="warning" showIcon title="Access denied" description="User setup needs user authority." />
+  const users = db.collections.users.filter((row) => row.companyId === actor.companyId)
+  const employees = db.collections.employees.filter((row) => row.businessId === businessId)
+  return (
+    <div>
+      <Typography.Title level={3}>Operational users</Typography.Title>
+      <Typography.Paragraph>Invitation creates membership. Acceptance activates the account. Assignment enables the role. The same controls apply to Mina and Laila.</Typography.Paragraph>
+      <Space wrap style={{ marginBottom: 16 }}>
+        <Input aria-label="User email" value={email} onChange={(event) => setEmail(event.target.value)} />
+        <Button onClick={() => setEmail('laila.begum@northline.example')}>Use Laila email</Button>
+        <Select aria-label="Linked employee" style={{ width: 240 }} value={employeeId} onChange={setEmployeeId} options={employees.map((row) => ({ value: row.id, label: String(row.title) }))} />
+        <Button onClick={() => {
+          const employee = employees.find((row) => row.id === employeeId) ?? employees[0]
+          if (!employee) {
+            message.error('Save an employee before creating the account.')
+            return
+          }
+          const result = createOperationalUser(actor, { email, displayName: String(employee.title), employeeId: employee.id, businessId })
+          if (!result.ok) message.error(result.error.message)
+          else message.success('Account Created. No membership yet.')
+        }}>Create user</Button>
+      </Space>
+      {users.length === 0 ? <Typography.Paragraph>No operational users yet.</Typography.Paragraph> : null}
+      {users.map((user) => (
+        <Card key={user.id} title={`${user.title} · ${user.status}`} style={{ marginBottom: 8 }}>
+          <p>Membership: {db.collections.memberships.some((row) => row.userId === user.id && row.businessId === businessId) ? 'Present' : 'None'}. Effective grant: {user.grantEffective === true ? 'Yes' : 'No'}. Intended role: {String(user.intendedRoleId ?? 'None')}.</p>
+          <Space wrap>
+            <Button onClick={() => {
+              const role = db.collections.roles.find((row) => row.companyId === actor.companyId && Array.isArray(row.permissions) && row.permissions.includes('attendance.clock.execute'))
+              if (!role) {
+                message.error('Save an Attendance clerk role first.')
+                return
+              }
+              const result = sendOperationalInvite(actor, user.id, businessId, role.id, 'OWN')
+              if (!result.ok) message.error(result.error.message)
+              else message.success(`Invitation sent. Link /invite/${String(result.data.inviteToken)}`)
+            }}>Send invitation</Button>
+            <Button onClick={() => { const result = resendOperationalInvite(actor, user.id); if (!result.ok) message.error(result.error.message); else message.success('Invitation resent. The previous link no longer applies after the new token is stored.') }}>Resend</Button>
+            <Button onClick={() => { const result = cancelOperationalInvite(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Cancel invitation</Button>
+            <Button onClick={() => { const result = expireOperationalInvite(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Apply expiry fixture</Button>
+            <Button onClick={() => {
+              const roleId = String(user.intendedRoleId ?? '')
+              const result = assignRole(actor, user.id, roleId, businessId, user.version)
+              if (!result.ok) message.error(result.error.message)
+              else message.success('Role grant is effective.')
+            }}>Assign role</Button>
+            <Button onClick={() => { const result = suspendOperationalUser(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Suspend</Button>
+            <Button onClick={() => { const result = restoreOperationalUser(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Restore</Button>
+          </Space>
+          {user.inviteToken ? <p>Invitation link: /invite/{String(user.inviteToken)}</p> : null}
+        </Card>
+      ))}
+    </div>
+  )
+}
+
+export function BuilderActivationPanel({ businessId, selectedIds = [] }: { businessId: string; selectedIds?: string[] }) {
+  const { actor, revision } = useActor()
+  void revision
+  const [pending, setPending] = useState<{ id: string; next: 'ACTIVE' | 'INACTIVE'; label: string } | null>(null)
+  const health = moduleHealth(actor, businessId).filter((row) => selectedIds.length === 0 || selectedIds.includes(row.id) || row.required.some((id) => selectedIds.includes(id)) || selectedIds.some((id) => row.id.startsWith('SUB-') && id.startsWith('MOD-')))
+  const order = useMemo(() => dependencyOrder(health.filter((row) => row.id.startsWith('MOD-')).map((row) => row.id)), [health])
+  const business = loadDb().collections.businesses.find((row) => row.id === businessId)
+  const queued = readOfflineQueue().filter((item) => item.kind === 'clock' && item.status === 'PENDING').length
+  return (
+    <Card title="Activation" style={{ marginTop: 16 }}>
+      <Typography.Paragraph>Activation uses the saved selection. A failed activation keeps the previous set. Dependencies are never purchased here.</Typography.Paragraph>
+      <Typography.Paragraph>Dependency order: {order.cycle.length ? `Cycle ${order.cycle.join(', ')}` : order.order.join(' → ') || 'None'}</Typography.Paragraph>
+      {health.map((row) => (
+        <Card key={row.id} size="small" style={{ marginBottom: 8 }} title={`${row.id} · ${row.name} · ${row.state}`}>
+          <p>Required: {row.required.join(', ') || 'None'}. Optional: {row.optional.join(', ') || 'None'}.</p>
+          <p>Missing: {row.blockers.join(' ') || 'None'}. Owner: {row.owner}.</p>
+          {row.blockers[0] ? <Link to={blockerRoute(row.blockers[0])}>Open setup</Link> : null}
+          <Space wrap style={{ marginTop: 8 }}>
+            <Button onClick={() => setPending({ id: row.id, next: 'ACTIVE', label: 'Activate' })}>Activate</Button>
+            <Button onClick={() => setPending({ id: row.id, next: 'INACTIVE', label: 'Deactivate' })}>Deactivate</Button>
+            <Button onClick={() => setPending({ id: row.id, next: 'ACTIVE', label: 'Reactivate' })}>Reactivate</Button>
+          </Space>
+        </Card>
+      ))}
+      <Modal
+        open={Boolean(pending)}
+        title={pending ? `${pending.label} ${pending.id}?` : 'Confirm'}
+        okText={pending?.next === 'INACTIVE' ? 'Confirm deactivation' : 'Confirm'}
+        cancelText="Cancel"
+        onCancel={() => setPending(null)}
+        onOk={() => {
+          if (!pending) return
+          const result = pending.id.startsWith('SUB-') ? changeSubmoduleState(actor, pending.id, pending.next, businessId) : changeModuleState(actor, pending.id, pending.next, businessId)
+          setPending(null)
+          if (!result.ok) message.error(result.error.message)
+          else message.success(`${pending.id} is ${pending.next === 'ACTIVE' ? 'Active' : 'Inactive'}.`)
+        }}
+      >
+        {pending?.id === 'MOD-031' && pending.next === 'INACTIVE' ? (
+          <div>
+            <p>Business: {String(business?.title ?? businessId)}</p>
+            <p>Affected submodules: SUB-0046 and SUB-0047 stop new actions.</p>
+            <p>Actions that stop: clock in, clock out, and corrections.</p>
+            <p>Outstanding sync items: {queued}</p>
+            <p>Authorized attendance history stays readable.</p>
+          </div>
+        ) : <p>The previous activation set stays in place if this change fails.</p>}
+      </Modal>
+    </Card>
+  )
+}
