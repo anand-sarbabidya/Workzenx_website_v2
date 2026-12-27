@@ -1,3 +1,4 @@
+import { readinessViewed } from './journey'
 import type { ActorId, DemoDb, DemoRecord } from '../types/domain'
 
 export type FlowStep = {
@@ -97,6 +98,67 @@ function changed(baseline: Record<string, string>, row: DemoRecord): boolean {
 function historyHas(row: DemoRecord, action: string): boolean {
   return historyKey(row).toLowerCase().includes(action)
 }
+
+export type ReadinessStep = FlowStep & {
+  page: string
+  action: string
+  expected: string
+  recovery: string
+  businessId: string
+  recordHint: string
+  auditAction: string
+}
+
+export type ReadinessFlow = {
+  id: string
+  title: string
+  steps: ReadinessStep[]
+}
+
+function auditDone(db: DemoDb, action: string, businessId: string): boolean {
+  return db.collections.auditEvents.some((row) => row.action === action && row.businessId === businessId)
+}
+
+export const READINESS_FLOWS: ReadinessFlow[] = [
+  {
+    id: 'clean-harbor',
+    title: 'Start clean Harbor',
+    steps: [
+      { id: 'ch-ready', actorId: 'first_admin', actorLabel: 'Nadia Islam', instruction: 'Open Hotel readiness for Harbor, correct failing checks, then mark ready. Opening the page alone does not complete this step.', path: '/hotel/readiness', page: 'Hotel readiness', action: 'Mark ready', expected: 'A readiness.mark audit event is saved for Harbor.', recovery: 'Select Harbor, recheck, and mark ready only after every applicable check passes.', businessId: 'bus-2001', recordHint: 'bus-2001', auditAction: 'readiness.mark', done: (db) => auditDone(db, 'readiness.mark', 'bus-2001') },
+      { id: 'ch-activate', actorId: 'first_admin', actorLabel: 'Nadia Islam', instruction: 'Mark ready, then activate the Harbor workspace. Do not create a reservation.', path: '/hotel/readiness', page: 'Hotel readiness', action: 'Activate workspace', expected: 'Harbor workspace is Active and an activation audit event is saved.', recovery: 'Recheck readiness. If the mark is stale, mark ready again.', businessId: 'bus-2001', recordHint: 'ws-2001', auditAction: 'workspace.activate', done: (db) => db.collections.workspaces.find((row) => row.businessId === 'bus-2001')?.state === 'ACTIVE' && auditDone(db, 'workspace.activate', 'bus-2001') },
+      { id: 'ch-invite', actorId: 'first_admin', actorLabel: 'Nadia Islam', instruction: 'Create Laila Noor, l.noor@harbor.example, EMP-221, then send one SITE invitation for HBR and Reservation clerk.', path: '/users/operational', page: 'Operational users', action: 'Send invitation', expected: 'Laila is Invited, membership exists, and the grant is not effective.', recovery: 'Activate the workspace first. Refuse SYSTEM and River.', businessId: 'bus-2001', recordHint: 'EMP-221', auditAction: 'workspace.activate', done: (db) => db.collections.users.some((row) => String(row.email) === 'l.noor@harbor.example' && (row.status === 'INVITED' || row.status === 'ACTIVE')) && db.collections.memberships.some((row) => row.businessId === 'bus-2001' && db.collections.users.some((user) => user.id === row.userId && String(user.email) === 'l.noor@harbor.example')) },
+      { id: 'ch-accept', actorId: 'first_admin', actorLabel: 'Laila Noor', instruction: 'Open the simulated invitation, keep the locked email and business, and accept with matching demo credentials.', path: '/platform/invitations', page: 'Simulated invitation', action: 'Accept invitation', expected: 'Laila is Active and the role is still pending.', recovery: 'Ask Nadia to resend if the link was cancelled.', businessId: 'bus-2001', recordHint: 'l.noor@harbor.example', auditAction: 'workspace.activate', done: (db) => db.collections.users.some((row) => String(row.email) === 'l.noor@harbor.example' && row.status === 'ACTIVE') },
+      { id: 'ch-grant', actorId: 'first_admin', actorLabel: 'Nadia Islam', instruction: 'Assign the Reservation clerk role and confirm.', path: '/users/operational', page: 'Operational users', action: 'Assign role', expected: 'Laila has an active account, membership, a new version, and an effective grant.', recovery: 'Accept the invitation before assigning the role.', businessId: 'bus-2001', recordHint: 'l.noor@harbor.example', auditAction: 'role.assign', done: (db) => db.collections.users.some((row) => String(row.email) === 'l.noor@harbor.example' && row.grantEffective === true) && db.collections.auditEvents.some((row) => row.action === 'role.assign') },
+      { id: 'ch-access', actorId: 'first_admin', actorLabel: 'Laila Noor', instruction: 'Sign in, select Harbor, and open the reservation workspace. Do not create a reservation.', path: '/sign-in', page: 'Sign in', action: 'Sign in as Laila', expected: 'The reservation workspace shows Harbor Court and the next responsibility.', recovery: 'If the role is pending, return to Nadia and assign it.', businessId: 'bus-2001', recordHint: 'prp-hbr', auditAction: 'workspace.access', done: (db) => db.collections.users.some((row) => String(row.email) === 'l.noor@harbor.example' && row.grantEffective === true && row.status === 'ACTIVE' && row.workspaceAccessedAt) && db.collections.auditEvents.some((row) => row.action === 'workspace.access' && row.businessId === 'bus-2001') },
+    ],
+  },
+  {
+    id: 'configured-harbor',
+    title: 'Explore configured Harbor',
+    steps: [
+      { id: 'cfg-load', actorId: 'first_admin', actorLabel: 'Nadia Islam', instruction: 'Load Explore configured Harbor from Demo tools. The fixture uses the same saves as the clean journey.', path: '/hotel/readiness', page: 'Hotel readiness', action: 'Load configured Harbor', expected: 'Harbor is Active and Laila has an effective grant.', recovery: 'Start the Harbor scenario, then load the fixture again.', businessId: 'bus-2001', recordHint: 'bus-2001', auditAction: 'role.assign', done: (db) => db.collections.workspaces.find((row) => row.businessId === 'bus-2001')?.state === 'ACTIVE' && db.collections.users.some((row) => String(row.email) === 'l.noor@harbor.example' && row.grantEffective === true) },
+      { id: 'cfg-river', actorId: 'first_admin', actorLabel: 'Nadia Islam', instruction: 'Switch to River and confirm Harbor readiness was not inherited.', path: '/hotel/readiness', page: 'Hotel readiness', action: 'Select River', expected: 'River cannot activate and Harbor records are absent.', recovery: 'Use the business switcher. River stays empty.', businessId: 'bus-river', recordHint: 'bus-river', auditAction: 'workspace.activate', done: (db) => readinessViewed(String(db.scenario), 'bus-river') && db.collections.workspaces.find((row) => row.businessId === 'bus-river')?.state !== 'ACTIVE' && !db.collections.properties.some((row) => row.businessId === 'bus-river' && row.ref === 'PRP-HBR') },
+    ],
+  },
+  {
+    id: 'attendance-only',
+    title: 'Attendance only',
+    steps: [
+      { id: 'att-only', actorId: 'first_admin', actorLabel: 'Nadia Islam', instruction: 'Apply the labeled Attendance only scenario, then open Workspace readiness.', path: '/readiness', page: 'Workspace readiness', action: 'Open readiness', expected: 'Hotel prerequisites are Not applicable. Attendance checks use the selected business.', recovery: 'Reset the Harbor scenario if hotel records were loaded.', businessId: 'bus-2001', recordHint: 'MOD-031', auditAction: 'readiness.mark', done: (db) => {
+        const draft = db.collections.workspaceDrafts.find((row) => row.businessId === 'bus-2001')
+        const modules = Array.isArray(draft?.moduleIds) ? draft.moduleIds.map(String) : []
+        return readinessViewed(String(db.scenario), 'bus-2001') && modules.includes('MOD-031') && !modules.includes('MOD-002')
+      } },
+    ],
+  },
+  {
+    id: 'river-isolation',
+    title: 'River isolation',
+    steps: [
+      { id: 'river-empty', actorId: 'first_admin', actorLabel: 'Nadia Islam', instruction: 'Select River and open readiness. River must not inherit Harbor rooms, capacity, or activation.', path: '/readiness', page: 'Workspace readiness', action: 'Select River', expected: 'River has no Harbor property and the workspace is not Active.', recovery: 'Switch back to Harbor. River records stay separate.', businessId: 'bus-river', recordHint: 'bus-river', auditAction: 'workspace.activate', done: (db) => readinessViewed(String(db.scenario), 'bus-river') && !db.collections.rooms.some((row) => row.businessId === 'bus-river') && db.collections.workspaces.find((row) => row.businessId === 'bus-river')?.state !== 'ACTIVE' },
+    ],
+  },
+]
 
 export const DEMO_FLOWS: DemoFlow[] = [
   {

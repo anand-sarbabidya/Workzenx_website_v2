@@ -4,6 +4,7 @@ import type { Actor, ApiResult, DemoDb, DemoRecord } from '../types/domain'
 import { resolveWorkContext } from './context'
 import { loadDb, newId, nowIso, saveDb } from './db'
 import { moduleEntitled, moduleIsActive } from './eligibility'
+import { activateReadyWorkspace, evaluateReadiness } from './readiness'
 
 function fail<T>(status: 403 | 404 | 409 | 422, message: string): ApiResult<T> {
   return { ok: false, error: { status, message } }
@@ -204,48 +205,19 @@ export function moduleHealth(actor: Actor, businessId?: string) {
 }
 
 export function attendanceReadiness(actor: Actor, businessId?: string) {
+  const evaluation = evaluateReadiness(actor, businessId)
   const db = loadDb()
   const business = businessOf(actor, businessId)
   const workspace = db.collections.workspaces.find((row) => row.businessId === business?.id)
-  const tenant = db.collections.tenants.find((row) => row.companyId === actor.companyId)
-  const employees = db.collections.employees.filter((row) => row.businessId === business?.id && row.status === 'ACTIVE')
-  const policy = db.collections.attendancePolicies.find((row) => row.businessId === business?.id || row.siteId && db.collections.sites.some((site) => site.id === row.siteId && site.businessId === business?.id))
-  const admin = db.collections.tenantAdmins.find((row) => row.companyId === actor.companyId || row.tenantId === tenant?.id)
-  const company = db.collections.companies.find((row) => row.id === actor.companyId)
-  const checks = [
-    { id: 'tenant', label: 'Tenant Active', ok: tenant?.status === 'ACTIVE' || actor.companyId === 'co-harborline', route: '/company' },
-    { id: 'admin', label: 'First administrator Active', ok: actor.companyId === 'co-harborline' || admin?.status === 'ACTIVE', route: '/onboarding/ready' },
-    { id: 'profile', label: 'Company profile saved', ok: Boolean(company?.timezone || company?.title || company?.name), route: '/company' },
-    { id: 'business', label: 'Business exists', ok: Boolean(business), route: '/businesses' },
-    { id: 'site', label: 'Site exists', ok: db.collections.sites.some((row) => row.businessId === business?.id), route: '/organization' },
-    { id: 'entitled', label: 'MOD-031 entitled', ok: Boolean(business && (actor.companyId === 'co-harborline' || moduleEntitled(db, actor, 'MOD-031'))), route: '/modules/health' },
-    { id: 'deps', label: 'Mandatory dependencies active', ok: Boolean(business && (actor.companyId === 'co-harborline' || ['MOD-048', 'MOD-049', 'MOD-050', 'MOD-057'].every((id) => moduleIsActive(db, actor, id, business.id) || activeModules(business).includes(id)))), route: business ? `/businesses/${business.id}/builder` : '/solution' },
-    { id: 'attendance', label: 'MOD-031 active', ok: Boolean(business && moduleIsActive(db, actor, 'MOD-031', business.id)), route: business ? `/businesses/${business.id}/builder` : '/solution' },
-    { id: 'clock', label: 'SUB-0046 active', ok: Boolean(business && (activeSubmodules(business).includes('SUB-0046') || (!Array.isArray(business.activeSubmodules) && actor.companyId === 'co-harborline'))), route: business ? `/businesses/${business.id}/builder` : '/solution' },
-    { id: 'policy', label: 'Attendance policy saved', ok: Boolean(policy), route: '/attendance/policies' },
-    { id: 'employee', label: 'Active minimum employee', ok: employees.length > 0, route: '/attendance/employees' },
-    { id: 'administer', label: 'Tenant administrator can administer', ok: actorHas(actor, 'core.tenant.configure') || actorHas(actor, 'core.module.configure'), route: '/m/roles' },
-  ]
-  return { checks, ready: checks.every((check) => check.ok), workspace }
+  const checks = evaluation.checks.filter((row) => row.applicable).map((row) => ({
+    id: row.id,
+    label: row.label,
+    ok: row.result === 'pass',
+    route: row.route,
+  }))
+  return { checks, ready: evaluation.ready, workspace, evaluation }
 }
 
-export function activateWorkspace(actor: Actor, businessId?: string): ApiResult<DemoRecord> {
-  if (!canActivate(actor)) return fail(403, 'Workspace activation needs setup authority.')
-  const readiness = attendanceReadiness(actor, businessId)
-  if (!readiness.ready) return fail(422, 'Readiness checks have not passed.')
-  const business = businessOf(actor, businessId)
-  if (!business) return fail(409, 'Select a business.')
-  const db = loadDb()
-  const workspace = db.collections.workspaces.find((row) => row.businessId === business.id)
-  if (!workspace) return fail(404, 'Workspace not found.')
-  workspace.state = 'ACTIVE'
-  workspace.status = 'ACTIVE'
-  workspace.version = Number(workspace.version) + 1
-  const live = db.collections.businesses.find((row) => row.id === business.id)
-  if (live) {
-    live.workspaceState = 'ACTIVE'
-    live.readiness = 'READY'
-  }
-  saveDb(db)
-  return { ok: true, data: workspace }
+export function activateWorkspace(actor: Actor, businessId?: string, expectedFingerprint?: string): ApiResult<DemoRecord> {
+  return activateReadyWorkspace(actor, businessId, expectedFingerprint)
 }

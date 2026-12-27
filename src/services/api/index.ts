@@ -390,5 +390,6 @@ export {
 } from '../../store/onboarding'
 export type { RegisterInput } from '../../store/onboarding'
 export { currentScenario, getStorageError, restoreBackup } from '../../store/db'
+export { evaluateReadiness, markWorkspaceReady, activateReadyWorkspace, managementSummary } from '../../store/readiness'
 
 export type { ApiResult, DemoRecord }

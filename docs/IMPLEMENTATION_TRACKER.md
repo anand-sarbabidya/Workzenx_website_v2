@@ -25,7 +25,10 @@ This tracker records assessed implementation coverage for the current project. H
 | SCR-B14 | Maintenance restrictions | Implemented. MOD-027 off uses a local hold and hides the work order. Clearing is separate. | `/hotel/rooms/:id` |
 | SCR-B15 | Housekeeping personnel | Implemented. EMP-290 is refused and is not listed in Harbor. | `/hk/personnel` |
 | SCR-B16 | Hotel roles | Implemented on the shared role editor. A role preview before invitation does not claim Laila has access. | `/m/roles` |
-| SCR-B17 | Hotel readiness | Implemented. Mark ready does not activate the workspace. | `/hotel/readiness` |
+| SCR-B17 | Hotel readiness | Implemented. Shared evaluator, mark ready, and a separate workspace activation. | `/hotel/readiness` |
+| SCR-A12 | Workspace readiness | Implemented. Checks recalculate from the selected business. Attendance-only skips hotel prerequisites. | `/readiness` |
+| SCR-A15 | Operational invitation | Implemented after workspace activation. SYSTEM and unrelated sites are refused. | `/users/operational` |
+| SCR-A17 | Operational acceptance | Implemented. Email, business, and intended role stay locked. | `/invite/:token` |
 | SCR-B20 | Charge types | Implemented when MOD-005 is active. Blank default amount stays distinct from zero. | `/folio/charge-types` |
 
 Open decisions carried forward: the exact property-activation checklist remains Open. Amenity fields and person department are Proposed in V3.5. HRS-DEC-003 stays Open: Harbor inspection pass does not release the room. MBD department versus property stays Open.

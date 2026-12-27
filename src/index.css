@@ -607,6 +607,9 @@ html[data-theme='dark'] .mobile-tabs { border-top-color: #2a403d; }
 .mobile-summary, .wizard-footer { display: none; }
 .milestone { justify-content: flex-start; padding: 8px 0; border-bottom: 1px solid var(--wz-border); }
 .onboarding-page { max-width: 520px; margin: 48px auto; padding: 0 16px; }
+.readiness-actions { position: sticky; bottom: 0; background: var(--wz-surface); padding: 12px 0; margin-top: 16px; }
+.journey-panel { border: 1px solid var(--wz-border); background: var(--wz-surface); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.journey-launch { margin-bottom: 12px; }
 
 @media (max-width: 800px) {
   .portfolio-layout, .wizard-layout { grid-template-columns: 1fr; }

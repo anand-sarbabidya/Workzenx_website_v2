@@ -232,9 +232,36 @@ export function currentScenario(): DemoScenario {
   return scenario === 'clean' || scenario === 'harbor' ? scenario : 'harborline'
 }
 
+function snapshotKey(scenario: DemoScenario): string {
+  return `${DB_KEY}.scenario.${scenario}`
+}
+
+export function stashScenario(scenario: DemoScenario = currentScenario()): void {
+  const raw = localStorage.getItem(DB_KEY)
+  if (!raw || storageError) return
+  localStorage.setItem(snapshotKey(scenario), raw)
+}
+
+export function restoreScenario(scenario: DemoScenario): DemoDb | null {
+  const raw = localStorage.getItem(snapshotKey(scenario))
+  if (!raw) return null
+  try {
+    const parsed = JSON.parse(raw) as DemoDb
+    if (!parsed?.collections || parsed.scenario !== scenario) return null
+    localStorage.setItem(DB_KEY, raw)
+    storageError = null
+    memoryDb = parsed
+    listeners.forEach((listener) => listener())
+    return parsed
+  } catch {
+    return null
+  }
+}
+
 export function resetDb(scenario: DemoScenario = currentScenario()): DemoDb {
   const seed = scenario === 'clean' ? createCleanSeed() : scenario === 'harbor' ? createHarborSeed() : createSeed()
   storageError = null
+  localStorage.removeItem(snapshotKey(scenario))
   localStorage.setItem(DB_KEY, JSON.stringify(seed))
   memoryDb = seed
   listeners.forEach((listener) => listener())

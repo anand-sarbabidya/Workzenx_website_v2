@@ -32,9 +32,10 @@ type Props = {
   onCancel?: () => void
   onValuesChange?: (values: Record<string, unknown>) => void
   hideSubmit?: boolean
+  contextNote?: string
 }
 
-export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOnlyNames = [], onSubmit, onCancel, onValuesChange, hideSubmit = false }: Props) {
+export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOnlyNames = [], onSubmit, onCancel, onValuesChange, hideSubmit = false, contextNote }: Props) {
   const [form] = Form.useForm()
   const [summary, setSummary] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -95,6 +96,7 @@ export function SchemaForm({ schema, initialValues, submitLabel = 'Save', readOn
         setEditorDirty(false)
       }}
     >
+      {contextNote ? <Alert type="info" showIcon title={contextNote} style={{ marginBottom: 16 }} /> : null}
       {summary ? <Alert type="error" showIcon title={summary} style={{ marginBottom: 16 }} /> : null}
       {schema.sections.map((section) => (
         <section key={section.key} style={{ marginBottom: 8 }}>

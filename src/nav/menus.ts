@@ -63,6 +63,8 @@ export const MENUS: Record<ActorId, NavItem[]> = {
     { key: 'users', label: 'Users', path: '/m/users', permission: 'core.user.manage' },
     { key: 'roles', label: 'Roles & permissions', path: '/m/roles', permission: 'core.role.manage' },
     { key: 'employees', label: 'Employees', path: '/m/employees', permission: 'workforce.employee.view' },
+    { key: 'readiness', label: 'Workspace readiness', path: '/readiness', permission: 'core.tenant.configure' },
+    { key: 'operational-users', label: 'Operational users', path: '/users/operational', permission: 'core.user.manage' },
     { key: 'modules', label: 'Module configuration', path: '/modules', permission: 'core.module.configure' },
     { key: 'health', label: 'Module health', path: '/modules/health', permission: 'core.module.configure' },
     { key: 'approvals', label: 'Approval rules', path: '/admin/approval-rules', permission: 'approval.rule.manage' },

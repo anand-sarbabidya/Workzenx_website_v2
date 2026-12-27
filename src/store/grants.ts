@@ -119,6 +119,8 @@ export function assignRole(actor: Actor, userId: string, roleId: string, busines
   const before = Array.isArray(user.roles) ? user.roles.map(String) : []
   user.roles = [...new Set([...before, roleId])]
   user.grantEffective = true
+  if (role.scopeType) user.scopeType = role.scopeType
+  if (Array.isArray(role.scopeIds)) user.scopeIds = role.scopeIds
   user.version = Number(user.version) + 1
   user.updatedAt = nowIso()
   db.collections.auditEvents.unshift({

@@ -7,7 +7,8 @@ import { useActor } from '../context/actorContext'
 import { LISTS } from '../metadata/lists'
 import { resolveWorkContext } from '../store/context'
 import { loadDb } from '../store/db'
-import { activateWorkspace, attendanceReadiness, changeModuleState, changeSubmoduleState, dependencyOrder, moduleHealth } from '../store/activation'
+import { changeModuleState, changeSubmoduleState, dependencyOrder, moduleHealth } from '../store/activation'
+import { ReadinessCenter } from './ReadinessCenter'
 import { moduleIsActive } from '../store/eligibility'
 import { assignRole, grantFirstAdminSetup, previewAccess, saveRoleGrant } from '../store/grants'
 import { previewRoleAccess } from '../store/housekeepingConfig'
@@ -314,42 +315,7 @@ export function AttendanceSetupPage() {
 }
 
 export function ReadinessPage() {
-  const { actor, revision } = useActor()
-  void revision
-  const businessId = resolveWorkContext(actor).businessId ?? undefined
-  const [failedOnly, setFailedOnly] = useState(false)
-  const [tick, setTick] = useState(0)
-  void tick
-  const readiness = attendanceReadiness(actor, businessId)
-  const checks = readiness.checks.filter((check) => !failedOnly || !check.ok).sort((left, right) => Number(left.ok) - Number(right.ok))
-  return (
-    <div>
-      <Typography.Title level={3}>Attendance readiness</Typography.Title>
-      <Typography.Paragraph>Hotel master data is not a check on an attendance-only business.</Typography.Paragraph>
-      <Space style={{ marginBottom: 12 }}>
-        <Button onClick={() => setFailedOnly((value) => !value)}>{failedOnly ? 'Show all' : 'Failed only'}</Button>
-        <Button onClick={() => setTick((value) => value + 1)}>Recheck</Button>
-      </Space>
-      {checks.map((check) => (
-        <Alert key={check.id} type={check.ok ? 'success' : 'warning'} showIcon title={check.label} description={check.ok ? 'Passed' : 'Failed'} action={<Link to={check.route}>Open screen</Link>} style={{ marginBottom: 8 }} />
-      ))}
-      {readiness.ready ? (
-        <Button type="primary" onClick={() => {
-          Modal.confirm({
-            title: 'Activate workspace?',
-            content: 'Every readiness check passed. Operational navigation opens after activation.',
-            okText: 'Activate workspace',
-            cancelText: 'Cancel',
-            onOk: () => {
-              const result = activateWorkspace(actor, businessId)
-              if (!result.ok) message.error(result.error.message)
-              else message.success('Workspace is Active.')
-            },
-          })
-        }}>Activate workspace</Button>
-      ) : <Typography.Paragraph>Activate workspace stays hidden until every check passes.</Typography.Paragraph>}
-    </div>
-  )
+  return <ReadinessCenter />
 }
 
 export function OperationalUsersPage() {
@@ -357,8 +323,20 @@ export function OperationalUsersPage() {
   void revision
   const db = loadDb()
   const businessId = resolveWorkContext(actor, db).businessId ?? ''
-  const [email, setEmail] = useState('mina.akter@northline.example')
-  const [employeeId, setEmployeeId] = useState<string | undefined>()
+  const draftKey = `workzenx.inviteDraft.${businessId}`
+  const draft = (() => {
+    try { return JSON.parse(sessionStorage.getItem(draftKey) || '') as { email?: string; displayName?: string; employeeId?: string; roleId?: string; scope?: string; siteId?: string } }
+    catch { return {} }
+  })()
+  const [email, setEmail] = useState(draft.email || 'mina.akter@northline.example')
+  const [displayName, setDisplayName] = useState(draft.displayName || '')
+  const [employeeId, setEmployeeId] = useState<string | undefined>(draft.employeeId)
+  const [roleId, setRoleId] = useState<string | undefined>(draft.roleId)
+  const [scope, setScope] = useState(draft.scope || 'OWN')
+  const [siteId, setSiteId] = useState<string | undefined>(draft.siteId)
+  const remember = (next: { email?: string; displayName?: string; employeeId?: string; roleId?: string; scope?: string; siteId?: string }) => {
+    sessionStorage.setItem(draftKey, JSON.stringify({ email, displayName, employeeId, roleId, scope, siteId, ...next }))
+  }
   if (!actorHas(actor, 'core.user.create') && !actorHas(actor, 'core.user.manage')) return <Alert type="warning" showIcon title="Access denied" description="User setup needs user authority." />
   const users = db.collections.users.filter((row) => row.companyId === actor.companyId)
   const employees = db.collections.employees.filter((row) => row.businessId === businessId)
@@ -367,32 +345,49 @@ export function OperationalUsersPage() {
       <Typography.Title level={3}>Operational users</Typography.Title>
       <Typography.Paragraph>Invitation creates membership. Acceptance activates the account. Assignment enables the role. The same controls apply to Mina and Laila.</Typography.Paragraph>
       <Space wrap style={{ marginBottom: 16 }}>
-        <Input aria-label="User email" value={email} onChange={(event) => setEmail(event.target.value)} />
-        <Button onClick={() => setEmail('laila.begum@northline.example')}>Use Laila email</Button>
-        <Select aria-label="Linked employee" style={{ width: 240 }} value={employeeId} onChange={setEmployeeId} options={employees.map((row) => ({ value: row.id, label: String(row.title) }))} />
+        <Input aria-label="Display name" placeholder="Display name" value={displayName} onChange={(event) => { setDisplayName(event.target.value); remember({ displayName: event.target.value }) }} />
+        <Input aria-label="User email" value={email} onChange={(event) => { setEmail(event.target.value); remember({ email: event.target.value }) }} />
+        <Button onClick={() => { setEmail('laila.begum@northline.example'); remember({ email: 'laila.begum@northline.example' }) }}>Use Laila email</Button>
+        <Button onClick={() => {
+          const person = employees.find((row) => String(row.employeeNo ?? row.ref) === 'EMP-221')
+          const site = db.collections.sites.find((row) => row.businessId === businessId && (row.ref === 'HBR' || row.siteCode === 'HBR'))?.id
+          const role = db.collections.roles.find((row) => row.businessId === businessId && row.title === 'Reservation clerk')?.id
+          setDisplayName('Laila Noor')
+          setEmail('l.noor@harbor.example')
+          setEmployeeId(person?.id)
+          setScope('SITE')
+          setSiteId(site)
+          setRoleId(role)
+          remember({ displayName: 'Laila Noor', email: 'l.noor@harbor.example', employeeId: person?.id, scope: 'SITE', siteId: site, roleId: role })
+          if (!person) message.error('Save EMP-221 Laila Noor before creating the account.')
+        }}>Use Harbor Laila</Button>
+        <Select aria-label="Linked employee" style={{ width: 240 }} value={employeeId} onChange={(value) => { setEmployeeId(value); remember({ employeeId: value }) }} options={employees.map((row) => ({ value: row.id, label: `${String(row.employeeNo ?? row.ref)} ${String(row.title)}` }))} />
         <Button onClick={() => {
           const employee = employees.find((row) => row.id === employeeId) ?? employees[0]
           if (!employee) {
             message.error('Save an employee before creating the account.')
             return
           }
-          const result = createOperationalUser(actor, { email, displayName: String(employee.title), employeeId: employee.id, businessId })
+          const result = createOperationalUser(actor, { email, displayName: displayName.trim() || String(employee.title), employeeId: employee.id, businessId })
           if (!result.ok) message.error(result.error.message)
           else message.success('Account Created. No membership yet.')
         }}>Create user</Button>
+        <Select aria-label="Intended role" style={{ width: 220 }} value={roleId} onChange={(value) => { setRoleId(value); remember({ roleId: value }) }} options={db.collections.roles.filter((row) => row.businessId === businessId || row.companyId === actor.companyId).map((row) => ({ value: row.id, label: String(row.title) }))} />
+        <Select aria-label="Invitation scope" style={{ width: 140 }} value={scope} onChange={(value) => { setScope(value); remember({ scope: value }) }} options={[{ value: 'OWN', label: 'OWN' }, { value: 'SITE', label: 'SITE' }, { value: 'SYSTEM', label: 'SYSTEM' }]} />
+        <Select aria-label="Scope site" style={{ width: 180 }} value={siteId} onChange={(value) => { setSiteId(value); remember({ siteId: value }) }} options={db.collections.sites.filter((row) => row.companyId === actor.companyId).map((row) => ({ value: row.id, label: `${String(row.ref)} ${String(row.title)}` }))} />
       </Space>
       {users.length === 0 ? <Typography.Paragraph>No operational users yet.</Typography.Paragraph> : null}
       {users.map((user) => (
         <Card key={user.id} title={`${user.title} · ${user.status}`} style={{ marginBottom: 8 }}>
-          <p>Membership: {db.collections.memberships.some((row) => row.userId === user.id && row.businessId === businessId) ? 'Present' : 'None'}. Effective grant: {user.grantEffective === true ? 'Yes' : 'No'}. Intended role: {String(user.intendedRoleId ?? 'None')}.</p>
+          <p>Membership: {db.collections.memberships.some((row) => row.userId === user.id && row.businessId === businessId) ? 'Present' : 'None'}. Effective grant: {user.grantEffective === true ? 'Yes' : 'No'}. Intended role: {String(db.collections.roles.find((row) => row.id === user.intendedRoleId)?.title ?? user.intendedRoleId ?? 'None')}.</p>
           <Space wrap>
             <Button onClick={() => {
-              const role = db.collections.roles.find((row) => row.companyId === actor.companyId && Array.isArray(row.permissions) && row.permissions.includes('attendance.clock.execute'))
+              const role = db.collections.roles.find((row) => row.id === roleId) ?? db.collections.roles.find((row) => row.companyId === actor.companyId && Array.isArray(row.permissions) && row.permissions.includes('attendance.clock.execute'))
               if (!role) {
-                message.error('Save an Attendance clerk role first.')
+                message.error('Save an intended role first.')
                 return
               }
-              const result = sendOperationalInvite(actor, user.id, businessId, role.id, 'OWN')
+              const result = sendOperationalInvite(actor, user.id, businessId, role.id, scope, siteId ? [siteId] : [])
               if (!result.ok) message.error(result.error.message)
               else message.success(`Invitation sent. Link /invite/${String(result.data.inviteToken)}`)
             }}>Send invitation</Button>
@@ -400,15 +395,22 @@ export function OperationalUsersPage() {
             <Button onClick={() => { const result = cancelOperationalInvite(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Cancel invitation</Button>
             <Button onClick={() => { const result = expireOperationalInvite(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Apply expiry fixture</Button>
             <Button onClick={() => {
-              const roleId = String(user.intendedRoleId ?? '')
-              const result = assignRole(actor, user.id, roleId, businessId, user.version)
-              if (!result.ok) message.error(result.error.message)
-              else message.success('Role grant is effective.')
+              const intended = String(user.intendedRoleId ?? '')
+              Modal.confirm({
+                title: 'Assign role?',
+                content: `Confirm ${String(user.title)} receives the intended role. The current account version is ${String(user.version)}.`,
+                okText: 'Confirm',
+                onOk: () => {
+                  const result = assignRole(actor, user.id, intended, businessId, user.version)
+                  if (!result.ok) message.error(result.error.message)
+                  else message.success('Role grant is effective.')
+                },
+              })
             }}>Assign role</Button>
             <Button onClick={() => { const result = suspendOperationalUser(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Suspend</Button>
             <Button onClick={() => { const result = restoreOperationalUser(actor, user.id); if (!result.ok) message.error(result.error.message) }}>Restore</Button>
           </Space>
-          {user.inviteToken ? <p>Invitation link: /invite/{String(user.inviteToken)}</p> : null}
+          {user.inviteToken && user.status === 'INVITED' ? <p><Link to={`/invite/${String(user.inviteToken)}`}>Open simulated operational invitation</Link></p> : null}
         </Card>
       ))}
     </div>

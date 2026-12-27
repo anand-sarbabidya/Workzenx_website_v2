@@ -496,10 +496,11 @@ function GrantForm({ tenantId, published }: { tenantId: string; published: DemoR
 }
 
 export function InvitationInboxPage() {
+  const { actor } = useActor()
   const { db, error } = useDb()
   if (error) return <Alert type="error" title={error} />
   if (!db) return <Card loading />
-  const rows = db.collections.invitations
+  const rows = actor.id === 'system_super_admin' ? db.collections.invitations : db.collections.invitations.filter((row) => row.kind === 'OPERATIONAL' && row.companyId === actor.companyId)
   return (
     <Card title="Simulated invitation inbox">
       <Typography.Paragraph>These links stay in this browser. Nothing is emailed.</Typography.Paragraph>

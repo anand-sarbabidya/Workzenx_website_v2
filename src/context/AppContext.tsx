@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ACTORS, getActor } from '../auth/actors'
-import { currentScenario, getStorageError, loadActorId, loadDb, loadSession, resetDb, saveActorId, saveSession, subscribeDb } from '../store/db'
+import { currentScenario, getStorageError, loadActorId, loadDb, loadSession, resetDb, restoreScenario, saveActorId, saveSession, stashScenario, subscribeDb } from '../store/db'
 import { firstAdminActor } from '../store/onboarding'
 import { operationalActor } from '../store/invitations'
 import { refreshCache } from '../services/api/cache'
@@ -102,7 +102,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         clearOfflineQueue()
         clearBusinessSelection()
         saveSession(null)
-        resetDb(next)
+        stashScenario(currentScenario())
+        if (!restoreScenario(next)) resetDb(next)
         if (next === 'clean') {
           saveActorId('system_super_admin')
           setActorIdState('system_super_admin')

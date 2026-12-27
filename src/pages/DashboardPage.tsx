@@ -11,6 +11,8 @@ import { queueCached, historyCached } from '../services/api'
 import { todayWorkDate } from '../services/api'
 import type { Actor } from '../types/domain'
 import { RecordList } from '../components/RecordList'
+import { loadDb, loadSession } from '../store/db'
+import { evaluateReadiness } from '../store/readiness'
 
 const NUMBER = new Intl.NumberFormat('en-GB')
 
@@ -27,7 +29,8 @@ export function DashboardPage() {
       <Typography.Title level={3} style={{ marginBottom: 4 }}>{actor.id === 'employee' ? 'My Day' : `${actor.title} dashboard`}</Typography.Title>
       <Typography.Paragraph type="secondary">{actor.purpose}. Scope: {actor.scope} — {actor.scopeMeaning}.</Typography.Paragraph>
       {emptyBusiness ? <Alert type="info" showIcon title="This business has no records yet" description="Configure the workspace or add a site to begin. Demo records from another business are not shown." style={{ marginBottom: 16 }} /> : null}
-      {actor.id === 'employee' ? <EmployeeDaySummary /> : null}
+      <ActorHome actorId={actor.id} userId={actor.userId} />
+      {actor.id === 'employee' && loadSession()?.kind !== 'operational' ? <EmployeeDaySummary /> : null}
       {actor.id === 'integration_admin' ? <LastSyncNote /> : null}
       {actor.id === 'company_admin' ? <AttentionList actor={actor} /> : null}
       <Row gutter={[16, 16]} style={{ marginTop: actor.id === 'company_admin' ? 16 : 0 }}>
@@ -478,4 +481,30 @@ function collectionOf(item: { ref: string }): string {
 
 function safe(actor: Actor, collection: Parameters<typeof listCached>[1]) {
   return listCached(actor, collection)
+}
+
+function ActorHome({ actorId, userId }: { actorId: string; userId: string }) {
+  const db = loadDb()
+  const session = loadSession()
+  if (actorId === 'system_super_admin') {
+    const pending = db.collections.tenants.filter((row) => row.status !== 'ACTIVE')
+    return (
+      <Alert style={{ marginBottom: 16 }} type={pending.length ? 'warning' : 'info'} showIcon title="Onboarding issues" description={pending.length ? `${pending.length} tenant${pending.length === 1 ? '' : 's'} still need activation or administrator acceptance.` : 'No tenant is waiting. Clean onboarding can start from Demo tools.'} action={<Link to="/m/tenants">Open tenants</Link>} />
+    )
+  }
+  if (actorId === 'first_admin') {
+    const evaluation = evaluateReadiness({ id: 'first_admin', name: '', title: '', purpose: '', scope: 'COMPANY', scopeMeaning: '', userId, employeeId: null, companyId: db.collections.companies[0]?.id ? String(db.collections.companies[0].id) : null, siteIds: [], departmentId: null, teamId: null, permissions: ['core.tenant.configure', 'core.module.configure', 'core.user.create'] })
+    const invited = db.collections.users.filter((row) => row.status === 'INVITED' || (row.status === 'ACTIVE' && row.grantEffective !== true))
+    return (
+      <Alert style={{ marginBottom: 16 }} type="info" showIcon title="Setup progress" description={`${evaluation.businessTitle} is ${evaluation.workspaceState}. ${evaluation.failed} readiness blocker${evaluation.failed === 1 ? '' : 's'}. ${invited.length} access task${invited.length === 1 ? '' : 's'} outstanding.`} action={<Link to="/hotel/readiness">Open readiness</Link>} />
+    )
+  }
+  if (session?.kind === 'operational') {
+    const user = db.collections.users.find((row) => row.id === userId)
+    if (user?.grantEffective !== true) {
+      return <Alert style={{ marginBottom: 16 }} type="warning" showIcon title="Role assignment is still pending" description="Your account is Active. Harbor reservations stay closed until an administrator assigns the role. Administration is not available from this account." />
+    }
+    return <Alert style={{ marginBottom: 16 }} type="success" showIcon title="Harbor reservation context" description="Your reservation role is effective. Open the reservation workspace for Harbor Court. Creating a reservation stays outside this simulation." action={<Link to="/reservations">Open reservation workspace</Link>} />
+  }
+  return null
 }

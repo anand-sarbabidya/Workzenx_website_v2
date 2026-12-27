@@ -340,6 +340,8 @@ export function CapacityPage() {
   const capacity = db.collections.occupancyCapacities.find((row) => row.id === roomType?.capacityId)
   const rooms = listHotel(actor, 'rooms').filter((row) => row.roomTypeId === id)
   const focus = params.get('focus')
+  const returnTo = params.get('return')
+  const navigate = useNavigate()
   if (!roomType) return <Alert type="warning" title="Room type not found" />
   return (
     <Card title={`Capacity · ${roomType.ref}`}>
@@ -358,7 +360,10 @@ export function CapacityPage() {
           message.error(result.error.message)
           const field = result.error.fields?.maxAdults ? 'Maximum adults' : result.error.fields?.maxChildren ? 'Maximum children' : 'Maximum occupancy'
           document.querySelector<HTMLInputElement>(`[aria-label="${field}"]`)?.focus()
-        } else message.success('Capacity saved')
+        } else {
+          message.success('Capacity saved')
+          if (returnTo) navigate(`${returnTo}?filter=${params.get('filter') ?? 'failed'}&focus=${params.get('focusCheck') ?? 'capacity'}`)
+        }
       }}>
         <Form.Item name="maxAdults" label="Maximum adults" rules={[{ required: true }]}><InputNumber aria-label="Maximum adults" min={0} /></Form.Item>
         <Form.Item name="maxChildren" label="Maximum children" rules={[{ required: true }]}><InputNumber aria-label="Maximum children" min={0} /></Form.Item>
@@ -367,7 +372,8 @@ export function CapacityPage() {
         <Form.Item name="roomOverride" label="Room override" valuePropName="checked"><Switch /></Form.Item>
         <Form.Item name="roomId" label="Room"><Select allowClear options={rooms.map((row) => ({ value: row.id, label: String(row.ref) }))} /></Form.Item>
         <Button type="primary" htmlType="submit">Save capacity</Button>
-        <Button onClick={() => history.back()}>Cancel</Button>
+        <Button onClick={() => returnTo ? navigate(`${returnTo}?filter=${params.get('filter') ?? ''}`) : history.back()}>Cancel</Button>
+        {returnTo ? <Button onClick={() => navigate(`${returnTo}?filter=${params.get('filter') ?? ''}`)}>Back to readiness</Button> : null}
       </Form>
     </Card>
   )

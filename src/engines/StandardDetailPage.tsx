@@ -85,6 +85,8 @@ export function StandardDetailPage({ collection, id, editPath, editPermission }:
             <StatusTag value={record.status} />
             <PendingSyncTag targetId={record.id} />
             <Typography.Text>{siteLabel(db, record.siteId)}</Typography.Text>
+            {record.workspaceState || record.state ? <Typography.Text>Workspace {String(record.workspaceState ?? record.state)}</Typography.Text> : null}
+            {record.readiness ? <Typography.Text>Readiness {String(record.readiness)}</Typography.Text> : null}
             {sla ? <Typography.Text type={dayjs(String(sla)).isBefore(dayjs()) ? 'danger' : undefined}>Due {dayjs(String(sla)).format('DD MMM YYYY HH:mm')}</Typography.Text> : null}
           </Space>
         </div>

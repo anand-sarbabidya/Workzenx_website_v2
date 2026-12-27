@@ -61,6 +61,10 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
   const sortField = params.get('sortField') ?? ''
   const sortDir = params.get('sortDir') === 'desc' ? 'desc' : 'asc'
   const selectedId = params.get('selected') ?? sessionStorage.getItem(`workzenx.list.${collection}`) ?? ''
+  useEffect(() => {
+    if (!selectedId || params.get('focus') !== '1') return
+    document.getElementById(`row-${selectedId}`)?.scrollIntoView({ block: 'center' })
+  }, [selectedId, params])
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [scopeOptions, setScopeOptions] = useState<Array<{ label: string; value: string }>>([])
   const [refreshTick, setRefreshTick] = useState(0)
@@ -330,6 +334,7 @@ export function SchemaList({ schema, collection, createPath, createPermission, e
           dataSource={rows}
           scroll={{ x: 800 }}
           rowClassName={(record) => record.id === selectedId ? 'row-selected' : ''}
+          onRow={(record) => ({ id: record.id === selectedId ? `row-${record.id}` : undefined })}
           onChange={(pagination, _filters, sorter) => {
             const next = new URLSearchParams(params)
             next.set('page', String(pagination.current ?? 1))

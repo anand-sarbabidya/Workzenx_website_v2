@@ -3,6 +3,7 @@ import type { Actor, ApiResult, DemoDb, DemoRecord } from '../types/domain'
 import { resolveWorkContext } from './context'
 import { loadDb, newId, nowIso, saveDb } from './db'
 import { moduleIsActive } from './eligibility'
+import { evaluateReadiness, markWorkspaceReady } from './readiness'
 import { assignConfigurationRole } from './hotel'
 
 export const HARBOR_FIXTURE = 'AUTHORIZED_HARBOR_TEST'
@@ -573,53 +574,34 @@ export function saveChargeType(actor: Actor, input: { id?: string; code: string;
 }
 
 export function hotelReadiness(actor: Actor) {
+  const evaluation = evaluateReadiness(actor)
   const { db, context } = contextOf(actor)
-  const business = db.collections.businesses.find((row) => row.id === context.businessId)
   const property = propertyOf(db, context.businessId)
-  const rooms = db.collections.rooms.filter((row) => row.businessId === context.businessId && row.activeFlag !== false && row.status !== 'INACTIVE')
-  const types = db.collections.roomTypes.filter((row) => row.businessId === context.businessId && row.status === 'ACTIVE')
-  const reservations = Boolean(business && moduleIsActive(db, actor, 'MOD-003', business.id))
-  const housekeeping = Boolean(business && moduleIsActive(db, actor, 'MOD-006', business.id))
-  const folio = Boolean(business && moduleIsActive(db, actor, 'MOD-005', business.id))
-  const policy = db.collections.propertyPolicies.find((row) => row.businessId === context.businessId)
-  const inspectionRequired = policy ? policy.inspectionRequired !== false : true
-  const checks = [
-    { id: 'property', label: 'Property', ok: property?.status === 'ACTIVE', route: '/hotel/properties' },
-    { id: 'rooms-module', label: 'Rooms module', ok: !business || moduleIsActive(db, actor, 'MOD-002', business.id), route: '/solution' },
-    { id: 'room-type', label: 'Room type', ok: types.length > 0, route: '/hotel/room-types' },
-    { id: 'capacity', label: 'Capacity', ok: types.length > 0 && types.every((type) => db.collections.occupancyCapacities.some((row) => row.roomTypeId === type.id)), route: '/hotel/room-types' },
-    { id: 'physical-room', label: 'Physical room', ok: rooms.length > 0, route: '/hotel/rooms' },
-    ...(reservations ? [
-      { id: 'rate-plan', label: 'Rate plan', ok: db.collections.ratePlans.some((row) => row.businessId === context.businessId && row.status === 'ACTIVE'), route: '/hotel/rate-plans' },
-      { id: 'availability', label: 'Availability', ok: db.collections.sellLimits.some((row) => row.businessId === context.businessId) || rooms.length > 0, route: '/hotel/availability' },
-      { id: 'reservation-policy', label: 'Reservation policy', ok: db.collections.reservationPolicies.some((row) => row.businessId === context.businessId), route: '/hotel/reservation-policies' },
-      { id: 'group-policy', label: 'Group policy', ok: db.collections.groupPolicies.some((row) => row.businessId === context.businessId), route: '/hotel/group-policy' },
-      { id: 'reservation-role', label: 'Reservation role', ok: db.collections.roles.some((row) => row.businessId === context.businessId && Array.isArray(row.permissions) && row.permissions.map(String).includes('reservations.manage')), route: '/m/roles' },
-    ] : []),
-    ...(housekeeping ? [
-      { id: 'housekeeping', label: 'Housekeeping codes and departure schedule', ok: db.collections.housekeepingStatuses.some((row) => row.businessId === context.businessId && row.status === 'ACTIVE') && db.collections.cleaningSchedules.some((row) => row.businessId === context.businessId && row.trigger === 'Departure' && row.status === 'ACTIVE'), route: '/hk/configuration' },
-      ...(inspectionRequired ? [{ id: 'checklist', label: 'Checklist', ok: db.collections.checklistTemplates.some((row) => row.businessId === context.businessId && row.status === 'ACTIVE' && row.roomTypeId), route: '/hk/checklists' }] : []),
-      { id: 'personnel', label: 'Personnel', ok: db.collections.housekeepingEligibility.some((row) => row.businessId === context.businessId && row.eligible === true && row.status === 'ACTIVE'), route: '/hk/personnel' },
-    ] : []),
-    ...(folio ? [{ id: 'charge-type', label: 'Charge type', ok: db.collections.chargeTypes.some((row) => row.businessId === context.businessId && row.status === 'ACTIVE'), route: '/folio/charge-types' }] : []),
-    { id: 'exceptions', label: 'Exceptions', ok: !db.collections.configurationExceptions.some((row) => row.businessId === context.businessId && row.status === 'OPEN'), route: '/hotel/exceptions' },
-    { id: 'business-date', label: 'Business date', ok: Boolean(property?.businessDate), route: '/hotel/business-date' },
-  ]
-  return { checks, ready: checks.every((check) => check.ok), property, workspace: db.collections.workspaces.find((row) => row.businessId === context.businessId), folio, housekeeping }
+  const business = db.collections.businesses.find((row) => row.id === context.businessId)
+  const hotelIds = new Set(['property', 'rooms-module', 'room-type', 'capacity', 'physical-room', 'business-date', 'rate-plan', 'availability', 'reservation-policy', 'group-policy', 'reservation-role', 'housekeeping', 'checklist', 'personnel', 'charge-type', 'exceptions'])
+  const checks = evaluation.checks.filter((row) => row.applicable && hotelIds.has(row.id)).map((row) => ({
+    id: row.id,
+    label: row.label,
+    ok: row.result === 'pass',
+    route: row.route,
+    owner: row.owner,
+    blockingReason: row.blockingReason,
+    sourceRecord: row.sourceRecord,
+  }))
+  return {
+    checks,
+    ready: checks.length > 0 && checks.every((row) => row.ok),
+    property,
+    workspace: db.collections.workspaces.find((row) => row.businessId === context.businessId),
+    folio: Boolean(business && moduleIsActive(db, actor, 'MOD-005', business.id)),
+    housekeeping: Boolean(business && moduleIsActive(db, actor, 'MOD-006', business.id)),
+    evaluation,
+  }
 }
 
 export function markHotelReady(actor: Actor): ApiResult<{ ready: boolean }> {
-  if (!actorHas(actor, 'core.tenant.configure') && !actorHas(actor, 'property.configure')) return fail(403, 'Hotel readiness needs configuration authority.')
-  const result = hotelReadiness(actor)
-  if (!result.ready) return fail(422, 'Hotel readiness checks have not passed.')
-  const { db, context } = contextOf(actor)
-  const property = propertyOf(db, context.businessId)
-  if (!property) return fail(409, 'Property is missing.')
-  property.hotelReady = true
-  property.hotelReadyAt = nowIso()
-  property.updatedAt = nowIso()
-  audit(db, actor, 'hotel.ready', 'properties', property, 'Marked ready to receive reservations. The workspace was not activated.')
-  saveDb(db)
+  const saved = markWorkspaceReady(actor)
+  if (!saved.ok) return saved
   return { ok: true, data: { ready: true } }
 }
 
@@ -635,7 +617,9 @@ export function loadHarborOperationsFixture(actor: Actor): ApiResult<DemoRecord>
   const workspace = db.collections.workspaces.find((row) => row.businessId === 'bus-2001')
   if (!workspace) return fail(404, 'Workspace not found.')
   workspace.operationsFixture = HARBOR_FIXTURE
-  workspace.fixtureNote = 'Labeled Harbor operations fixture. Hotel readiness was not marked and Batch 18 activation was not completed. Workspace state stays Configuring.'
+  workspace.fixtureNote = workspace.state === 'ACTIVE'
+    ? 'Labeled Harbor operations fixture. The workspace stays Active. Room 204 is vacant dirty for the existing housekeeping action.'
+    : 'Labeled Harbor operations fixture. Hotel readiness was not marked and workspace activation was not completed. Workspace state stays Configuring.'
   room.status = 'DIRTY'
   room.housekeepingCondition = 'Vacant dirty'
   room.occupancy = 'VACANT'

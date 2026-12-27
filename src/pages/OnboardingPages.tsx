@@ -14,21 +14,21 @@ export function AcceptInvitationPage() {
   const [error, setError] = useState<string | null>(loaded.ok || operational ? null : loaded.ok ? null : loaded.error.message)
   const [done, setDone] = useState(false)
   const invitation = loaded.ok ? loaded.data : operational ?? null
-  if (operational && operational.status !== 'INVITED') {
-    return <main className="onboarding-page"><Alert type="warning" title="This invitation cannot be accepted" description="The invitation is expired, cancelled, or already used. Ask the administrator to resend it." /></main>
-  }
-  if (error) return <main className="onboarding-page"><Alert type="error" title={error} description="Ask the platform administrator to resend the invitation if it expired." /></main>
   if (done) {
     return (
       <main className="onboarding-page">
         <Card>
           <Typography.Title level={3}>Account activated</Typography.Title>
-          <Typography.Paragraph>{operational ? 'Your account is Active. The intended role stays ineffective until an administrator assigns it.' : 'Your administrator account is Active. Company setup can open after you sign in. Property operations and attendance stay unavailable because those permissions were not granted.'}</Typography.Paragraph>
+          <Typography.Paragraph>{operational ? 'Your account is Active. The intended role stays ineffective until an administrator assigns it. Use the demo credential you just set. It is not emailed.' : 'Your administrator account is Active. Company setup can open after you sign in. Property operations and attendance stay unavailable because those permissions were not granted.'}</Typography.Paragraph>
           <Button type="primary" onClick={() => navigate('/sign-in')}>Continue to sign in</Button>
         </Card>
       </main>
     )
   }
+  if (operational && operational.status !== 'INVITED') {
+    return <main className="onboarding-page"><Alert type="warning" title="This invitation cannot be accepted" description="The invitation is expired, cancelled, or already used. Ask the administrator to resend it." /></main>
+  }
+  if (error) return <main className="onboarding-page"><Alert type="error" title={error} description="Ask the platform administrator to resend the invitation if it expired." /></main>
   if (!invitation) return <main className="onboarding-page"><Card loading /></main>
   return (
     <main className="onboarding-page">
@@ -87,7 +87,8 @@ export function SignInPage() {
               return
             }
             enterFirstAdmin()
-            navigate('/')
+            const user = operational.data
+            navigate(user.grantEffective === true ? '/reservations' : '/')
             return
           }
           enterFirstAdmin()

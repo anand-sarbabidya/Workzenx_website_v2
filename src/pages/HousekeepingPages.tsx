@@ -9,12 +9,11 @@ import { LISTS } from '../metadata/lists'
 import { resolveWorkContext } from '../store/context'
 import { loadDb } from '../store/db'
 import { moduleIsActive } from '../store/eligibility'
+import { ReadinessCenter } from './ReadinessCenter'
 import {
   extendConfigurationGrant,
-  hotelReadiness,
   KING_CHECKLIST_ITEMS,
   listScoped,
-  markHotelReady,
   saveChargeType,
   saveCleaningSchedule,
   saveEligibility,
@@ -395,33 +394,5 @@ export function ChargeTypesPage() {
 }
 
 export function HotelReadinessPage() {
-  const { actor } = useHotelContext()
-  const [tick, setTick] = useState(0)
-  void tick
-  const result = hotelReadiness(actor)
-  return (
-    <div>
-      <Typography.Title level={3}>Hotel readiness</Typography.Title>
-      <Typography.Paragraph>Hotel → Readiness. Mark ready does not activate the workspace. Batch 18 owns activation.</Typography.Paragraph>
-      <Table rowKey="id" pagination={false} dataSource={result.checks} columns={[
-        { title: 'Check', dataIndex: 'label' },
-        { title: 'Result', render: (_, row) => row.ok ? 'Pass' : 'Fail' },
-        { title: 'Open', render: (_, row) => <Link to={row.route}>Open setting</Link> },
-      ]} />
-      <Space style={{ marginTop: 16 }}>
-        <Button onClick={() => setTick((value) => value + 1)}>Recheck</Button>
-        {result.ready ? <Button type="primary" onClick={() => {
-          Modal.confirm({
-            title: 'Mark ready to receive reservations?',
-            content: 'This does not create a reservation and does not activate the workspace.',
-            onOk: () => {
-              const saved = markHotelReady(actor)
-              if (!saved.ok) message.error(saved.error.message)
-              else message.success('Hotel marked ready. Workspace activation stays with Batch 18.')
-            },
-          })
-        }}>Mark ready to receive reservations</Button> : <Alert type="warning" title="The hotel remains not ready." />}
-      </Space>
-    </div>
-  )
+  return <ReadinessCenter hotelEntry />
 }

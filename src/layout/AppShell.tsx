@@ -5,7 +5,6 @@ import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   MoonOutlined,
-  ReloadOutlined,
   SunOutlined,
   ThunderboltOutlined,
   UserOutlined,
@@ -17,11 +16,15 @@ import { ACTORS, actorHas } from '../auth/actors'
 import { GlobalSearch } from '../components/GlobalSearch'
 import { PersonMark } from '../components/PersonMark'
 import { QaToolbar } from '../components/QaToolbar'
+import { GuidedJourney } from '../components/GuidedJourney'
 import { TestFlowsDrawer } from '../components/TestFlowsDrawer'
 import { WelcomeGuide } from '../components/WelcomeGuide'
 import { useActor } from '../context/actorContext'
 import { isMobileActor, useUi } from '../context/uiState'
 import { clearFlowSession, ensureBaseline } from '../demo/flows'
+import { writeJourney } from '../demo/journey'
+import { applyAttendanceOnlySelection, loadConfiguredHarborFixture, loadHarborShortFixture } from '../store/harborFixtures'
+import { loadSession } from '../store/db'
 import { MENUS } from '../nav/menus'
 import { actorScopeLabel, isOfflineMode, listCached, readDb, readOfflineQueue, restoreBackup, subscribeOffline } from '../services/api'
 import { routeAccess } from '../auth/access'
@@ -120,7 +123,13 @@ export function AppShell() {
   const businessId = resolveWorkContext(actor, db ?? undefined).businessId
   const activeModules = db?.collections.businesses.find((row) => row.id === businessId)?.activatedModules
   const folioOn = Boolean(db && (actor.companyId === 'co-harborline' || (Array.isArray(activeModules) && activeModules.map(String).includes('MOD-005'))))
-  const items = MENUS[actor.id].filter((item) => item.path !== '/folio/charge-types' || folioOn)
+  const session = loadSession()
+  const operationalMenu = session?.kind === 'operational'
+    ? (actor.permissions.includes('reservations.manage')
+      ? [{ key: 'dashboard', label: 'Home', path: '/' }, { key: 'reservations', label: 'Reservation workspace', path: '/reservations' }]
+      : [{ key: 'dashboard', label: 'Home', path: '/' }])
+    : null
+  const items = (operationalMenu ?? MENUS[actor.id]).filter((item) => item.path !== '/folio/charge-types' || folioOn)
   const selected = items.find((item) => item.path !== '/' && location.pathname.startsWith(item.path))?.key ?? (location.pathname === '/' ? 'dashboard' : '')
   const narrow = !screens.lg
   const compactHeader = narrow || !screens.xxl
@@ -148,7 +157,7 @@ export function AppShell() {
         ? 'This loads only Amina Rahman, the seeded plans, and a draft catalog. The Harborline workspace stays recoverable by returning to that scenario.'
         : next === 'harbor'
           ? 'Labeled Harbor scenario. Nadia Islam is signed in. Harbor Court is not configured yet. River stays empty. Harborline rooms are not loaded.'
-          : 'This reloads the Harborline demo. Clean onboarding records in this browser are replaced.',
+          : 'This opens the saved copy of the chosen scenario when one exists. Other scenario drafts stay in this browser. Reset Demo Data clears only the confirmed scenario.',
       okText: next === 'clean' ? 'Start clean onboarding' : next === 'harbor' ? 'Start Harbor' : 'Return to Harborline',
       onOk: () => {
         clearFlowSession()
@@ -266,8 +275,32 @@ export function AppShell() {
             if (!result.ok) message.error(result.error.message)
             else message.success(String(result.data.fixtureNote))
           } },
+          { key: 'short', label: 'Load management fixture one TWIN correction short', onClick: () => {
+            const result = loadHarborShortFixture(actor)
+            if (!result.ok) message.error(result.error.message)
+            else {
+              message.success(result.data.note)
+              navigate('/hotel/readiness?filter=failed&focus=capacity')
+            }
+          } },
+          { key: 'configured', label: 'Explore configured Harbor', onClick: () => {
+            const result = loadConfiguredHarborFixture(actor)
+            if (!result.ok) message.error(result.error.message)
+            else message.success(String(result.data.fixtureNote ?? 'Configured Harbor loaded.'))
+          } },
+          { key: 'attendance-only', label: 'Attendance only', onClick: () => {
+            const result = applyAttendanceOnlySelection(actor)
+            if (!result.ok) message.error(result.error.message)
+            else {
+              message.success('Labeled attendance-only selection. Hotel prerequisites do not apply.')
+              navigate('/readiness')
+            }
+          } },
+          { key: 'guided', label: 'Guided journey', onClick: () => writeJourney({ mode: 'guided', scenario: 'clean-harbor', step: 0, paused: false, recordId: null }) },
+          { key: 'explore', label: 'Explore freely', onClick: () => writeJourney({ mode: 'explore', scenario: 'clean-harbor', step: 0, paused: false, recordId: null }) },
+          { key: 'flows', label: 'Test Flows', onClick: () => setFlowsOpen(true) },
           { key: 'inbox', label: 'Simulated invitation inbox', onClick: () => navigate('/platform/invitations') },
-          { key: 'signin', label: 'First administrator sign in', onClick: () => navigate('/sign-in') },
+          { key: 'signin', label: 'Sign in', onClick: () => navigate('/sign-in') },
           { key: 'reset', label: 'Reset Demo Data', danger: true, onClick: confirmReset },
         ],
       }}
@@ -287,7 +320,7 @@ export function AppShell() {
             {syncChip}
             <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
             <WelcomeGuide />
-            <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>
+            <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
           </Space>
         </div>
         <div className="phone-frame" data-testid="phone-frame">
@@ -354,14 +387,13 @@ export function AppShell() {
           </Space>
           <div className="topbar-trail">
             {narrow ? null : <BusinessSwitcher />}
-            {compactHeader ? demoTools : preferenceControls}
+            {compactHeader ? null : preferenceControls}
             <GlobalSearch compact={narrow} />
             {inboxLink}
             {syncChip}
-            <Button onClick={() => setFlowsOpen(true)}>Test Flows</Button>
+            {demoTools}
             <WelcomeGuide />
             <div className="scope-chip"><PersonMark name={actor.name} size={22} />{actor.name} · {db ? actorScopeLabel(actor, db.collections.sites) : actor.scopeMeaning}</div>
-            {compactHeader ? null : <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>}
           </div>
         </Header>
         {narrow ? <div className="business-bar"><BusinessSwitcher mobile /></div> : null}
@@ -374,6 +406,7 @@ export function AppShell() {
               title="Mobile View is for Employee, Housekeeping Staff, and Facility Technician. Switch to one of those actors to open the field layout."
             />
           ) : null}
+          <GuidedJourney />
           {page}
         </Content>
         <QaToolbar />
