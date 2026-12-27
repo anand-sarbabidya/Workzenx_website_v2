@@ -1,0 +1,18 @@
+
+> workzenx@0.1.0 test
+> vitest run --reporter=dot
+
+
+ RUN  v5.1.2 /agent/repos/tmp-581a7d263b7262b8
+
+······································································--·········
+
+ Test Files  17 passed (17)
+      Tests  79 passed | 2 todo (81)
+   Start at  21:01:04
+   Duration  11.63s (tests 55%, environment 23%, import 18%, setup 4%, transform 1%)
+
+    Isolate  17 workers spawned · ~537ms startup each (spawn + environment, per file)
+             at least ~2.51s faster with isolate: false — reuses workers across files instead of one per file
+
+EXIT:0
