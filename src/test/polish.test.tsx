@@ -44,6 +44,19 @@ describe('demo guide and dashboard drill-downs', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('switches the header theme between dark and light', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem('workzenx.ui.welcome', 'seen')
+    render(<Root />)
+    expect(await screen.findByRole('heading', { name: 'Company Admin dashboard' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Switch to dark mode' }))
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toHaveTextContent('Light')
+    await user.click(screen.getByRole('button', { name: 'Switch to light mode' }))
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toHaveTextContent('Dark')
+  })
+
   it('opens the pending approvals list from the dashboard card', async () => {
     const user = userEvent.setup()
     localStorage.setItem('workzenx.ui.welcome', 'seen')

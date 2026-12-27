@@ -207,14 +207,19 @@ export function AppShell() {
     />
   )
 
+  const themeToggle = (
+    <Button
+      icon={themeMode === 'dark' ? <SunOutlined /> : <MoonOutlined />}
+      aria-label={themeMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : 'dark')}
+    >
+      {themeMode === 'dark' ? 'Light' : 'Dark'}
+    </Button>
+  )
+
   const preferenceControls = (
     <Space wrap>
-      <Button
-        icon={themeMode === 'dark' ? <SunOutlined /> : <MoonOutlined />}
-        onClick={() => setThemeMode(themeMode === 'dark' ? 'light' : 'dark')}
-      >
-        {themeMode === 'dark' ? 'Light' : 'Dark'}
-      </Button>
+      {themeToggle}
       <Space size={6}>
         <Switch checked={mobilePreview} onChange={setMobilePreview} aria-label="Mobile View" />
         <Typography.Text className={fieldMobile ? undefined : 'topbar-label'}>Mobile View</Typography.Text>
@@ -387,7 +392,7 @@ export function AppShell() {
           </Space>
           <div className="topbar-trail">
             {narrow ? null : <BusinessSwitcher />}
-            {compactHeader ? null : preferenceControls}
+            {compactHeader ? themeToggle : preferenceControls}
             <GlobalSearch compact={narrow} />
             {inboxLink}
             {syncChip}
