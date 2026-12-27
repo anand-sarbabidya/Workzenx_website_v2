@@ -82,12 +82,23 @@ body { margin: 0; }
   white-space: nowrap;
 }
 
+.topbar > .ant-space {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
 .business-slot {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  max-width: 280px;
+  max-width: 220px;
+}
+.business-slot .topbar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
 }
 .business-slot .ant-select-selector {
   background: rgba(255,255,255,0.12) !important;

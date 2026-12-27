@@ -10,7 +10,7 @@ import { createRecord, getRecord, rememberEditorContext, updateRecord } from '..
 import { FORMS } from '../metadata/forms'
 import { SchemaForm as LocationForm } from '../engines/SchemaForm'
 import { createRecord as createLocation } from '../services/api'
-import { readDb } from '../services/api'
+import { listAll } from '../services/api'
 import { useEffect, useState } from 'react'
 import type { DemoDb } from '../types/domain'
 import { CorrectionReviewPage } from './WorkforcePages'
@@ -194,12 +194,19 @@ function TenantDetailSwitch({ id }: { id: string }) {
 function SiteLocations({ siteId }: { siteId: string }) {
   const { actor, revision } = useActor()
   const [open, setOpen] = useState(false)
-  const [db, setDb] = useState<DemoDb | null>(null)
+  const [allowed, setAllowed] = useState<boolean | null>(null)
+  const [locations, setLocations] = useState<DemoDb['collections']['locations']>([])
   useEffect(() => {
-    readDb().then((result) => { if (result.ok) setDb(result.data) })
-  }, [revision])
-  const locations = (db?.collections.locations ?? []).filter((item) => item.siteId === siteId)
+    let cancelled = false
+    Promise.all([getRecord(actor, 'sites', siteId), listAll(actor, 'locations')]).then(([site, rows]) => {
+      if (cancelled) return
+      setAllowed(site.ok)
+      setLocations(rows.ok ? rows.data.filter((item) => item.siteId === siteId) : [])
+    })
+    return () => { cancelled = true }
+  }, [actor, revision, siteId])
   if (!actorHas(actor, 'core.tenant.configure') && actor.id !== 'site_manager') return null
+  if (allowed !== true) return null
   return (
     <Card title="Location hierarchy" extra={actorHas(actor, 'core.tenant.configure') ? <Button onClick={() => setOpen((value) => !value)}>{open ? 'Close form' : 'Add location'}</Button> : null}>
       {locations.length === 0 ? <Typography.Text type="secondary">No locations yet. Add a building, floor, zone, room, or space.</Typography.Text> : (
@@ -221,6 +228,8 @@ function SiteLocations({ siteId }: { siteId: string }) {
               if (!result.ok) return result.error.fields ?? { form: result.error.message }
               message.success('Location added')
               setOpen(false)
+              const rows = await listAll(actor, 'locations')
+              if (rows.ok) setLocations(rows.data.filter((item) => item.siteId === siteId))
             }}
           />
         </div>

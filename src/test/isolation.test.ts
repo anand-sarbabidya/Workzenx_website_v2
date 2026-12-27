@@ -79,6 +79,8 @@ describe('business isolation', () => {
     const site = createHarborSite(actor, { siteCode: 'HBR', name: 'Harbor Court', timezone: 'Asia/Dhaka', currency: 'BDT' })
     expect(site.ok).toBe(true)
     if (!site.ok) return
+    const building = saveLocation(actor, { title: 'Main building', locationType: 'Building', siteId: site.data.id, isActive: true })
+    expect(building.ok).toBe(true)
     selectBusiness(actor, river.data.id)
     const leaked = listAll(actor, 'sites').some((row) => row.id === site.data.id)
     expect(leaked).toBe(false)
@@ -90,6 +92,7 @@ describe('business isolation', () => {
     const options = optionsFor(actor, 'sites')
     expect(options.ok && options.data.some((row) => row.value === site.data.id)).toBe(false)
     expect(dashboardSnapshot(actor).sites.some((row) => row.id === site.data.id)).toBe(false)
+    expect(listAll(actor, 'locations').some((row) => row.siteId === site.data.id)).toBe(false)
     expect(harbor.data.id).not.toBe(river.data.id)
     expect(harbor.data.localCode).toBe(river.data.localCode)
   })

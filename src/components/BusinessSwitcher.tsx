@@ -72,7 +72,7 @@ export function BusinessSwitcher({ mobile }: { mobile?: boolean }) {
   if (mobile) {
     return (
       <>
-        <Button onClick={() => setOpen(true)} aria-label="Current business">{current ? String(current.title) : 'Select business'}</Button>
+        <Button onClick={() => setOpen(true)} aria-label="Current business" style={{ position: 'relative', zIndex: 2 }}>{current ? String(current.title) : 'Select business'}</Button>
         <Drawer title="Select business" placement="bottom" height="100%" open={open} onClose={() => setOpen(false)}>
           <Input.Search aria-label="Search businesses" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search businesses" />
           <Space orientation="vertical" style={{ width: '100%', marginTop: 12 }}>
