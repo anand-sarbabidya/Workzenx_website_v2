@@ -38,6 +38,7 @@ Deep links fall back to `index.html` through `vercel.json` and `public/_redirect
 - Search the header or press Ctrl+K / Cmd+K to find employees, sites, locations, tasks, rooms, assets, service requests, work orders, meetings, and audit events that the current actor is allowed to see. A result opens that record.
 - Every actor has Reports. Charts and tables follow that actor’s data scope. Filter by date, site, and department, then export CSV or print / save PDF.
 - Switch to System Super Admin for tenant provisioning, plans, the module catalog, platform users, system health, feature flags, global integration monitoring, and audit.
+- Demo tools → Start Harbor hotel configuration loads the labeled Harbor scenario. Nadia Islam configures property, rooms, and people for Harbor Court. River stays empty. Harborline rooms and assignments stay on the Harborline demo.
 - After a clean onboarding, the first administrator saves the company profile, creates Harbor Hotels and River Hotel, and uses the business switcher. Each business keeps its own sites, workspace state, and records.
 - Switch to HR / Workforce Admin to manage employees, departments, teams, shifts, rosters, attendance policies, leave, and attendance corrections.
 - Switch to Employee for My Day, clock in and out, attendance corrections, tasks, service requests, inbox, and profile.

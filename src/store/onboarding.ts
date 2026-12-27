@@ -1,6 +1,7 @@
 import { HARBOR_ENTITLEMENT_REFS, SHARED_SERVICE_REFS } from '../data/catalogMap'
 import { actorHas } from '../auth/actors'
 import type { Actor, ApiResult, DemoDb, DemoRecord } from '../types/domain'
+import { resolveWorkContext } from './context'
 import { loadDb, newId, nowIso, saveDb, saveSession } from './db'
 
 export const DEMO_CREDENTIAL_HINT = 'Use the demo credential shown on this invitation. It is masked and is not stored.'
@@ -487,7 +488,7 @@ export function firstAdminActor(db: DemoDb, adminId: string): Actor | null {
   const admin = db.collections.tenantAdmins.find((row) => row.id === adminId)
   const tenant = db.collections.tenants.find((row) => row.id === admin?.tenantId)
   if (!admin || !tenant || admin.status !== 'ACTIVE' || tenant.status === 'SUSPENDED') return null
-  return {
+  const base: Actor = {
     id: 'first_admin',
     name: String(admin.displayName ?? admin.title),
     title: 'First administrator',
@@ -501,5 +502,21 @@ export function firstAdminActor(db: DemoDb, adminId: string): Actor | null {
     departmentId: null,
     teamId: null,
     permissions: Array.isArray(admin.permissions) ? admin.permissions.map(String) : [...SETUP_PERMISSIONS],
+  }
+  const context = resolveWorkContext(base, db)
+  const roleIds = Array.isArray(admin.roleIds) ? admin.roleIds.map(String) : []
+  const granted = roleIds.flatMap((roleId) => {
+    const role = db.collections.roles.find((row) => row.id === roleId && row.businessId === context.businessId && row.status === 'ACTIVE')
+    return Array.isArray(role?.permissions) ? role.permissions.map(String) : []
+  })
+  const stored = Array.isArray(admin.permissions) ? admin.permissions.map(String) : [...SETUP_PERMISSIONS]
+  const retained = stored.filter((code) => code !== 'property.configure' && code !== 'rooms.configure')
+  const allowlist = stored.filter((code) => code === 'property.configure' || code === 'rooms.configure')
+  const roleBusinesses = roleIds.map((roleId) => db.collections.roles.find((row) => row.id === roleId)?.businessId)
+  const allowlistHere = roleIds.length === 0 || roleBusinesses.includes(context.businessId) ? allowlist : []
+  return {
+    ...base,
+    siteIds: db.collections.sites.filter((row) => row.businessId === context.businessId).map((row) => row.id),
+    permissions: [...new Set([...retained, ...allowlistHere, ...granted])],
   }
 }

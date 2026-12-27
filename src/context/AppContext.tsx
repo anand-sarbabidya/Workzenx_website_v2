@@ -6,7 +6,7 @@ import { operationalActor } from '../store/invitations'
 import { refreshCache } from '../services/api/cache'
 import { clearOfflineQueue } from '../store/offline'
 import { subscribeQaMode } from '../services/api/modes'
-import { clearBusinessSelection, subscribeContext } from '../store/context'
+import { clearBusinessSelection, selectBusiness, subscribeContext } from '../store/context'
 import type { Actor, ActorId, DemoScenario } from '../types/domain'
 import { AppContext, type AppContextValue } from './actorContext'
 
@@ -81,10 +81,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setActorIdState(id)
       },
       resetDemo: () => {
+        const scenarioNow = currentScenario()
         clearOfflineQueue()
         clearBusinessSelection()
         saveSession(null)
         resetDb()
+        if (scenarioNow === 'harbor') {
+          saveSession({ kind: 'first-admin', adminId: 'admin-nadia', tenantId: 'tnt-2001' })
+          saveActorId('first_admin')
+          setActorIdState('first_admin')
+          const admin = firstAdminActor(loadDb(), 'admin-nadia')
+          if (admin) selectBusiness(admin, 'bus-2001')
+        }
       },
       startScenario: (next: DemoScenario) => {
         clearOfflineQueue()
@@ -94,6 +102,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (next === 'clean') {
           saveActorId('system_super_admin')
           setActorIdState('system_super_admin')
+        }
+        if (next === 'harbor') {
+          saveSession({ kind: 'first-admin', adminId: 'admin-nadia', tenantId: 'tnt-2001' })
+          saveActorId('first_admin')
+          setActorIdState('first_admin')
+          const admin = firstAdminActor(loadDb(), 'admin-nadia')
+          if (admin) selectBusiness(admin, 'bus-2001')
         }
       },
       enterFirstAdmin: () => setRevision((value) => value + 1),

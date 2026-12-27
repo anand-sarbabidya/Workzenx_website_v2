@@ -41,6 +41,8 @@ import type { FormSchema } from '../types/schema'
 import { RecordList } from '../components/RecordList'
 import { MobileActionSheet } from '../components/MobileActionSheet'
 import { message } from '../ui/message'
+import { RoomInventoryBoard } from './RoomInventory'
+import { resolveWorkContext } from '../store/context'
 
 const PRIORITY_OPTIONS = [
   { label: 'Low', value: 'LOW' },
@@ -333,12 +335,15 @@ export function RoomBoardPage() {
   const db = useDb()
   const [open, setOpen] = useState(false)
   const statusFilter = useQueryFilter('status')
-  const rooms = listCached(actor, 'rooms').filter((room) => room.siteId === actor.siteIds[0])
+  const businessId = resolveWorkContext(actor).businessId
+  const scopedRooms = listCached(actor, 'rooms')
+  const rooms = actor.siteIds.length && actor.id !== 'first_admin' ? scopedRooms.filter((room) => room.siteId === actor.siteIds[0]) : scopedRooms.filter((room) => !businessId || room.businessId === businessId)
   const assignments = listCached(actor, 'housekeepingAssignments')
   const today = todayWorkDate()
   const eligible = rooms.filter((room) => room.status === 'DIRTY' && !assignments.some((item) => item.roomId === room.id && item.serviceDate === today && !['READY', 'CANCELLED'].includes(item.status)))
   const columns = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'DND', 'OOO'].filter((status) => statusFilter.length === 0 || statusFilter.includes(status))
-  if (!actorHas(actor, 'housekeeping.assignment.view')) return <Alert type="warning" title="Access denied" />
+  const canAssignBoard = actorHas(actor, 'housekeeping.assignment.view')
+  if (!canAssignBoard && !actorHas(actor, 'rooms.configure') && !actorHas(actor, 'property.configure')) return <Alert type="warning" title="Access denied" />
   const assignSchema: FormSchema = {
     key: 'assignRooms',
     title: 'Assign rooms',
@@ -373,7 +378,8 @@ export function RoomBoardPage() {
         </div>
         {actorHas(actor, 'housekeeping.assignment.assign') ? <Button type="primary" onClick={() => setOpen(true)}>Assign rooms</Button> : null}
       </div>
-      <Row gutter={[12, 12]}>
+      <RoomInventoryBoard rooms={scopedRooms} />
+      {canAssignBoard ? <Row gutter={[12, 12]}>
         {columns.map((status) => (
           <Col xs={24} md={12} xl={6} key={status}>
             <Card title={<Space>{status.replaceAll('_', ' ')} <StatusTag value={status} /></Space>} size="small">
@@ -395,7 +401,7 @@ export function RoomBoardPage() {
             </Card>
           </Col>
         ))}
-      </Row>
+      </Row> : null}
       <Drawer title="Assign rooms" open={open} onClose={() => setOpen(false)} size={420} destroyOnHidden keyboard focusable={{ trap: true }}>
         {eligible.length === 0 ? <Empty description="No eligible dirty rooms remain for today." /> : (
           <SchemaForm

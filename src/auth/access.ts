@@ -9,6 +9,7 @@ const REPORT_REDIRECTS = new Set(['/workforce-reports', '/team-reports', '/hk/re
 const RULES: Rule[] = [
   { prefix: '/company', permission: 'core.tenant.configure' },
   { prefix: '/businesses', permission: 'core.tenant.configure' },
+  { prefix: '/organization/people', permission: 'core.user.create' },
   { prefix: '/organization', permission: 'core.tenant.configure' },
   { prefix: '/platform/invitations', permission: 'platform.tenant.manage' },
   { prefix: '/onboarding/ready' },
@@ -34,7 +35,8 @@ const RULES: Rule[] = [
   { prefix: '/workload', permission: 'tasks.task.view' },
   { prefix: '/hk/rooms', anyOf: ['housekeeping.cleaning.execute', 'housekeeping.assignment.view'] },
   { prefix: '/hk/handover', permission: 'housekeeping.handover.manage' },
-  { prefix: '/hk/board', anyOf: ['housekeeping.assignment.assign', 'housekeeping.assignment.view', 'site.dashboard.view'] },
+  { prefix: '/hotel', anyOf: ['property.configure', 'rooms.configure', 'core.tenant.configure'] },
+  { prefix: '/hk/board', anyOf: ['housekeeping.assignment.assign', 'housekeeping.assignment.view', 'site.dashboard.view', 'rooms.configure', 'property.configure'] },
   { prefix: '/hk/inspect', permission: 'housekeeping.inspection.verify' },
   { prefix: '/hk/workload', anyOf: ['housekeeping.assignment.view', 'housekeeping.inspection.verify'] },
   { prefix: '/fac/work', permission: 'facility.work_order.execute' },

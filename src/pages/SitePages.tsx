@@ -14,6 +14,7 @@ import { labelsFor } from '../services/api'
 import type { DemoRecord } from '../types/domain'
 import { RecordList } from '../components/RecordList'
 import { message } from '../ui/message'
+import { RoomInventoryBoard } from './RoomInventory'
 
 const ROOM_STATES = ['DIRTY', 'ASSIGNED', 'CLEANING', 'PENDING_INSPECTION', 'REWORK', 'READY', 'DND', 'OOO'] as const
 
@@ -215,6 +216,7 @@ export function SiteHousekeepingPage() {
           </Col>
         ))}
       </Row>
+      <RoomInventoryBoard rooms={rooms} />
       <Card title="Room readiness" extra={<Button onClick={() => setStatus('ALL')}>Show all</Button>}>
         <Table
           rowKey="id"

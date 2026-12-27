@@ -59,6 +59,17 @@ const MeetingDetailPage = lazy(() => import('./pages/MeetingPages').then((module
 const SiteAttendancePage = lazy(() => import('./pages/SitePages').then((module) => ({ default: module.SiteAttendancePage })))
 const SiteFacilityPage = lazy(() => import('./pages/SitePages').then((module) => ({ default: module.SiteFacilityPage })))
 const SiteHousekeepingPage = lazy(() => import('./pages/SitePages').then((module) => ({ default: module.SiteHousekeepingPage })))
+const PropertySetupPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.PropertySetupPage })))
+const HotelSetupPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.HotelSetupPage })))
+const BusinessDatePage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.BusinessDatePage })))
+const HotelLocationsPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.HotelLocationsPage })))
+const AccommodationPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.AccommodationPage })))
+const RoomTypesPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.RoomTypesPage })))
+const CapacityPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.CapacityPage })))
+const HotelRoomsPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.HotelRoomsPage })))
+const HotelRoomDetailPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.HotelRoomDetailPage })))
+const AmenitiesPage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.AmenitiesPage })))
+const PeoplePage = lazy(() => import('./pages/HotelPages').then((module) => ({ default: module.PeoplePage })))
 const SiteTasksPage = lazy(() => import('./pages/SitePages').then((module) => ({ default: module.SiteTasksPage })))
 const SiteWorkforcePage = lazy(() => import('./pages/SitePages').then((module) => ({ default: module.SiteWorkforcePage })))
 const ApiClientsPage = lazy(() => import('./pages/ConnectPages').then((module) => ({ default: module.ApiClientsPage })))
@@ -120,6 +131,17 @@ export default function App() {
             <Route path="/platform/templates" element={<PlatformTemplatesPage />} />
             <Route path="/businesses/:id" element={<BusinessDetailPage />} />
             <Route path="/organization" element={<OrganizationExplorerPage />} />
+            <Route path="/organization/people" element={<PeoplePage />} />
+            <Route path="/hotel/properties" element={<PropertySetupPage />} />
+            <Route path="/hotel/setup" element={<HotelSetupPage />} />
+            <Route path="/hotel/business-date" element={<BusinessDatePage />} />
+            <Route path="/hotel/locations" element={<HotelLocationsPage />} />
+            <Route path="/hotel/accommodation" element={<AccommodationPage />} />
+            <Route path="/hotel/room-types" element={<RoomTypesPage />} />
+            <Route path="/hotel/room-types/:id/capacity" element={<CapacityPage />} />
+            <Route path="/hotel/rooms" element={<HotelRoomsPage />} />
+            <Route path="/hotel/rooms/:id" element={<HotelRoomDetailPage />} />
+            <Route path="/hotel/amenities" element={<AmenitiesPage />} />
             <Route path="/organization/sites/new" element={<HarborSitePage />} />
             <Route path="/modules" element={<ModuleConfigPage />} />
             <Route path="/modules/health" element={<ModuleHealthPage />} />

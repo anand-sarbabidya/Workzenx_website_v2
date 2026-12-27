@@ -284,13 +284,16 @@ export function saveLocation(actor: Actor, input: {
   siteId: string
   isActive: boolean
 }): ApiResult<DemoRecord> {
-  if (!actorHas(actor, 'core.tenant.configure')) return fail(403, 'Location setup needs tenant configuration authority.')
+  if (!actorHas(actor, 'core.tenant.configure') && !actorHas(actor, 'property.configure')) return fail(403, 'Location setup needs tenant configuration authority.')
   const db = loadDb()
   const context = resolveWorkContext(actor, db)
   const site = db.collections.sites.find((row) => row.id === input.siteId)
   if (!site || site.businessId !== context.businessId) return fail(403, 'The site is outside the current business.')
   const title = input.title.trim()
   if (!title) return fail(422, 'Location name is required.', { title: 'Location name is required.' })
+  const floor = input.locationType === 'Floor' || input.locationType === 'FLOOR'
+  const property = db.collections.properties.find((row) => row.businessId === context.businessId && row.siteId === site.id)
+  if (property && floor && !input.parentId) return fail(422, 'A floor needs a parent building on this site.', { parentId: 'A floor needs a parent building on this site.' })
   if (input.parentId) {
     const parent = db.collections.locations.find((row) => row.id === input.parentId)
     if (!parent || parent.siteId !== site.id || parent.businessId !== context.businessId) {

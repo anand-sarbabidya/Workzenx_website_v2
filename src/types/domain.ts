@@ -165,11 +165,17 @@ export type CollectionName =
   | 'legalEntities'
   | 'workspaceTemplates'
   | 'workspaceDrafts'
+  | 'properties'
+  | 'accommodationTypes'
+  | 'roomTypes'
+  | 'occupancyCapacities'
+  | 'amenities'
+  | 'amenityAssignments'
 
-export type DemoScenario = 'harborline' | 'clean'
+export type DemoScenario = 'harborline' | 'clean' | 'harbor'
 
 export type DemoDb = {
-  schemaVersion: 9 | 10 | 11 | 12
+  schemaVersion: 9 | 10 | 11 | 12 | 13
   scenario?: DemoScenario
   migrationVersion?: number
   migrationDiagnostics?: string[]

@@ -136,17 +136,19 @@ export function AppShell() {
     [items, selected],
   )
 
-  const confirmScenario = (next: 'clean' | 'harborline') => {
+  const confirmScenario = (next: 'clean' | 'harborline' | 'harbor') => {
     modal.confirm({
-      title: next === 'clean' ? 'Start clean onboarding?' : 'Return to the Harborline demo?',
+      title: next === 'clean' ? 'Start clean onboarding?' : next === 'harbor' ? 'Start Harbor hotel configuration?' : 'Return to the Harborline demo?',
       content: next === 'clean'
         ? 'This loads only Amina Rahman, the seeded plans, and a draft catalog. The Harborline workspace stays recoverable by returning to that scenario.'
-        : 'This reloads the Harborline demo. Clean onboarding records in this browser are replaced.',
-      okText: next === 'clean' ? 'Start clean onboarding' : 'Return to Harborline',
+        : next === 'harbor'
+          ? 'Labeled Harbor scenario. Nadia Islam is signed in. Harbor Court is not configured yet. River stays empty. Harborline rooms are not loaded.'
+          : 'This reloads the Harborline demo. Clean onboarding records in this browser are replaced.',
+      okText: next === 'clean' ? 'Start clean onboarding' : next === 'harbor' ? 'Start Harbor' : 'Return to Harborline',
       onOk: () => {
         clearFlowSession()
         startScenario(next)
-        navigate(next === 'clean' ? '/m/tenants' : '/')
+        navigate(next === 'clean' ? '/m/tenants' : next === 'harbor' ? '/solution' : '/')
       },
     })
   }
@@ -156,7 +158,9 @@ export function AppShell() {
       title: 'Reset demo data?',
       content: scenario === 'clean'
         ? 'This restores the clean onboarding scenario only: Amina Rahman, seeded plans, and a draft catalog. Harborline demo data is not loaded.'
-        : 'This restores the seeded Harborline workspace and clears changes saved in this browser.',
+        : scenario === 'harbor'
+          ? 'This restores the Harbor hotel configuration scenario. Harborline demo data is not loaded.'
+          : 'This restores the seeded Harborline workspace and clears changes saved in this browser.',
       okText: 'Reset demo data',
       okButtonProps: { danger: true },
       onOk: () => {
@@ -250,6 +254,7 @@ export function AppShell() {
           { key: 'theme', label: themeMode === 'dark' ? 'Light' : 'Dark', onClick: () => setThemeMode(themeMode === 'dark' ? 'light' : 'dark') },
           { key: 'mobile', label: mobilePreview ? 'Turn off Mobile View' : 'Mobile View', onClick: () => setMobilePreview(!mobilePreview) },
           { key: 'clean', label: 'Start clean onboarding', onClick: () => confirmScenario('clean') },
+          { key: 'harbor', label: 'Start Harbor hotel configuration', onClick: () => confirmScenario('harbor') },
           { key: 'harborline', label: 'Return to Harborline demo', onClick: () => confirmScenario('harborline') },
           { key: 'inbox', label: 'Simulated invitation inbox', onClick: () => navigate('/platform/invitations') },
           { key: 'signin', label: 'First administrator sign in', onClick: () => navigate('/sign-in') },

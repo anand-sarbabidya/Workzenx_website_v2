@@ -10,6 +10,7 @@ import { loadDb } from '../store/db'
 import { activateWorkspace, attendanceReadiness, changeModuleState, changeSubmoduleState, dependencyOrder, moduleHealth } from '../store/activation'
 import { moduleIsActive } from '../store/eligibility'
 import { assignRole, grantFirstAdminSetup, previewAccess, saveRoleGrant } from '../store/grants'
+import { assignConfigurationRole } from '../store/hotel'
 import { cancelOperationalInvite, createOperationalUser, expireOperationalInvite, resendOperationalInvite, restoreOperationalUser, sendOperationalInvite, suspendOperationalUser } from '../store/invitations'
 import { createRecord, readOfflineQueue } from '../services/api'
 import { message } from '../ui/message'
@@ -89,6 +90,8 @@ export function RolesAccessPage() {
   const [name, setName] = useState('Attendance clerk')
   const [permissions, setPermissions] = useState<string[]>(['attendance.clock.execute'])
   const [scope, setScope] = useState('OWN')
+  const [siteTarget, setSiteTarget] = useState<string>()
+  const [editingRole, setEditingRole] = useState<string>()
   const [query, setQuery] = useState('')
   const [previewUser, setPreviewUser] = useState<string | null>(null)
   const [confirmSave, setConfirmSave] = useState(false)
@@ -105,6 +108,16 @@ export function RolesAccessPage() {
           <Input aria-label="Role name" value={name} onChange={(event) => setName(event.target.value)} />
           <Select aria-label="Role business" value={businessId || undefined} options={db.collections.businesses.filter((row) => row.companyId === actor.companyId).map((row) => ({ value: row.id, label: String(row.title) }))} style={{ width: '100%' }} />
           <Select aria-label="Role scope" value={scope} onChange={setScope} options={['OWN', 'ASSIGNED', 'TEAM', 'DEPARTMENT', 'SITE', 'COMPANY'].map((value) => ({ value, label: value }))} />
+          <Select aria-label="Edit role" allowClear placeholder="Create a new role" value={editingRole} onChange={(value) => {
+            setEditingRole(value)
+            const role = db.collections.roles.find((row) => row.id === value)
+            if (!role) return
+            setName(String(role.title))
+            setPermissions(Array.isArray(role.permissions) ? role.permissions.map(String) : [])
+            setScope(String(role.scopeType ?? 'OWN'))
+            setSiteTarget(Array.isArray(role.scopeIds) ? String(role.scopeIds[0] ?? '') : undefined)
+          }} options={db.collections.roles.filter((row) => row.businessId === businessId).map((row) => ({ value: row.id, label: String(row.title) }))} style={{ width: '100%' }} />
+          {scope === 'SITE' ? <Select aria-label="Site target" value={siteTarget} onChange={setSiteTarget} options={db.collections.sites.filter((row) => row.businessId === businessId).map((row) => ({ value: row.id, label: `${row.ref} · ${row.title}` }))} style={{ width: '100%' }} /> : null}
           <Input aria-label="Search module or action" placeholder="Search module or action" value={query} onChange={(event) => setQuery(event.target.value)} />
           <div className="permission-matrix">
             <Table
@@ -138,6 +151,16 @@ export function RolesAccessPage() {
           <Typography.Text>Modified grants: {permissions.join(', ') || 'None'}. Scope {scope}. Business {businessId || 'None'}.</Typography.Text>
           <Button type="primary" onClick={() => setConfirmSave(true)}>Save role</Button>
           {actor.id === 'first_admin' ? <Button onClick={() => {
+            const roleId = editingRole ?? db.collections.roles.find((row) => row.businessId === businessId && (row.title === name || row.status === 'ACTIVE'))?.id
+            if (!roleId) {
+              message.error('Save the role before assigning it.')
+              return
+            }
+            const result = assignConfigurationRole(actor, roleId, businessId)
+            if (!result.ok) message.error(result.error.message)
+            else message.success('Role assigned to Nadia. Audit stores actor and target.')
+          }}>Assign to Nadia</Button> : null}
+          {actor.id === 'first_admin' ? <Button onClick={() => {
             const result = grantFirstAdminSetup(actor, businessId)
             if (!result.ok) message.error(result.error.message)
             else message.success(`Setup allowlist saved: ${result.data.join(', ')}`)
@@ -151,10 +174,14 @@ export function RolesAccessPage() {
         cancelText="Cancel"
         onCancel={() => setConfirmSave(false)}
         onOk={() => {
-          const result = saveRoleGrant(actor, { name, businessId, permissions, scope, scopeIds: [] })
+          const current = db.collections.roles.find((row) => row.id === editingRole)
+          const result = saveRoleGrant(actor, { id: editingRole, name, businessId, permissions, scope, scopeIds: scope === 'SITE' && siteTarget ? [siteTarget] : [], expectedVersion: current?.version })
           setConfirmSave(false)
           if (!result.ok) message.error(result.error.message)
-          else message.success('Role saved')
+          else {
+            message.success('Role saved')
+            if (result.data.id) setEditingRole(result.data.id)
+          }
         }}
       >
         Modified grants: {permissions.join(', ') || 'None'}. Target scope {scope}.
