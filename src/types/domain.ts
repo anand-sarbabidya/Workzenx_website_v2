@@ -13,6 +13,7 @@ export type ActorId =
   | 'approver'
   | 'integration_admin'
   | 'security_admin'
+  | 'first_admin'
 
 export type ScopeType =
   | 'SYSTEM'
@@ -155,9 +156,15 @@ export type CollectionName =
   | 'deliveryLogs'
   | 'notificationPreferences'
   | 'checklistTemplates'
+  | 'entitlements'
+  | 'invitations'
+  | 'tenantAdmins'
+
+export type DemoScenario = 'harborline' | 'clean'
 
 export type DemoDb = {
-  schemaVersion: 9
+  schemaVersion: 9 | 10
+  scenario?: DemoScenario
   idempotency: Record<string, { fingerprint: string; result: unknown; createdAt: string }>
   collections: Record<CollectionName, DemoRecord[]>
 }
@@ -172,7 +179,7 @@ export type ListQuery = {
 }
 
 export type ApiError = {
-  status: 403 | 404 | 409 | 422
+  status: 403 | 404 | 409 | 422 | 500
   message: string
   fields?: Record<string, string>
 }

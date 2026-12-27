@@ -1,15 +1,87 @@
-import { createSeed } from '../data/seed'
-import type { ApiResult, CollectionName, DemoDb, DemoRecord } from '../types/domain'
+import { createCleanSeed, createSeed } from '../data/seed'
+import type { ApiResult, CollectionName, DemoDb, DemoRecord, DemoScenario } from '../types/domain'
 
 const DB_KEY = 'workzenx.demo.db.v1'
+const BACKUP_KEY = 'workzenx.demo.db.v1.backup'
 const ACTOR_KEY = 'workzenx.demo.actor'
+const SESSION_KEY = 'workzenx.demo.session'
 
 type Listener = () => void
 
 const listeners = new Set<Listener>()
 
+let storageError: string | null = null
+let memoryDb: DemoDb | null = null
+
 function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
+}
+
+export function getStorageError(): string | null {
+  return storageError
+}
+
+export function readOriginalBackup(): string | null {
+  return localStorage.getItem(BACKUP_KEY)
+}
+
+function preserveOriginal(raw: string): void {
+  if (!localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw)
+}
+
+function failClosed(raw: string, message: string): DemoDb {
+  preserveOriginal(raw)
+  storageError = message
+  if (!memoryDb) memoryDb = createSeed()
+  return memoryDb
+}
+
+function collectionCounts(db: DemoDb): Record<string, number> {
+  const counts: Record<string, number> = {}
+  for (const [name, rows] of Object.entries(db.collections ?? {})) counts[name] = Array.isArray(rows) ? rows.length : -1
+  return counts
+}
+
+function verifyLinks(db: DemoDb): string | null {
+  const plans = new Set((db.collections.plans ?? []).map((row) => row.id))
+  const tenants = new Set((db.collections.tenants ?? []).map((row) => row.id))
+  for (const tenant of db.collections.tenants ?? []) {
+    if (tenant.planId && !plans.has(String(tenant.planId))) return `Tenant ${tenant.ref} points at a missing plan.`
+  }
+  for (const subscription of db.collections.subscriptions ?? []) {
+    if (subscription.tenantId && !tenants.has(String(subscription.tenantId))) return `Subscription ${subscription.ref} points at a missing tenant.`
+    if (subscription.planId && !plans.has(String(subscription.planId))) return `Subscription ${subscription.ref} points at a missing plan.`
+  }
+  return null
+}
+
+function ensureCollections(db: DemoDb): DemoDb {
+  const seed = db.scenario === 'clean' ? createCleanSeed() : createSeed()
+  for (const name of Object.keys(seed.collections) as CollectionName[]) {
+    if (!db.collections[name]) db.collections[name] = name === 'entitlements' || name === 'invitations' || name === 'tenantAdmins' ? [] : seed.collections[name]
+  }
+  if (!db.idempotency) db.idempotency = {}
+  if (!db.scenario) db.scenario = 'harborline'
+  return db
+}
+
+function migrateFrom9(raw: string, parsed: DemoDb): DemoDb {
+  preserveOriginal(raw)
+  const before = collectionCounts(parsed)
+  const next = clone(parsed)
+  next.schemaVersion = 10
+  next.scenario = parsed.scenario === 'clean' ? 'clean' : 'harborline'
+  ensureCollections(next)
+  const after = collectionCounts(next)
+  for (const [name, count] of Object.entries(before)) {
+    if (after[name] !== count) throw new Error(`Migration changed the ${name} count.`)
+  }
+  const linkError = verifyLinks(next)
+  if (linkError) throw new Error(linkError)
+  localStorage.setItem(DB_KEY, JSON.stringify(next))
+  storageError = null
+  memoryDb = next
+  return next
 }
 
 export function loadDb(): DemoDb {
@@ -17,26 +89,33 @@ export function loadDb(): DemoDb {
   if (!raw) {
     const seed = createSeed()
     localStorage.setItem(DB_KEY, JSON.stringify(seed))
+    storageError = null
+    memoryDb = seed
     return seed
   }
   try {
     const parsed = JSON.parse(raw) as DemoDb
-    if (parsed.schemaVersion !== 9 || !parsed.collections) throw new Error('schema')
-    if (!parsed.idempotency) parsed.idempotency = {}
-    const seed = createSeed()
-    for (const name of Object.keys(seed.collections) as CollectionName[]) {
-      if (!parsed.collections[name]) parsed.collections[name] = seed.collections[name]
+    if (!parsed || typeof parsed !== 'object' || !parsed.collections) throw new Error('The saved demo data is unreadable.')
+    if (parsed.schemaVersion === 10) {
+      const ready = ensureCollections(parsed)
+      const linkError = verifyLinks(ready)
+      if (linkError) throw new Error(linkError)
+      storageError = null
+      memoryDb = ready
+      return ready
     }
-    return parsed
-  } catch {
-    const seed = createSeed()
-    localStorage.setItem(DB_KEY, JSON.stringify(seed))
-    return seed
+    if (parsed.schemaVersion === 9) return migrateFrom9(raw, parsed)
+    throw new Error('The saved demo data uses an unsupported schema.')
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'The saved demo data could not be read.'
+    return failClosed(raw, `${message} The original bytes were kept. Nothing was replaced.`)
   }
 }
 
 export function saveDb(db: DemoDb): void {
+  if (storageError) return
   localStorage.setItem(DB_KEY, JSON.stringify(db))
+  memoryDb = db
   listeners.forEach((listener) => listener())
 }
 
@@ -52,17 +131,33 @@ export function replayIdempotency<T>(key: string | undefined, fingerprint: strin
 }
 
 export function rememberIdempotency(key: string | undefined, fingerprint: string, result: unknown): void {
-  if (!key) return
+  if (!key || storageError) return
   const db = loadDb()
   db.idempotency[key] = { fingerprint, result, createdAt: nowIso() }
   saveDb(db)
 }
 
-export function resetDb(): DemoDb {
-  const seed = createSeed()
+export function currentScenario(): DemoScenario {
+  return loadDb().scenario === 'clean' ? 'clean' : 'harborline'
+}
+
+export function resetDb(scenario: DemoScenario = currentScenario()): DemoDb {
+  const seed = scenario === 'clean' ? createCleanSeed() : createSeed()
+  storageError = null
   localStorage.setItem(DB_KEY, JSON.stringify(seed))
+  memoryDb = seed
   listeners.forEach((listener) => listener())
   return seed
+}
+
+export function restoreBackup(): DemoDb | null {
+  const backup = localStorage.getItem(BACKUP_KEY)
+  if (!backup) return null
+  localStorage.setItem(DB_KEY, backup)
+  storageError = null
+  memoryDb = null
+  listeners.forEach((listener) => listener())
+  return loadDb()
 }
 
 export function subscribeDb(listener: Listener): () => void {
@@ -86,6 +181,26 @@ export function loadActorId(): string | null {
 
 export function saveActorId(id: string): void {
   localStorage.setItem(ACTOR_KEY, id)
+}
+
+export type DemoSession = { kind: 'first-admin'; adminId: string; tenantId: string }
+
+export function loadSession(): DemoSession | null {
+  const raw = localStorage.getItem(SESSION_KEY)
+  if (!raw) return null
+  try {
+    const parsed = JSON.parse(raw) as DemoSession
+    if (parsed?.kind === 'first-admin' && parsed.adminId && parsed.tenantId) return parsed
+    return null
+  } catch {
+    return null
+  }
+}
+
+export function saveSession(session: DemoSession | null): void {
+  if (!session) localStorage.removeItem(SESSION_KEY)
+  else localStorage.setItem(SESSION_KEY, JSON.stringify(session))
+  listeners.forEach((listener) => listener())
 }
 
 export function nowIso(): string {

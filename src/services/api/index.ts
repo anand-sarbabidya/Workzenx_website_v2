@@ -4,7 +4,7 @@ import * as api from '../../store/api'
 import * as communications from '../../store/communications'
 import * as connect from '../../store/connect'
 import type { IntegrationDraft } from '../../store/connect'
-import { loadDb } from '../../store/db'
+import { getStorageError, loadDb } from '../../store/db'
 import * as governance from '../../store/governance'
 import { displayValue, labelFor, siteName } from '../../store/labels'
 import * as operations from '../../store/operations'
@@ -184,7 +184,12 @@ export function saveApprovalRule(actor: Actor, input: Parameters<typeof communic
 }
 
 export function readDb() {
-  return callApi(() => ({ ok: true as const, data: loadDb() }))
+  return callApi(() => {
+    const data = loadDb()
+    const error = getStorageError()
+    if (error) return { ok: false as const, error: { status: 500 as const, message: error } }
+    return { ok: true as const, data }
+  })
 }
 
 export function readCachedDb() {
@@ -358,5 +363,23 @@ export function saveMapping(actor: Actor, input: Parameters<typeof connect.saveM
 export function saveSyncRule(actor: Actor, input: Parameters<typeof connect.saveSyncRule>[1]) {
   return mockOrHttp(() => connect.saveSyncRule(actor, input), () => laravelRequest<DemoRecord>('/sync-rules', { method: 'POST', body: input }), { write: true })
 }
+
+export {
+  acceptInvitation,
+  activateTenant,
+  expireInvitationFixture,
+  grantEntitlement,
+  publishModule,
+  readInvitation,
+  registerCustomer,
+  resendInvitation,
+  restoreTenant,
+  returnModuleToDraft,
+  signInFirstAdmin,
+  suspendTenant,
+  withdrawEntitlement,
+} from '../../store/onboarding'
+export type { RegisterInput } from '../../store/onboarding'
+export { currentScenario, getStorageError, restoreBackup } from '../../store/db'
 
 export type { ApiResult, DemoRecord }

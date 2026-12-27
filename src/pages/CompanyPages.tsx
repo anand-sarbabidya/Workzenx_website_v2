@@ -12,6 +12,19 @@ import { message } from '../ui/message'
 export function CompanySetupPage() {
   const { actor, revision } = useActor()
   const current = useApiResult(() => actor.companyId ? getRecord(actor, 'companies', actor.companyId) : Promise.resolve({ ok: false as const, error: { status: 403 as const, message: 'No company is linked to this actor.' } }), [actor.id, revision])
+  if (actor.id === 'first_admin' && actorHas(actor, 'core.tenant.configure')) {
+    return (
+      <Card>
+        <Typography.Title level={3}>Company setup</Typography.Title>
+        <Alert
+          type="info"
+          showIcon
+          title="Setup access is open. Operational work is not."
+          description="This account can open company setup without a business. Saving a company profile, creating a business, and activating modules stay unavailable in this batch. Property and attendance permissions were not granted."
+        />
+      </Card>
+    )
+  }
   if (!actorHas(actor, 'core.tenant.configure') || !actor.companyId) {
     return <Alert type="warning" showIcon title="Access denied" description="Company setup is available to the Company Admin." />
   }

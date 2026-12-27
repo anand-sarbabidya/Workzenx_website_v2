@@ -74,6 +74,11 @@ const WebhookDetailPage = lazy(() => import('./pages/ConnectPages').then((module
 const WebhookEditPage = lazy(() => import('./pages/ConnectPages').then((module) => ({ default: module.WebhookEditPage })))
 const WebhooksPage = lazy(() => import('./pages/ConnectPages').then((module) => ({ default: module.WebhooksPage })))
 const AuditTrailPage = lazy(() => import('./pages/SecurityPages').then((module) => ({ default: module.AuditTrailPage })))
+const RegisterCustomerPage = lazy(() => import('./pages/PlatformPages').then((module) => ({ default: module.RegisterCustomerPage })))
+const InvitationInboxPage = lazy(() => import('./pages/PlatformPages').then((module) => ({ default: module.InvitationInboxPage })))
+const AcceptInvitationPage = lazy(() => import('./pages/OnboardingPages').then((module) => ({ default: module.AcceptInvitationPage })))
+const SignInPage = lazy(() => import('./pages/OnboardingPages').then((module) => ({ default: module.SignInPage })))
+const AdminReadyPage = lazy(() => import('./pages/OnboardingPages').then((module) => ({ default: module.AdminReadyPage })))
 
 function RouteFallback() {
   return <Skeleton active paragraph={{ rows: 8 }} />
@@ -84,7 +89,12 @@ export default function App() {
     <BrowserRouter>
       <Suspense fallback={<RouteFallback />}>
         <Routes>
+          <Route path="/invite/:token" element={<AcceptInvitationPage />} />
+          <Route path="/sign-in" element={<SignInPage />} />
           <Route element={<AppShell />}>
+            <Route path="/m/tenants/register" element={<RegisterCustomerPage />} />
+            <Route path="/platform/invitations" element={<InvitationInboxPage />} />
+            <Route path="/onboarding/ready" element={<AdminReadyPage />} />
             <Route path="/" element={<DashboardPage />} />
             <Route path="/company" element={<CompanySetupPage />} />
             <Route path="/modules" element={<ModuleConfigPage />} />

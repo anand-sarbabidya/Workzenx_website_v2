@@ -1,11 +1,25 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ACTORS, getActor } from '../auth/actors'
-import { loadActorId, loadDb, resetDb, saveActorId, subscribeDb } from '../store/db'
+import { currentScenario, getStorageError, loadActorId, loadDb, loadSession, resetDb, saveActorId, saveSession, subscribeDb } from '../store/db'
+import { firstAdminActor } from '../store/onboarding'
 import { refreshCache } from '../services/api/cache'
 import { clearOfflineQueue } from '../store/offline'
 import { subscribeQaMode } from '../services/api/modes'
-import type { ActorId } from '../types/domain'
+import type { Actor, ActorId, DemoScenario } from '../types/domain'
 import { AppContext, type AppContextValue } from './actorContext'
+
+function resolveActor(actorId: ActorId): Actor {
+  const session = loadSession()
+  if (session) {
+    const admin = firstAdminActor(loadDb(), session.adminId)
+    if (admin) return admin
+  }
+  const base = getActor(actorId)
+  if (base.id === 'system_super_admin' && currentScenario() === 'clean') {
+    return { ...base, name: 'Amina Rahman', userId: 'user-amina' }
+  }
+  return base
+}
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [actorId, setActorIdState] = useState<ActorId>(() => {
@@ -14,7 +28,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   })
   const [revision, setRevision] = useState(0)
   const [cache, setCache] = useState({ key: '', forbidden: null as string | null })
-  const cacheKey = `${actorId}:${revision}`
+  const actor = useMemo(() => {
+    void revision
+    return resolveActor(actorId)
+  }, [actorId, revision])
+  const cacheKey = `${actor.id}:${actor.userId}:${revision}`
 
   useEffect(() => {
     loadDb()
@@ -29,32 +47,48 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false
-    refreshCache(getActor(actorId)).then((result) => {
+    refreshCache(actor).then((result) => {
       if (cancelled) return
-      setCache({ key: `${actorId}:${revision}`, forbidden: result.ok ? null : result.error.message })
+      setCache({ key: `${actor.id}:${actor.userId}:${revision}`, forbidden: result.ok ? null : result.error.message })
     })
     return () => { cancelled = true }
-  }, [actorId, revision])
+  }, [actor, revision])
 
   const cacheReady = cache.key === cacheKey
   const forbidden = cacheReady ? cache.forbidden : null
+  const storageError = getStorageError()
+  const scenario = storageError ? 'harborline' : currentScenario()
 
   const value = useMemo<AppContextValue>(
     () => ({
-      actor: getActor(actorId),
+      actor,
       revision,
       cacheReady,
       forbidden,
+      storageError,
+      scenario,
       setActorId: (id) => {
+        saveSession(null)
         saveActorId(id)
         setActorIdState(id)
       },
       resetDemo: () => {
         clearOfflineQueue()
+        saveSession(null)
         resetDb()
       },
+      startScenario: (next: DemoScenario) => {
+        clearOfflineQueue()
+        saveSession(null)
+        resetDb(next)
+        if (next === 'clean') {
+          saveActorId('system_super_admin')
+          setActorIdState('system_super_admin')
+        }
+      },
+      enterFirstAdmin: () => setRevision((value) => value + 1),
     }),
-    [actorId, revision, cacheReady, forbidden],
+    [actor, revision, cacheReady, forbidden, storageError, scenario],
   )
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>

@@ -8,6 +8,9 @@ export type NavItem = {
 }
 
 export const MENUS: Record<ActorId, NavItem[]> = {
+  first_admin: [
+    { key: 'setup', label: 'Company setup', path: '/company', permission: 'core.tenant.configure' },
+  ],
   system_super_admin: [
     { key: 'dashboard', label: 'Dashboard', path: '/' },
     { key: 'tenants', label: 'Tenant / company provisioning', path: '/m/tenants', permission: 'platform.tenant.manage' },

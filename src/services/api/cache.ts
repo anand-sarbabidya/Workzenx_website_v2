@@ -1,7 +1,7 @@
 import type { Actor, ApiResult, CollectionName, DemoDb, DemoRecord } from '../../types/domain'
 import * as api from '../../store/api'
 import * as governance from '../../store/governance'
-import { loadDb } from '../../store/db'
+import { getStorageError, loadDb } from '../../store/db'
 import { callApi } from './client'
 import { getQaMode } from './modes'
 
@@ -26,7 +26,12 @@ export function getCache(): WorkspaceCache | null {
 
 export async function refreshCache(actor: Actor): Promise<ApiResult<WorkspaceCache>> {
   const mode = getQaMode()
-  const loaded = await callApi(() => ({ ok: true as const, data: loadDb() }))
+  const loaded = await callApi(() => {
+    const data = loadDb()
+    const error = getStorageError()
+    if (error) return { ok: false as const, error: { status: 500 as const, message: error } }
+    return { ok: true as const, data }
+  })
   if (!loaded.ok) {
     cache = null
     listeners.forEach((listener) => listener())

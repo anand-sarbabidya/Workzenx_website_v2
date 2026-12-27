@@ -14,6 +14,7 @@ import { readDb } from '../services/api'
 import { useEffect, useState } from 'react'
 import type { DemoDb } from '../types/domain'
 import { CorrectionReviewPage } from './WorkforcePages'
+import { CatalogPage, SaasTenantDetail, TenantPortfolioPage } from './PlatformPages'
 import { MeetingDetailPage } from './MeetingPages'
 import { IntegrationDetailPage, WebhookDetailPage } from './ConnectPages'
 import { downloadCsv, exportAuditCsv } from '../services/api'
@@ -32,6 +33,8 @@ export function ModuleListPage() {
   const createPermission = createPermissionFor(moduleKey, config.createPermission, actor)
   if (moduleKey === 'webhooks') return <Navigate to="/connect/webhooks" replace />
   if (moduleKey === 'approvalRules') return <Navigate to="/admin/approval-rules" replace />
+  if (moduleKey === 'catalogModules') return <CatalogPage />
+  if (moduleKey === 'tenants') return <TenantPortfolioPage />
   return (
     <SchemaList
       schema={config.list}
@@ -108,6 +111,9 @@ export function ModuleDetailRoute() {
   if (moduleKey === 'serviceRequests' && actor.id === 'facility_supervisor') return <Navigate to={`/fac/triage/${id}`} replace />
   if (moduleKey === 'integrations') return <IntegrationDetailPage />
   if (moduleKey === 'webhooks') return <WebhookDetailPage />
+  if (moduleKey === 'tenants') {
+    return <TenantDetailSwitch id={id} />
+  }
   return (
     <Space orientation="vertical" style={{ width: '100%' }} size="large">
       <StandardDetailPage
@@ -159,6 +165,26 @@ export function ModuleEditPage() {
         }}
       />
     </Card>
+  )
+}
+
+function TenantDetailSwitch({ id }: { id: string }) {
+  const { actor, revision } = useActor()
+  const [saas, setSaas] = useState<boolean | null>(null)
+  useEffect(() => {
+    getRecord(actor, 'tenants', id).then((result) => {
+      setSaas(result.ok ? result.data.lifecycleModel === 'SAAS' : false)
+    })
+  }, [actor, id, revision])
+  if (saas === null) return <Card loading />
+  if (saas) return <SaasTenantDetail id={id} />
+  return (
+    <StandardDetailPage
+      collection="tenants"
+      id={id}
+      editPath={`/m/tenants/${id}/edit`}
+      editPermission="platform.tenant.manage"
+    />
   )
 }
 

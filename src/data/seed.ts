@@ -76,6 +76,9 @@ const empty = (): Record<CollectionName, DemoRecord[]> => ({
   deliveryLogs: [],
   notificationPreferences: [],
   checklistTemplates: [],
+  entitlements: [],
+  invitations: [],
+  tenantAdmins: [],
 })
 
 function dhakaDate(offsetDays = 0): string {
@@ -1429,7 +1432,72 @@ export function createSeed(): DemoDb {
     rec({ id: 'chk-wo', ref: 'CHK-04', title: 'Facility work order completion', status: 'ACTIVE', appliesTo: 'WORK_ORDER', items: [{ id: 'wo-1', label: 'Make the area safe', required: true }, { id: 'wo-2', label: 'Complete the repair or temporary make-safe', required: true }, { id: 'wo-3', label: 'Record the meter or test reading', required: false }] }),
   ]
 
-  return { schemaVersion: 9, collections, idempotency: {} }
+  return { schemaVersion: 10, scenario: 'harborline', collections, idempotency: {} }
+}
+
+export function createCleanSeed(): DemoDb {
+  const collections = empty()
+  const stamp = '2026-12-27T04:00:00.000Z'
+  const platform = (partial: Partial<DemoRecord> & Pick<DemoRecord, 'id' | 'ref' | 'title' | 'status'>): DemoRecord => ({
+    companyId: null,
+    siteId: null,
+    departmentId: null,
+    teamId: null,
+    createdAt: stamp,
+    updatedAt: stamp,
+    createdBy: 'user-amina',
+    version: 1,
+    ...partial,
+  })
+
+  collections.plans = [
+    platform({ id: 'plan-ops', ref: 'PLN-OPS', title: 'Operations', status: 'ACTIVE', seats: 80, monthlyFee: 420, modules: ['workforce', 'attendance', 'tasks', 'housekeeping', 'facility'] }),
+    platform({ id: 'plan-ent', ref: 'PLN-ENT', title: 'Enterprise', status: 'ACTIVE', seats: 400, monthlyFee: 1800, modules: ['workforce', 'attendance', 'tasks', 'housekeeping', 'facility', 'meetings', 'connect', 'security'] }),
+    platform({ id: 'plan-legacy', ref: 'PLN-LEG', title: 'Legacy starter', status: 'RETIRED', seats: 25, monthlyFee: 90, modules: ['tasks'] }),
+  ]
+
+  collections.catalogModules = [
+    ['mod-001', 'MOD-001', 'Hotel property management', 'Hotel', ['MOD-049', 'MOD-050'], 'mod-workforce'],
+    ['mod-002', 'MOD-002', 'Room management', 'Hotel', ['MOD-001', 'MOD-050'], ''],
+    ['mod-003', 'MOD-003', 'Reservation management', 'Hotel', ['MOD-001', 'MOD-002'], ''],
+    ['mod-004', 'MOD-004', 'Front desk and night audit', 'Hotel', ['MOD-002', 'MOD-003'], ''],
+    ['mod-005', 'MOD-005', 'Guest folio and billing', 'Hotel', ['MOD-004'], ''],
+    ['mod-006', 'MOD-006', 'Housekeeping management', 'Hotel', ['MOD-001'], 'mod-hk'],
+    ['mod-029', 'MOD-029', 'Human resources', 'Workforce', ['MOD-048', 'MOD-049'], 'mod-workforce'],
+    ['mod-031', 'MOD-031', 'Attendance', 'Workforce', ['MOD-048', 'MOD-049', 'MOD-050', 'MOD-057'], 'mod-attendance'],
+    ['mod-048', 'MOD-048', 'Identity and access', 'Shared', [], ''],
+    ['mod-049', 'MOD-049', 'Organization structure', 'Shared', [], ''],
+    ['mod-050', 'MOD-050', 'Sites and locations', 'Shared', [], ''],
+    ['mod-052', 'MOD-052', 'Notifications', 'Shared', [], ''],
+    ['mod-053', 'MOD-053', 'Audit history', 'Shared', [], 'mod-sec'],
+    ['mod-057', 'MOD-057', 'Document storage', 'Shared', [], ''],
+  ].map(([id, ref, title, domain, dependencies, legacyId]) => platform({
+    id: String(id),
+    ref: String(ref),
+    title: String(title),
+    status: 'DRAFT',
+    domain: String(domain),
+    category: String(domain),
+    dependencies,
+    legacyId: legacyId || null,
+    description: `${title} starts as a draft. Publication makes it selectable. Entitlement does not activate it.`,
+    lastChangedAt: stamp,
+  }))
+
+  collections.platformUsers = [
+    platform({
+      id: 'pu-amina',
+      ref: 'PU-001',
+      title: 'Amina Rahman',
+      status: 'ACTIVE',
+      email: 'amina.rahman@workzenx.example',
+      displayName: 'Amina Rahman',
+      roles: ['System Super Admin'],
+      scopeType: 'SYSTEM',
+    }),
+  ]
+
+  return { schemaVersion: 10, scenario: 'clean', collections, idempotency: {} }
 }
 
 function companyPerms(): string[] {

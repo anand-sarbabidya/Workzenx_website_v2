@@ -1,3 +1,4 @@
+import { loadDb } from './db'
 import type { Actor, CollectionName, DemoRecord } from '../types/domain'
 
 const PLATFORM_COLLECTIONS: CollectionName[] = [
@@ -8,6 +9,9 @@ const PLATFORM_COLLECTIONS: CollectionName[] = [
   'platformUsers',
   'healthServices',
   'featureFlags',
+  'entitlements',
+  'invitations',
+  'tenantAdmins',
 ]
 
 export function inScope(actor: Actor, collection: CollectionName, record: DemoRecord): boolean {
@@ -112,6 +116,12 @@ function ownsRecord(actor: Actor, record: DemoRecord): boolean {
 
 export function scopeLabel(actor: Actor, sites: DemoRecord[]): string {
   if (actor.scope === 'SYSTEM') return 'All tenants'
+  if (actor.id === 'first_admin') {
+    const db = loadDb()
+    const admin = db.collections.tenantAdmins.find((row) => row.id === actor.userId)
+    const tenant = db.collections.tenants.find((row) => row.id === admin?.tenantId)
+    return tenant ? String(tenant.title) : 'Tenant setup'
+  }
   if (actor.scope === 'COMPANY' || actor.scope === 'COMPANY/SITE' || actor.scope === 'COMPANY/SYSTEM') return 'Harborline Hospitality Group'
   if (actor.siteIds.length === 1) {
     const site = sites.find((item) => item.id === actor.siteIds[0])

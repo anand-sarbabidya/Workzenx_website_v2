@@ -23,7 +23,7 @@ import { useActor } from '../context/actorContext'
 import { isMobileActor, useUi } from '../context/uiState'
 import { clearFlowSession, ensureBaseline } from '../demo/flows'
 import { MENUS } from '../nav/menus'
-import { actorScopeLabel, isOfflineMode, listCached, readDb, readOfflineQueue, subscribeOffline } from '../services/api'
+import { actorScopeLabel, isOfflineMode, listCached, readDb, readOfflineQueue, restoreBackup, subscribeOffline } from '../services/api'
 import { routeAccess } from '../auth/access'
 import { ForbiddenView, MissingView } from '../components/ForbiddenView'
 import type { ActorId, DemoDb } from '../types/domain'
@@ -88,7 +88,7 @@ function tabActive(path: string, pathname: string, actorId: string): boolean {
 }
 
 export function AppShell() {
-  const { actor, setActorId, resetDemo, revision, cacheReady, forbidden } = useActor()
+  const { actor, setActorId, resetDemo, startScenario, revision, cacheReady, forbidden, scenario, storageError } = useActor()
   const { themeMode, setThemeMode, mobilePreview, setMobilePreview } = useUi()
   const { modal } = App.useApp()
   const location = useLocation()
@@ -135,10 +135,27 @@ export function AppShell() {
     [items, selected],
   )
 
+  const confirmScenario = (next: 'clean' | 'harborline') => {
+    modal.confirm({
+      title: next === 'clean' ? 'Start clean onboarding?' : 'Return to the Harborline demo?',
+      content: next === 'clean'
+        ? 'This loads only Amina Rahman, the seeded plans, and a draft catalog. The Harborline workspace stays recoverable by returning to that scenario.'
+        : 'This reloads the Harborline demo. Clean onboarding records in this browser are replaced.',
+      okText: next === 'clean' ? 'Start clean onboarding' : 'Return to Harborline',
+      onOk: () => {
+        clearFlowSession()
+        startScenario(next)
+        navigate(next === 'clean' ? '/m/tenants' : '/')
+      },
+    })
+  }
+
   const confirmReset = () => {
     modal.confirm({
       title: 'Reset demo data?',
-      content: 'This restores the seeded Harborline workspace and clears changes saved in this browser.',
+      content: scenario === 'clean'
+        ? 'This restores the clean onboarding scenario only: Amina Rahman, seeded plans, and a draft catalog. Harborline demo data is not loaded.'
+        : 'This restores the seeded Harborline workspace and clears changes saved in this browser.',
       okText: 'Reset demo data',
       okButtonProps: { danger: true },
       onOk: () => {
@@ -161,10 +178,13 @@ export function AppShell() {
         setActorId(value as ActorId)
         message.success(`Switched to ${ACTORS.find((item) => item.id === value)?.title}`)
       }}
-      options={ACTORS.map((item) => ({
-        value: item.id,
-        label: `${item.title} · ${item.scope}`,
-      }))}
+      options={[
+        ...(actor.id === 'first_admin' ? [{ value: actor.id, label: `${actor.name} · signed in` }] : []),
+        ...ACTORS.map((item) => ({
+          value: item.id,
+          label: `${item.title} · ${item.scope}`,
+        })),
+      ]}
     />
   )
 
@@ -211,7 +231,9 @@ export function AppShell() {
   )
 
   const access = routeAccess(actor, location.pathname)
-  const page = (actorSwitching && location.pathname !== '/') || !cacheReady ? <CardLoading /> : access === 'missing' ? <MissingView /> : access === 'forbidden' ? <ForbiddenView /> : forbidden ? <ForbiddenView detail={forbidden} /> : <Outlet />
+  const page = storageError
+    ? <Alert type="error" showIcon title="Saved demo data could not be read" description={storageError} action={<Button onClick={() => { restoreBackup(); window.location.reload() }}>Restore kept copy</Button>} />
+    : (actorSwitching && location.pathname !== '/') || !cacheReady ? <CardLoading /> : access === 'missing' ? <MissingView /> : access === 'forbidden' ? <ForbiddenView /> : forbidden ? <ForbiddenView detail={forbidden} /> : <Outlet />
   const syncChip = queued || offline ? <Typography.Text className="sync-chip">{offline ? 'Offline' : 'Online'} · {queued} pending</Typography.Text> : null
   const unread = actorHas(actor, 'inbox.view') ? listCached(actor, 'notifications').filter((item) => item.status === 'UNREAD').length : 0
   const inboxLink = actorHas(actor, 'inbox.view') ? (
@@ -226,6 +248,10 @@ export function AppShell() {
         items: [
           { key: 'theme', label: themeMode === 'dark' ? 'Light' : 'Dark', onClick: () => setThemeMode(themeMode === 'dark' ? 'light' : 'dark') },
           { key: 'mobile', label: mobilePreview ? 'Turn off Mobile View' : 'Mobile View', onClick: () => setMobilePreview(!mobilePreview) },
+          { key: 'clean', label: 'Start clean onboarding', onClick: () => confirmScenario('clean') },
+          { key: 'harborline', label: 'Return to Harborline demo', onClick: () => confirmScenario('harborline') },
+          { key: 'inbox', label: 'Simulated invitation inbox', onClick: () => navigate('/platform/invitations') },
+          { key: 'signin', label: 'First administrator sign in', onClick: () => navigate('/sign-in') },
           { key: 'reset', label: 'Reset Demo Data', danger: true, onClick: confirmReset },
         ],
       }}
