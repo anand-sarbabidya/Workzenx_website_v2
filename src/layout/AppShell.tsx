@@ -336,9 +336,9 @@ export function AppShell() {
               <Typography.Text className="topbar-label">Actor</Typography.Text>
               {actorSelect}
             </div>
-            <BusinessSwitcher mobile={narrow} />
           </Space>
           <div className="topbar-trail">
+            {narrow ? null : <BusinessSwitcher />}
             {compactHeader ? demoTools : preferenceControls}
             <GlobalSearch compact={narrow} />
             {inboxLink}
@@ -349,6 +349,7 @@ export function AppShell() {
             {compactHeader ? null : <Button icon={<ReloadOutlined />} onClick={confirmReset}>Reset Demo Data</Button>}
           </div>
         </Header>
+        {narrow ? <div className="business-bar"><BusinessSwitcher mobile /></div> : null}
         <Content className="content">
           {mobilePreview && !isMobileActor(actor.id) ? (
             <Alert

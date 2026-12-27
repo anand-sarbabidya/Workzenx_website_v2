@@ -87,12 +87,23 @@ body { margin: 0; }
   overflow: hidden;
 }
 
+.business-bar {
+  padding: 8px 12px;
+  background: #12302E;
+}
+.business-bar .ant-btn {
+  width: 100%;
+}
+
 .business-slot {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 0;
-  max-width: 220px;
+  min-width: 200px;
+  max-width: 260px;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 3;
 }
 .business-slot .topbar-label {
   overflow: hidden;

@@ -94,7 +94,7 @@ export function BusinessSwitcher({ mobile }: { mobile?: boolean }) {
       <Select
         showSearch
         aria-label="Switch business"
-        style={{ minWidth: 180 }}
+        style={{ minWidth: 200, width: 220 }}
         value={context.businessId ?? undefined}
         placeholder="Select business"
         optionFilterProp="label"
