@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { act, cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -43,6 +43,23 @@ describe('demo guide and dashboard drill-downs', () => {
     render(<Root />)
     expect(await screen.findByRole('heading', { name: 'Company Admin dashboard' })).toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('keeps global search closed after it is dismissed', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem('workzenx.ui.welcome', 'seen')
+    render(<Root />)
+    expect(await screen.findByRole('heading', { name: 'Company Admin dashboard' })).toBeInTheDocument()
+    const trigger = screen.getByLabelText('Search records')
+    act(() => trigger.focus())
+    expect(screen.queryByLabelText('Search query')).not.toBeInTheDocument()
+    await user.click(trigger)
+    const dialog = await screen.findByRole('dialog')
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }))
+    act(() => trigger.focus())
+    expect(dialog).toHaveClass('ant-zoom-leave')
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('dialog')).not.toHaveClass('ant-zoom-leave')
   })
 
   it('switches the header theme between dark and light', async () => {

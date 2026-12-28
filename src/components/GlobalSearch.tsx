@@ -44,16 +44,29 @@ export function GlobalSearch({ compact }: { compact: boolean }) {
 
   return (
     <>
-      <Input
-        readOnly
-        className="no-print global-search"
-        aria-label="Search records"
-        prefix={<SearchOutlined />}
-        placeholder={compact ? 'Search' : 'Search records  Ctrl+K'}
-        onFocus={() => setOpen(true)}
-        onClick={() => setOpen(true)}
-        style={{ width: compact ? 120 : 240 }}
-      />
+      {/* Open on click or key press only: closing the modal returns focus here. */}
+      <span className="global-search-trigger" onClick={() => setOpen(true)}>
+        <Input
+          readOnly
+          className="no-print global-search"
+          aria-label="Search records"
+          aria-haspopup="dialog"
+          prefix={<SearchOutlined />}
+          placeholder={compact ? 'Search' : 'Search records  Ctrl+K'}
+          onKeyDown={(event) => {
+            if (event.ctrlKey || event.metaKey || event.altKey) return
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
+              setOpen(true)
+            } else if (event.key.length === 1) {
+              event.preventDefault()
+              setQuery(event.key)
+              setOpen(true)
+            }
+          }}
+          style={{ width: compact ? 120 : 240 }}
+        />
+      </span>
       <Modal open={open} title="Search" footer={null} onCancel={() => setOpen(false)} destroyOnHidden keyboard focusable={{ trap: true }}>
         <Input
           autoFocus
